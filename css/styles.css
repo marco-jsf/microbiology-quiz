@@ -5,7 +5,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased}
-.wrap{max-width:980px;margin:0 auto;padding:16px 18px 70px}
+.wrap{max-width:980px;margin:0 auto;padding:max(16px,env(safe-area-inset-top,0px)) 18px 70px}  /* installed on iOS the status bar lies over the page */
 header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 h1{font-size:20px;margin:0;font-weight:700}
 .sub{color:var(--mut);font-size:12px}

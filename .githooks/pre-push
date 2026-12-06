@@ -1,0 +1,10 @@
+#!/bin/sh
+# Refuse to push a commit whose sw.js lists other files than the commit holds:
+# installed copies would not notice the new version (or keep old files).
+[ -f tools/build-sw.mjs ] || exit 0
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue                         # deleting a branch
+  node tools/build-sw.mjs --check "$local_sha" || exit 1
+done
+exit 0

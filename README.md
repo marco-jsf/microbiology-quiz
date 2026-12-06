@@ -50,6 +50,9 @@ js/
   garden-art.js        selbst gezeichnete Pixel-Grafik (Deko, Eier, Effekte) + Umfärben
   garden-ui.js         Vogel-/Ei-Karte und Banner über dem Garten
   shop.js              Shop (Eier, darunter Deko) und Vogelbuch (Arten + Farbvarianten) – eigener Knopf im Garten
+  pwa.js               registriert den Service Worker, fragt bei neuer Version „Jetzt aktualisieren?“
+sw.js                  Service Worker: alle App-Dateien offline, neue Version erst nach Bestätigung
+manifest.webmanifest   macht die App installierbar (Name, Farben, icons/)
 data/
   schema.md            Datenformat – vor dem Bearbeiten lesen
   vlXX-*.json          ein Kapitel pro Vorlesung (VL01–VL16 ohne VL06; VL14 nur Folien 1–37,
@@ -58,11 +61,32 @@ assets/figures/        aus den Folien erzeugte Schaubilder (Beschriftungen abged
 tools/
   figtool.py           Folien sichten (sheet/grid/words) und Schaubilder bauen (build)
   validate.py          prüft alle Kapitel gegen das Schema
+  build-sw.mjs         schreibt die Dateiliste (mit Git-Hashes) in sw.js – siehe „App & Updates“
+  make_icons.py        App-Icons (icons/*.png): Pixel-Gehirn
   dove_rig.py          zeichnet Vögel auf der Animation der Türkentaube (Grundlage der make_*.py)
   make_<art>.py        Sprites der selbst gezeichneten Papageien samt Farbvarianten:
                        cockatiel (Nymphensittich), budgie (Wellensittich),
                        caique (Weißbauchpapagei), cockatoo (Kakadu)
 ```
+
+## App & Updates
+
+Die Seite ist eine installierbare App (Android/Chrome: „App installieren“, iPhone: Teilen → „Zum Home-Bildschirm“)
+und läuft danach auch offline. Der Service Worker (`sw.js`) hält alle App-Dateien vor, jeweils unter ihrem Git-Hash.
+Eine neue Version erkennt der Browser daran, dass sich `sw.js` ändert; er lädt nur geänderte Dateien nach,
+und `js/pwa.js` fragt dann „Jetzt aktualisieren?“. Bis dahin läuft die alte Version weiter.
+
+Darum muss die Dateiliste in `sw.js` zu jedem Commit passen:
+
+```bash
+git config core.hooksPath .githooks   # einmalig: Hooks einschalten
+```
+
+- `pre-commit` schreibt die Liste neu (`node tools/build-sw.mjs`) und nimmt `sw.js` mit in den Commit.
+- `pre-push` lehnt einen Push ab, dessen `sw.js` nicht zum Commit passt.
+
+Auf `localhost` registriert sich der Service Worker nicht, damit Änderungen beim Entwickeln sofort sichtbar sind.
+Zum Testen dort `localStorage.neuroQuizSwDev = '1'` setzen und neu laden.
 
 ## Garten
 

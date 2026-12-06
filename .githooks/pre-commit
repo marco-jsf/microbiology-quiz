@@ -1,0 +1,8 @@
+#!/bin/sh
+# Keep the service worker's precache list (sw.js) in step with what gets committed,
+# so every commit that changes the app is a new version for installed copies.
+# Enabled with: git config core.hooksPath .githooks
+[ -f tools/build-sw.mjs ] || exit 0
+git ls-files --error-unmatch sw.js >/dev/null 2>&1 || exit 0   # no service worker in the repo yet
+node tools/build-sw.mjs --quiet || exit 1
+git add sw.js

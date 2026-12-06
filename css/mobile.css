@@ -33,6 +33,8 @@ body:not([data-mode="quiz"]) .controls{display:none}
 .exit-txt{color:var(--mut);font-size:14px;margin:6px 0 18px;line-height:1.45}
 .exit-btns{display:flex;gap:10px}
 .exit-btns .btn{flex:1;padding:13px;font-size:15px;border-radius:12px}
+/* "Neue Version verfügbar" (js/pwa.js) uses the same dialog; "Später" isn't a warning */
+.upd-dlg .exit-btns .btn:not(.primary){color:var(--mut)}
 
 /* summary at the end of a round */
 .done-card .card-body{align-items:center;justify-content:center;text-align:center;gap:4px}
