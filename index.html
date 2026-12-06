@@ -2,9 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1419">
 <title>Neuro-Quiz</title>
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/garden.css">
 <link rel="stylesheet" href="css/garden-scene.css">
 <link rel="stylesheet" href="css/garden-world.css">
@@ -13,36 +15,42 @@
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
 </script>
 </head>
-<body>
+<body data-mode="quiz">
 <div class="wrap">
   <header>
+    <!-- phones, during a round: ✕ · progress · coins (css/mobile.css) -->
+    <button class="exit-btn" id="exitBtn" type="button" aria-label="Runde beenden" title="Runde beenden">✕</button>
     <h1>🧠 Neuro-Quiz</h1>
     <span class="sub">Klausurvorbereitung Neurobiologie · Altklausur-Fragen, Schaubilder, offene Fragen</span>
+    <div class="sess-prog">
+      <div class="sess-bar" id="roundBar" role="progressbar" aria-label="Fortschritt der Runde" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span id="roundFill"></span></div>
+      <span class="sess-count" id="roundCount"></span>
+    </div>
     <span class="coins" id="coinDisplay" title="Goldmünzen – gibt es für richtige Antworten. Im Garten kannst du sie ausgeben.">
       <i class="coin-ico"></i> <b id="coinCount">0</b>
     </span>
   </header>
 
-  <div class="tabs">
-    <button class="tab active" data-mode="quiz">✍️ Üben</button>
-    <button class="tab" data-mode="dash">📊 Lernstand</button>
-    <button class="tab" data-mode="garden">🐦 Garten</button>
-  </div>
+  <nav class="tabs" aria-label="Bereiche">
+    <button class="tab active" data-mode="quiz"><span class="tab-ico">✍️</span> <span class="tab-txt">Üben</span></button>
+    <button class="tab" data-mode="dash"><span class="tab-ico">📊</span> <span class="tab-txt">Lernstand</span></button>
+    <button class="tab" data-mode="garden"><span class="tab-ico">🐦</span> <span class="tab-txt">Garten</span></button>
+  </nav>
 
   <div class="controls" id="controls">
-    <div class="ctl">
+    <div class="ctl ctl-wide">
       <label for="chapSel">Vorlesung</label>
       <select id="chapSel"></select>
     </div>
-    <div class="ctl">
+    <div class="ctl ctl-wide">
       <label for="topicSel">Thema</label>
       <select id="topicSel"></select>
     </div>
-    <div class="ctl">
+    <div class="ctl ctl-wide">
       <label for="formatSel">Format</label>
       <select id="formatSel"></select>
     </div>
-    <div class="ctl">
+    <div class="ctl ctl-wide">
       <label>Auswahl</label>
       <div class="pill" id="scopePill">
         <button data-s="all" class="on" title="Alle Fragen – Schwaches und Fälliges zuerst">Alle</button>
@@ -64,7 +72,7 @@
       <label>&nbsp;</label>
       <label class="check"><input type="checkbox" id="examOnly"> nur Altklausur</label>
     </div>
-    <div class="ctl" style="margin-left:auto">
+    <div class="ctl ctl-end">
       <label>&nbsp;</label>
       <button class="muted-btn" id="restartBtn">↻ Neue Runde</button>
     </div>
@@ -72,7 +80,21 @@
 
   <div class="statbar" id="statbar"></div>
   <div id="view"></div>
+  <!-- phones, start screen: the start button stays above the bottom navigation -->
+  <div class="start-bar" id="startBar"><button class="btn primary" id="startBtn" type="button">Runde starten</button></div>
 </div>
+
+<!-- phones: "really stop?" when leaving a round with ✕ or the back gesture -->
+<dialog class="exit-dlg" id="exitDlg" aria-labelledby="exitTtl">
+  <form method="dialog">
+    <div class="exit-ttl" id="exitTtl">Runde beenden?</div>
+    <p class="exit-txt" id="exitTxt"></p>
+    <div class="exit-btns">
+      <button class="btn" value="quit">Beenden</button>
+      <button class="btn primary" value="stay" autofocus>Weiter üben</button>
+    </div>
+  </form>
+</dialog>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

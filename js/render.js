@@ -6,9 +6,9 @@ export function quizCardHTML(item, st, idx, total) {
   const src = item.source === 'exam' ? `<span class="exam-tag" title="Frage aus Gedankenprotokoll">📜 Altklausur ${item.exam || ''}</span>` : '';
   return `
     <div class="card">
-      <div class="card-top" style="background:${item.chapterColor}">
-        <span>${item.chapterTitle} · ${item.topic}</span>
-        <span class="badge">${TYPE_INFO[item.type].label} · ${idx + 1}/${total}</span>
+      <div class="card-top" style="--cc:${item.chapterColor}">
+        <span><span class="ct-long">${item.chapterTitle}</span><span class="ct-short">${item.chapterShort}</span> · ${item.topic}</span>
+        <span class="badge">${idx + 1}/${total}</span>
       </div>
       <div class="card-body type-${item.type}" id="qbody">
         ${src}
@@ -26,26 +26,23 @@ export function quizCardHTML(item, st, idx, total) {
     <div class="hint">${item.type === 'single' || item.type === 'multi' ? '<kbd>1</kbd>–<kbd>9</kbd> auswählen · ' : ''}<kbd>Enter</kbd> prüfen / weiter</div>`;
 }
 
+// Verdict + what is worth reading afterwards. Chapter/topic and the Altklausur
+// tag are already on the card, and points only matter when they are partial.
 export function feedbackHTML(item, score, reward) {
   const cls = score >= 0.999 ? 'ok' : score > 0 ? 'part' : 'no';
   const label = score >= 0.999 ? '✓ Richtig' : score > 0 ? '◐ Teilweise richtig' : '✗ Leider falsch';
-  const pts = `${(Math.round(score * 100) / 100).toLocaleString('de-DE')} / 1`;
-  const html = `<div class="score">${label} — ${pts}${coinLine(reward)}</div>
-    ${item.explanation ? `<div class="more">${item.explanation}</div>` : ''}
-    ${item.note ? `<div class="more note">ℹ︎ ${item.note}</div>` : ''}
-    <div class="tags"><span class="topic">${item.chapterShort} · ${item.topic}</span>
-      ${item.ref ? `<span class="topic">📖 ${item.ref}</span>` : ''}
-      ${item.source === 'exam' ? `<span class="topic exam">📜 Altklausur ${item.exam || ''}</span>` : ''}</div>`;
-  return { cls, html };
+  const pts = cls === 'part' ? ` — ${(Math.round(score * 100) / 100).toLocaleString('de-DE')} / 1` : '';
+  const body = (item.explanation ? `<div class="more">${item.explanation}</div>` : '')
+    // notes are mostly about where a question came from: folded away, one tap to read
+    + (item.note ? `<details class="more note"><summary>ℹ︎ Hinweis zur Frage</summary>${item.note}</details>` : '')
+    + (item.ref ? `<div class="tags"><span class="topic">📖 ${item.ref}</span></div>` : '');
+  return { cls, html: `<div class="score">${label}${pts}${coinLine(reward)}</div>${body}`, hasBody: !!body };
 }
 
 function coinLine(reward) {
   if (!reward || reward.total <= 0) return '';
-  const extras = [];
-  if (reward.streakBonus > 0) extras.push(`🔥×${reward.streak} +${reward.streakBonus}`);
-  if (reward.milestone > 0) extras.push(`★ erstmals gelöst +${reward.milestone}`);
-  const note = extras.length ? ` <span class="coin-extra">(${extras.join(' · ')})</span>` : '';
-  return ` <span class="coin-earn">+${reward.total} <i class="coin-ico"></i></span>${note}`;
+  const streak = reward.streakBonus > 0 ? ` <span class="coin-extra" title="Serie richtiger Antworten">🔥${reward.streak}</span>` : '';
+  return ` <span class="coin-earn">+${reward.total} <i class="coin-ico"></i></span>${streak}`;
 }
 
 /* ---------------- dashboard ---------------- */
@@ -68,7 +65,8 @@ function accColor(acc) { return acc >= 70 ? 'var(--good)' : acc >= 40 ? 'var(--w
 
 const TYPE_ICON = { single: '◉', multi: '☑', open: '✎', label: '🖼', order: '⇅' };
 
-export function dashboardHTML(chapters) {
+// collapsed: chapters start folded (phones — otherwise the page is ~6 screens long)
+export function dashboardHTML(chapters, { collapsed = false } = {}) {
   const all = chapters.flatMap(c => c.questions);
   const d = distOf(all), total = all.length, seen = total - d.new;
   const { acc } = accOf(all);
@@ -85,8 +83,8 @@ export function dashboardHTML(chapters) {
         </div>
         <div class="hero-actions">
           <button class="muted-btn" data-practice="exam">📜 Nur Altklausur üben</button>
-          <button class="muted-btn" id="toggleAllBtn">Alle zuklappen</button>
-          <button class="muted-btn" id="resetBtn">⚠ Fortschritt zurücksetzen</button>
+          <button class="muted-btn" id="toggleAllBtn">${collapsed ? 'Alle aufklappen' : 'Alle zuklappen'}</button>
+          <button class="muted-btn reset-top" data-reset>⚠ Fortschritt zurücksetzen</button>
         </div>
       </div>
       ${masteryBar(d)}
@@ -119,16 +117,16 @@ export function dashboardHTML(chapters) {
       return `<button class="trow" data-practice="topic" data-cid="${chap.id}" data-topic="${encodeURIComponent(tp)}" title="Dieses Thema üben">
           <span class="tname">${tp}</span>
           <span class="tbar">${masteryBar(td)}</span>
-          <span class="tfig">${td.mastered}/${qs.length}${ta.answered ? ` · <b style="color:${accColor(ta.acc)}">${ta.acc}%</b>` : ''}</span>
+          <span class="tfig">${td.mastered}/${qs.length}${ta.answered ? ` · Ø <b style="color:${accColor(ta.acc)}">${ta.acc}%</b>` : ''}</span>
           <span class="tgo">▶</span></button>`;
     }).join('');
     html += `
-      <div class="chap-card open" data-cid="${chap.id}">
+      <div class="chap-card${collapsed ? '' : ' open'}" data-cid="${chap.id}">
         <button class="chap-head">
           <span class="chap-dot" style="background:${chap.color}"></span>
           <span class="chap-name">${chap.title}</span>
           <span class="chap-bar">${masteryBar(cd)}</span>
-          <span class="chap-figs"><b style="color:var(--good)">${cd.mastered}</b>/${chap.questions.length} sitzen${ca.answered ? ` · <b style="color:${accColor(ca.acc)}">${ca.acc}%</b>` : ''}</span>
+          <span class="chap-figs"><b style="color:var(--good)">${cd.mastered}</b>/${chap.questions.length} sitzen${ca.answered ? ` · Ø <b style="color:${accColor(ca.acc)}">${ca.acc}%</b>` : ''}</span>
           <span class="chev">▾</span>
         </button>
         <div class="chap-body">
@@ -138,5 +136,6 @@ export function dashboardHTML(chapters) {
         </div>
       </div>`;
   }
-  return html;
+  // phones: the reset sits at the end of the page instead of next to the overview
+  return html + `<div class="dash-foot"><button class="muted-btn" data-reset>⚠ Fortschritt zurücksetzen</button></div>`;
 }

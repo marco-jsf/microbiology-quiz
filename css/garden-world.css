@@ -101,9 +101,7 @@ body.is-garden .wrap{max-width:1480px}
 .garden.g3d .gs-banner{top:54px}
 
 @media (max-width:600px){
-  /* the header and tabs take ~220 px on a phone; keep the whole garden on screen */
-  .garden.g3d{height:clamp(360px,calc(100svh - 250px),900px);border-radius:12px}
-  .garden-loading{height:clamp(360px,calc(100svh - 250px),900px)}
+  .garden.g3d{border-radius:12px}
   .g3d-btn{padding:6px 9px;font-size:12px}
   .g3d-editbar{top:50px}
   .g3d-editbar-text{display:none}
@@ -112,5 +110,11 @@ body.is-garden .wrap{max-width:1480px}
 @media (max-height:520px) and (orientation:landscape){
   .garden.g3d,.garden-loading{height:calc(100svh - 28px)}
   .g3d-editbar{top:48px}
+}
+/* phone layout (css/mobile.css, same media query): the garden fills the room between
+   the sticky app bar and the bottom navigation; the caption below scrolls into view.
+   After the landscape rule above, so it wins on phones. */
+@media (max-width:700px), (max-height:500px) and (pointer:coarse){
+  .garden.g3d,.garden-loading{height:max(280px,calc(100svh - var(--appbar-h) - var(--nav-h) - var(--safe-b) - 26px))}
 }
 @media (prefers-reduced-motion:reduce){.g3d-hint{transition:none}.g3d-cost,.g3d-btn.shake{animation:none}}

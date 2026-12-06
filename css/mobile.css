@@ -1,0 +1,249 @@
+/* Phone layout ("compact") — an app-style layout:
+   · Üben opens on a start screen (next round + settings + "Runde starten"),
+     with a bottom navigation for Üben / Lernstand / Garten.
+   · A round runs in focus mode: no navigation, just ✕ · progress · coins on
+     top and the check / next button pinned to the bottom edge. It ends with
+     the summary screen or ✕ (or the back gesture), both back to the start screen.
+   body classes from js/app.js: is-home (Üben, start screen), is-round (Üben, in a round).
+   The media query is repeated in js/app.js (COMPACT_MQ) and css/garden-world.css;
+   keep all three in sync. Wider screens keep the original layout. */
+
+/* only part of the phone layout */
+.exit-btn,.sess-prog,.start-bar,.ct-short,.act-res,.pill .pc,.dash-foot{display:none}
+.ctl-end{margin-left:auto}
+body:not([data-mode="quiz"]) .controls{display:none}
+
+@keyframes coinFloatDown{
+  0%{opacity:0;transform:translateY(-8px) scale(.7)}
+  18%{opacity:1;transform:translateY(0) scale(1.15)}
+  32%{transform:translateY(2px) scale(1)}
+  100%{opacity:0;transform:translateY(18px)}
+}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08)}100%{transform:none}}
+
+/* start screen: only when the selection is empty */
+.home-empty{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mut)}
+.home-empty .btn{display:block;margin-top:10px}
+
+/* "really stop?" */
+.exit-dlg{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:20px;width:calc(100% - 32px);max-width:420px}
+.exit-dlg::backdrop{background:rgba(5,8,12,.6)}
+.exit-ttl{font-size:19px;font-weight:800}
+.exit-txt{color:var(--mut);font-size:14px;margin:6px 0 18px;line-height:1.45}
+.exit-btns{display:flex;gap:10px}
+.exit-btns .btn{flex:1;padding:13px;font-size:15px;border-radius:12px}
+
+/* summary at the end of a round */
+.done-card .card-body{align-items:center;justify-content:center;text-align:center;gap:4px}
+.done-emoji{font-size:52px;line-height:1.1}
+.done-card h2{margin:6px 0 4px;font-size:24px}
+.done-figs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.done-figs div{min-width:92px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.done-figs b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.done-figs span{font-size:11.5px;color:var(--mut)}
+.done-card .actions{justify-content:center}
+
+@media (max-width:700px), (max-height:500px) and (pointer:coarse){
+  :root{
+    --appbar-h:52px; --nav-h:58px; --act-h:72px;
+    --safe-b:env(safe-area-inset-bottom,0px);
+    --gut-l:max(14px,env(safe-area-inset-left,0px));
+    --gut-r:max(14px,env(safe-area-inset-right,0px));
+  }
+  .wrap{display:flex;flex-direction:column;padding:0 var(--gut-r) calc(var(--nav-h) + var(--safe-b) + 20px) var(--gut-l)}
+  header{order:0} #view{order:1} .controls{order:2} .start-bar{order:3}
+  /* the statbar's figures are on the start screen; keyboard shortcuts are for desktops */
+  .statbar,.hint{display:none}
+
+  /* ---- app bar: one sticky row ---- */
+  header{
+    position:sticky;top:0;z-index:30;flex-wrap:nowrap;align-items:center;gap:10px;
+    box-sizing:border-box;height:calc(var(--appbar-h) + env(safe-area-inset-top,0px));   /* exact: heights below subtract it */
+    margin:0 calc(-1 * var(--gut-r)) 12px calc(-1 * var(--gut-l));
+    padding:env(safe-area-inset-top,0px) var(--gut-r) 0 var(--gut-l);
+    background:rgba(15,20,25,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  h1{font-size:17px;white-space:nowrap}
+  header .sub{display:none}
+  .coins{flex:none;padding:5px 11px;font-size:14px}
+  .coins .coin-ico{width:16px;height:16px}
+  /* the bar sits at the top edge, so "+n" floats down instead of up */
+  .coin-toast{top:auto;bottom:-22px;animation-name:coinFloatDown}
+
+  /* ---- bottom navigation ---- */
+  .tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;gap:4px;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    padding:4px var(--gut-r) calc(4px + var(--safe-b)) var(--gut-l);
+    background:rgba(20,26,34,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+  }
+  .tab{
+    height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    padding:0;background:transparent;border:0;border-radius:12px;font-size:11px;color:var(--mut);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tab:hover{background:transparent;color:var(--mut)}
+  .tab-ico{font-size:19px;line-height:1;padding:3px 16px;border-radius:14px;transition:background .15s}
+  .tab.active,.tab.active:hover{background:transparent;color:var(--txt);font-weight:700}
+  .tab.active .tab-ico{background:rgba(61,169,252,.24)}
+  .tab.has-news::after{top:2px;right:auto;left:calc(50% + 12px)}
+
+  /* ---- start screen ---- */
+  .controls{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-items:end;
+    margin:0;padding:14px 14px 16px;border-radius:16px;
+  }
+  .home-empty{margin-bottom:12px}
+  .ctl{min-width:0}
+  .ctl-wide{grid-column:1/-1}
+  .ctl-end{display:none}   /* the start button below replaces "Neue Runde" */
+  /* ≥16px, or iOS zooms the page in when a field gets focus */
+  /* own look: native iOS selects ignore padding and end up ~20px tall */
+  select,select.narrow{
+    width:100%;min-width:0;min-height:44px;font-size:16px;padding:10px 34px 10px 12px;border-radius:9px;
+    -webkit-appearance:none;appearance:none;
+    background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239fb0c0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center;
+  }
+  .pill{display:flex;width:100%}
+  /* each choice with its question count underneath ("Schwach / 12") */
+  .pill button{flex:1;min-height:46px;padding:5px 2px;font-size:13.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .pill .pc{display:block;font-size:11.5px;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}
+  .ctl .check{font-size:15px;padding:10px 0}
+  .check input{width:20px;height:20px}
+  body.is-home .start-bar{
+    display:block;position:sticky;bottom:calc(var(--nav-h) + var(--safe-b));z-index:5;
+    margin:4px calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l));padding:14px var(--gut-r) 10px var(--gut-l);
+    background:linear-gradient(rgba(15,20,25,0),var(--bg) 40%);
+  }
+  .start-bar .btn{width:100%;padding:15px;font-size:16px;font-weight:800;border-radius:13px}
+
+  /* ---- a round: focus mode ---- */
+  /* .acct-btn: the cloud-sync account button (js/cloud/account-ui.js) — on the start screen only */
+  body.is-round .tabs,body.is-round .controls,body.is-round header h1,body.is-round .acct-btn{display:none}
+  body.is-round .wrap{padding-bottom:0}
+  body.is-round .exit-btn{display:grid}
+  body.is-round .sess-prog{display:flex}
+  .exit-btn{
+    flex:none;width:40px;height:40px;margin-left:-9px;place-items:center;border:0;border-radius:50%;
+    background:transparent;color:var(--mut);font-size:21px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .exit-btn:active{background:var(--panel2)}
+  .sess-prog{flex:1;min-width:0;align-items:center;gap:10px}
+  .sess-bar{flex:1;height:12px;border-radius:6px;background:var(--panel2);overflow:hidden}
+  .sess-bar span{display:block;height:100%;width:0;background:var(--good);border-radius:6px;transition:width .4s ease}
+  .sess-count{flex:none;font-size:12.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+
+  /* the question fills the screen — no card frame; at least one screen tall,
+     so the check / next bar always sits at the bottom edge (#act margin-top:auto) */
+  .card{background:none;border:0;border-radius:0;overflow:visible;min-height:calc(100svh - var(--appbar-h) - env(safe-area-inset-top,0px) - 12px)}
+  #qinteract{padding-bottom:16px}
+  .card-top{
+    background:none;color:var(--mut);padding:0 0 8px;flex-wrap:nowrap;justify-content:flex-start;align-items:center;
+    font-weight:600;letter-spacing:0;
+  }
+  .card-top::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--cc)}
+  .card-top>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card-top .badge{display:none}   /* the progress bar on top shows where you are */
+  .ct-long{display:none}
+  .ct-short{display:inline}
+  .card-body{padding:0}
+  .q-stem{font-size:18px;margin-bottom:10px}
+  .opt{padding:13px 14px;font-size:15.5px;gap:11px;border-radius:12px}
+  .open-ta,.linput{font-size:16px}
+
+  /* check / next: pinned to the bottom edge */
+  #act{
+    position:sticky;bottom:0;z-index:4;flex-wrap:wrap;gap:10px;
+    margin:auto calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l));
+    padding:12px var(--gut-r) calc(12px + var(--safe-b)) var(--gut-l);
+    background:var(--bg);border-top:1px solid var(--line);
+  }
+  #act .btn{padding:14px 16px;font-size:16px;border-radius:12px}
+  #actionBtn{flex:1}
+  #skipBtn{order:-1;padding-left:14px;padding-right:14px}
+  /* after checking, the bar turns into the verdict (Duolingo-style) */
+  .act-res{display:block;order:-2;flex-basis:100%;font-size:17px;font-weight:800;animation:popIn .3s ease-out}
+  .act-res .coin-earn{font-size:15px}
+  .act-res .egg-earn{display:block;margin:2px 0 0;white-space:normal}
+  #act.res-ok{background:#14261c;border-top-color:#2e6e4c}
+  #act.res-ok .act-res{color:var(--good)}
+  #act.res-part{background:#29230f;border-top-color:#7a6a35}
+  #act.res-part .act-res{color:var(--warn)}
+  #act.res-no{background:#2a161d;border-top-color:#7a3550}
+  #act.res-no .act-res{color:var(--bad)}
+  .fb .score{display:none}            /* shown in the bar instead */
+  .fb .score+*{margin-top:0}
+  .fb.show:not(.has-body){display:none}
+  /* scrolled-to explanation / model answer stays clear of the bars */
+  .fb,.open-sol{scroll-margin:calc(var(--appbar-h) + 12px) 0 calc(var(--act-h) + var(--safe-b) + 40px)}
+
+  /* order: your sequence on top, the pool below; a picked element leaves the
+     pool, so the list keeps its height and the next element stays under the thumb */
+  .ord-wrap{display:flex;flex-direction:column;gap:14px}
+  .ord-col:last-child{order:-1}
+  #ordPool .ord-it.used{display:none}
+  .ord-seq:empty::before{content:"";display:block;margin-left:-22px;height:44px;border:1px dashed var(--line);border-radius:8px}
+  .ord-col:has(#ordPool .ord-it):not(:has(#ordPool .ord-it:not(.used))){display:none}   /* all placed: no empty "Elemente" */
+  .ord-it{padding:12px 13px;font-size:15px;border-radius:10px}
+
+  /* label: figures that are not wide fit the column and at most ~half the screen height,
+     so the word bank (moved right under the figure, before the numbered list) is in reach */
+  .fig:not(.fig-wide){max-width:min(100%,calc(46svh * var(--r)))}
+  .fig.fig-wide{min-width:min(640px,calc(46svh * var(--r)))}   /* wide ones scroll sideways, same height cap */
+  .lab-side{display:flex;flex-direction:column}
+  .lab-side .bank{order:-1;margin-top:10px;padding:0 0 12px;border-top:0;border-bottom:1px dashed var(--line)}
+  .lab-grid:has(.fig.done) .bank{display:none}
+  .chipb{min-height:40px;padding:8px 12px;font-size:14px}
+  .lrow{min-height:44px}
+  .mt{padding:6px 12px}
+
+  /* Lernstand: the tiles already name the colours; the format counts are noise on a phone */
+  .legend2,.tchips{display:none}
+  .chap-tools{justify-content:flex-end}
+  .trow{min-height:44px}
+  .reset-top{display:none}
+  .dash-foot{display:flex;justify-content:center;margin:18px 0 6px}
+
+  /* summary: centred on the screen */
+  .done-card .card-body{min-height:calc(100svh - var(--appbar-h) - 40px);padding-bottom:calc(20px + var(--safe-b))}
+  .done-emoji{animation:popIn .5s ease-out}
+  .done-card .actions{flex-direction:column;align-self:stretch;margin-top:18px}
+  .done-card .actions .btn{width:100%;padding:15px;font-size:16px;border-radius:13px}
+
+  /* "really stop?" as a bottom sheet */
+  .exit-dlg{
+    margin:auto 0 0;width:100%;max-width:none;border-width:1px 0 0;border-radius:18px 18px 0 0;
+    padding:22px var(--gut-r) calc(16px + var(--safe-b)) var(--gut-l);
+  }
+  .exit-dlg[open]{animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
+  .exit-btns{flex-direction:column-reverse}
+  .exit-btns .btn:not(.primary){background:transparent;border-color:transparent;color:var(--bad)}
+}
+
+/* phones held sideways: lower bars, one-line navigation */
+@media (max-height:500px) and (pointer:coarse){
+  :root{--appbar-h:46px;--nav-h:46px}
+  header{padding-top:calc(5px + env(safe-area-inset-top,0px));padding-bottom:5px}
+  .tab{height:38px;flex-direction:row;gap:6px;font-size:12.5px}
+  .tab-ico{padding:2px 8px;font-size:17px}
+  .tab.has-news::after{top:0;left:calc(50% - 4px)}
+  #act{padding-top:8px;padding-bottom:calc(8px + var(--safe-b))}
+  #act .btn{padding:10px 16px}
+  .done-card .card-body{min-height:0}
+  .exit-btn{width:36px;height:36px}
+  /* figure left, word bank + list right; the figure fits the height between the bars */
+  .lab-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr);gap:14px;align-items:start}
+  .fig,.fig.fig-wide{min-width:0;max-width:min(100%,calc((100svh - var(--appbar-h) - 90px) * var(--r)))}
+  .fig-swipe{display:none}
+  .lab-side .bank{margin-top:0}
+  /* order: sequence left, pool right — nothing shifts when an element is picked */
+  .ord-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sess-bar span{transition:none}
+  .act-res,.done-emoji,.exit-dlg[open]{animation:none!important}
+}

@@ -8,6 +8,9 @@ import { mountAccount } from './cloud/account-ui.js';
 
 const $ = s => document.querySelector(s);
 const view = $('#view');
+// Phone layout (css/mobile.css): Üben is a start screen, each round runs in focus mode.
+const COMPACT_MQ = matchMedia('(max-width:700px), (max-height:500px) and (pointer:coarse)');
+const compact = () => COMPACT_MQ.matches;
 
 const PREF_KEY = 'neuroQuizPrefs';
 const prefs = (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch (e) { return {}; } })();
@@ -22,10 +25,12 @@ function savePrefs() {
 
 const state = {
   chapters: [], mode: 'quiz',
+  // phones: 'home' = start screen, 'round' = answering (focus mode). Wider screens are always 'round'.
+  phase: 'round',
   chapterSel: prefs.chapterSel || 'mixed', topicSel: prefs.topicSel || '', format: prefs.format || 'all',
   scope: prefs.scope || 'all', examOnly: !!prefs.examOnly, size: prefs.size ?? 30,
   pool: [], queue: [], idx: 0, current: null, st: null, answered: false,
-  session: { seen: 0, scoreSum: 0 }
+  session: { seen: 0, scoreSum: 0, coins: 0 }
 };
 
 /* ---------- pool / session ---------- */
@@ -47,7 +52,7 @@ function buildSession() {
   state.pool = filteredQuestions();
   state.queue = engine.buildQueue(state.pool, { scope: state.scope, size: state.size }).map(qt.prepare);
   state.idx = 0; state.answered = false;
-  state.session = { seen: 0, scoreSum: 0 };
+  state.session = { seen: 0, scoreSum: 0, coins: 0 };
 }
 
 /* ---------- statbar ---------- */
@@ -55,17 +60,30 @@ function renderStatbar() {
   const weak = state.pool.filter(it => engine.isWeak(it.id)).length;
   const due = state.pool.filter(it => engine.isDue(it.id)).length;
   const acc = state.session.seen ? Math.round(100 * state.session.scoreSum / state.session.seen) : 0;
-  $('#statbar').innerHTML = `
+  const html = `
     <div class="stat"><div class="n">${state.queue.length}<span class="of">/${state.pool.length}</span></div><div class="l">Diese Runde / Auswahl</div></div>
     <div class="stat"><div class="n">${state.session.seen}</div><div class="l">Beantwortet</div></div>
     <div class="stat"><div class="n" style="color:${acc >= 70 ? 'var(--good)' : acc >= 40 ? 'var(--warn)' : 'var(--bad)'}">${acc}%</div><div class="l">Ø Punkte</div></div>
     <div class="stat"><div class="n" style="color:var(--warn)">${weak}</div><div class="l">Schwach · ${due} fällig</div></div>`;
+  $('#statbar').innerHTML = html;
+  // phones: progress bar + "3/30" in the bar on top of a round
+  const total = state.queue.length;
+  const done = Math.min(total, state.idx + (state.answered ? 1 : 0));
+  $('#roundFill').style.width = total ? `${(100 * done / total).toFixed(1)}%` : '0';
+  $('#roundCount').textContent = total ? `${Math.min(state.idx + 1, total)}/${total}` : '';
+  $('#roundBar').setAttribute('aria-valuemax', total);
+  $('#roundBar').setAttribute('aria-valuenow', done);
 }
 
 /* ---------- render ---------- */
 function render() {
+  syncBody();
   if (state.mode === 'garden') return;
-  if (state.mode === 'dash') { view.innerHTML = dashboardHTML(state.chapters); $('#statbar').innerHTML = ''; return; }
+  if (state.mode === 'dash') { view.innerHTML = dashboardHTML(state.chapters, { collapsed: compact() }); $('#statbar').innerHTML = ''; return; }
+  if (state.phase === 'home') {
+    if (compact()) return renderHome();
+    state.phase = 'round'; syncBody();   // wider screens have no start screen
+  }
   if (!state.queue.length) return renderEmpty();
   if (state.idx >= state.queue.length) return renderDone();
   const item = state.queue[state.idx];
@@ -75,7 +93,8 @@ function render() {
   qt.sync(item, state.st, view);
   updateActionBtn();
   renderStatbar();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // phones: jump straight to the new question (a smooth scroll from the bottom of a long card drags)
+  window.scrollTo({ top: 0, behavior: COMPACT_MQ.matches ? 'auto' : 'smooth' });
 }
 function rerenderInteract() {
   const item = state.current;
@@ -89,20 +108,50 @@ function updateActionBtn() {
   b.textContent = qt.actionLabel(state.current, state.st);
   b.disabled = !qt.canAct(state.current, state.st);
 }
-function renderEmpty() {
-  const why = state.scope === 'due' ? 'Gerade ist nichts fällig – super!' : state.scope === 'weak' ? 'Keine schwachen Fragen in dieser Auswahl.' :
+function emptyReason() {
+  return state.scope === 'due' ? 'Gerade ist nichts fällig – super!' : state.scope === 'weak' ? 'Keine schwachen Fragen in dieser Auswahl.' :
     state.scope === 'new' ? 'Alle Fragen dieser Auswahl hast du schon gesehen.' : 'Keine Fragen passen zu diesen Filtern.';
-  view.innerHTML = `<div class="empty">${why}<br><br><button class="btn" id="resetFiltersBtn">Filter zurücksetzen</button></div>`;
+}
+function renderEmpty() {
+  view.innerHTML = `<div class="empty">${emptyReason()}<br><br><button class="btn" id="resetFiltersBtn">Filter zurücksetzen</button></div>`;
   renderStatbar();
 }
+// Phones: the start screen is the settings (index.html) and "Runde starten · N Fragen".
+// How many questions each "Auswahl" holds is shown in its button.
+function renderHome() {
+  state.current = null;   // no question on screen: keys and taps must not answer one
+  const pool = state.pool, n = state.queue.length;
+  const count = { all: pool.length, new: 0, weak: 0, due: 0 };
+  for (const it of pool) {
+    if (engine.isNew(it.id)) count.new++;
+    if (engine.isWeak(it.id)) count.weak++;
+    if (engine.isDue(it.id)) count.due++;
+  }
+  document.querySelectorAll('#scopePill button').forEach(b => {
+    let pc = b.querySelector('.pc');
+    if (!pc) { pc = document.createElement('span'); pc.className = 'pc'; b.append(pc); }
+    pc.textContent = count[b.dataset.s];
+  });
+  view.innerHTML = n ? '' : `<div class="home-empty">${emptyReason()} <button class="btn" id="resetFiltersBtn">Filter zurücksetzen</button></div>`;
+  const btn = $('#startBtn');
+  btn.disabled = !n;
+  btn.textContent = n ? `Runde starten · ${n} ${n === 1 ? 'Frage' : 'Fragen'}` : 'Keine Fragen';
+}
 function renderDone() {
-  const acc = state.session.seen ? Math.round(100 * state.session.scoreSum / state.session.seen) : 0;
-  view.innerHTML = `<div class="card"><div class="card-body" style="align-items:center;justify-content:center;text-align:center">
-      <div style="font-size:46px">🎉</div><h2 style="margin:8px 0">Runde geschafft!</h2>
-      <p style="color:var(--mut)"><b style="color:var(--txt)">${state.session.seen}</b> Fragen beantwortet · Ø
-      <b style="color:${acc >= 70 ? 'var(--good)' : 'var(--warn)'}">${acc}%</b></p>
-      <div class="actions" style="max-width:430px">
-        <button class="btn primary" id="againBtn">Neue Runde</button>
+  const { seen, scoreSum, coins } = state.session;
+  const phone = compact();
+  // everything skipped: nothing to celebrate or sum up — phones go straight back to the start screen
+  if (!seen && phone && state.phase === 'round') return leaveRound();
+  const acc = seen ? Math.round(100 * scoreSum / seen) : 0;
+  view.innerHTML = `<div class="card done-card"><div class="card-body">
+      ${seen ? '<div class="done-emoji">🎉</div><h2>Runde geschafft!</h2>' : '<h2>Runde beendet</h2>'}
+      ${seen ? `<div class="done-figs">
+        <div><b>${seen}</b><span>beantwortet</span></div>
+        <div><b style="color:${acc >= 70 ? 'var(--good)' : 'var(--warn)'}">${acc}%</b><span>Ø Punkte</span></div>
+        ${coins ? `<div><b style="color:#ffd76b">+${coins}</b><span>Münzen</span></div>` : ''}
+      </div>` : ''}
+      <div class="actions">
+        ${phone ? '<button class="btn primary" id="homeBtn">Weiter</button>' : '<button class="btn primary" id="againBtn">Neue Runde</button>'}
         <button class="btn" id="weakBtn">Schwache Fragen üben</button>
       </div></div></div>`;
   renderStatbar();
@@ -110,24 +159,40 @@ function renderDone() {
 
 function submit() {
   const item = state.current, st = state.st;
-  if (qt.preSubmit(item, st, view)) { qt.sync(item, st, view); updateActionBtn(); return; }
+  if (qt.preSubmit(item, st, view)) {
+    qt.sync(item, st, view); updateActionBtn();
+    $('#openSol')?.scrollIntoView({ behavior: 'smooth', block: compact() ? 'start' : 'nearest' });   // the checklist to tick off
+    return;
+  }
   const score = qt.score(item, st);
   const grade = engine.gradeScore(item.id, score);
   const reward = engine.awardCoins(score, { ...grade, weight: item.type === 'label' ? 2 : 1 });
   const hatchReady = warmEggs(score);   // every answer warms the eggs in the garden nest
-  state.session.seen++; state.session.scoreSum += score; state.answered = true;
+  state.session.seen++; state.session.scoreSum += score; state.session.coins += reward.total; state.answered = true;
   qt.reveal(item, st, view);
   const fb = $('#fb'); const r = feedbackHTML(item, score, reward);
-  fb.className = 'fb show ' + r.cls; fb.innerHTML = r.html;
+  fb.className = `fb show ${r.cls}${r.hasBody ? ' has-body' : ''}`; fb.innerHTML = r.html;
   const eggNote = eggLine(hatchReady);
   if (eggNote) fb.querySelector('.score')?.insertAdjacentHTML('beforeend', eggNote);
+  // phones: the verdict shows in the bottom bar, right above "Weiter"
+  const act = $('#act');
+  act.classList.add('res-' + r.cls);
+  act.insertAdjacentHTML('afterbegin', `<div class="act-res" role="status">${fb.querySelector('.score').innerHTML}</div>`);
   const b = $('#actionBtn');
   b.disabled = false; b.textContent = state.idx + 1 >= state.queue.length ? 'Fertig' : 'Weiter';
   const skip = $('#skipBtn'); if (skip) skip.remove();
   updateCoinDisplay(reward.total);
   if (hatchReady.length) eggReadyToast(hatchReady.length);
   renderStatbar();
-  fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (!compact()) { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+  // Phones: the verdict is in the bottom bar already. Only nudge the page so the start of the
+  // explanation peeks out above it — never so far that your own (now marked) answers scroll away.
+  if (!r.hasBody) return;
+  const barTop = innerHeight - act.offsetHeight;
+  const want = fb.getBoundingClientRect().top - (barTop - 90);
+  const room = $('#qinteract').getBoundingClientRect().top - ($('header').offsetHeight + 8);
+  const dy = Math.min(want, room);
+  if (dy > 0) window.scrollBy({ top: dy, behavior: 'smooth' });
 }
 function next() { state.idx++; render(); }
 
@@ -188,6 +253,7 @@ window.addEventListener('cloudsave:applied', e => {
   if (state.mode === 'dash') { render(); return; }
   if (state.mode !== 'quiz' || !state.chapters.length) return;
   if (e.detail?.parts?.includes('srs') && !state.session.seen && !state.answered && Date.now() - bootAt < 20000) { buildSession(); render(); }
+  else if (state.phase === 'home' && compact()) { buildSession(); render(); }   // phone start screen: no question on screen, safe to rebuild
   else renderStatbar();
 });
 
@@ -197,12 +263,17 @@ view.addEventListener('click', e => {
   if (t.id === 'actionBtn') { state.answered ? next() : submit(); return; }
   if (t.id === 'skipBtn') { next(); return; }
   if (t.id === 'againBtn') { buildSession(); render(); return; }
-  if (t.id === 'weakBtn') { state.scope = 'weak'; syncControls(); restart(); return; }
+  if (t.id === 'homeBtn') { leaveRound(); return; }
+  if (t.id === 'weakBtn') {
+    state.scope = 'weak'; syncControls();
+    if (compact()) { savePrefs(); startRound(); } else restart();
+    return;
+  }
   if (t.id === 'resetFiltersBtn') {
     Object.assign(state, { chapterSel: 'mixed', topicSel: '', format: 'all', scope: 'all', examOnly: false });
     syncControls(); restart(); return;
   }
-  if (t.id === 'resetBtn') {
+  if (t.closest('[data-reset]')) {
     if (confirm('Gesamten Lernfortschritt zurücksetzen? (Münzen und Vögel bleiben.) Das lässt sich nicht rückgängig machen.')) { engine.resetProgress(); render(); }
     return;
   }
@@ -236,10 +307,12 @@ function startPractice(ds) {
   if (ds.practice === 'chapter') Object.assign(state, { chapterSel: ds.cid, topicSel: '', examOnly: false, format: 'all', scope: 'all' });
   if (ds.practice === 'topic') Object.assign(state, { chapterSel: ds.cid, topicSel: decodeURIComponent(ds.topic), examOnly: false, format: 'all', scope: 'all' });
   switchMode('quiz');
-  syncControls(); restart();
+  syncControls();
+  if (compact()) { savePrefs(); startRound(); } else restart();   // phones: straight into the round
 }
 
 document.addEventListener('keydown', e => {
+  if ($('#exitDlg').open) return;   // the dialog handles its own keys
   if (state.mode !== 'quiz' || !state.current) return;
   const tag = (e.target.tagName || '').toLowerCase();
   const typing = tag === 'textarea' || tag === 'input' || tag === 'select';
@@ -280,13 +353,93 @@ function syncControls() {
 }
 function restart() { savePrefs(); buildSession(); render(); }
 
+/* ---------- phones: start screen ⇄ round (focus mode) ----------
+ * A round gets its own history entry, so the back gesture leaves the round
+ * instead of the site. Answers, coins and SRS are saved per answer, so leaving
+ * early loses nothing; the dialog only guards against a slip of the thumb. */
+function syncBody() {
+  const quiz = state.mode === 'quiz';
+  document.body.classList.toggle('is-home', quiz && state.phase === 'home');
+  document.body.classList.toggle('is-round', quiz && state.phase === 'round');
+}
+let popGuard = false;   // our own history.back() in leaveRound()
+function startRound() {
+  if (!compact()) return restart();
+  buildSession();
+  if (!state.queue.length) {   // e.g. "Schwache Fragen üben" when nothing is weak: stay on / go to the start screen
+    state.phase = 'home';
+    if (history.state?.quiz === 'round') { popGuard = true; history.back(); }
+    return render();
+  }
+  state.phase = 'round';
+  if (history.state?.quiz !== 'round') history.pushState({ quiz: 'round' }, '');
+  window.scrollTo(0, 0);
+  render();
+}
+function leaveRound() {
+  if (state.phase !== 'round') return;
+  state.phase = 'home';
+  if (history.state?.quiz === 'round') { popGuard = true; history.back(); }
+  buildSession();   // fresh figures for the start screen (weak / due have changed)
+  window.scrollTo(0, 0);
+  render();
+}
+// answered something, and questions are left (the current one counts as done once checked)
+const roundUnfinished = () => state.session.seen > 0 && state.idx + (state.answered ? 1 : 0) < state.queue.length;
+const roundComplete = () => state.idx < state.queue.length && state.answered && state.idx + 1 >= state.queue.length;
+function requestExit() {
+  if (roundComplete()) return next();   // last question checked: ✕ shows the summary, like "Fertig"
+  if (!roundUnfinished()) return leaveRound();
+  const { seen } = state.session, total = state.queue.length;
+  $('#exitTxt').textContent = `Du hast ${seen} von ${total} Fragen beantwortet. Antworten und Münzen sind schon gespeichert.`;
+  const dlg = $('#exitDlg');
+  dlg.returnValue = '';
+  if (!dlg.open) dlg.showModal();
+}
+function wireRound() {
+  $('#startBtn').onclick = startRound;
+  $('#exitBtn').onclick = requestExit;
+  const dlg = $('#exitDlg');
+  dlg.addEventListener('close', () => { if (dlg.returnValue === 'quit') leaveRound(); });
+  dlg.addEventListener('click', e => {   // a tap on the dimmed backdrop = keep going
+    const r = dlg.getBoundingClientRect();
+    if (e.target === dlg && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) dlg.close('stay');
+  });
+  window.addEventListener('popstate', () => {
+    if (popGuard) { popGuard = false; return; }
+    if (state.mode !== 'quiz' || state.phase !== 'round' || !compact()) return;
+    if (roundUnfinished() || roundComplete()) { history.pushState({ quiz: 'round' }, ''); requestExit(); }   // back gesture = ✕
+    else leaveRound();
+  });
+  // a reload mid-round starts on the start screen; its stale entry must not count as a round
+  if (history.state?.quiz === 'round') history.replaceState(null, '');
+  // leaving a round lands on the top of the start screen, not where the browser last was
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // phones ⇄ desktop (rotating a tablet, resizing a window). The desktop has no start screen
+  // and no round history entry; a phone round needs one, so the back gesture works.
+  COMPACT_MQ.addEventListener?.('change', () => {
+    if (state.mode !== 'quiz') return;
+    if (!compact()) {
+      if (history.state?.quiz === 'round') { popGuard = true; history.back(); }
+      if (state.phase === 'home') render();   // → the question (render() switches to 'round')
+      return;
+    }
+    if (state.phase !== 'round') return;
+    if (!state.session.seen && !state.answered) { state.phase = 'home'; render(); }   // nothing done yet: start screen
+    else if (history.state?.quiz !== 'round') history.pushState({ quiz: 'round' }, '');
+  });
+}
+
 function switchMode(mode) {
   const prev = state.mode;
   if (mode === prev && mode === 'quiz') return;   // re-rendering would re-open an answered question
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.mode === mode));
   state.mode = mode;
+  document.body.dataset.mode = mode;   // css: the settings only while practising
+  syncBody();
   if (prev === 'garden' && mode !== 'garden') closeGarden();
-  $('#controls').style.display = mode === 'quiz' ? 'flex' : 'none';
+  // the tabs sit at the bottom on phones, so the new view could open scrolled half-way down
+  if (mode !== prev) window.scrollTo(0, 0);
   if (mode === 'garden') { $('#statbar').innerHTML = ''; openGarden(); return; }
   // Coming back after answering: move on, otherwise render() would show the same
   // question unanswered again and it could be graded (coins, eggs, SRS) twice.
@@ -350,9 +503,10 @@ function wireControls() {
   $('#formatSel').onchange = e => { state.format = e.target.value; restart(); };
   $('#sizeSel').onchange = e => { state.size = +e.target.value; restart(); };
   $('#examOnly').onchange = e => { state.examOnly = e.target.checked; restart(); };
-  $('#scopePill').onclick = e => { if (e.target.dataset.s) { state.scope = e.target.dataset.s; syncControls(); restart(); } };
+  $('#scopePill').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { state.scope = b.dataset.s; syncControls(); restart(); } };
   $('#restartBtn').onclick = restart;
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => switchMode(t.dataset.mode));
+  wireRound();
 }
 
 /* ---------- boot ---------- */
@@ -363,6 +517,7 @@ function wireControls() {
     view.innerHTML = `<div class="empty">⚠ ${err.message}<br><br>Die App lädt JSON-Dateien und muss deshalb über HTTP laufen.<br>Im Projektordner <kbd>python3 -m http.server 8799</kbd> starten und <kbd>http://localhost:8799</kbd> öffnen.</div>`;
     return;
   }
+  state.phase = compact() ? 'home' : 'round';
   wireControls(); syncControls(); updateCoinDisplay(); updateGardenBadge(); buildSession(); render();
   mountAccount();
 })();

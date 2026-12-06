@@ -9,12 +9,13 @@ import { shuffle } from './engine.js';
 const LETTERS = 'ABCDEFGH';
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// label: shown in the dashboard; hint: one short line under the question
 export const TYPE_INFO = {
-  single: { label: 'Single Choice', hint: 'Genau eine Antwort ist richtig.' },
-  multi: { label: 'Mehrfachauswahl', hint: 'Mehrere Antworten können richtig sein – Teilpunkte pro Option.' },
-  open: { label: 'Offene Frage', hint: 'Formuliere deine Antwort (schriftlich oder im Kopf), dann Lösung aufdecken und selbst bewerten.' },
+  single: { label: 'Single Choice', hint: '' },   // the round option boxes say it
+  multi: { label: 'Mehrfachauswahl', hint: 'Mehrere Antworten möglich.' },
+  open: { label: 'Offene Frage', hint: 'Überleg dir die Antwort, dann deck die Lösung auf.' },
   label: { label: 'Schaubild beschriften', hint: '' },
-  order: { label: 'Reihenfolge', hint: 'Tippe die Elemente in der richtigen Reihenfolge an. Antippen in deiner Liste entfernt ein Element wieder.' }
+  order: { label: 'Reihenfolge', hint: 'Der Reihe nach antippen – nochmal antippen nimmt es zurück.' }
 };
 
 // Format groups for the "Format" filter.
@@ -108,13 +109,15 @@ function setLabelMode(m) { try { localStorage.setItem(MODE_KEY, m); } catch (e) 
 /* ---------------- render ---------------- */
 export function hintFor(item, st) {
   if (item.type === 'label') return st.mode === 'bank'
-    ? 'Feld antippen (oder es ist schon aktiv), dann den passenden Begriff aus der Wortbank wählen. Teilpunkte pro Feld.'
-    : 'Begriffe frei eintippen – kleine Tippfehler, Groß-/Kleinschreibung und Deutsch/Englisch werden toleriert. Teilpunkte pro Feld.';
+    ? 'Feld antippen, dann den Begriff wählen.'
+    : 'Begriffe eintippen – kleine Tippfehler sind okay.';
   if (item.type === 'open' && pointGroups(item))
-    return `Gefragt ist je ein Punkt aus: ${pointGroups(item).join(' · ')}.`;
+    return `Je ein Punkt aus: ${pointGroups(item).join(' · ')}.`;
   if (item.type === 'open' && item.need && item.need < item.points.length)
-    return `Gefragt sind ${item.need} Punkte – ${item.need} richtige Kernpunkte reichen für volle Punktzahl.`;
-  if (item.lettered) return 'Kreuze alle Aussagen an, die zutreffen – Teilpunkte pro Aussage.';
+    return `Gefragt sind ${item.need} Punkte.`;
+  // no hint where the question already says it ("(3 richtig)", "Welche Aussagen treffen zu?")
+  if (item.type === 'multi' && /\(\s*\d+\s*richtig\s*\)/i.test(item.stem)) return '';
+  if (item.lettered) return /treffen\b.*\bzu|trifft\b.*\bzu|richtig/i.test(item.stem) ? '' : 'Kreuze alle zutreffenden Aussagen an.';
   return TYPE_INFO[item.type].hint;
 }
 
@@ -140,7 +143,7 @@ function optionsHTML(item) {
 }
 
 function openHTML(item, st) {
-  return `<textarea class="open-ta" id="openTa" rows="5" placeholder="Deine Antwort (optional – nur für dich, wird nicht ausgewertet)">${esc(st.text)}</textarea>
+  return `<textarea class="open-ta" id="openTa" rows="5" placeholder="Deine Antwort (optional, nur für dich)">${esc(st.text)}</textarea>
     <div class="open-sol" id="openSol"></div>`;
 }
 
@@ -162,7 +165,7 @@ function openSolutionHTML(item) {
       item.points.map((p, i) => ptGroup(p) === g ? btn(p, i) : '').join('')).join('')
     : item.points.map(btn).join('');
   const head = groups ? ' (je einer pro Kategorie genügt)' : item.need && item.need < item.points.length ? ` (${item.need} genügen)` : '';
-  return `<div class="sol-head">Musterlösung – hake ab, was du hattest${head}:</div>
+  return `<div class="sol-head">Hake ab, was du hattest${head}:</div>
     <div class="pts">${pts}</div>
     ${item.answer ? `<div class="sol-text">${item.answer}</div>` : ''}
     ${item.answerImage ? `<img class="sol-img" src="${item.answerImage}" alt="Lösungsbild">` : ''}`;
@@ -177,14 +180,20 @@ function labelHTML(item, st) {
     : `<div class="lrow" data-b="${i}"><span class="bn">${i + 1}</span><input class="linput" data-b="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Begriff …"></div>`).join('');
   const bank = st.mode === 'bank'
     ? `<div class="bank" id="bank">${item.bankItems.map((t, k) => `<button class="chipb" data-k="${k}">${t}</button>`).join('')}</div>` : '';
-  return `<div class="mode-toggle"><span>Modus:</span>
+  // .lab-fig / .lab-side: one column on desktops and phones, side by side on phones held sideways
+  const wide = item.iw / item.ih > 1.3;   // wide figures keep a readable size on phones and scroll sideways
+  return `<div class="mode-toggle">
       <button class="mt ${st.mode === 'bank' ? 'on' : ''}" data-mode="bank">Wortbank</button>
-      <button class="mt ${st.mode === 'text' ? 'on' : ''}" data-mode="text">Freitext (wie in der Klausur)</button></div>
-    <div class="fig-scroll"><div class="fig" style="aspect-ratio:${item.iw}/${item.ih};--r:${(item.iw / item.ih).toFixed(3)}">
-      <img src="${item.image}" alt="Schaubild" draggable="false">${blanks}
-    </div></div>
-    ${item.iw / item.ih > 1.3 ? '<div class="fig-swipe">↔ Bild seitlich verschieben</div>' : ''}
-    <div class="lrows">${rows}</div>${bank}`;
+      <button class="mt ${st.mode === 'text' ? 'on' : ''}" data-mode="text" title="Wie in der Klausur: Begriffe selbst eintippen">Freitext</button></div>
+    <div class="lab-grid">
+      <div class="lab-fig">
+        <div class="fig-scroll"><div class="fig${wide ? ' fig-wide' : ''}" style="aspect-ratio:${item.iw}/${item.ih};--r:${(item.iw / item.ih).toFixed(3)}">
+          <img src="${item.image}" alt="Schaubild" draggable="false">${blanks}
+        </div></div>
+        ${wide ? '<div class="fig-swipe">↔ Bild seitlich verschieben</div>' : ''}
+      </div>
+      <div class="lab-side"><div class="lrows">${rows}</div>${bank}</div>
+    </div>`;
 }
 
 function orderHTML(item, st) {
@@ -307,7 +316,7 @@ export function onDigit(item, st, n) {
 
 /* ---------------- phases / scoring ---------------- */
 export function actionLabel(item, st) {
-  if (item.type === 'open') return st.phase === 'write' ? 'Lösung zeigen' : 'Bewertung speichern';
+  if (item.type === 'open') return st.phase === 'write' ? 'Lösung zeigen' : 'Auswerten';
   return 'Antwort prüfen';
 }
 export function canAct(item, st) {
@@ -324,7 +333,13 @@ export function preSubmit(item, st, root) {
     st.phase = 'grade';
     const sol = root.querySelector('#openSol');
     sol.innerHTML = openSolutionHTML(item); sol.classList.add('show');
-    const ta = root.querySelector('#openTa'); if (ta) ta.readOnly = true;
+    // your answer stays as a compact read-only text next to the checklist (or goes, if empty)
+    const ta = root.querySelector('#openTa');
+    if (ta) {
+      ta.readOnly = true;
+      if (!ta.value.trim()) ta.hidden = true;
+      else ta.rows = Math.min(5, Math.max(1, Math.ceil(ta.value.length / 40), ta.value.split('\n').length));
+    }
     return true;
   }
   return false;
