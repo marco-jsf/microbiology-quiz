@@ -244,7 +244,11 @@ function syncEggs(initial = false) {
   }
 }
 
+let hatchingNow = false;         // true while store.hatchEgg runs (see tapEgg)
 function reconcileBirds(arrive) {
+  // hatchEgg emits 'eggs' with the new bird already saved; that bird must come
+  // out of its egg (revealHatch), not fly in from somewhere else.
+  if (hatchingNow) return;
   const recs = store.listBirds();
   const byUid = new Map(recs.map(r => [r.uid, r]));
   for (const b of [...G.flock.birds]) {
@@ -324,7 +328,10 @@ function tapEgg(v) {
   // it); the callbacks are filled in once the store has hatched it.
   const cb = { ready: () => false, onBurst: null };
   if (!G.nest.beginHatch(v, { ready: () => cb.ready(), onBurst: at => cb.onBurst?.(at) })) return;
-  const res = store.hatchEgg(v.egg.uid);            // saved before any animation runs
+  hatchingNow = true;
+  let res = null;
+  try { res = store.hatchEgg(v.egg.uid); }          // saved before any animation runs
+  finally { hatchingNow = false; }
   if (!res) { G.nest.abortHatch(); syncEggs(); return; }
   hatchPending.add(res.bird.uid);
   let kitReady = false;
@@ -337,8 +344,13 @@ function revealHatch(res, at) {
   const rare = !!res.isVariant;
   G.xfx.burst(at, { rare, tier: res.egg.tier });
   const nestPos = G.nest.position();
-  G.flock.add(res.bird, { at: { x: at.x, y: nestPos.y, z: at.z + 0.08 } }).then(b => {
+  const spot = { x: at.x, y: nestPos.y, z: at.z + 0.08 };
+  // Normally the bird is created right here; should it already be in the garden
+  // (e.g. another tab synced it in), it is put into the nest all the same.
+  const have = G.flock.get(res.bird.uid);
+  (have ? Promise.resolve(G.flock.hatchAt(have, spot)) : G.flock.add(res.bird, { at: spot })).then(b => {
     hatchPending.delete(res.bird.uid);
+    if (!b) b = G.flock.get(res.bird.uid) && G.flock.hatchAt(G.flock.get(res.bird.uid), spot);
     if (!b) { reconcileBirds(false); return; }
     if (rare) for (let i = 0; i < 5; i++) G.xfx.sparkle(new THREE.Vector3(b.pos.x + rnd(-0.5, 0.5), b.pos.y + rnd(0.2, 1), b.pos.z + 0.1), 1, i * 0.22);
     setTimeout(() => { if (mounted && !editing && G.flock.birds.includes(b)) selectBird(b, { focusName: true }); }, HATCH_REVEAL_S * 1000);

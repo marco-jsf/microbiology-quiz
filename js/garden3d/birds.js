@@ -637,9 +637,7 @@ export class Flock {
     const b = new Bird(this, kit, rec);
     const w = this.world;
     if (at) {
-      b.pos.set(at.x, at.y, at.z);
-      if (kit.clips.jump) b.hop(0.25, () => b.doIdle(rnd(2, 4)));
-      else b.doIdle(rnd(2, 4));
+      this.hatchAt(b, at);
     } else if (arrive && kit.canFly) {
       const a = Math.random() * Math.PI * 2;
       b.pos.set(Math.cos(a) * 22, 7 + Math.random() * 3, Math.sin(a) * 15 - 2);
@@ -671,6 +669,14 @@ export class Flock {
     sorted.forEach((b, i) => { b.bias = 0.003 + i * 0.0035; });
   }
   get(uid) { return this.birds.find(b => b.rec.uid === uid) || null; }
+  // Put a bird at `at` (the egg it hatched from) and let it hop out.
+  hatchAt(b, at) {
+    b.leavePerch(); b.dropTask(); b.freeze = false;
+    b.pos.set(at.x, at.y, at.z);
+    if (b.kit.clips.jump) b.hop(0.25, () => b.doIdle(rnd(2, 4)));
+    else b.doIdle(rnd(2, 4));
+    return b;
+  }
   // The terrain was rebuilt (pond dug / filled): seeds in the water are gone, the rest lie on the new ground.
   groundChanged() {
     this.seeds = this.seeds.filter(s => this.world.walkable(s.x, s.z));
