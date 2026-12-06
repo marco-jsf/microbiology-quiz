@@ -13,7 +13,7 @@
      use. Requests to Firebase's servers are never touched. */
 
 // <precache> written by tools/build-sw.mjs from the committed files – do not edit by hand
-const VERSION = '2916e7acc906';
+const VERSION = '30319a3bdcb5';
 const ASSETS = [
 ["assets/birds/blue_macaw/Blue Macaw-Chew.json","3b3b3cdb93f17e92db183fb50a79f1712b9a3f7d"],
 ["assets/birds/blue_macaw/Blue Macaw-Chew.png","db73bc89120f0108c7c08ad0df9a951c4cf0de74"],
@@ -262,7 +262,7 @@ const ASSETS = [
 ["js/garden-art.js","26b0501cf2b9b2eaf9b7cc7072fcabc059891670"],
 ["js/garden-data.js","32b8d4952b2fed27645b4d53e5eb6906d0832a61"],
 ["js/garden-store.js","ffd293cb40cde9b8b0083fb48c251c2a85df2036"],
-["js/garden-ui.js","d3a628cad6962e3e94c77073f770818b57b8f32b"],
+["js/garden-ui.js","29176cb3f51012b22a3a7b8c24721ee176b399e8"],
 ["js/garden-variants.js","ab878dcad739b7053cbc524255ace0c4e13467ec"],
 ["js/garden.js","f16dc153bab5741d7a3def304e1ee6486f396817"],
 ["js/garden3d/birds.js","686e01bfb03f16b5b10aa3f3d8cdaae69cdd3d90"],
@@ -282,7 +282,7 @@ const ASSETS = [
 ["js/pwa.js","a73e0a2559bd083618c0204fa0add3e8bae6f8de"],
 ["js/qtypes.js","a5c384e14706c1c74066f4934ab99792fdf78229"],
 ["js/render.js","531df4422bac1720701cce07e80309f866d2f50f"],
-["js/shop.js","8e8f942e978be6ab7ece209aa2965a10507fcbd2"],
+["js/shop.js","2896c0bdbc36fbb52be1b3ed53f92433746b883b"],
 ["manifest.webmanifest","2826c7cc5cd63aa8299ac0541958b115e8e661eb"],
 ];
 // </precache>

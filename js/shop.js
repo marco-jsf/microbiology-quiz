@@ -504,8 +504,6 @@ function buildEggPanel(el) {
     want(p, 'egg', null, (c, _, dpr) => drawIcon(c, dpr, p, 7, (cx, w, ht) => drawEggIcon(cx, tier.id, w, ht)));
     const hatch = h('div', 'shop-line');
     hatch.append('Schlüpft nach ', h('b', null, String(tier.need)), ' richtigen Antworten');
-    const inside = h('div', 'shop-line mut',
-      'Darin: ' + speciesForTier(tier.id).map(d => speciesInfo(d.id).de).join(', '));
     const fresh = h('div', 'shop-line shop-new');
     const chance = h('div', 'shop-line shop-chance',
       `✨ Chance auf seltene Variante: ${Math.round(tier.variantChance * 100)}\u00a0%`);
@@ -514,7 +512,7 @@ function buildEggPanel(el) {
       kind: 'egg', id: tier.id, rar: `rarity-${tier.id}`, title: `${tier.name} gekauft!`,
       sub: `Es liegt jetzt in deinem Nest – nach ${tier.need} richtigen Antworten schlüpft es.`,
     });
-    info.append(h('div', 'shop-name', tier.name), hatch, inside, fresh, chance, btn);
+    info.append(h('div', 'shop-name', tier.name), hatch, fresh, chance, btn);
     grid.append(tile);
     return { tier, p, btn, fresh };
   });

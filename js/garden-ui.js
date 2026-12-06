@@ -17,7 +17,7 @@
 //     goes away.
 
 import {
-  RARITY_LABEL, birdById, speciesInfo, eggTierById, speciesForTier,
+  RARITY_LABEL, birdById, speciesInfo, eggTierById,
 } from './garden-data.js';
 import { variantFor } from './garden-variants.js';
 import { BIRD_NAME_MAX } from './garden-store.js';
@@ -554,15 +554,12 @@ function buildEggCard(c) {
 
   const eta = h('div', 'gs-eta');
   const note = h('p', 'gs-note', 'Eier werden warm, während du im Quiz Fragen beantwortest.');
-  const inside = h('div', 'gs-line');
-  const insideV = h('span');
-  inside.append(h('span', 'gs-k', 'Darin:'), ' ', insideV);
   const chance = h('div', 'gs-line');
   const chanceV = h('span', 'gs-num');
   chance.append(h('span', 'gs-k', 'Chance auf seltene Variante:'), ' ', chanceV);
-  body.append(head, eta, note, inside, chance);
+  body.append(head, eta, note, chance);
 
-  Object.assign(c, { frame: fr, canvas: cv, title, pct, meter, fill, eta, insideV, chanceV });
+  Object.assign(c, { frame: fr, canvas: cv, title, pct, meter, fill, eta, chanceV });
   return el;
 }
 
@@ -588,7 +585,6 @@ function fillEgg(c) {
     const n = Math.max(1, Math.ceil(need - warmth - 1e-6));
     c.eta.textContent = `Noch ca. ${n} richtige ${n === 1 ? 'Antwort' : 'Antworten'}`;
   }
-  c.insideV.textContent = speciesForTier(tierId).map(d => speciesInfo(d.id).de).join(', ');
   c.chanceV.textContent = `${Math.round((tier?.variantChance || 0) * 100)} %`;
 }
 
