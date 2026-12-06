@@ -22,14 +22,14 @@ import { PITCH, FOV } from './config.js';
 import { buildWorld, updateWorld } from './world.js';
 import { createSky, formatHour } from './sky.js';
 import { createPost } from './post.js';
-import { Flock, portraitClip, loadKit } from './birds.js';
+import { Flock, portraitClip, loadKit, spriteSheet } from './birds.js';
+import { showHatch } from '../hatch-show.js';
 import { createFx } from './fx.js';
 import { createExtraFx } from './fx-extra.js';
 import { createDecor, radiusOf } from './decor.js';
 import { createNest } from './eggs.js';
 import { shared } from './sprites.js';
 import { decorById, speciesInfo } from '../garden-data.js';
-import { variantFor } from '../garden-variants.js';
 import * as store from '../garden-store.js';
 import { spendCoins, getCoins } from '../engine.js';
 import { openShop, openBook } from '../shop.js';
@@ -39,7 +39,6 @@ import {
 } from '../garden-ui.js';
 import { clamp, ease, rnd } from './util.js';
 
-const HATCH_REVEAL_S = 0.9;      // hatchling hops, then it is selected and its card asks for a name
 const TAP_SLOP = 7;              // px a press may move and still count as a tap
 const FEED_COST = 1;             // coins per handful of seeds
 const FEED_GAP_MS = 350;         // a quick double tap scatters (and costs) only once
@@ -247,7 +246,7 @@ function syncEggs(initial = false) {
 let hatchingNow = false;         // true while store.hatchEgg runs (see tapEgg)
 function reconcileBirds(arrive) {
   // hatchEgg emits 'eggs' with the new bird already saved; that bird must come
-  // out of its egg (revealHatch), not fly in from somewhere else.
+  // out of its egg after the hatching show (birdArrives), not fly in from elsewhere.
   if (hatchingNow) return;
   const recs = store.listBirds();
   const byUid = new Map(recs.map(r => [r.uid, r]));
@@ -322,48 +321,46 @@ function tapEgg(v) {
     showEggCard(v.egg, { onClose: () => {} });
     return;
   }
-  if (G.nest.hatching) { G.nest.nudge(v, 0.22); return; }
+  if (hatchShow) return;
   deselect();
-  // The nest takes the egg over first (hatchEgg's 'eggs' event must not drop
-  // it); the callbacks are filled in once the store has hatched it.
-  const cb = { ready: () => false, onBurst: null };
-  if (!G.nest.beginHatch(v, { ready: () => cb.ready(), onBurst: at => cb.onBurst?.(at) })) return;
+  const at = G.nest.eggWorld(v);                    // where the bird will hop out later
   hatchingNow = true;
   let res = null;
-  try { res = store.hatchEgg(v.egg.uid); }          // saved before any animation runs
+  try { res = store.hatchEgg(v.egg.uid); }          // saved before the show starts
   finally { hatchingNow = false; }
-  if (!res) { G.nest.abortHatch(); syncEggs(); return; }
-  hatchPending.add(res.bird.uid);
-  let kitReady = false;
-  loadKit(res.bird.species, res.bird.variant).then(() => { kitReady = true; }, () => { kitReady = true; });
-  cb.ready = () => kitReady;
-  cb.onBurst = at => revealHatch(res, at);
+  if (!res) { syncEggs(); return; }
+  const uid = res.bird.uid;
+  hatchPending.add(uid);
+  const spot = { x: at.x, y: G.nest.position().y, z: at.z + 0.08 };
+  stop();                                           // the show covers the garden meanwhile
+  hatchShow = showHatch({
+    result: res,
+    sprite: loadKit(res.bird.species, res.bird.variant).then(spriteSheet),
+    onName: name => store.renameBird(uid, name),
+    onClose: () => { hatchShow = null; birdArrives(res, spot); },
+  });
 }
+let hatchShow = null;            // the hatching show on screen (js/hatch-show.js)
 
-function revealHatch(res, at) {
-  const rare = !!res.isVariant;
-  G.xfx.burst(at, { rare, tier: res.egg.tier });
-  const nestPos = G.nest.position();
-  const spot = { x: at.x, y: nestPos.y, z: at.z + 0.08 };
-  // Normally the bird is created right here; should it already be in the garden
-  // (e.g. another tab synced it in), it is put into the nest all the same.
-  const have = G.flock.get(res.bird.uid);
-  (have ? Promise.resolve(G.flock.hatchAt(have, spot)) : G.flock.add(res.bird, { at: spot })).then(b => {
-    hatchPending.delete(res.bird.uid);
-    if (!b) b = G.flock.get(res.bird.uid) && G.flock.hatchAt(G.flock.get(res.bird.uid), spot);
+// After the show: the new bird hops out of the nest, with its name tag up for a moment.
+function birdArrives(res, spot) {
+  const uid = res.bird.uid;
+  hatchPending.delete(uid);
+  if (!mounted) return;                             // the next visit brings it in (reconcile)
+  start();
+  const rec = store.getBird(uid);                   // with the name just given
+  if (!rec) { reconcileBirds(false); return; }      // gone meanwhile (e.g. another save synced in)
+  G.xfx.burst(new THREE.Vector3(spot.x, spot.y + 0.25, spot.z), { rare: !!res.isVariant, tier: res.egg.tier });
+  const have = G.flock.get(uid);
+  (have ? Promise.resolve(G.flock.hatchAt(have, spot)) : G.flock.add(rec, { at: spot })).then(b => {
+    if (!b) b = G.flock.get(uid) && G.flock.hatchAt(G.flock.get(uid), spot);
     if (!b) { reconcileBirds(false); return; }
-    if (rare) for (let i = 0; i < 5; i++) G.xfx.sparkle(new THREE.Vector3(b.pos.x + rnd(-0.5, 0.5), b.pos.y + rnd(0.2, 1), b.pos.z + 0.1), 1, i * 0.22);
-    setTimeout(() => { if (mounted && !editing && G.flock.birds.includes(b)) selectBird(b, { focusName: true }); }, HATCH_REVEAL_S * 1000);
-  }, () => { hatchPending.delete(res.bird.uid); reconcileBirds(false); });
-  const info = speciesInfo(res.bird.species);
-  const vName = rare ? variantFor(res.bird.species, res.bird.variant)?.name || '' : '';
-  if (res.isNewSpecies) {
-    showBanner({ title: '🎉 Neue Art entdeckt!', sub: rare ? `${info.de} · seltene Variante ${vName}` : `${info.de} · neu in deinem Vogelbuch`, rare });
-  } else if (rare) {
-    showBanner({ title: '✨ Seltene Variante!', sub: `${info.de} · ${vName}` + (res.isNewVariant ? ' – neu in deinem Vogelbuch' : ''), rare: true });
-  } else {
-    showBanner({ title: '🐣 Geschlüpft!', sub: info.de });
-  }
+    b.rec = store.getBird(uid) || b.rec;
+    if (res.isVariant) for (let i = 0; i < 5; i++) G.xfx.sparkle(new THREE.Vector3(b.pos.x + rnd(-0.5, 0.5), b.pos.y + rnd(0.2, 1), b.pos.z + 0.1), 1, i * 0.22);
+    if (editing || feeding) return;
+    G.flock.select(b);
+    setTimeout(() => { if (mounted && G.flock.selected === b && !currentCard()) G.flock.select(null); }, 5000);
+  }, () => reconcileBirds(false));
 }
 
 function tap(x, y) {
@@ -754,7 +751,7 @@ function onKey(e) {
   if (feeding) { setFeeding(false); return; }
   deselect();
 }
-function onVisibility() { if (document.hidden) stop(); else if (mounted) start(); }
+function onVisibility() { if (document.hidden) stop(); else if (mounted && !hatchShow) start(); }
 
 /* ================================================================ loop */
 
@@ -889,6 +886,7 @@ export function unmountGarden() {
   mounted = false;
   if (placing) cancelPlacing();
   abortDrag();
+  if (hatchShow) { hatchShow.destroy(); hatchShow = null; hatchPending.clear(); }
   editing = false; feeding = false;
   selectObj(null);
   G.decor.setEditing(false); G.nest.setEditing(false);
@@ -915,6 +913,7 @@ export function unmountGarden() {
 // Debug helpers (console): __garden.setHour(21.5), __garden.step(dt, n), __garden.shot(name).
 window.__garden = {
   get G() { return G; },
+  get hatch() { return hatchShow; },                // the hatching show, if open (has .step/.tap for tests)
   setHour(h) { timeOverride.hour = h; },
   realTime() { timeOverride.hour = null; },
   step(sec = 0.1, n = 1) { for (let i = 0; i < n; i++) { last = performance.now() - sec * 1000; tick(performance.now()); } },

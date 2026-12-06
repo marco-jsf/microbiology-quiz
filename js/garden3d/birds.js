@@ -877,6 +877,17 @@ export class Flock {
   }
 }
 
+// Frames of a bird's clips as pixel rectangles on its (recoloured) atlas, for
+// drawing it outside the 3D scene (the hatching show).
+export function spriteSheet(kit) {
+  const img = kit.portrait.canvas, AW = img.width, AH = img.height;
+  const conv = c => c && c.frames.map(f => ({
+    x: Math.round(f.uv[0] * AW), y: Math.round((1 - f.uv[3]) * AH),
+    w: Math.round((f.uv[2] - f.uv[0]) * AW), h: Math.round((f.uv[3] - f.uv[1]) * AH), d: f.d || 100,
+  }));
+  return { img, idle: conv(kit.clips.idle), jump: conv(kit.clips.jump) || null };
+}
+
 // The bird's idle frame from its (recoloured) atlas, in the clip shape the
 // bird card (garden-ui.js) draws its portrait from.
 export function portraitClip(kit) {

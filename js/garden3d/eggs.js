@@ -1,8 +1,8 @@
 // The nest and its eggs in the 2.5D garden (port of the 2D garden's nest):
 // eggs sit in the nest bowl (back rim → eggs → front lip), wobble now and
 // then (more as they warm up), glow and twinkle when ready, drop in from above
-// when bought (once the shop has closed), and crack open when a ready egg is
-// tapped. The scene does the store calls (hatchEgg) and spawns the bird.
+// when bought (once the shop has closed). A tapped ready egg hatches in the
+// hatching show (js/hatch-show.js); the scene does the store calls and spawns the bird.
 
 import * as THREE from 'three';
 import { SPRITE_DATA } from '../garden-art.js';
@@ -20,7 +20,6 @@ const EGG_W = 7, EGG_H = 9;
 const GLOW = { normal: [1.25, 1.1, 0.75], rare: [0.8, 1.05, 1.35], epic: [1.1, 0.9, 1.4] };
 const TIERS = ['normal', 'rare', 'epic'];
 export const NEST_R = 0.75;
-export const HATCH_CRACK_S = 1.5;
 const FALL_G = 30;
 
 let mats = null;                 // tier → [4 crack frames] → { mat, depth }
@@ -54,7 +53,6 @@ export function createNest(scene, world, xfx) {
   scene.add(ring);
   const pos = new THREE.Vector3();
   let views = [];                // eggs in the nest: { egg, mesh, glow, dx, dy, … }
-  let hatch = null;              // the egg cracking open
   let editing = false, selected = false;
 
   // Bottom-centre of slot i of n, relative to the nest's anchor (world units).
@@ -150,27 +148,11 @@ export function createNest(scene, world, xfx) {
     setEditing(on) { editing = on; ring.visible = on; },
     select(on) { selected = on; },
     preview(valid) { ringMat.color.setRGB(valid ? (selected ? 1.6 : 0.9) : 1.5, valid ? (selected ? 1.25 : 0.95) : 0.3, valid ? (selected ? 0.35 : 1) : 0.25); },
-    // A ready egg was tapped and the store has hatched it: crack it open here.
-    // onBurst(worldPos) runs once the shell bursts (after ≥ HATCH_CRACK_S and
-    // when ready() says the bird can appear, or after `maxWait` seconds).
-    beginHatch(v, { onBurst, ready = () => true, maxWait = 8 } = {}) {
-      const i = views.indexOf(v);
-      if (i < 0) return false;
-      views.splice(i, 1);
-      v.wobP = -1;
-      hatch = { v, t: 0, onBurst, ready, maxWait, index: i, n: views.length + 1 };
-      return true;
-    },
-    abortHatch() { if (hatch) { dropView(hatch.v); hatch = null; } },
-    get hatching() { return !!hatch; },
     eggWorld,
     update(dt, time, camera, shopOpen) {
-      const n = views.length + (hatch ? 1 : 0);
-      let k = 0;
+      const n = views.length;
       for (let i = 0; i < n; i++) {
-        const isHatch = hatch && i === Math.min(hatch.index, n - 1);
-        const v = isHatch ? hatch.v : views[k++];
-        if (!v) continue;
+        const v = views[i];
         const s = slot(i, n);
         if (!v.placed) { v.dx = s.dx; v.dy = s.dy; v.placed = true; }
         else { const e = ease(dt, 6); v.dx += (s.dx - v.dx) * e; v.dy += (s.dy - v.dy) * e; }
@@ -218,27 +200,8 @@ export function createNest(scene, world, xfx) {
         v.glow.material.opacity = glow * 0.7;
         v.glow.quaternion.copy(camera.quaternion);
       }
-      if (hatch) {
-        const h = hatch, v = h.v;
-        h.t += dt;
-        const step = Math.min(2, Math.floor(h.t / (HATCH_CRACK_S / 3)));
-        const local = (h.t % (HATCH_CRACK_S / 3)) / (HATCH_CRACK_S / 3);
-        const amp = [0.14, 0.2, 0.26][step];
-        const s = Math.min(1, local / 0.6);
-        setFrame(v, 1 + step);
-        place(v, pos.x + v.dx, pos.y + v.dy, pos.z + 0.025, s < 1 ? amp * Math.sin(s * Math.PI * 5) * (1 - s) : 0);
-        v.glow.visible = true;
-        v.glow.material.opacity = Math.min(1, 0.45 + 0.55 * h.t / HATCH_CRACK_S) * 0.8;
-        v.glow.quaternion.copy(camera.quaternion);
-        if (h.t >= HATCH_CRACK_S && (h.ready() || h.t >= h.maxWait)) {
-          const at = eggWorld(v);
-          hatch = null;
-          dropView(v);
-          try { h.onBurst?.(at); } catch (e) { console.error(e); }
-        }
-      }
       if (editing) { const sc = 1 + Math.sin(time * 3) * 0.04; ring.scale.set(sc, 1, sc); }
     },
-    clear() { for (const v of views) dropView(v); views = []; if (hatch) dropView(hatch.v); hatch = null; },
+    clear() { for (const v of views) dropView(v); views = []; },
   };
 }

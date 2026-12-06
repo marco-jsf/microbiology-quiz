@@ -1,0 +1,158 @@
+/* Hatching show (js/hatch-show.js): a full-screen overlay over the whole app.
+   Phone first: everything in one centred column that scrolls when the
+   keyboard is up; desktop just gets more room. Loaded by hatch-show.js. */
+
+.hx{
+  --hx-rgb:255,224,160;          /* rarity colour (set inline by hatch-show.js) */
+  --hx-acc:var(--hx-rgb);        /* accent of panel, field and button: gold for a variant */
+  position:fixed;inset:0;z-index:1000;color:#f3f0df;
+  background:
+    radial-gradient(110% 75% at 50% 38%, rgba(var(--hx-rgb),.18), rgba(8,11,17,.0) 60%),
+    rgba(8,11,17,.93);
+  animation:hxIn .28s ease-out both;
+  -webkit-tap-highlight-color:transparent;
+  font-family:"Helvetica Neue",Arial,sans-serif;
+}
+.hx [hidden]{display:none!important}
+.hx.is-variant{--hx-acc:255,215,107}
+.hx.hx-out{animation:hxOut .22s ease-in forwards}
+@keyframes hxIn{from{opacity:0}}
+@keyframes hxOut{to{opacity:0}}
+
+.hx-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hx-flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3}
+.hx-flash.go{animation:hxFlash .75s ease-out}
+@keyframes hxFlash{0%{opacity:var(--fa,.8)}100%{opacity:0}}
+
+.hx-scroll{
+  position:absolute;inset:0;z-index:1;display:flex;overflow-y:auto;overscroll-behavior:contain;
+  padding:max(52px,calc(env(safe-area-inset-top) + 44px)) max(16px,env(safe-area-inset-right))
+          max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+}
+.hx-col{
+  margin:auto;width:min(440px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+}
+
+/* headline */
+.hx-head{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hx-kicker{
+  font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:rgb(var(--hx-rgb));text-shadow:0 0 14px rgba(var(--hx-rgb),.55);
+}
+.hx-title{
+  margin:0;font:400 clamp(14px,4.2vw,19px)/1.55 'PressStart2P',monospace;color:#fff;
+  text-shadow:0 3px 0 rgba(0,0,0,.45);overflow-wrap:anywhere;text-wrap:balance;
+}
+.hx--epic .hx-title,.hx.is-variant .hx-title{
+  background:linear-gradient(100deg,#fff 20%,rgb(var(--hx-rgb)) 45%,#fff 70%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45));animation:hxShine 2.6s linear infinite;
+}
+.hx.is-variant .hx-title{background-image:linear-gradient(100deg,#fff 20%,#ffd76b 45%,#fff 70%)}
+.hx.is-variant .hx-kicker{color:#ffd76b;text-shadow:0 0 14px rgba(255,215,107,.6)}
+.hx.is-new .hx-kicker{color:#7ff0b8;text-shadow:0 0 14px rgba(62,207,142,.6)}
+@keyframes hxShine{from{background-position:120% 0}to{background-position:-100% 0}}
+
+/* the egg / the bird */
+.hx-stage{position:relative;display:grid;place-items:center;width:100%;min-height:min(34vh,270px)}
+.hx-egg{
+  grid-area:1/1;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  touch-action:manipulation;border-radius:28px;outline-offset:4px;user-select:none;-webkit-user-select:none;
+}
+.hx-egg canvas{display:block;image-rendering:pixelated}
+.hx-egg:focus-visible{outline:2px solid rgba(var(--hx-rgb),.9)}
+.hx-birdwrap{grid-area:1/1;display:grid;place-items:center}
+.hx-bird{display:block;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(var(--hx-rgb),.45))}
+.hx--rare .hx-bird{filter:drop-shadow(0 0 12px rgba(var(--hx-rgb),.6))}
+.hx--epic .hx-bird{filter:drop-shadow(0 0 16px rgba(var(--hx-rgb),.75))}
+.hx.is-variant .hx-bird{filter:drop-shadow(0 0 16px rgba(255,215,107,.75))}
+.hx-bird-fallback{font-size:72px;line-height:1}
+.hx-pop{animation:hxPop .6s cubic-bezier(.2,1.55,.35,1) both}
+@keyframes hxPop{0%{transform:translateY(30%) scale(.2);opacity:0}55%{opacity:1}100%{transform:none}}
+
+.hx-hint{
+  grid-area:1/1;align-self:end;justify-self:center;font-size:30px;line-height:1;opacity:0;pointer-events:none;
+  transform:translate(52px,6px);
+}
+.hx-hint.on{animation:hxHint 1.1s ease-in-out infinite}
+@keyframes hxHint{0%,100%{opacity:.9;transform:translate(52px,6px)}50%{opacity:1;transform:translate(44px,-8px)}}
+
+.hx-pips{display:flex;gap:9px;min-height:12px}
+.hx-pips i{
+  width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.14);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);transition:background .2s,box-shadow .2s,transform .2s;
+}
+.hx-pips i.on{background:rgb(var(--hx-rgb));box-shadow:0 0 12px rgba(var(--hx-rgb),.85);transform:scale(1.15)}
+
+/* about the new bird + naming */
+/* no card: the details stand on the backdrop (a soft shadow keeps them readable over the rays) */
+.hx-panel{
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:2px;
+  text-shadow:0 1px 3px rgba(0,0,0,.7);
+  animation:hxUp .45s cubic-bezier(.2,.9,.3,1.08) both;
+}
+@keyframes hxUp{from{opacity:0;transform:translateY(26px)}}
+.hx-latin{margin-top:-4px;font-size:13px;font-style:italic;color:#a9b8c6}
+.hx-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.hx-chip{
+  display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;
+  background:rgba(var(--hx-rgb),.16);border:1px solid rgba(var(--hx-rgb),.6);color:#f3f0df;
+}
+.hx-chip.is-var{background:rgba(255,215,107,.16);border-color:#ffd76b;color:#ffe9a8}
+.hx-chip.is-new{background:rgba(62,207,142,.16);border-color:#3ecf8e;color:#c9f5df;animation:hxBadge .5s .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes hxBadge{from{transform:scale(0)}}
+.hx-fact{margin:0;font-size:13px;line-height:1.5;color:#c4d0db;max-width:38em}
+.hx-name{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left}
+.hx-name-q{font-size:13px;font-weight:700;color:#e8edf2}
+.hx-name input{
+  width:100%;min-height:46px;padding:10px 12px;border-radius:10px;
+  font:16px/1.2 "Helvetica Neue",Arial,sans-serif;          /* 16px: no zoom-in on iPhone */
+  color:#f3f0df;background:rgba(8,11,17,.78);border:1.5px solid rgba(var(--hx-acc),.55);outline:none;
+  text-shadow:none;
+}
+.hx-name input:focus{border-color:rgb(var(--hx-acc));box-shadow:0 0 0 3px rgba(var(--hx-acc),.25)}
+.hx-go{
+  width:100%;min-height:48px;border:0;border-radius:12px;cursor:pointer;
+  font:800 16px/1 "Helvetica Neue",Arial,sans-serif;color:#151109;background:rgb(var(--hx-acc));
+  box-shadow:0 6px 18px rgba(var(--hx-acc),.3);touch-action:manipulation;text-shadow:none;
+}
+.hx-go:active{transform:translateY(1px)}
+.hx-go:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hx-later{margin:0;font-size:11.5px;color:#8fa0b1}
+
+.hx-skip{
+  position:absolute;z-index:4;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));
+  min-height:36px;padding:6px 12px;border-radius:999px;cursor:pointer;
+  font:600 13px/1 "Helvetica Neue",Arial,sans-serif;color:#c4d0db;
+  background:rgba(21,28,37,.7);border:1px solid rgba(255,255,255,.16);
+}
+.hx-skip:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+
+/* bigger screens: more air */
+@media (min-width:700px) and (min-height:700px){
+  .hx-col{gap:16px}
+  .hx-stage{min-height:min(36vh,320px)}
+}
+/* short screens (phones held sideways, keyboard up): keep it compact */
+@media (max-height:620px){
+  .hx-scroll{padding-top:max(44px,calc(env(safe-area-inset-top) + 36px))}
+  .hx-col{gap:8px}
+  .hx-stage{min-height:26vh}
+  .hx-fact,.hx-later{display:none}
+}
+/* phones held sideways: after it hatched, the bird on the left and the panel on the right */
+@media (orientation:landscape) and (max-height:520px){
+  .hx.is-revealed .hx-col{
+    width:min(860px,100%);display:grid;grid-template-columns:1fr minmax(260px,1fr);column-gap:22px;row-gap:6px;
+    grid-template-areas:"head panel" "stage panel" "pips panel";align-items:center;
+  }
+  .hx.is-revealed .hx-head{grid-area:head}
+  .hx.is-revealed .hx-stage{grid-area:stage;min-height:0}
+  .hx.is-revealed .hx-pips{grid-area:pips}
+  .hx.is-revealed .hx-panel{grid-area:panel;align-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .hx,.hx.hx-out,.hx-pop,.hx-panel,.hx-chip.is-new{animation:none}
+  .hx-hint.on{animation:none;opacity:.9}
+  .hx--epic .hx-title,.hx.is-variant .hx-title{animation:none}
+}
