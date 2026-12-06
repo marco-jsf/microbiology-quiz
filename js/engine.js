@@ -44,6 +44,14 @@ function migrate(map) {
 export function getSRS() { return srs; }
 export function resetProgress() { srs = {}; save(); }
 
+// The saves were replaced from outside — by the cloud sync (js/cloud/sync.js),
+// or by another tab. Re-read them, so the next answer builds on the new
+// progress instead of writing this tab's older copy back.
+export function reloadSaves() { srs = migrate(load()); wallet = loadWallet(); }
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('storage', e => { if (e.key === LS_KEY || e.key === null) srs = migrate(load()); });
+}
+
 /* ---------- Gold-coin wallet (gamification currency) ----------
  * Stored separately from the SRS map (key kept from the first version of the
  * app, so coins and birds bought in the garden carry over). */

@@ -4,6 +4,7 @@ import * as qt from './qtypes.js';
 import { quizCardHTML, feedbackHTML, dashboardHTML } from './render.js';
 import { mountGarden as mount2D, unmountGarden as unmount2D } from './garden.js';
 import { warmEggs, listEggs, isEggReady, readyEggCount, onGardenChange } from './garden-store.js';
+import { mountAccount } from './cloud/account-ui.js';
 
 const $ = s => document.querySelector(s);
 const view = $('#view');
@@ -174,6 +175,20 @@ function eggReadyToast(n) {
 onGardenChange((type, data) => {
   if (type === 'eggs') updateGardenBadge();
   if (type === 'bird-sold') updateCoinDisplay(data?.coins || 0);   // coins for a sold bird
+});
+
+/* ---------- cloud save (js/cloud/) ----------
+ * The sync brought progress/coins/garden from another device. Right after the
+ * app started (nothing answered yet) the round is rebuilt from the new
+ * progress; later only the figures update, so a question never changes while
+ * it is being read. */
+const bootAt = Date.now();
+window.addEventListener('cloudsave:applied', e => {
+  updateCoinDisplay(); updateGardenBadge();
+  if (state.mode === 'dash') { render(); return; }
+  if (state.mode !== 'quiz' || !state.chapters.length) return;
+  if (e.detail?.parts?.includes('srs') && !state.session.seen && !state.answered && Date.now() - bootAt < 20000) { buildSession(); render(); }
+  else renderStatbar();
 });
 
 /* ---------- events ---------- */
@@ -349,4 +364,5 @@ function wireControls() {
     return;
   }
   wireControls(); syncControls(); updateCoinDisplay(); updateGardenBadge(); buildSession(); render();
+  mountAccount();
 })();

@@ -235,14 +235,15 @@ export function onGardenChange(fn) { listeners.add(fn); return () => listeners.d
 function emit(type, data = {}) {
   for (const fn of [...listeners]) { try { fn(type, data); } catch (e) { console.error(e); } }
 }
-// The save changed in another tab: reload and let the scene/shop/badge catch up.
+// The save changed in another tab, or the cloud sync (js/cloud/sync.js)
+// replaced it: reload and let the scene/shop/badge catch up.
+export function reloadGarden() {
+  refresh();
+  for (const b of state.birds) emit('bird-renamed', { bird: copy(b) });
+  emit('decor'); emit('eggs', { eggs: listEggs() }); emit('nest');
+}
 if (typeof window !== 'undefined' && window.addEventListener) {
-  window.addEventListener('storage', e => {
-    if (e.key !== KEY && e.key !== null) return;
-    refresh();
-    for (const b of state.birds) emit('bird-renamed', { bird: copy(b) });
-    emit('decor'); emit('eggs', { eggs: listEggs() }); emit('nest');
-  });
+  window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) reloadGarden(); });
 }
 
 const copy = o => (o ? { ...o } : o);

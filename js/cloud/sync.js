@@ -1,0 +1,269 @@
+// Cloud saves: accounts (username + password, Firebase Auth) and syncing the
+// local save with one Firestore document per account (saves/{uid}).
+//
+// The device's localStorage stays the working copy: the app reads and writes
+// it as before and works offline. This module
+//   • pulls (and merges) when the app starts, when it comes back to the
+//     foreground, when the device goes online, and once a minute;
+//   • pushes a few seconds after the local save changed, and when the app goes
+//     to the background;
+//   • writes inside a transaction, and firestore.rules only accept a write that
+//     raises `rev` by one — so it never overwrites a save from another device
+//     it hasn't merged.
+// How two saves are merged: js/cloud/saves.js.
+//
+// Firebase is only loaded on a device linked to an account, or when someone
+// opens the sign-in dialog.
+
+import { firebaseConfig, SDK, USER_DOMAIN, USERNAME_RE } from './config.js';
+import * as S from './saves.js';
+import { reloadSaves } from '../engine.js';
+import { reloadGarden } from '../garden-store.js';
+
+const PUSH_DELAY = 4000;       // ms of quiet after a local change before it is pushed
+const MIN_GAP = 8000;          // ms between two syncs started by local changes
+const PULL_EVERY = 60000;      // ms between pulls while the app is open and visible
+const WATCH_EVERY = 2000;      // ms between checks of the local save for changes
+
+/* ---------- status (for the account button and dialog) ----------
+ * state: 'off'      no account on this device
+ *        'syncing'  talking to the cloud
+ *        'ok'       everything is in the cloud (at = time of the last sync)
+ *        'pending'  local changes wait to be pushed
+ *        'offline'  no connection; changes are pushed later
+ *        'error'    the last sync failed (message in `error`)
+ *        'expired'  the device is linked but signed out — sign in again
+ *        'choice'   first sign-in on a device with its own save: keep which?  */
+let status = { state: 'off', user: null, at: 0, error: '' };
+const listeners = new Set();
+export function getStatus() { return { ...status }; }
+export function onStatus(fn) { listeners.add(fn); fn(getStatus()); return () => listeners.delete(fn); }
+function setStatus(patch) {
+  status = { ...status, ...patch };
+  for (const fn of [...listeners]) { try { fn(getStatus()); } catch (e) { console.error(e); } }
+}
+
+/* ---------- Firebase (loaded on demand) ---------- */
+let fbPromise = null;
+function firebase() {
+  fbPromise = fbPromise || (async () => {
+    const [{ initializeApp }, A, F] = await Promise.all([
+      import(`${SDK}/firebase-app.js`),
+      import(`${SDK}/firebase-auth.js`),
+      import(`${SDK}/firebase-firestore-lite.js`),
+    ]);
+    const app = initializeApp(firebaseConfig);
+    const auth = A.initializeAuth(app, { persistence: [A.indexedDBLocalPersistence, A.browserLocalPersistence] });
+    await auth.authStateReady();
+    return { A, F, auth, db: F.getFirestore(app) };
+  })().catch(e => { fbPromise = null; throw e; });
+  return fbPromise;
+}
+
+/* ---------- accounts ---------- */
+export function normalizeUsername(name) { return String(name || '').trim().toLowerCase(); }
+export function usernameProblem(name) {
+  const n = normalizeUsername(name);
+  if (n.length < 3) return 'Der Benutzername braucht mindestens 3 Zeichen.';
+  if (n.length > 20) return 'Der Benutzername darf höchstens 20 Zeichen haben.';
+  if (!USERNAME_RE.test(n)) return 'Erlaubt sind Buchstaben a–z, Ziffern, - und _ (keine Umlaute oder Leerzeichen).';
+  return '';
+}
+const emailOf = name => `${normalizeUsername(name)}@${USER_DOMAIN}`;
+
+const AUTH_ERRORS = {
+  'auth/invalid-credential': 'Benutzername oder Passwort stimmt nicht.',
+  'auth/invalid-login-credentials': 'Benutzername oder Passwort stimmt nicht.',
+  'auth/wrong-password': 'Benutzername oder Passwort stimmt nicht.',
+  'auth/user-not-found': 'Benutzername oder Passwort stimmt nicht.',
+  'auth/email-already-in-use': 'Diesen Benutzernamen gibt es schon. Bitte wähle einen anderen – oder melde dich an.',
+  'auth/weak-password': 'Das Passwort braucht mindestens 6 Zeichen.',
+  'auth/too-many-requests': 'Zu viele Versuche. Bitte warte ein paar Minuten.',
+  'auth/network-request-failed': 'Keine Verbindung zum Server. Bist du online?',
+  'auth/user-disabled': 'Dieses Konto ist gesperrt.',
+};
+function authMessage(e) {
+  return AUTH_ERRORS[e?.code] || `Das hat nicht geklappt (${e?.code || e?.message || 'unbekannter Fehler'}).`;
+}
+
+// Sign in (create = false) or create an account, then link this device to it.
+// Resolves to { ok: true } or { error: 'message for the player' }.
+export async function signIn(username, password, { create = false } = {}) {
+  const problem = usernameProblem(username);
+  if (problem) return { error: problem };
+  if (!password || password.length < 6) return { error: 'Das Passwort braucht mindestens 6 Zeichen.' };
+  let fb;
+  try { fb = await firebase(); } catch (e) { return { error: 'Der Server ist gerade nicht erreichbar. Bist du online?' }; }
+  const { A, auth } = fb;
+  const user = normalizeUsername(username);
+  try {
+    if (create) await A.createUserWithEmailAndPassword(auth, emailOf(user), password);
+    else await A.signInWithEmailAndPassword(auth, emailOf(user), password);
+  } catch (e) { return { error: authMessage(e) }; }
+  const meta = S.readMeta();
+  // Same account as before (it had expired): keep the link. Another one: start a
+  // new link; the first sync decides what happens to this device's save.
+  if (!meta || meta.uid !== auth.currentUser.uid) S.writeMeta({ uid: auth.currentUser.uid, user });
+  setStatus({ state: 'syncing', user, error: '' });
+  startLoops();
+  await syncNow();
+  return { ok: true };
+}
+
+// Sign out and wipe this device's save (it is in the cloud), so the next
+// person starts fresh. If changes could not be pushed, returns
+// { unsynced: true } and does nothing unless force is set.
+export async function signOut({ force = false } = {}) {
+  if (isDirty()) await syncNow();
+  if (isDirty() && !force) return { unsynced: true };
+  try { const { A, auth } = await firebase(); await A.signOut(auth); } catch (e) { /* offline: the local link is dropped anyway */ }
+  stopLoops();
+  S.clearLocal();
+  location.reload();
+  return { ok: true };
+}
+
+/* ---------- syncing ---------- */
+function isDirty() {
+  const meta = S.readMeta();
+  return !!(meta?.base && !S.sameSave(S.readLocal(), meta.base));
+}
+
+let running = null, again = false, choice = null, lastSyncAt = 0;
+
+// Runs a sync now; while one is running, one more is queued.
+export function syncNow() {
+  if (running) { again = true; return running; }
+  running = (async () => {
+    try { do { again = false; await syncOnce(); } while (again); }
+    finally { running = null; lastSyncAt = Date.now(); }
+  })();
+  return running;
+}
+
+// First sign-in on a device that has a save of its own, and the account
+// already has a different one: keep 'cloud' or 'device' garden and coins
+// (learning progress is merged either way).
+export function resolveChoice(keep) {
+  choice = keep === 'device' ? 'device' : 'cloud';
+  return syncNow();
+}
+
+async function syncOnce() {
+  const meta = S.readMeta();
+  if (!meta?.uid) { setStatus({ state: 'off', user: null }); return; }
+  let fb;
+  try { fb = await firebase(); } catch (e) { setStatus({ state: 'offline', user: meta.user }); return; }
+  const { F, auth, db } = fb;
+  const user = auth.currentUser;
+  if (!user || user.uid !== meta.uid) { setStatus({ state: 'expired', user: meta.user }); return; }
+  if (navigator.onLine === false) { setStatus({ state: 'offline', user: meta.user }); return; }
+  setStatus({ state: 'syncing', user: meta.user, error: '' });
+
+  const ref = F.doc(db, 'saves', user.uid);
+  const keep = choice;
+  let local = null, out;
+  try {
+    out = await F.runTransaction(db, async tx => {
+      const snap = await tx.get(ref);
+      const remote = snap.exists() ? snap.data() : null;
+      local = S.readLocal();
+      const m = S.readMeta();                     // another tab may have synced meanwhile
+      let p;
+      if (keep && remote) p = { result: S.mergeFirstLink(local, S.pick(remote), keep), push: true };
+      else p = S.plan(local, remote, m?.uid === user.uid ? m : null);
+      if (p.needsChoice) return { needsChoice: true, remote: S.pick(remote) };
+      let rev = remote ? remote.rev : 0;
+      if (p.push) {
+        rev += 1;
+        tx.set(ref, { ...S.pick(p.result), rev, user: meta.user, updatedAt: F.serverTimestamp() });
+      }
+      return { result: S.pick(p.result), rev, remote: remote && S.pick(remote) };
+    });
+  } catch (e) {
+    const offline = e?.code === 'unavailable' || navigator.onLine === false;
+    if (!offline) console.error('[cloud] sync failed', e);
+    setStatus(offline ? { state: 'offline' } : { state: 'error', error: e?.code || e?.message || String(e) });
+    return;
+  }
+
+  if (out.needsChoice) {
+    setStatus({ state: 'choice', choice: { device: S.summarize(local), cloud: S.summarize(out.remote) } });
+    return;
+  }
+  if (keep) {
+    // Keep what was given up, in case the choice was wrong.
+    S.backup(keep === 'device' ? { cloud: out.remote } : { device: local });
+    choice = null;
+  }
+  apply(local, out.result, out.rev, meta);
+}
+
+// The cloud now holds `result` at revision `rev`. Bring this device there too —
+// on top of anything the player did while the sync was running.
+function apply(localAtSync, result, rev, meta) {
+  const now = S.readLocal();
+  const final = S.sameSave(now, localAtSync) ? result : S.mergeChanged(localAtSync, now, result);
+  const wrote = S.writeLocal(final);
+  S.writeMeta({ uid: meta.uid, user: meta.user, rev, base: result, at: Date.now() });
+  if (wrote.length) {
+    reloadSaves();
+    if (wrote.includes('garden')) reloadGarden();
+    window.dispatchEvent(new CustomEvent('cloudsave:applied', { detail: { parts: wrote } }));
+  }
+  if (isDirty()) { setStatus({ state: 'pending', at: Date.now() }); schedulePush(); }
+  else setStatus({ state: 'ok', at: Date.now() });
+}
+
+/* ---------- when to sync ---------- */
+let watchTimer = 0, pullTimer = 0, pushTimer = 0, lastSeen = null, loopsOn = false;
+
+function schedulePush(delay = PUSH_DELAY) {
+  clearTimeout(pushTimer);
+  const wait = Math.max(delay, MIN_GAP - (Date.now() - lastSyncAt));
+  pushTimer = setTimeout(() => { if (isDirty()) syncNow(); }, wait);
+}
+
+// Watch the local save; push once it has been quiet for PUSH_DELAY.
+function watch() {
+  const cur = JSON.stringify(S.readLocal());
+  if (cur !== lastSeen) {
+    lastSeen = cur;
+    if (isDirty()) {
+      if (status.state === 'ok') setStatus({ state: 'pending' });
+      schedulePush();
+    }
+  }
+}
+
+function onVisibility() {
+  if (document.visibilityState === 'hidden') { if (isDirty()) syncNow(); }
+  else if (Date.now() - lastSyncAt > 30000) syncNow();
+}
+function onOnline() { syncNow(); }
+
+function startLoops() {
+  if (loopsOn) return;
+  loopsOn = true;
+  lastSeen = JSON.stringify(S.readLocal());
+  watchTimer = setInterval(watch, WATCH_EVERY);
+  pullTimer = setInterval(() => { if (document.visibilityState === 'visible') syncNow(); }, PULL_EVERY);
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('online', onOnline);
+}
+function stopLoops() {
+  loopsOn = false;
+  clearInterval(watchTimer); clearInterval(pullTimer); clearTimeout(pushTimer);
+  document.removeEventListener('visibilitychange', onVisibility);
+  window.removeEventListener('online', onOnline);
+}
+
+// On app start: a linked device syncs right away (the app has already started
+// from the local save, so nothing waits for the network).
+export function startCloud() {
+  const meta = S.readMeta();
+  if (!meta?.uid) { setStatus({ state: 'off', user: null }); return; }
+  setStatus({ state: 'syncing', user: meta.user });
+  startLoops();
+  syncNow();
+}
