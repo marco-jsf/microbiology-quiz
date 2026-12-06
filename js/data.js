@@ -13,7 +13,9 @@ export const CHAPTER_FILES = [
   'vl11-neuromodulatoren.json',
   'vl12-kanalopathien.json',
   'vl13-sehsystem.json',
-  'x-weitere-themen.json',
+  'vl14-wahrnehmung.json',
+  'vl15-schlaganfall-tms.json',
+  'vl16-modellorganismen.json',
 ];
 
 export async function loadChapters() {

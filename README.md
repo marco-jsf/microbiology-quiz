@@ -52,8 +52,8 @@ js/
   shop.js              Shop (Eier, darunter Deko) und Vogelbuch (Arten + Farbvarianten) – eigener Knopf im Garten
 data/
   schema.md            Datenformat – vor dem Bearbeiten lesen
-  vlXX-*.json          ein Kapitel pro Vorlesung
-  x-weitere-themen.json Klausurthemen ohne Foliensatz (Modellorganismen, TMS, Schlaganfall, Sprache)
+  vlXX-*.json          ein Kapitel pro Vorlesung (VL01–VL16 ohne VL06; VL14 nur Folien 1–37,
+                       der Rest ist nicht klausurrelevant)
 assets/figures/        aus den Folien erzeugte Schaubilder (Beschriftungen abgedeckt)
 tools/
   figtool.py           Folien sichten (sheet/grid/words) und Schaubilder bauen (build)

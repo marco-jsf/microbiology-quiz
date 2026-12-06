@@ -1,0 +1,2479 @@
+{
+ "id": "vl14",
+ "title": "VL14 · Visuelle Informationsverarbeitung",
+ "short": "Wahrnehmung",
+ "color": "#2ec4d6",
+ "topics": [
+  "Übersicht & visuelle Areale",
+  "Konvergenz & rezeptive Felder",
+  "Laterale Inhibition & Kontrast",
+  "Tuning & Ortsfrequenz-Kanäle",
+  "Simple, complex & hyper-complex Cells",
+  "Was/Wo-Pfad & M/P/K-System",
+  "LGN: Schichten & Eingänge",
+  "V1: Eingänge & Retinotopie",
+  "V1: Kolumnen & Hyperkolumne"
+ ],
+ "questions": [
+  {
+   "id": "vl14-verhalten-order",
+   "type": "order",
+   "topic": "Übersicht & visuelle Areale",
+   "source": "slides",
+   "ref": "VL14 · Folie 3",
+   "stem": "Ziel des Sehens ist die Generierung von Verhalten. Bringen Sie die Komplexitätsstufen des Verhaltens (nach Mallot) in aufsteigende Reihenfolge.",
+   "items": [
+    "Taxis (Attraktion, Abstoßung, Zentrieren)",
+    "Integration (orts-zeitliche Verarbeitung, Arbeitsgedächtnis)",
+    "Lernen (Langzeitgedächtnis, Flexibilität durch Umlernen)",
+    "Kognition (deklaratives Gedächtnis, Flexibilität ohne Umlernen)"
+   ],
+   "explanation": "Folie 3: Sehen dient der Interpretation und Vorhersage der Umwelt, um Verhalten zu erzeugen (Action-Perception-Loop). Niveau 1 Taxis: Sensoren direkt mit Effektoren gekoppelt; Niveau 2 Integration: orts-zeitliche Verarbeitung (Arbeitsgedächtnis); Niveau 3 Lernen: Langzeitgedächtnis für Geschicklichkeiten, Gewohnheiten, Routen; Niveau 4 Kognition: zielabhängige Verhaltensflexibilität ohne Umlernen aufgrund deklarativen Gedächtnisses."
+  },
+  {
+   "id": "vl14-retinales-bild",
+   "type": "multi",
+   "topic": "Übersicht & visuelle Areale",
+   "source": "slides",
+   "ref": "VL14 · Folie 5",
+   "stem": "Von welchen Größen ist die Lichtintensität im retinalen Bild laut Nassi & Callaway (2009) eine Funktion?",
+   "options": [
+    {
+     "t": "Position (X, Y)",
+     "correct": true
+    },
+    {
+     "t": "Kontrast",
+     "correct": false
+    },
+    {
+     "t": "Wellenlänge",
+     "correct": true
+    },
+    {
+     "t": "Zeit",
+     "correct": true
+    },
+    {
+     "t": "Disparität",
+     "correct": false
+    },
+    {
+     "t": "Auge (rechts/links)",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 5: Intensität = f(Position X,Y; Wellenlänge; Zeit; Auge rechts/links) – die Netzhaut liefert nur diese 2D-Verteilung beider Augen. Kontrast und Disparität sind dagegen bereits daraus abgeleitete Sensory Cues (merkmalsbasiert, wie 2D-Geschwindigkeit und 2D-Orientierung; primär: Luminanz, Spektrum). Erst aus diesen Cues erschließt der visuelle Kortex durch parallelen Transfer die 3D-Attribute – 3D-Form, Oberflächeneigenschaften, räumliche Beziehungen (inkl. Entfernung Z) und 3D-Bewegung."
+  },
+  {
+   "id": "vl14-areale-hierarchie",
+   "type": "combo",
+   "topic": "Übersicht & visuelle Areale",
+   "source": "slides",
+   "ref": "VL14 · Folien 6–7",
+   "stem": "Welche Aussagen zur Bedeutung des Sehsinns und zur Hierarchie der visuellen Areale treffen laut Vorlesung zu?",
+   "statements": [
+    {
+     "t": "Die primäre Sehrinde (V1) nimmt ca. 15 % des Kortex ein.",
+     "correct": true
+    },
+    {
+     "t": "Die anatomischen Verbindungen zwischen den visuellen Arealen sind meist reziprok.",
+     "correct": true
+    },
+    {
+     "t": "Je höher die Verarbeitungsstufe eines Areals, desto größer ist seine Fläche.",
+     "correct": false
+    },
+    {
+     "t": "Zur Hierarchie gehören neben kortikalen auch subkortikale visuelle Areale.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "ABD",
+    "AB",
+    "ABCD",
+    "BD",
+    "AC"
+   ],
+   "explanation": "Folie 6: V1 ≈ 15 % des Kortex, ca. 32 visuelle Areale, insgesamt 60 % des Kortex an visueller Verarbeitung beteiligt. Folie 7 (Felleman & Van Essen 1991): 32 kortikale und 2 subkortikale visuelle Areale sowie 7 nicht-visuelle Areale mit 187 meist reziproken Verbindungen. Generelle Regel: Je höher die Verarbeitungsstufe, desto <b>kleiner</b> die Fläche des Areals (Aussage C falsch)."
+  },
+  {
+   "id": "vl14-visuelle-verarbeitung",
+   "type": "combo",
+   "topic": "Übersicht & visuelle Areale",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL14 · Folien 6–7, 28–29",
+   "stem": "Was trifft auf die visuelle Verarbeitung zu?",
+   "statements": [
+    {
+     "t": "Es sind nur etwa 10 Cortexareale beteiligt.",
+     "correct": false
+    },
+    {
+     "t": "Die Verarbeitung geht nur bis V3.",
+     "correct": false
+    },
+    {
+     "t": "Etwa 60 % des Cortex sind an der visuellen Verarbeitung beteiligt.",
+     "correct": true
+    },
+    {
+     "t": "Die Verarbeitung der verschiedenen Eigenschaften (Form, Farbe, Bewegung …) dauert gleich lang.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "A",
+    "C",
+    "AB",
+    "CD",
+    "ABD"
+   ],
+   "explanation": "Lösung laut Klausureinsicht: nur C. Folie 6: Insgesamt 60 % des Kortex sind an visueller Verarbeitung beteiligt (V1 allein ca. 15 %), beschrieben sind ca. 32 visuelle Areale (Folie 7: 32 kortikale + 2 subkortikale) – also weit mehr als 10. Die Verarbeitung reicht über V3 hinaus: V4 (Farbe), V5/MT (Bewegung), IT (komplexe Formen, Gesichter; Folie 28). Die Eigenschaften laufen über parallele Pfade mit unterschiedlichem Zeitverhalten – magnozellulär schnell (phasisch, Bewegung), parvozellulär anhaltend (tonisch, Form und Farbe; Folie 29).",
+   "note": "Lösung laut Klausureinsicht (nur C); die 60 % stehen jetzt auf VL14 Folie 6. Dass D falsch ist, folgt aus der Klausurlösung; die Folien 1–37 zeigen dazu nur das unterschiedliche Zeitverhalten von M- und P-Pfad."
+  },
+  {
+   "id": "vl14-visuelle-mechanismen",
+   "type": "open",
+   "topic": "Übersicht & visuelle Areale",
+   "source": "exam",
+   "exam": "WS24/25",
+   "ref": "VL14 · Folie 2 (Übersicht); Folien 8–37",
+   "stem": "Nennen Sie 3 der verschiedenen visuellen Verarbeitungsmechanismen.",
+   "points": [
+    "Konvergenz & Divergenz (Signalverstärkung, Datenreduktion)",
+    "Rezeptive Felder mit Zentrum-Umfeld-Antagonismus (ON-/OFF-Zentrum)",
+    "Laterale Inhibition → Kontrastverstärkung, Kantenbetonung",
+    "Tuning-Kurven (breites, kontinuierliches Antwortfenster statt Binärkodierung)",
+    "Ortsfrequenz-Kanäle (räumliche Filter: Tief-, Band-, Hochpass; orientierte Kanäle)",
+    "Adaptation von Neuronen (z. B. an Orientierung oder Ortsfrequenz)",
+    "Hierarchische Merkmalsextraktion: simple → complex → hyper-complex cells",
+    "Parallelverarbeitung: dorsaler (‚Wo‘) und ventraler (‚Was‘) Pfad; magno-, parvo-, koniozelluläres System",
+    "Retinotopie und kortikale Vergrößerung",
+    "Kolumnensysteme in V1 (Augendominanz-, Orientierungssäulen, Blobs) → Hyperkolumne",
+    "Fusion der Gesichtsfelder beider Augen im LGN (Informationen bleiben in getrennten Schichten)",
+    "Verstärkung (Phototransduktionskaskade, innere Retina; VL13)",
+    "Richtungs- und Orientierungsselektivität der Ganglienzellen (VL13)",
+    "ON- und OFF-Bahnen (Bipolarzellen; VL13)",
+    "Farbsehen durch Vergleich ≥ 2 Zapfentypen (Farbopponenz; VL13)",
+    "Binokulares Sehen: Summation und Stereoskopie (VL13)"
+   ],
+   "need": 3,
+   "explanation": "Die Frage ist offen formuliert – jeder klar benannte Mechanismus zählt. Folie 2 der VL14 nennt als „Grund- und Funktionsprinzipien“ Konvergenz & Divergenz, rezeptive Felder, laterale Inhibition (Kontrastverstärkung), Tuning-Kurven, Ortsfrequenz-Kanäle, Adaptation und simple/complex/hyper-complex cells, dazu die Parallelverarbeitung (dorsaler/ventraler Pfad, parvo-/magnozelluläres System), im LGN Retinotopie und Fusion der Gesichtsfelder, in V1 Retinotopie mit kortikaler Vergrößerung und die Kolumnensysteme. Auch die Retina-Mechanismen der VL13 (Folie 32) zählen: Verstärkung, Reduktion (= Konvergenz) und Kontrast, Richtungs-/Orientierungsselektivität, ON-/OFF-Bahnen, Farbsehen und binokulares Sehen.",
+   "note": "Aus VL13 übernommen und an die Übersichtsfolie 2 der VL14 („Grund- und Funktionsprinzipien“) angepasst – die Frage passt am besten zu dieser Vorlesung („Visuelle Informationsverarbeitung“); die Retina-Mechanismen der VL13 bleiben als Punkt erhalten."
+  },
+  {
+   "id": "vl14-bahnen-label",
+   "type": "label",
+   "topic": "Übersicht & visuelle Areale",
+   "source": "slides",
+   "ref": "VL14 · Folie 6",
+   "stem": "Beschriften Sie das Schema der visuellen Bahnen von der Netzhaut über LGN und V1 bis zu den höheren Arealen (Symbole: Farbe, Bewegung, Tiefe, Form).",
+   "src": {
+    "pdf": "VL14VisPerception.pdf",
+    "page": 6,
+    "crop": [
+     130,
+     232,
+     712,
+     530
+    ],
+    "hide": [
+     [
+      416,
+      246,
+      459,
+      281
+     ],
+     [
+      313,
+      461,
+      360,
+      503
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      622,
+      357,
+      632,
+      363
+     ],
+     "answer": "Schicht 4B (IVB)",
+     "accept": [
+      "4B",
+      "IVB",
+      "Schicht IVB",
+      "Schicht 4B",
+      "layer 4B"
+     ],
+     "x": 84.11,
+     "y": 41.11,
+     "w": 2.58,
+     "h": 3.69
+    },
+    {
+     "box": [
+      668,
+      414,
+      691,
+      423
+     ],
+     "answer": "Blobs",
+     "accept": [
+      "Blob",
+      "Blobs",
+      "Farbblobs",
+      "Cytochromoxidase-Blobs"
+     ],
+     "x": 92.01,
+     "y": 60.23,
+     "w": 4.81,
+     "h": 4.7
+    },
+    {
+     "box": [
+      660,
+      452,
+      697,
+      458
+     ],
+     "answer": "Interblobs",
+     "accept": [
+      "Interblob",
+      "Interblobs",
+      "Interblob-Regionen"
+     ],
+     "x": 90.64,
+     "y": 72.99,
+     "w": 7.22,
+     "h": 3.69
+    },
+    {
+     "box": [
+      505,
+      305,
+      520,
+      316
+     ],
+     "answer": "MT (V5)",
+     "accept": [
+      "MT",
+      "V5",
+      "V5/MT",
+      "MT/V5",
+      "Area MT",
+      "mediales temporales Areal",
+      "middle temporal"
+     ],
+     "x": 64.0,
+     "y": 23.66,
+     "w": 3.44,
+     "h": 5.37
+    },
+    {
+     "box": [
+      501,
+      430,
+      515,
+      440
+     ],
+     "answer": "V4",
+     "accept": [
+      "V4",
+      "Area V4"
+     ],
+     "x": 63.32,
+     "y": 65.6,
+     "w": 3.26,
+     "h": 5.03
+    },
+    {
+     "box": [
+      465,
+      266,
+      500,
+      297
+     ],
+     "answer": "Posteriorer parietaler Kortex",
+     "accept": [
+      "posterior parietal cortex",
+      "Parietalcortex",
+      "parietaler Kortex",
+      "parietaler Cortex",
+      "Parietallappen",
+      "Parietalregion",
+      "PPC",
+      "hinterer Parietalkortex",
+      "posteriorer Parietalkortex"
+     ],
+     "x": 57.13,
+     "y": 10.57,
+     "w": 6.87,
+     "h": 12.08
+    },
+    {
+     "box": [
+      364,
+      447,
+      410,
+      486
+     ],
+     "answer": "Inferotemporaler Kortex (IT)",
+     "accept": [
+      "inferior temporal cortex",
+      "IT",
+      "inferotemporaler Cortex",
+      "inferotemporaler Kortex",
+      "Temporallappen",
+      "IT-Kortex",
+      "inferiorer temporaler Kortex"
+     ],
+     "x": 39.78,
+     "y": 71.31,
+     "w": 8.76,
+     "h": 14.77
+    }
+   ],
+   "bank": [
+    "V3",
+    "Colliculus superior",
+    "Schicht 6"
+   ],
+   "explanation": "Folie 6 (Principles of Neural Science): P-Zellen → parvozelluläre LGN-Schichten → V1 (4Cβ → Blobs und Interblobs in 2+3) → V2 (thin stripes/interstripes) → V4 → inferotemporaler Kortex = ventraler ‚Was‘-Pfad (Farbe, Form). M-Zellen → magnozelluläre LGN-Schichten → V1 (4Cα → 4B) → V2 (thick stripes) → MT → posteriorer parietaler Kortex = dorsaler ‚Wo‘-Pfad (Bewegung, Tiefe).",
+   "image": "assets/figures/vl14-bahnen-label.webp",
+   "iw": 1164,
+   "ih": 596
+  },
+  {
+   "id": "vl14-konvergenz",
+   "type": "multi",
+   "topic": "Konvergenz & rezeptive Felder",
+   "source": "slides",
+   "ref": "VL14 · Folie 8",
+   "stem": "Was trifft laut Vorlesung auf Konvergenz und Divergenz in der Sehbahn zu?",
+   "options": [
+    {
+     "t": "Zapfen konvergieren stärker als Stäbchen; deshalb ist das Zapfensystem empfindlicher.",
+     "correct": false
+    },
+    {
+     "t": "Etwa 126 Mio. Photorezeptoren konvergieren auf ca. 1 Mio. Ganglienzellen.",
+     "correct": true
+    },
+    {
+     "t": "Die ca. 60.000 Zapfen der Fovea sind 1 : 1 auf Ganglienzellen verschaltet.",
+     "correct": true
+    },
+    {
+     "t": "Durch die Konvergenz wird die Redundanz der weitergeleiteten Daten erhöht.",
+     "correct": false
+    },
+    {
+     "t": "Je höher die Konvergenz, desto größer die Signalverstärkung.",
+     "correct": true
+    },
+    {
+     "t": "Ab dem LGN divergiert die Information: auf ca. 1 Mio. LGN-Neurone folgen ca. 250 Mio. Neurone in V1.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 8: 126 Mio. Rezeptoren (120 Mio. Stäbchen, 6 Mio. Zapfen) konvergieren über Bipolarzellen auf 1 Mio. Ganglienzellen; nur die 60.000 fovealen Zapfen sind 1 : 1 verschaltet (höchste Sehschärfe). Stäbchen konvergieren stärker (größere RF) → räumliche Summation → höhere Empfindlichkeit, nicht Auflösung. Konvergenz bedeutet Daten- und Informationsreduktion (Redundanz wird minimiert). Danach Divergenz: 1 Mio. LGN → 250 Mio. V1 → 800 Mio. Neurone im visuellen Kortex."
+  },
+  {
+   "id": "vl14-rf-definition",
+   "type": "single",
+   "topic": "Konvergenz & rezeptive Felder",
+   "source": "slides",
+   "ref": "VL14 · Folie 9",
+   "stem": "Wie ist das rezeptive Feld (RF) laut Vorlesung definiert?",
+   "options": [
+    {
+     "t": "Gesamtheit aller nachgeschalteten Neurone (Ganglienzellen), die ein einzelner Photorezeptor erregt oder hemmt",
+     "correct": false
+    },
+    {
+     "t": "Bereich des Gesichtsfeldes (der Sinnesrezeptoren), der ein einzelnes nachgeschaltetes Neuron erregt oder hemmt",
+     "correct": true
+    },
+    {
+     "t": "Bereich der Sehrinde, in dem ein bestimmter Ort des Gesichtsfeldes retinotop abgebildet wird",
+     "correct": false
+    },
+    {
+     "t": "Bereich des Gesichtsfeldes, der von beiden Augen gleichzeitig gesehen wird (binokulare Zone)",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 9: RF = Bereich des Gesichtsfeldes (Sinnesrezeptoren), der ein einziges nachgeschaltetes Neuron erregt (oder hemmt). Dass ein Photorezeptor mehrere Ganglienzellen erregt (hemmt), folgt aus der Überlappung der RF (Divergenz) – es definiert aber nicht das RF. Der „Bereich der Sehrinde“ beschreibt die retinotope Repräsentation, der „von beiden Augen gesehene Bereich“ das binokulare Gesichtsfeld."
+  },
+  {
+   "id": "vl14-rezeptive-felder",
+   "type": "multi",
+   "topic": "Konvergenz & rezeptive Felder",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL14 · Folien 9–10, 12, 24",
+   "stem": "Was trifft auf rezeptive Felder im visuellen System zu?",
+   "options": [
+    {
+     "t": "Sie sind umso größer, je weiter sie von der Fovea entfernt sind.",
+     "correct": true
+    },
+    {
+     "t": "Sie werden mit zunehmender Verarbeitungsebene (Netzhaut → CGL → V1 → …) größer.",
+     "correct": true
+    },
+    {
+     "t": "In V3–V5 gibt es keine rezeptiven Felder mehr.",
+     "correct": false
+    },
+    {
+     "t": "Sie sind immer rund.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 9 („generelle Regel“): Je höher die Verarbeitungsstufe der Areale, desto größer die RF (bis Area LIP/VIP ≈ 30°), und je größer die Exzentrizität, desto größer die RF (Fovea ≥ 0,01° bis Netzhautperipherie ≤ 10°). Auch V3 (Folie 9) und V4 (Folie 10: RF-Größe steigt in V1, V2 und V4 mit der Exzentrizität, in V4 am steilsten) haben RF. Rund sind die RF der Ganglienzellen (Folie 12), die der simple cells in V1 dagegen eher länglich (Folie 24).",
+   "note": "Lösung jetzt vollständig durch VL14 Folien 9–10, 12 und 24 belegt (in VL13 teils Lehrbuch)."
+  },
+  {
+   "id": "vl14-on-off-zentrum",
+   "type": "combo",
+   "topic": "Konvergenz & rezeptive Felder",
+   "source": "slides",
+   "ref": "VL14 · Folie 12",
+   "stem": "Die rezeptiven Felder von ON- und OFF-Zentrum-Ganglienzellen werden mit verschiedenen Lichtreizen gereizt. Welche Aussagen treffen laut Vorlesung zu?",
+   "statements": [
+    {
+     "t": "ON-Zentrum-Zelle: höchste Aktivität, wenn das gesamte Zentrum beleuchtet wird.",
+     "correct": true
+    },
+    {
+     "t": "OFF-Zentrum-Zelle: geringste Aktivität, wenn nur das gesamte Umfeld beleuchtet wird.",
+     "correct": false
+    },
+    {
+     "t": "ON-Zentrum-Zelle: geringste Aktivität, wenn nur das Umfeld (oder ein kleiner Teil davon) beleuchtet wird.",
+     "correct": true
+    },
+    {
+     "t": "Diffuse Beleuchtung des gesamten RF führt bei beiden Zelltypen zur maximalen Erregung.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "AC",
+    "A",
+    "ABC",
+    "ACD",
+    "CD"
+   ],
+   "explanation": "Folie 12 (Zentrum-Umfeld-Antagonismus, runde RF): ON-Zentrum – höchste Aktivität bei Beleuchtung des ganzen Zentrums (Reiz 3), geringste bei Beleuchtung des Umfelds oder eines kleinen Teils davon (2 und 4). OFF-Zentrum – umgekehrt: <b>höchste</b> Aktivität bei Beleuchtung nur des Umfelds (4, Aussage B falsch), geringste bei voller Beleuchtung des Zentrums (3). Diffuse Beleuchtung (5) ergibt bei beiden nur mittlere Erregung, weil sich Zentrum und Umfeld teilweise aufheben (Aussage D falsch)."
+  },
+  {
+   "id": "vl14-zentrum-umfeld-label",
+   "type": "label",
+   "topic": "Konvergenz & rezeptive Felder",
+   "source": "slides",
+   "ref": "VL14 · Folien 11, 13",
+   "stem": "Beschriften Sie das Schema zur Entstehung des Zentrum-Umfeld-Antagonismus eines rezeptiven Feldes.",
+   "src": {
+    "pdf": "VL14VisPerception.pdf",
+    "page": 11,
+    "crop": [
+     45,
+     172,
+     395,
+     512
+    ],
+    "hide": [
+     [
+      335,
+      280,
+      382,
+      303
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      197,
+      199,
+      231,
+      211
+     ],
+     "answer": "Zentrum (Center)",
+     "accept": [
+      "Center",
+      "Zentrum",
+      "RF-Zentrum",
+      "Centre"
+     ],
+     "x": 42.71,
+     "y": 7.21,
+     "w": 11.14,
+     "h": 5.0
+    },
+    {
+     "box": [
+      148,
+      183,
+      195,
+      197
+     ],
+     "answer": "Umfeld (Surround)",
+     "accept": [
+      "Surround",
+      "Umfeld",
+      "Umgebung",
+      "RF-Umfeld",
+      "Peripherie"
+     ],
+     "x": 28.71,
+     "y": 2.5,
+     "w": 14.86,
+     "h": 5.59
+    },
+    {
+     "box": [
+      153,
+      280,
+      187,
+      303
+     ],
+     "answer": "Zentrum-Zapfen (center cone)",
+     "accept": [
+      "center cone",
+      "Zentrumszapfen",
+      "Zentrum-Zapfen",
+      "Zapfen im Zentrum",
+      "zentraler Zapfen"
+     ],
+     "x": 30.14,
+     "y": 31.03,
+     "w": 11.14,
+     "h": 8.24
+    },
+    {
+     "box": [
+      60,
+      280,
+      106,
+      303
+     ],
+     "answer": "Umfeld-Zapfen (surround cone)",
+     "accept": [
+      "surround cone",
+      "Umfeldzapfen",
+      "Umfeld-Zapfen",
+      "Zapfen im Umfeld",
+      "peripherer Zapfen"
+     ],
+     "x": 3.57,
+     "y": 31.03,
+     "w": 14.57,
+     "h": 8.24
+    },
+    {
+     "box": [
+      154,
+      373,
+      190,
+      395
+     ],
+     "answer": "Bipolarzelle",
+     "accept": [
+      "bipolar cell",
+      "Bipolarzelle",
+      "bipolare Zelle"
+     ],
+     "x": 30.43,
+     "y": 58.38,
+     "w": 11.71,
+     "h": 7.94
+    },
+    {
+     "box": [
+      130,
+      471,
+      199,
+      505
+     ],
+     "answer": "ON-Zentrum/OFF-Umfeld-Ganglienzelle",
+     "accept": [
+      "ON-center OFF-surround ganglion cell",
+      "ON-Zentrum OFF-Umfeld Ganglienzelle",
+      "ON-Zentrum/OFF-Umfeld",
+      "ON-center OFF-surround"
+     ],
+     "x": 23.57,
+     "y": 87.21,
+     "w": 21.14,
+     "h": 11.47
+    }
+   ],
+   "bank": [
+    "Amakrinzelle",
+    "OFF-Zentrum/ON-Umfeld-Ganglienzelle",
+    "Stäbchen"
+   ],
+   "explanation": "Folie 11: Der Zentrum-Zapfen gibt sein Signal über die Bipolarzelle an die ON-Zentrum/OFF-Umfeld-Ganglienzelle weiter, deren Axon in den Sehnerv zieht. Die Umfeld-Zapfen wirken über lateral verschaltete Horizontalzellen hemmend (⊖) auf die Synapse des Zentrum-Zapfens – so wirkt Licht im Umfeld dem Licht im Zentrum entgegen (laterale Inhibition durch Horizontal- und Amakrinzellen, Folie 13).",
+   "image": "assets/figures/vl14-zentrum-umfeld-label.webp",
+   "iw": 700,
+   "ih": 680
+  },
+  {
+   "id": "vl14-laterale-inhibition",
+   "type": "multi",
+   "topic": "Laterale Inhibition & Kontrast",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL14 · Folien 13–16",
+   "stem": "Was trifft auf die laterale Inhibition zu?",
+   "options": [
+    {
+     "t": "Sie ist vor allem für das Farbensehen wichtig.",
+     "correct": false
+    },
+    {
+     "t": "Sie ist für das Kontrastsehen wichtig (Kontrastverstärkung, Kantenbetonung).",
+     "correct": true
+    },
+    {
+     "t": "Sie ist besonders ausgeprägt bei hoher Ortsfrequenz.",
+     "correct": true
+    },
+    {
+     "t": "Sie wird in der Netzhaut durch Horizontal- und Amakrinzellen vermittelt.",
+     "correct": true
+    },
+    {
+     "t": "Sie wirkt wie ein Tiefpassfilter und hebt grobe Bildanteile (niedrige Ortsfrequenzen) hervor.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folien 13 und 15: Laterale Inhibition (Umfeldhemmung) durch Horizontal- und Amakrinzellen ist der Mechanismus der Kontrastverstärkung und Kantenbetonung (Mach-Bänder, Hermann-Gitter). Folie 16: Ein Muster mit hoher Ortsfrequenz führt zu starker lateraler Hemmung und löscht die Bereiche geringer Ortsfrequenz aus – Kantenverstärkung ist ein Hochpassfilter. Farbe entsteht durch den Vergleich der Zapfentypen (VL13).",
+   "note": "Protokoll: A Farbensehen, B Kontrastsehen, C „besonders ausgeprägt bei hoher Ortsfrequenz“, D „…“; Lösung nicht erinnert, Fragetyp unklar – als Mehrfachauswahl gestellt. Option C ist laut VL14 Folie 16 richtig (in VL13 noch weggelassen); D und E sinnvoll ergänzt."
+  },
+  {
+   "id": "vl14-lateral-rechnung",
+   "type": "single",
+   "topic": "Laterale Inhibition & Kontrast",
+   "source": "slides",
+   "ref": "VL14 · Folie 13",
+   "stem": "Rechenbeispiel zur lateralen Inhibition: An einer Hell-Dunkel-Kante haben die Rezeptoren links die Erregung 4, rechts die Erregung 8. Jede Ganglienzelle wird von ihren beiden Nachbarn um je 25 % von deren Erregung gehemmt. Welche Erregung haben die beiden Ganglienzellen direkt an der Kante, und wie ändert sich der Michelson-Kontrast K = (L<sub>max</sub> − L<sub>min</sub>) / (L<sub>max</sub> + L<sub>min</sub>)?",
+   "options": [
+    {
+     "t": "Dunkle Seite 2, helle Seite 4 – der Kontrast bleibt bei 1/3.",
+     "correct": false
+    },
+    {
+     "t": "Dunkle Seite 3, helle Seite 7 – der Kontrast steigt von 1/3 auf 2/5.",
+     "correct": false
+    },
+    {
+     "t": "Dunkle Seite 1, helle Seite 5 – der Kontrast steigt von 1/3 auf 2/3.",
+     "correct": true
+    },
+    {
+     "t": "Dunkle Seite 1, helle Seite 5 – der Kontrast sinkt von 2/3 auf 1/3.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 13: dunkle Seite 4 − 1 (25 % von 4) − 2 (25 % von 8) = 1; helle Seite 8 − 1 − 2 = 5; im Plateau 4 − 1 − 1 = 2 bzw. 8 − 2 − 2 = 4. Ohne Hemmung K = (8 − 4)/(8 + 4) = 1/3, an der Kante mit lateraler Inhibition K = (5 − 1)/(5 + 1) = 2/3 – der Kontrast wird verdoppelt (Kontrastverstärkung)."
+  },
+  {
+   "id": "vl14-hermann-gitter",
+   "type": "single",
+   "topic": "Laterale Inhibition & Kontrast",
+   "source": "slides",
+   "ref": "VL14 · Folien 9, 14",
+   "stem": "Beim Betrachten des Hermann-Gitters erscheinen an den Kreuzungen der weißen Streifen graue Flecken – nur nicht an der Kreuzung, die man gerade fixiert. Wie erklärt die Vorlesung das?",
+   "stemSrc": {
+    "pdf": "VL14VisPerception.pdf",
+    "page": 14,
+    "crop": [
+     418,
+     160,
+     778,
+     520
+    ]
+   },
+   "options": [
+    {
+     "t": "Große periphere RF erhalten an Kreuzungen mehr Licht im hemmenden Umfeld als in den Streifen; foveale RF sind so klein, dass dieser Unterschied entfällt.",
+     "correct": true
+    },
+    {
+     "t": "Große periphere RF erhalten an Kreuzungen weniger Licht im hemmenden Umfeld als in den Streifen; foveal sind die RF größer, sodass sich der Effekt ausgleicht.",
+     "correct": false
+    },
+    {
+     "t": "Unter den Kreuzungen liegen weniger Photorezeptoren als unter den Streifen; beim Fixieren gleichen kleine Augenbewegungen diese Lücken aus.",
+     "correct": false
+    },
+    {
+     "t": "Die Photorezeptoren adaptieren an die schwarzen Quadrate und melden die Kreuzungen dunkler; in der Fovea ist diese Adaptation aufgehoben.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 14: Liegt ein ON-Zentrum-RF auf einer Kreuzung, ist ein größerer Teil seines Umfelds beleuchtet als zwischen zwei Quadraten → starke Hemmung durch das Surround → schwächere Antwort → die Kreuzung wirkt grau. In der Peripherie sind die RF groß, foveal sehr klein (Folie 9) – dort liegen Zentrum und Umfeld an Kreuzung und Streifen gleichermaßen im Weißen, an der fixierten Kreuzung erscheint kein Fleck.",
+   "stemImage": "assets/figures/vl14-hermann-gitter-stem.webp"
+  },
+  {
+   "id": "vl14-mach-baender",
+   "type": "combo",
+   "topic": "Laterale Inhibition & Kontrast",
+   "source": "slides",
+   "ref": "VL14 · Folie 15",
+   "stem": "Welche Aussagen zu Mach-Bändern und Kantenverstärkung treffen laut Vorlesung zu?",
+   "statements": [
+    {
+     "t": "An einer Hell-Dunkel-Grenze erscheint die helle Seite heller und die dunkle Seite dunkler als die angrenzenden Flächen.",
+     "correct": true
+    },
+    {
+     "t": "Die physikalische Leuchtdichte ist an der Kante tatsächlich überhöht; das Auge bildet dies nur genau ab.",
+     "correct": false
+    },
+    {
+     "t": "Ursache ist die wechselseitige Hemmung benachbarter Neurone (laterale Inhibition).",
+     "correct": true
+    },
+    {
+     "t": "Kanten werden betont, weil Konturen häufig die Begrenzungen von Objekten signalisieren.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "ACD",
+    "AC",
+    "ABCD",
+    "CD",
+    "ABD"
+   ],
+   "explanation": "Folie 15: „Schwarz ist nirgends so schwarz – und Weiß nirgends so weiß, wie an der Schwarz-Weiß-Grenze.“ Die physikalische Leuchtdichte ändert sich an der Kante stetig, nur die wahrgenommene Helligkeit zeigt Überhöhung und Senke (Mach-Bänder). Ursache ist die laterale Inhibition (Umfeldhemmung) benachbarter Neurone – Mechanismus zur Kontrastverstärkung und Kantenbetonung, damit Objektgrenzen optimal detektiert werden."
+  },
+  {
+   "id": "vl14-ortsfrequenz-definition",
+   "type": "single",
+   "topic": "Laterale Inhibition & Kontrast",
+   "source": "slides",
+   "ref": "VL14 · Folien 16, 22",
+   "stem": "Was versteht man unter der Ortsfrequenz eines Musters?",
+   "options": [
+    {
+     "t": "Anzahl der Hell-Dunkel-Wechsel pro Sekunde an einem Ort der Netzhaut",
+     "correct": false
+    },
+    {
+     "t": "Anzahl der Photorezeptoren pro Grad Sehwinkel an einem Ort der Netzhaut",
+     "correct": false
+    },
+    {
+     "t": "Anzahl der Aktionspotentiale pro Sekunde, mit der ein Neuron auf ein Gitter antwortet",
+     "correct": false
+    },
+    {
+     "t": "Anzahl der Kontrastkanten (Wechsel zwischen Schwarz und Weiß) pro Grad Sehwinkel",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 16: Ortsfrequenz = Anzahl der Kontrastkanten (Wechsel zwischen Schwarz und Weiß) pro Grad Sehwinkel; Einheit cycles per degree (cpd, Folie 22). Wechsel pro Sekunde wären eine zeitliche Frequenz. Feine Details entsprechen hohen, grobe Formen niedrigen Ortsfrequenzen."
+  },
+  {
+   "id": "vl14-ortsfrequenz-illusion",
+   "type": "single",
+   "topic": "Laterale Inhibition & Kontrast",
+   "source": "slides",
+   "ref": "VL14 · Folie 16",
+   "stem": "Hinter feinen schwarz-weißen Streifen liegt ein grobes Bild. Statisch sieht man nur die Streifen; bewegt man das Muster (oder den Kopf), wird das Bild sichtbar. Warum?",
+   "stemSrc": {
+    "pdf": "VL14VisPerception.pdf",
+    "page": 16,
+    "crop": [
+     450,
+     112,
+     787,
+     507
+    ]
+   },
+   "options": [
+    {
+     "t": "Durch die Bewegung steigt die Ortsfrequenz des Bildes, sodass es die Hochpassfilterung der lateralen Hemmung passieren kann.",
+     "correct": false
+    },
+    {
+     "t": "Durch die Bewegung adaptieren die Kanäle für niedrige Ortsfrequenzen, sodass die feinen Streifen ausgeblendet werden.",
+     "correct": false
+    },
+    {
+     "t": "Bei Bewegung werden ständig andere Neurone aktiviert; die laterale Hemmung fällt schwächer aus und niedrige Ortsfrequenzen werden sichtbar.",
+     "correct": true
+    },
+    {
+     "t": "Durch die Bewegung übernimmt der parvozelluläre Pfad, der auf schnelle, bewegte Reize spezialisiert ist und grobe Formen verarbeitet.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 16: Das Streifenmuster hoher Ortsfrequenz erzeugt starke laterale Hemmung und löscht die Bereiche geringer Ortsfrequenz aus – Kantenverstärkung wirkt als Hochpassfilter. Bewegt sich das Muster, werden immer unterschiedliche Neurone aktiviert, die Hemmung und damit die Hochpassfilterung fällt viel schwächer aus → das Bild mit geringer Ortsfrequenz wird gesehen. (Schnelle Reize sind Sache des magno-, nicht des parvozellulären Pfades, Folie 29.)",
+   "stemImage": "assets/figures/vl14-ortsfrequenz-illusion-stem.webp"
+  },
+  {
+   "id": "vl14-simultankontrast",
+   "type": "combo",
+   "topic": "Laterale Inhibition & Kontrast",
+   "source": "slides",
+   "ref": "VL14 · Folie 17",
+   "stem": "Welche Aussagen zum simultanen Helligkeitskontrast treffen laut Vorlesung zu?",
+   "statements": [
+    {
+     "t": "Kontrast wird nie global, sondern immer lokal und damit relativ gemessen.",
+     "correct": true
+    },
+    {
+     "t": "Die Größe der rezeptiven Felder spielt dabei eine Rolle.",
+     "correct": true
+    },
+    {
+     "t": "Eine graue Fläche erscheint vor dunklem Hintergrund dunkler als dieselbe Fläche vor hellem Hintergrund.",
+     "correct": false
+    },
+    {
+     "t": "Zusätzlich fließt Vorwissen über Beleuchtung, Objektform und Oberflächenstruktur in die Wahrnehmung ein.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "ABD",
+    "AB",
+    "ABCD",
+    "AD",
+    "BCD"
+   ],
+   "explanation": "Folie 17: Kontrast wird immer lokal und relativ gemessen; es zählen die Relation zum lokalen Kontext, die RF-Größe und die Verarbeitung durch laterale Inhibition. Vor dunklem Hintergrund wird das hemmende Umfeld eines ON-Zentrum-RF kaum beleuchtet → schwache Hemmung → dieselbe graue Fläche erscheint <b>heller</b> (Beispiele 1 und 2: alle Quadrate sind gleich). Zusätzlich wirkt die Interpretation (Vorwissen über Beleuchtung, Objektform, Oberfläche; Würfel-Beispiele)."
+  },
+  {
+   "id": "vl14-tuning-kurve",
+   "type": "multi",
+   "topic": "Tuning & Ortsfrequenz-Kanäle",
+   "source": "slides",
+   "ref": "VL14 · Folie 18",
+   "stem": "Was trifft laut Vorlesung auf Tuning-Kurven von Neuronen zu?",
+   "options": [
+    {
+     "t": "Neurone kodieren nicht binär (0 oder 1), sondern antworten innerhalb eines breiten Fensters variabel und kontinuierlich.",
+     "correct": true
+    },
+    {
+     "t": "Die complex cell aus Hubel & Wiesel (1968) antwortet bei ±40° Abweichung noch mit etwa der Hälfte ihrer Maximalrate.",
+     "correct": false
+    },
+    {
+     "t": "Eine complex cell feuert bei ihrer bevorzugten Orientierung am stärksten; mit zunehmender Abweichung fällt die Antwort ab.",
+     "correct": true
+    },
+    {
+     "t": "Die Tuning-Kurve einer complex cell verläuft über alle Orientierungen flach.",
+     "correct": false
+    },
+    {
+     "t": "Die Überlagerung der Tuning-Kurven verschiedener Neurone ermöglicht eine komplexere Abtastung des Reizes.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 18: generelle Regel – keine Binärkodierung, sondern ein breites Antwortfenster. Die Tuning-Kurve einer complex cell (Hubel & Wiesel 1968) hat ihr Maximum bei der bevorzugten Orientierung (0°, ca. 50 Spikes/s) und fällt bis etwa ±40° auf null ab. Erst die Überlagerung vieler Tuning-Kurven erlaubt eine feine Reizabtastung – Prinzip der Ortsfrequenz-Kanäle."
+  },
+  {
+   "id": "vl14-filter-label",
+   "type": "label",
+   "topic": "Tuning & Ortsfrequenz-Kanäle",
+   "source": "slides",
+   "ref": "VL14 · Folie 19",
+   "stem": "Ein Porträt wird mit verschiedenen räumlichen Filtern bearbeitet (der Filtertyp ist jeweils als kleines Bild gezeigt). Benennen Sie die Filter bzw. Kanäle.",
+   "src": {
+    "pdf": "VL14VisPerception.pdf",
+    "page": 19,
+    "crop": [
+     112,
+     88,
+     800,
+     545
+    ],
+    "hide": [
+     [
+      119,
+      391,
+      313,
+      408
+     ],
+     [
+      119,
+      416,
+      337,
+      433
+     ],
+     [
+      119,
+      434,
+      356,
+      452
+     ],
+     [
+      242,
+      453,
+      357,
+      470
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      364,
+      278,
+      451,
+      307
+     ],
+     "answer": "Tiefpass",
+     "accept": [
+      "Tiefpass",
+      "Tiefpassfilter",
+      "Tiefpass-Filter",
+      "low-pass",
+      "lowpass",
+      "Low-pass-Filter"
+     ],
+     "x": 36.26,
+     "y": 41.03,
+     "w": 13.37,
+     "h": 7.44
+    },
+    {
+     "box": [
+      454,
+      278,
+      558,
+      307
+     ],
+     "answer": "Bandpass",
+     "accept": [
+      "Bandpass",
+      "Bandpassfilter",
+      "Bandpass-Filter",
+      "band-pass",
+      "bandpass"
+     ],
+     "x": 49.35,
+     "y": 41.03,
+     "w": 15.84,
+     "h": 7.44
+    },
+    {
+     "box": [
+      562,
+      278,
+      714,
+      307
+     ],
+     "answer": "Hochpass",
+     "accept": [
+      "Hochpass",
+      "Hochpassfilter",
+      "Hochpass-Filter",
+      "high-pass",
+      "highpass"
+     ],
+     "x": 65.04,
+     "y": 41.03,
+     "w": 22.82,
+     "h": 7.44
+    },
+    {
+     "box": [
+      429,
+      509,
+      644,
+      535
+     ],
+     "answer": "Orientierte Kanäle",
+     "accept": [
+      "orientierte Kanäle",
+      "Orientierungskanäle",
+      "orientierte Filter",
+      "orientierte ortsfrequente Kanäle",
+      "orientation channels",
+      "orientierungsselektive Kanäle"
+     ],
+     "x": 45.71,
+     "y": 91.58,
+     "w": 31.98,
+     "h": 6.78
+    }
+   ],
+   "bank": [
+    "Farbkanäle",
+    "Zeitliche Kanäle"
+   ],
+   "explanation": "Folie 19: Ein Tiefpass lässt nur niedrige Ortsfrequenzen durch (grobe, unscharfe Form), ein Bandpass mittlere, ein Hochpass nur hohe (feine Kanten und Details). Die untere Reihe zeigt orientierte Kanäle: verschiedene ortsfrequente Filter, die zusätzlich nur eine Orientierung durchlassen – wie die orientierungsselektiven Neurone in V1.",
+   "image": "assets/figures/vl14-filter-label.webp",
+   "iw": 1376,
+   "ih": 914
+  },
+  {
+   "id": "vl14-all-is-vanity",
+   "type": "single",
+   "topic": "Tuning & Ortsfrequenz-Kanäle",
+   "source": "slides",
+   "ref": "VL14 · Folie 20",
+   "stem": "Im Bild „All Is Vanity“ (C. A. Gilbert, 1892) sieht man aus der Nähe eine Frau vor dem Spiegel, aus der Ferne oder unscharf betrachtet einen Totenkopf. Was erklärt das laut Vorlesung?",
+   "options": [
+    {
+     "t": "Entfernung bzw. Unschärfe filtert die niedrigen Ortsfrequenzen heraus (Hochpass); übrig bleiben feine Details.",
+     "correct": false
+    },
+    {
+     "t": "Entfernung bzw. Unschärfe filtert die hohen Ortsfrequenzen heraus (Tiefpass); übrig bleibt die grobe Form.",
+     "correct": true
+    },
+    {
+     "t": "Aus der Ferne fällt das Bild auf die Fovea, wo die rezeptiven Felder am größten sind.",
+     "correct": false
+    },
+    {
+     "t": "Aus der Ferne wird nur noch der magnozelluläre Pfad aktiviert, der Gesichter erkennt.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 20: Bildskalierung simuliert größere Entfernung und damit den Verlust von Details; (Orts-)Frequenzfilterung entfernt die hohen Ortsfrequenzen (Tiefpass-Filter) – bei gleicher (Glättung) oder verringerter Pixelauflösung. Die Details (Frau, Spiegel) stecken in den hohen, der Schädel in den niedrigen Ortsfrequenzen. Foveale RF sind die kleinsten (Folie 9), Gesichter erkennt der ventrale Pfad (IT, Folie 28)."
+  },
+  {
+   "id": "vl14-kontrastsensitivitaet",
+   "type": "single",
+   "topic": "Tuning & Ortsfrequenz-Kanäle",
+   "source": "slides",
+   "ref": "VL14 · Folie 22",
+   "stem": "Wie verläuft die Kontrastsensitivitätsfunktion des Menschen (Kontrastsensitivität gegen Ortsfrequenz)?",
+   "options": [
+    {
+     "t": "Monoton fallend: maximal bei den niedrigsten Ortsfrequenzen",
+     "correct": false
+    },
+    {
+     "t": "Flach: über alle Ortsfrequenzen gleich hoch",
+     "correct": false
+    },
+    {
+     "t": "Umgekehrt U-förmig: maximal bei mittleren Ortsfrequenzen (einige cpd)",
+     "correct": true
+    },
+    {
+     "t": "Monoton steigend: maximal bei den höchsten noch auflösbaren Ortsfrequenzen",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 22: Die Kontrastsensitivität (Kehrwert des gerade noch erkennbaren Michelson-Kontrasts K<sub>m</sub>, 0 ≤ K<sub>m</sub> ≤ 1) ist bei mittleren Ortsfrequenzen (Gipfel bei ca. 2–4 cpd) maximal und fällt zu niedrigen und besonders zu hohen Ortsfrequenzen steil ab. Die Kurve ist die Hüllkurve mehrerer überlappender Ortsfrequenz-Kanäle."
+  },
+  {
+   "id": "vl14-adaptation",
+   "type": "combo",
+   "topic": "Tuning & Ortsfrequenz-Kanäle",
+   "source": "slides",
+   "ref": "VL14 · Folien 21–23",
+   "stem": "Welche Aussagen zur Adaptation von Ortsfrequenz-Kanälen treffen zu?",
+   "statements": [
+    {
+     "t": "Nach Adaptation an ein Gitter von 5 cycles/degree sinkt die Kontrastsensitivität selektiv im Bereich um 5 cpd.",
+     "correct": true
+    },
+    {
+     "t": "Die Kontrastsensitivitätsfunktion setzt sich aus mehreren überlappenden Ortsfrequenz-Kanälen zusammen.",
+     "correct": true
+    },
+    {
+     "t": "Nach Adaptation an eine niedrige Ortsfrequenz erscheint ein mittleres Testgitter feiner (höherfrequent).",
+     "correct": true
+    },
+    {
+     "t": "Adaptation an eine Orientierung senkt die Empfindlichkeit für alle Orientierungen gleichermaßen.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "AB",
+    "ABCD",
+    "BC",
+    "ABD"
+   ],
+   "explanation": "Folie 22: Adaptation an 5 cycles/degree erzeugt eine Kerbe in der Kontrastsensitivität genau um diese Frequenz – Beleg für separate, überlappende Ortsfrequenz-Kanäle. Folie 23: Nach Low-frequency-Adaptation sind die niederfrequenten Kanäle geschwächt, das Antwortmuster auf das Testgitter verschiebt sich zu höheren Kanälen → es wirkt feiner; nach High-frequency-Adaptation wirkt es gröber. Folie 21: Adaptation wirkt auch orientierungsspezifisch, nicht für alle Orientierungen gleich."
+  },
+  {
+   "id": "vl14-simple-cells",
+   "type": "multi",
+   "topic": "Simple, complex & hyper-complex Cells",
+   "source": "slides",
+   "ref": "VL14 · Folie 24",
+   "stem": "Was trifft auf simple cells im primären visuellen Kortex zu?",
+   "options": [
+    {
+     "t": "Sie antworten ortsinvariant und nur auf bewegte Reize.",
+     "correct": false
+    },
+    {
+     "t": "Sie reagieren am stärksten auf balkenförmige Lichtreize (Linien, Spalten, Kanten) bestimmter Orientierung.",
+     "correct": true
+    },
+    {
+     "t": "Ihr RF ist eher länglich und hat klar definierte ON- und OFF-Regionen.",
+     "correct": true
+    },
+    {
+     "t": "Der Reiz muss orientiert und an der richtigen Stelle im RF platziert sein.",
+     "correct": true
+    },
+    {
+     "t": "Sie sind endinhibiert: Ein Balken, der über das RF hinausreicht, hemmt sie.",
+     "correct": false
+    },
+    {
+     "t": "Ihr RF entsteht aus mehreren in einer Reihe liegenden Zentrum-Umfeld-RF von LGN-Zellen.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 24: simple cells sind Kanten- (Kontrastkante) oder Liniendetektoren (bright/dark line detector, edge detector) mit länglichem RF, das aus mehreren in einer Reihe liegenden Zentrum-Umfeld-RF des LGN zusammengesetzt ist. Der Reiz muss orientiert und platziert sein; simple cells konvergieren auf die complex cells. Ortsinvarianz und Bewegungsabhängigkeit kennzeichnen complex cells (Folie 25), Endinhibition die hyper-complex cells (Folie 26)."
+  },
+  {
+   "id": "vl14-complex-cells",
+   "type": "multi",
+   "topic": "Simple, complex & hyper-complex Cells",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL14 · Folien 24–25",
+   "stem": "Was trifft auf komplexe Zellen (complex cells) im primären visuellen Cortex zu?",
+   "options": [
+    {
+     "t": "Sie integrieren die Information mehrerer einfacher Zellen (simple cells).",
+     "correct": true
+    },
+    {
+     "t": "Sie reagieren hauptsächlich auf statische Reize an einer genau definierten Position im rezeptiven Feld.",
+     "correct": false
+    },
+    {
+     "t": "Sie reagieren vor allem auf bewegte, orientierte Reize, weitgehend ortsunabhängig.",
+     "correct": true
+    },
+    {
+     "t": "Ihr rezeptives Feld hat – wie bei simple cells – klar getrennte ON- und OFF-Subregionen.",
+     "correct": false
+    },
+    {
+     "t": "Sie sind die häufigsten Zellen im primären visuellen Cortex.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 25: complex cells fassen die Erregung zahlreicher simple cells zusammen, sind die häufigsten Zellen im primären visuellen Kortex und detektieren ortsinvariant (innerhalb eines großen Bereichs) einen orientierten Lichtgradienten (Linie, Kante) mit Bewegung – optimal ist ein Balken, der sich senkrecht zu seiner Orientierung bewegt. Der Reiz muss orientiert und bewegt sein, ohne Bewegung adaptieren sie. Feste Position und klar definierte ON-/OFF-Regionen kennzeichnen die simple cells (Folie 24). Dass complex cells keine getrennten ON-/OFF-Subregionen haben, steht nicht ausdrücklich auf den Folien (folgt aus der Ortsinvarianz, Folie 25; Lehrbuch: Hubel & Wiesel).",
+   "note": "Protokoll WS25/26 (zwei Varianten): „integrieren Informationen aus den simple cells“, „reagieren hauptsächlich auf statische Reize“, „reagieren hauptsächlich auf Bewegung“ bzw. „ortsinvariante bewegte orientierte Reize“. Option D und E (häufigste Zellen in V1, Folie 25) ergänzt; Lösung jetzt durch VL14 Folie 25 belegt (in VL13 Lehrbuch)."
+  },
+  {
+   "id": "vl14-hypercomplex",
+   "type": "single",
+   "topic": "Simple, complex & hyper-complex Cells",
+   "source": "slides",
+   "ref": "VL14 · Folie 26",
+   "stem": "Wodurch sind hyper-complex cells (endinhibierende Zellen) gekennzeichnet?",
+   "options": [
+    {
+     "t": "Sie antworten umso stärker, je länger ein orientierter Balken ist – geeignet für lange, durchgehende Konturen.",
+     "correct": false
+    },
+    {
+     "t": "Sie antworten ortsinvariant auf jede Bewegung eines Balkens – unabhängig von dessen Orientierung und Länge.",
+     "correct": false
+    },
+    {
+     "t": "Sie haben runde Zentrum-Umfeld-RF und bilden als Eingangszellen von V1 den Hauptteil von Schicht IVC.",
+     "correct": false
+    },
+    {
+     "t": "Sie antworten optimal, wenn der Reiz nicht über das RF hinausreicht – geeignet, um Ecken, Kurven und Formabschlüsse zu entdecken.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 26: hyper-complex cells kodieren erweiterte Eigenschaften von Formen (Länge, Breite usw.) und heißen auch endinhibierende Zellen. Ihre Tuning-Kurve zur Balkenlänge hat ein Optimum bei kurzen Balken – ragt der Balken über das RF hinaus, sinkt die Antwort. Damit detektieren sie Ecken, Kurven und allgemein Abschlüsse von Formen (Length-, Width-, Angle-Detector)."
+  },
+  {
+   "id": "vl14-templates",
+   "type": "single",
+   "topic": "Simple, complex & hyper-complex Cells",
+   "source": "slides",
+   "ref": "VL14 · Folien 24, 27",
+   "stem": "Ein trainiertes Netzwerk zur Objekterkennung lernt mehrstufige „Templates“ (Verarbeitungsfilter). Welche Merkmale bilden die unterste Stufe (Low-Level Features)?",
+   "options": [
+    {
+     "t": "Gabor-ähnliche Kantendetektoren und Farbdetektoren",
+     "correct": true
+    },
+    {
+     "t": "Komplexe, farbige Kanten und einfache Formen",
+     "correct": false
+    },
+    {
+     "t": "Ganze Formen, unabhängig vom Blickwinkel (view invariant)",
+     "correct": false
+    },
+    {
+     "t": "Objektkategorien des trainierbaren Klassifikators",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 27: Low-Level Features = Gabor-ähnliche Kantendetektoren und Farbdetektoren (vergleichbar den orientierten Kanten-/Liniendetektoren in V1, Folie 24), Mid-Level = komplexe, farbige Kanten und Formen, High-Level = blickwinkelunabhängige Formen (view invariant); darauf folgt ein trainierbarer Klassifikator. Die Merkmale werden – wie entlang der Sehbahn – stufenweise komplexer."
+  },
+  {
+   "id": "vl14-was-wo",
+   "type": "combo",
+   "topic": "Was/Wo-Pfad & M/P/K-System",
+   "source": "slides",
+   "ref": "VL14 · Folien 28, 31",
+   "stem": "Welche Aussagen zum dorsalen und ventralen Verarbeitungspfad treffen zu?",
+   "statements": [
+    {
+     "t": "Der dorsale Pfad wird überwiegend vom parvozellulären System gespeist.",
+     "correct": false
+    },
+    {
+     "t": "Der dorsale Pfad zieht über V5 (MT) in den Parietallappen und dient auch der visuell gesteuerten Motorik.",
+     "correct": true
+    },
+    {
+     "t": "Das Erkennen von Gesichtern ist eine Leistung des dorsalen Pfades.",
+     "correct": false
+    },
+    {
+     "t": "Über Verbindungen der ventralen Route zur Amygdala wird das Gesehene emotional bewertet.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "BD",
+    "B",
+    "ABD",
+    "BCD",
+    "D"
+   ],
+   "explanation": "Folie 28: Das ‚Was‘ und das ‚Wo‘ eines Objekts werden parallel analysiert. Dorsal (‚Wo‘, „Space & Action“): M-Ganglienzellen → magnozelluläre Schicht → V1 → V2 → V3 → MT (V5) → Parietalregion; im Schema rechts führt die dorsale Route weiter zum frontalen Kortex – visuell gesteuerte Motorik. Ventral (‚Was?‘ ‚Wer?‘): P-Ganglienzellen → parvozelluläre Schicht → V1 → V2 → V4 → IT (komplexe Formen, z. B. Gesichter erkennen); Verbindungen zur Amygdala dienen der emotionalen Bewertung. Folie 31: magnozellulär = dorsaler ‚Wo‘-, parvozellulär = ventraler ‚Was‘-Pfad (Aussagen A und C falsch)."
+  },
+  {
+   "id": "vl14-areale-funktion",
+   "type": "single",
+   "topic": "Was/Wo-Pfad & M/P/K-System",
+   "source": "slides",
+   "ref": "VL14 · Folie 28",
+   "stem": "Welche Zuordnung von visuellem Areal und Hauptfunktion trifft laut Vorlesung <b>nicht</b> zu?",
+   "options": [
+    {
+     "t": "V2 – ähnliche Architektur wie V1, Stereosehen",
+     "correct": false
+    },
+    {
+     "t": "V3 – Tiefenwahrnehmung und Abstand",
+     "correct": false
+    },
+    {
+     "t": "V4 – Farbe (aber auch Form und Bewegung)",
+     "correct": false
+    },
+    {
+     "t": "IT – Bewegung und räumliche Orientierung",
+     "correct": true
+    },
+    {
+     "t": "V5/MT – Bewegung",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 28: V2 – ähnliche Architektur wie V1, Stereosehen; V3 – Tiefenwahrnehmung und Abstand; V4 – Farbe (aber auch Form und Bewegung); V5 & MT – Bewegung; IT (inferotemporaler Kortex) – komplexe Formen, z. B. Gesichter. IT ist Endstation des ventralen ‚Was‘-Pfades, Bewegung und Ort verarbeitet der dorsale Pfad über MT zur Parietalregion."
+  },
+  {
+   "id": "vl14-dorsaler-pfad-order",
+   "type": "order",
+   "topic": "Was/Wo-Pfad & M/P/K-System",
+   "source": "slides",
+   "ref": "VL14 · Folie 28",
+   "stem": "Bringen Sie die Stationen des dorsalen (‚Wo‘-)Pfades nach dem Schema der Vorlesung (mod. nach Eysel) in die richtige Reihenfolge.",
+   "items": [
+    "M-Ganglienzellen",
+    "Magnozelluläre Schichten des LGN",
+    "V1",
+    "V2",
+    "V3",
+    "MT (V5)",
+    "Parietalregion"
+   ],
+   "explanation": "Folie 28 (mod. nach Eysel 1998): M-Ganglienzellen → magnozelluläre NGL-(LGN-)Schicht → V1 → V2 → V3 → MT (Bewegung) → Parietalregion (‚Wo‘, „Space & Action“). Der ventrale Pfad läuft dagegen P-Ganglienzellen → parvozelluläre Schicht → V1 → V2 → V4 (Farbe) → IT (Form, „Object recognition“)."
+  },
+  {
+   "id": "vl14-magno-parvo-antwort",
+   "type": "single",
+   "topic": "Was/Wo-Pfad & M/P/K-System",
+   "source": "slides",
+   "ref": "VL14 · Folie 29",
+   "stem": "Licht wird im Zentrum des rezeptiven Feldes einer M- und einer P-Ganglienzelle (beide ON-Zentrum) an- und nach einiger Zeit wieder abgeschaltet. Wie antworten die beiden Zellen?",
+   "options": [
+    {
+     "t": "M-Zelle: anhaltende Entladung (tonisch); P-Zelle: kurzer, rasch abklingender Ausbruch (phasisch)",
+     "correct": false
+    },
+    {
+     "t": "M-Zelle: kurzer, rasch abklingender Ausbruch (phasisch); P-Zelle: anhaltende Entladung (tonisch)",
+     "correct": true
+    },
+    {
+     "t": "Beide antworten tonisch; die M-Zelle feuert lediglich mit insgesamt höherer Frequenz",
+     "correct": false
+    },
+    {
+     "t": "Beide feuern erst beim Abschalten des Lichts (OFF-Antwort)",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 29: magnozellulärer Pfad mit großen parasol-Ganglienzellen – geringe Ortsauflösung, schnelle (phasische) Reaktion: Bewegungssehen, räumlich-zeitliche Analyse (‚Wo?‘). Parvozellulärer Pfad mit kleinen midget-Ganglienzellen – hohe Ortsauflösung, anhaltende (tonische) Reaktion: Form- und Farbensehen, inhaltliche Analyse (‚Was?‘); 80 % aller Ganglienzellen."
+  },
+  {
+   "id": "vl14-parasol-midget",
+   "type": "single",
+   "topic": "Was/Wo-Pfad & M/P/K-System",
+   "source": "slides",
+   "ref": "VL14 · Folien 29, 32",
+   "stem": "Welche Zuordnung zum magno- und parvozellulären Pfad trifft laut Vorlesung zu?",
+   "options": [
+    {
+     "t": "Magno: kleine midget-Ganglienzellen, hohe Ortsauflösung – Parvo: große parasol-Ganglienzellen, geringe Ortsauflösung",
+     "correct": false
+    },
+    {
+     "t": "Magno: große parasol-Ganglienzellen, hohe Ortsauflösung – Parvo: kleine midget-Ganglienzellen, geringe Ortsauflösung",
+     "correct": false
+    },
+    {
+     "t": "Magno: große parasol-Ganglienzellen, geringe Ortsauflösung – Parvo: kleine midget-Ganglienzellen, hohe Ortsauflösung",
+     "correct": true
+    },
+    {
+     "t": "Magno: kleine midget-Ganglienzellen, geringe Ortsauflösung – Parvo: große parasol-Ganglienzellen, hohe Ortsauflösung",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 29: Morphologisch werden große („magnozelluläre“) parasol- und kleine („parvozelluläre“) midget-Ganglienzellen unterschieden (Folie 32: Parasol-RGC → M, Midget-RGC → P). Magnozellulärer Pfad: Ortsauflösung gering, schnelle (phasische) Reaktion – Bewegungssehen, räumlich-zeitliche Analyse (‚Wo?‘). Parvozellulärer Pfad: Ortsauflösung hoch, anhaltende (tonische) Reaktion – Form- und Farbensehen, inhaltliche Analyse (‚Was?‘), 80 % aller Ganglienzellen."
+  },
+  {
+   "id": "vl14-parvozellulaer",
+   "type": "multi",
+   "topic": "Was/Wo-Pfad & M/P/K-System",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL14 · Folien 29, 31",
+   "stem": "Was trifft auf das parvozelluläre System zu?",
+   "options": [
+    {
+     "t": "Es dient vor allem dem Erkennen von Objekten (Form, Detail, Farbe).",
+     "correct": true
+    },
+    {
+     "t": "Die Zellen haben große rezeptive Felder und sind auf schnelle Bewegung spezialisiert.",
+     "correct": false
+    },
+    {
+     "t": "Etwa 80 % der retinalen Ganglienzellen gehören dazu.",
+     "correct": true
+    },
+    {
+     "t": "Es projiziert in die Schichten 1 und 2 des CGL.",
+     "correct": false
+    },
+    {
+     "t": "Die Zellen antworten tonisch (anhaltend).",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 29: parvozellulärer Pfad (midget-Ganglienzellen) – hohe Ortsauflösung, anhaltende (tonische) Reaktion, Form- und Farbensehen → inhaltliche Analyse (‚Was?‘), 80 % aller Ganglienzellen. Geringe Ortsauflösung und schnelle (phasische) Antworten für Bewegung kennzeichnen den magnozellulären Pfad (große parasol-Zellen). Folie 31: parvozelluläre CGL-Schichten 3–6 (kleine Neurone), magnozelluläre 1–2.",
+   "note": "Protokoll nannte nur die drei richtigen Aussagen – zwei Ablenker ergänzt. Alle drei (Objekterkennung, 80 %, tonisch) stehen jetzt auf VL14 Folie 29 (in VL13 teils Lehrbuch)."
+  },
+  {
+   "id": "vl14-mpk-label",
+   "type": "label",
+   "topic": "Was/Wo-Pfad & M/P/K-System",
+   "source": "slides",
+   "ref": "VL14 · Folien 30–31",
+   "stem": "Beschriften Sie das Schema der drei parallelen Verarbeitungspfade von der Netzhaut über das CGL bis V1 (Ganglienzelltyp, CGL-Zelltyp, Funktion).",
+   "src": {
+    "pdf": "VL14VisPerception.pdf",
+    "page": 30,
+    "crop": [
+     30,
+     108,
+     500,
+     478
+    ],
+    "hide": [
+     [
+      83,
+      429,
+      488,
+      445
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      104,
+      379,
+      189,
+      411
+     ],
+     "answer": "M-Ganglienzellen",
+     "accept": [
+      "M-Ganglienzellen",
+      "M-Zellen",
+      "parasol-Zellen",
+      "Parasol-Ganglienzellen",
+      "magnozelluläre Ganglienzellen",
+      "Alpha-Ganglienzellen"
+     ],
+     "x": 15.21,
+     "y": 72.57,
+     "w": 19.15,
+     "h": 10.0
+    },
+    {
+     "box": [
+      244,
+      379,
+      329,
+      411
+     ],
+     "answer": "nonM-nonP-Ganglienzellen",
+     "accept": [
+      "nonM-nonP",
+      "nonM-nonP-Ganglienzellen",
+      "K-Ganglienzellen",
+      "koniozelluläre Ganglienzellen",
+      "small bistratified",
+      "bistratifizierte Ganglienzellen"
+     ],
+     "x": 45.0,
+     "y": 72.57,
+     "w": 19.15,
+     "h": 10.0
+    },
+    {
+     "box": [
+      387,
+      379,
+      471,
+      411
+     ],
+     "answer": "P-Ganglienzellen",
+     "accept": [
+      "P-Ganglienzellen",
+      "P-Zellen",
+      "midget-Zellen",
+      "Midget-Ganglienzellen",
+      "parvozelluläre Ganglienzellen",
+      "Beta-Ganglienzellen"
+     ],
+     "x": 75.43,
+     "y": 72.57,
+     "w": 18.94,
+     "h": 10.0
+    },
+    {
+     "box": [
+      105,
+      318,
+      184,
+      334
+     ],
+     "answer": "magnozellulär",
+     "accept": [
+      "magnozellulär",
+      "magnozelluläre Schichten",
+      "magnocellular",
+      "Magno"
+     ],
+     "x": 15.43,
+     "y": 56.08,
+     "w": 17.87,
+     "h": 5.68
+    },
+    {
+     "box": [
+      250,
+      318,
+      322,
+      334
+     ],
+     "answer": "koniozellulär",
+     "accept": [
+      "koniozellulär",
+      "koniozelluläre Schichten",
+      "koniocellular",
+      "Konio"
+     ],
+     "x": 46.28,
+     "y": 56.08,
+     "w": 16.38,
+     "h": 5.68
+    },
+    {
+     "box": [
+      394,
+      318,
+      466,
+      334
+     ],
+     "answer": "parvozellulär",
+     "accept": [
+      "parvozellulär",
+      "parvozelluläre Schichten",
+      "parvocellular",
+      "Parvo"
+     ],
+     "x": 76.91,
+     "y": 56.08,
+     "w": 16.38,
+     "h": 5.68
+    },
+    {
+     "find": "Bewegung",
+     "answer": "Bewegung",
+     "accept": [
+      "Bewegung",
+      "Bewegungssehen",
+      "motion"
+     ],
+     "x": 14.5,
+     "y": 92.65,
+     "w": 18.77,
+     "h": 6.67
+    },
+    {
+     "find": "Farbe",
+     "answer": "Farbe",
+     "accept": [
+      "Farbe",
+      "Farbsehen",
+      "color",
+      "colour"
+     ],
+     "x": 49.07,
+     "y": 92.65,
+     "w": 10.89,
+     "h": 6.67
+    },
+    {
+     "find": "Form/Farbe",
+     "answer": "Form/Farbe",
+     "accept": [
+      "Form und Farbe",
+      "Form/Farbe",
+      "Form",
+      "Form & Farbe"
+     ],
+     "x": 75.04,
+     "y": 92.65,
+     "w": 20.7,
+     "h": 6.67
+    }
+   ],
+   "bank": [
+    "Tiefe",
+    "Amakrinzellen"
+   ],
+   "explanation": "Folie 30 (Bear): M-Ganglienzellen → magnozelluläres CGL → V1 Schicht IVC → IVB: Bewegung (magnozellulärer Pfad). nonM-nonP-Ganglienzellen → koniozelluläres CGL → Blobs: Farbe (Blob-Pfad, koniozellulär = Farbpfad). P-Ganglienzellen → parvozelluläres CGL → Schicht IVC → Interblobs (und Blobs): Form/Farbe (Parvo-Interblob-Pfad). Von V1 geht es weiter in extrastriäre kortikale Regionen.",
+   "image": "assets/figures/vl14-mpk-label.webp",
+   "iw": 940,
+   "ih": 740
+  },
+  {
+   "id": "vl14-was-wo-label",
+   "type": "label",
+   "topic": "Was/Wo-Pfad & M/P/K-System",
+   "source": "slides",
+   "ref": "VL14 · Folie 28",
+   "stem": "Beschriften Sie das Schema der beiden kortikalen Hauptrouten der visuellen Verarbeitung (Seitenansicht, Hinterhaupt rechts).",
+   "src": {
+    "pdf": "VL14VisPerception.pdf",
+    "page": 28,
+    "crop": [
+     460,
+     297,
+     815,
+     555
+    ],
+    "hide": [
+     [
+      458,
+      395,
+      470,
+      406
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      664,
+      304,
+      760,
+      337
+     ],
+     "answer": "„Wo?“ – Ort und Bewegung von Objekten",
+     "accept": [
+      "Wo",
+      "Wo?",
+      "Ort und Bewegung",
+      "Ort und Bewegung von Objekten",
+      "Space and Action",
+      "Wo-Information"
+     ],
+     "x": 56.76,
+     "y": 1.74,
+     "w": 28.45,
+     "h": 14.73
+    },
+    {
+     "box": [
+      570,
+      367,
+      629,
+      379
+     ],
+     "answer": "Dorsale Route",
+     "accept": [
+      "dorsale Route",
+      "dorsaler Pfad",
+      "dorsale Bahn",
+      "dorsal stream",
+      "dorsal pathway",
+      "Wo-Pfad",
+      "Wo-Bahn",
+      "parietaler Pfad"
+     ],
+     "x": 30.28,
+     "y": 26.16,
+     "w": 18.03,
+     "h": 6.59
+    },
+    {
+     "box": [
+      652,
+      375,
+      713,
+      407
+     ],
+     "answer": "Parietallappen",
+     "accept": [
+      "Parietallappen",
+      "Scheitellappen",
+      "parietal lobe",
+      "Lobus parietalis",
+      "Parietalcortex",
+      "Parietalkortex",
+      "Parietalregion"
+     ],
+     "x": 53.38,
+     "y": 29.26,
+     "w": 18.59,
+     "h": 14.34
+    },
+    {
+     "box": [
+      688,
+      413,
+      702,
+      425
+     ],
+     "answer": "V5 (MT)",
+     "accept": [
+      "V5",
+      "MT",
+      "V5/MT",
+      "MT/V5",
+      "Area MT"
+     ],
+     "x": 63.52,
+     "y": 43.99,
+     "w": 5.35,
+     "h": 6.59
+    },
+    {
+     "box": [
+      591,
+      435,
+      688,
+      471
+     ],
+     "answer": "Ventrale Route → Temporallappen",
+     "accept": [
+      "ventrale Route",
+      "ventraler Pfad",
+      "ventrale Bahn",
+      "ventral stream",
+      "ventral pathway",
+      "Was-Pfad",
+      "Temporallappen",
+      "ventrale Route Temporallappen",
+      "ventrale Route zum Temporallappen"
+     ],
+     "x": 36.2,
+     "y": 52.52,
+     "w": 28.73,
+     "h": 15.89
+    },
+    {
+     "box": [
+      669,
+      507,
+      751,
+      539
+     ],
+     "answer": "„Was?“ „Wer?“ – Eigenschaften von Objekten",
+     "accept": [
+      "Was",
+      "Was?",
+      "Was Wer",
+      "Was? Wer?",
+      "Eigenschaften von Objekten",
+      "Objekterkennung",
+      "Object recognition",
+      "Was-Information"
+     ],
+     "x": 58.17,
+     "y": 80.43,
+     "w": 24.51,
+     "h": 14.34
+    },
+    {
+     "box": [
+      589,
+      531,
+      635,
+      552
+     ],
+     "answer": "Gesichter erkennen",
+     "accept": [
+      "Gesichtererkennung",
+      "Gesichtserkennung",
+      "face recognition",
+      "Gesichter-erkennen",
+      "Gesichtererkennen"
+     ],
+     "x": 35.63,
+     "y": 89.73,
+     "w": 14.37,
+     "h": 10.08
+    }
+   ],
+   "bank": [
+    "Colliculus superior",
+    "Okzipitallappen"
+   ],
+   "explanation": "Folie 28 (Tier- und Humanphysiologie 2019): Von der primären Sehrinde (V1) zieht die dorsale Route (über V2/V3 und V5/MT) in den Parietallappen – „Wo?“: Ort und Bewegung von Objekten, Grundlage visuell gesteuerter Motorik. Die ventrale Route zieht (über V2/V4) in den Temporallappen – „Was?“ „Wer?“: Eigenschaften von Objekten, z. B. Gesichter erkennen; Verbindungen zur Amygdala dienen der emotionalen Bewertung.",
+   "image": "assets/figures/vl14-was-wo-label.webp",
+   "iw": 710,
+   "ih": 516
+  },
+  {
+   "id": "vl14-lgn-eingaenge",
+   "type": "combo",
+   "topic": "LGN: Schichten & Eingänge",
+   "source": "slides",
+   "ref": "VL14 · Folie 31",
+   "stem": "Welche Aussagen zum LGN (Corpus geniculatum laterale, CGL) treffen laut Vorlesung zu?",
+   "statements": [
+    {
+     "t": "Nur ca. 20 % seiner Eingänge stammen von retinalen Ganglienzellen.",
+     "correct": true
+    },
+    {
+     "t": "Die magnozellulären Schichten (1–2) enthalten kleine Neurone und gehören zum ventralen ‚Was‘-Pfad.",
+     "correct": false
+    },
+    {
+     "t": "Im LGN werden die Signale beider Augen in denselben Neuronen verrechnet – Grundlage des Tiefensehens.",
+     "correct": false
+    },
+    {
+     "t": "Die koniozellulären Zellen liegen jeweils ventral jeder Hauptschicht.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "AD",
+    "AB",
+    "ABD",
+    "ACD",
+    "D"
+   ],
+   "explanation": "Folie 31: Nur ca. 20 % der LGN-Eingänge kommen von Ganglienzellen, ca. 80 % von höheren kortikalen Arealen (feedback loops). Magnozelluläre Schichten (1–2): große Neurone, dorsaler ‚Wo‘-Pfad (Ort & Bewegung); parvozelluläre Schichten (3–6): kleine Neurone, ventraler ‚Was‘-Pfad (Form & Farbe) – Aussage B vertauscht beides. Die korrespondierenden Gesichtsfeldanteile beider Augen werden zusammengeführt, die Informationen beider Augen bleiben aber in getrennten Schichten (kontralateral 1, 4, 6; ipsilateral 2, 3, 5) → kein Tiefensehen im LGN (Aussage C falsch). Koniozelluläre Zellen (Input von nonM-nonP-Ganglienzellen) liegen ventral jeder Hauptschicht."
+  },
+  {
+   "id": "vl14-cgl-zelltypen",
+   "type": "open",
+   "topic": "LGN: Schichten & Eingänge",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL14 · Folien 30–32",
+   "stem": "Nennen Sie die 3 Zelltypen im Corpus geniculatum laterale (CGL).",
+   "points": [
+    "Parvozelluläre Zellen (P)",
+    "Magnozelluläre Zellen (M)",
+    "Koniozelluläre Zellen (K)"
+   ],
+   "need": 3,
+   "answer": "Magnozellulär: Schichten 1–2, Input von M-(parasol-)Ganglienzellen, große Neurone, Ort & Bewegung – dorsaler ‚Wo‘-Pfad. Parvozellulär: Schichten 3–6, Input von P-(midget-)Ganglienzellen, kleine Neurone, Form & Farbe – ventraler ‚Was‘-Pfad. Koniozellulär: ventral jeder Hauptschicht, Input von nonM-nonP-Ganglienzellen, Farbpfad zu den Blobs in V1.",
+   "explanation": "Lösung laut Klausureinsicht: parvo-, magno- und koniozellulär. VL14 Folie 31 zeigt alle drei CGL-Zelltypen mit Schichten und Ganglienzell-Input, Folie 30 die zugehörigen Pfade (Bewegung, Farbe, Form/Farbe) und Folie 32 ihre Zielschichten in V1.",
+   "note": "Lösung jetzt vollständig durch VL14 Folien 30–31 belegt (koniozellulär in VL13 nur Lehrbuch)."
+  },
+  {
+   "id": "vl14-v1-eingangsschicht",
+   "type": "single",
+   "topic": "V1: Eingänge & Retinotopie",
+   "source": "slides",
+   "ref": "VL14 · Folie 32",
+   "stem": "In welcher Schicht der primären Sehrinde (V1) erfolgt laut Vorlesung der Haupteingang aus dem LGN?",
+   "options": [
+    {
+     "t": "Schicht I (Molekularschicht)",
+     "correct": false
+    },
+    {
+     "t": "Schichten II/III",
+     "correct": false
+    },
+    {
+     "t": "Schicht IVC (4Cα und 4Cβ)",
+     "correct": true
+    },
+    {
+     "t": "Schicht V",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 32: LGN-Neurone projizieren in V1, das die typische Schichtung des Neokortex zeigt; der Eingang erfolgt in Schicht IVC (magnozellulär → 4Cα, parvozellulär → 4Cβ). Die Folie nennt dazu den „Gennari-Streifen“, nach dem V1 auch Area striata heißt. Nur die koniozellulären Fasern enden vor allem oberhalb (2/3 mit den Blobs, 4A, Schicht 1).",
+   "note": "Folie 32 ordnet den Gennari-Streifen Schicht IVC zu; Lehrbücher (z. B. Bear) beschreiben ihn meist als Band myelinisierter Fasern in Schicht IVB – daher wird hier nur die Eingangsschicht IVC abgefragt."
+  },
+  {
+   "id": "vl14-area-striata",
+   "type": "single",
+   "topic": "V1: Eingänge & Retinotopie",
+   "source": "slides",
+   "ref": "VL14 · Folien 6, 32, 34",
+   "stem": "Warum wird die primäre Sehrinde (V1) auch <i>Area striata</i> genannt?",
+   "options": [
+    {
+     "t": "Wegen der streifenförmigen Augendominanzsäulen, die abwechselnd ein Auge repräsentieren",
+     "correct": false
+    },
+    {
+     "t": "Wegen des Gennari-Streifens im Bereich der Eingangsschicht IV, in der die LGN-Fasern enden",
+     "correct": true
+    },
+    {
+     "t": "Wegen der dicken und dünnen Streifen (thick/thin stripes), in die die LGN-Fasern projizieren",
+     "correct": false
+    },
+    {
+     "t": "Wegen der regelmäßig wechselnden Orientierungssäulen, die ein Streifenmuster bilden",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 32: Der LGN-Eingang erfolgt in Schicht IVC („Gennari-Streifen“, daher auch V1 = Area striata). Thick/thin stripes und Interstripes gehören zu V2 (Folie 6); Augendominanz- und Orientierungssäulen sind funktionelle Kolumnen (Folien 34–35), die erst durch Färbung bzw. Ableitung sichtbar werden – nicht der namensgebende Streifen.",
+   "note": "Folie 32 verortet den Gennari-Streifen in Schicht IVC; Lehrbücher (z. B. Bear) beschreiben ihn als Band myelinisierter Fasern in Schicht IVB – deshalb hier nur „im Bereich der Eingangsschicht IV“."
+  },
+  {
+   "id": "vl14-lgn-v1-projektion",
+   "type": "combo",
+   "topic": "V1: Eingänge & Retinotopie",
+   "source": "slides",
+   "ref": "VL14 · Folie 32",
+   "stem": "Welche Aussagen zu V1 und zu den Projektionen vom LGN nach V1 (Briggs 2017) treffen zu?",
+   "statements": [
+    {
+     "t": "Koniozelluläre LGN-Neurone projizieren in die Blobs der Schichten 2/3, in Schicht 4A und in Schicht 1.",
+     "correct": true
+    },
+    {
+     "t": "Koniozelluläre LGN-Neurone erhalten ihren Input u. a. von small-bistratified-Ganglienzellen.",
+     "correct": true
+    },
+    {
+     "t": "Magnozelluläre LGN-Neurone projizieren vor allem in Schicht 4Cβ, parvozelluläre vor allem in Schicht 4Cα.",
+     "correct": false
+    },
+    {
+     "t": "V1 zeigt – anders als der übrige Neokortex – keine typische Schichtung.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "AB",
+    "A",
+    "ABC",
+    "ABD",
+    "BC"
+   ],
+   "explanation": "Folie 32 (Briggs 2017): koniozellulär (Input von small-bistratified-/midget-RGC) → Blobs in 2/3, Schicht 4A und Schicht 1; magnozellulär (Parasol-RGC) → 4Cα; parvozellulär (Midget-RGC) → 4Cβ (Aussage C vertauscht beides). V1 zeigt die typische geschichtete Struktur des Neokortex (Schichten I–VI, Schicht IV unterteilt in A, B, Cα, Cβ); der LGN-Eingang erfolgt in Schicht IVC."
+  },
+  {
+   "id": "vl14-retinotopie-vergroesserung",
+   "type": "combo",
+   "topic": "V1: Eingänge & Retinotopie",
+   "source": "slides",
+   "ref": "VL14 · Folie 33",
+   "stem": "Welche Aussagen zu Retinotopie und kortikaler Vergrößerung treffen laut Vorlesung zu?",
+   "statements": [
+    {
+     "t": "Die Nachbarschaftsbeziehungen der Netzhaut bleiben nur bis V1 erhalten.",
+     "correct": false
+    },
+    {
+     "t": "Die Fovea macht ca. 0,01 % der Netzhautfläche aus, belegt aber ca. 8–10 % der kortikalen Karte.",
+     "correct": true
+    },
+    {
+     "t": "Der Vergrößerungsfaktor m = 17,3 / (0,75 + ρ) (in mm/°) nimmt mit der Exzentrizität ρ ab.",
+     "correct": true
+    },
+    {
+     "t": "Die Peripherie ist in V1 im Verhältnis zu ihrer Netzhautfläche überrepräsentiert.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "BC",
+    "B",
+    "ABC",
+    "BCD",
+    "AC"
+   ],
+   "explanation": "Folie 33: Retinotopie – Topologie bzw. Nachbarschaftsbeziehungen der Netzhaut bleiben bis <b>V3</b> erhalten (retinotope Karte; Aussage A falsch). Kortikale Vergrößerung – die <b>Fovea</b> ist im Vergleich zur Peripherie in V1 überrepräsentiert: 0,01 % der Netzhautfläche, aber 8–10 % der Kartenfläche. Nach Horton & Hoyt (1991) gilt m = 17,3/(0,75 + ρ): an der Fovea ca. 23 mm/°, bei 10° Exzentrizität nur noch ca. 1,6 mm/°."
+  },
+  {
+   "id": "vl14-augendominanz",
+   "type": "combo",
+   "topic": "V1: Kolumnen & Hyperkolumne",
+   "source": "slides",
+   "ref": "VL14 · Folie 34",
+   "stem": "Welche Aussagen zu Augendominanzsäulen treffen laut Vorlesung zu?",
+   "statements": [
+    {
+     "t": "Sie sind in Schicht I am deutlichsten ausgeprägt, weil dort die LGN-Fasern enden.",
+     "correct": false
+    },
+    {
+     "t": "Eine Säule ist etwa 5 mm breit; beide Augen sind daher erst innerhalb von ca. 1 cm repräsentiert.",
+     "correct": false
+    },
+    {
+     "t": "In ihnen verarbeiten die Zellen Informationen von nur einem der beiden Augen.",
+     "correct": true
+    },
+    {
+     "t": "Es handelt sich eher um dreidimensionale Bänder als um Säulen.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "CD",
+    "C",
+    "ACD",
+    "BCD",
+    "BC"
+   ],
+   "explanation": "Folie 34: Augendominanzsäulen sind Bereiche in V1 binokular sehender Säugetiere, in denen die Zellen Informationen von nur einem Auge verarbeiten – eher 3D-Bänder als Säulen, ca. <b>0,5 mm</b> breit (innerhalb von 1 mm, der „Hypersäule“, sind beide Augen vertreten; Aussage B falsch). Sie gehören zu Schicht IV(C), wo die monokularen LGN-Eingänge enden (Aussage A falsch); in Schicht III mischen sich die Eingänge beider Augen. Beim Menschen wurden sie post mortem bei einem nur einäugig sehenden Patienten durch Anfärben stoffwechselaktiver Bereiche sichtbar."
+  },
+  {
+   "id": "vl14-binokulare-konvergenz",
+   "type": "single",
+   "topic": "V1: Kolumnen & Hyperkolumne",
+   "source": "slides",
+   "ref": "VL14 · Folien 31, 34, 36",
+   "stem": "Wo erhalten Neurone laut Vorlesung erstmals Eingänge von <b>beiden</b> Augen?",
+   "options": [
+    {
+     "t": "Bereits im LGN, wo die korrespondierenden Gesichtsfeldanteile beider Augen zusammengeführt werden",
+     "correct": false
+    },
+    {
+     "t": "In Schicht IVC von V1, wo die LGN-Fasern beider Augen auf dieselben Neurone treffen",
+     "correct": false
+    },
+    {
+     "t": "In den Blobs, die als binokulare Dominanzsäulen beide Augen verrechnen",
+     "correct": false
+    },
+    {
+     "t": "Erst in V1 oberhalb der monokularen Eingangsschicht IVC, z. B. in Schicht III",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 31: Im LGN werden die korrespondierenden Gesichtsfeldanteile beider Augen zwar zusammengeführt, die Informationen bleiben aber in getrennten Schichten → kein Tiefensehen im LGN. Folie 34: In Schicht IVC enden die Eingänge von linkem und rechtem Auge getrennt (Augendominanzsäulen); erst Zellen in Schicht III erhalten Eingänge von beiden Augen (Schema unten links). Folie 36: Blobs sind monokular, die Interblobs binokular."
+  },
+  {
+   "id": "vl14-orientierungssaeulen",
+   "type": "multi",
+   "topic": "V1: Kolumnen & Hyperkolumne",
+   "source": "slides",
+   "ref": "VL14 · Folie 35",
+   "stem": "Was trifft auf Orientierungssäulen in V1 zu?",
+   "options": [
+    {
+     "t": "Neurone innerhalb einer Säule bevorzugen dieselbe Orientierung von Lichtbalken.",
+     "correct": true
+    },
+    {
+     "t": "Die bevorzugte Orientierung ändert sich regelmäßig um ca. 45° von Säule zu Säule.",
+     "correct": false
+    },
+    {
+     "t": "Sie durchziehen vertikal alle Schichten von V1 außer Schicht IV.",
+     "correct": true
+    },
+    {
+     "t": "Die Orientierungssäulen, die einen Netzhautpunkt eines Auges verarbeiten, sind zu einer okulären Dominanzsäule gebündelt.",
+     "correct": true
+    },
+    {
+     "t": "Benachbarte Säulen bevorzugen zufällig verteilte, sprunghaft wechselnde Orientierungen.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 35: Orientierungssäulen durchziehen als kompaktes Neuronengeflecht vertikal alle Schichten von V1 außer Schicht IV; alle Neurone einer Säule haben dieselbe Orientierungspräferenz, die sich von Säule zu Säule regelmäßig um ca. <b>10°</b> ändert (nicht 45°, nicht sprunghaft). Die Orientierungssäulen, die einen Netzhautpunkt eines Auges verarbeiten, sind zu einem Bündel zusammengefasst → okuläre Dominanzsäule; für jeden Ort des binokularen Gesichtsfeldes gibt es eine für das rechte und eine für das linke Auge."
+  },
+  {
+   "id": "vl14-blobs-interblobs",
+   "type": "combo",
+   "topic": "V1: Kolumnen & Hyperkolumne",
+   "source": "slides",
+   "ref": "VL14 · Folien 30, 32, 36",
+   "stem": "Welche Aussagen zu Blobs und Interblobs in V1 treffen laut Vorlesung zu?",
+   "statements": [
+    {
+     "t": "Blobs sind farbempfindlich und zeigen keinerlei Orientierungsspezifität.",
+     "correct": true
+    },
+    {
+     "t": "Interblobs sind farbunempfindlich, aber orientierungs- und richtungsspezifisch.",
+     "correct": true
+    },
+    {
+     "t": "Blobs sind binokular, Interblobs monokular.",
+     "correct": false
+    },
+    {
+     "t": "Blobs liegen in Schicht IV und erhalten dort die magnozellulären Eingänge.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "AB",
+    "A",
+    "ABD",
+    "ABC",
+    "BD"
+   ],
+   "explanation": "Folie 36: Blobs = farbempfindliche, monokulare Dominanzsäulen ohne Orientierungsspezifität; Interblobs = farbunempfindliche, binokulare Bereiche zwischen den Blobs mit Orientierungs- und Richtungsspezifität (Aussage C vertauscht beides). Blobs und Interblobs durchziehen die Schichten II–VI außer IV; die Blobs erhalten die koniozellulären Eingänge, die magnozellulären enden in 4Cα (Folien 32, 36; Aussage D falsch). Auf Folie 30 heißt der Parvo-Interblob-Pfad zwar „Form/Farbe“ – die Farbinformation läuft dort aber über den Pfeil von Schicht IVC in die Blobs; die Interblob-Zellen selbst sind laut Folie 36 farbunempfindlich."
+  },
+  {
+   "id": "vl14-hyperkolumne",
+   "type": "open",
+   "topic": "V1: Kolumnen & Hyperkolumne",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL14 · Folien 34–37",
+   "stem": "Nennen Sie 3 Bestandteile einer Hyperkolumne im primären visuellen Cortex.",
+   "points": [
+    "Okuläre Dominanzsäulen (Augendominanzsäulen; linkes und rechtes Auge)",
+    "Orientierungssäulen (alle möglichen Orientierungen)",
+    "Blobs (farbempfindlich) bzw. Blobs/Interblobs"
+   ],
+   "need": 3,
+   "explanation": "Folie 37: Die Hyperkolumne (cortical column/module) ist das Hauptmodul der visuellen Verarbeitung in V1 – ihre 3 Kolumnensysteme verarbeiten Orientierung und Farbe für beide Augen für einen Ort des Sehfeldes (bei einer bestimmten räumlichen Auflösung). Folie 36: Ein Modul von ca. 1 × 1 mm umfasst 4 okuläre Dominanzsäulen, 16 Blobs und alle möglichen Orientierungen; es enthält ca. 10<sup>5</sup>–10<sup>6</sup> Neurone (menschlicher Kortex ≈ 2–4 Mio. solcher Columns).",
+   "note": "Lösung jetzt durch VL14 Folien 34–37 belegt (in VL13 Lehrbuch)."
+  },
+  {
+   "id": "vl14-hyperkolumne-modul",
+   "type": "multi",
+   "topic": "V1: Kolumnen & Hyperkolumne",
+   "source": "slides",
+   "ref": "VL14 · Folien 25, 36–37",
+   "stem": "Für jeden Ort im binokularen Sehfeld ist ein kleiner Bereich von V1 zuständig – das kortikale Modul (Hyperkolumne). Was trifft laut Vorlesung darauf zu?",
+   "options": [
+    {
+     "t": "Es umfasst 4 okuläre Dominanzsäulen, 16 Blobs und alle möglichen Orientierungen.",
+     "correct": true
+    },
+    {
+     "t": "Seine räumliche Auflösung ist in allen Modulen gleich – unabhängig von der Exzentrizität.",
+     "correct": false
+    },
+    {
+     "t": "Es enthält ca. 10<sup>5</sup>–10<sup>6</sup> Neurone.",
+     "correct": true
+    },
+    {
+     "t": "Es enthält nur simple cells; die complex cells liegen erst in V2.",
+     "correct": false
+    },
+    {
+     "t": "Es verarbeitet (filtert) Orientierung und Farbe für beide Augen für einen Ort des Sehfeldes.",
+     "correct": true
+    },
+    {
+     "t": "Der menschliche Kortex enthält nur ca. 2.000–4.000 solcher Module.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 36: Der für einen Ort im binokularen Sehfeld zuständige Bereich umfasst 4 okuläre Dominanzsäulen, 16 Blobs und alle möglichen Orientierungen → kortikales Modul oder Hyperkolumne (ca. 1 × 1 mm). Folie 37: Hauptmodul der visuellen Verarbeitung in V1; es filtert Orientierung und Farbe für beide Augen für einen Ort des Sehfeldes unter einer <b>bestimmten</b> räumlichen Auflösung (da RF-Größe und Retinotopie variieren), enthält ca. 10<sup>5</sup>–10<sup>6</sup> Neurone; der menschliche Kortex hat ca. 2–4 <b>Millionen</b> solcher Columns. Complex cells sind die häufigsten Zellen in V1 (Folie 25) und Teil jeder Säule (Folie 37).",
+   "note": "Folie 34 nennt ca. 0,5 mm pro Augendominanzsäule (1 mm „Hypersäule“ mit beiden Augen), Folie 36 ein Modul von ca. 1 × 1 mm mit 4 Dominanzsäulen – die Größenangaben passen nicht ganz zusammen, deshalb wird die Modulgröße nicht abgefragt."
+  },
+  {
+   "id": "vl14-blobs-label",
+   "type": "label",
+   "topic": "V1: Kolumnen & Hyperkolumne",
+   "source": "slides",
+   "ref": "VL14 · Folien 32, 36",
+   "stem": "Beschriften Sie das Schema eines Ausschnitts von V1 mit seinen Säulen und den Eingängen aus dem LGN.",
+   "src": {
+    "pdf": "VL14VisPerception.pdf",
+    "page": 36,
+    "crop": [
+     45,
+     125,
+     375,
+     532
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      80,
+      145,
+      169,
+      159
+     ],
+     "answer": "Orientierungssäulen",
+     "accept": [
+      "Orientierungssäulen",
+      "Orientierungssäule",
+      "orientation columns",
+      "Orientierungskolumnen"
+     ],
+     "x": 9.85,
+     "y": 4.3,
+     "w": 28.48,
+     "h": 4.67
+    },
+    {
+     "box": [
+      98,
+      225,
+      127,
+      239
+     ],
+     "answer": "Blobs",
+     "accept": [
+      "Blob",
+      "Blobs",
+      "Farbblobs"
+     ],
+     "x": 15.3,
+     "y": 23.96,
+     "w": 10.3,
+     "h": 4.67
+    },
+    {
+     "box": [
+      60,
+      258,
+      124,
+      285
+     ],
+     "answer": "Koniozelluläre Eingänge",
+     "accept": [
+      "koniozellulär",
+      "koniozelluläre Eingänge",
+      "K-Eingänge",
+      "koniozellulärer Input",
+      "Konio"
+     ],
+     "x": 3.79,
+     "y": 32.06,
+     "w": 20.91,
+     "h": 7.86
+    },
+    {
+     "box": [
+      55,
+      370,
+      125,
+      396
+     ],
+     "answer": "Magnozelluläre Eingänge",
+     "accept": [
+      "magnozellulär",
+      "magnozelluläre Eingänge",
+      "M-Eingänge",
+      "magnozellulärer Input",
+      "Magno"
+     ],
+     "x": 2.27,
+     "y": 59.58,
+     "w": 22.73,
+     "h": 7.62
+    },
+    {
+     "box": [
+      59,
+      405,
+      125,
+      431
+     ],
+     "answer": "Parvozelluläre Eingänge",
+     "accept": [
+      "parvozellulär",
+      "parvozelluläre Eingänge",
+      "P-Eingänge",
+      "parvozellulärer Input",
+      "Parvo"
+     ],
+     "x": 3.48,
+     "y": 68.18,
+     "w": 21.52,
+     "h": 7.62
+    },
+    {
+     "box": [
+      310,
+      336,
+      330,
+      346
+     ],
+     "answer": "Schicht 4Cα",
+     "accept": [
+      "4Cα",
+      "4C alpha",
+      "4Calpha",
+      "4Ca",
+      "IVCα",
+      "IVC alpha",
+      "IVCa",
+      "Schicht 4Cα",
+      "4C α"
+     ],
+     "x": 79.55,
+     "y": 51.23,
+     "w": 7.58,
+     "h": 3.69
+    },
+    {
+     "box": [
+      310,
+      358,
+      331,
+      370
+     ],
+     "answer": "Schicht 4Cβ",
+     "accept": [
+      "4Cβ",
+      "4C beta",
+      "4Cbeta",
+      "4Cb",
+      "IVCβ",
+      "IVC beta",
+      "IVCb",
+      "Schicht 4Cβ",
+      "4C β"
+     ],
+     "x": 79.55,
+     "y": 56.63,
+     "w": 7.88,
+     "h": 4.18
+    }
+   ],
+   "bank": [
+    "Interblobs",
+    "Augendominanzsäulen",
+    "Hyperkolumne"
+   ],
+   "explanation": "Folie 36 (Principles of Neural Science): Koniozelluläre Eingänge enden in den Blobs der Schichten 2/3, magnozelluläre in 4Cα, parvozelluläre in 4Cβ (vgl. Folie 32). Die Eingänge vom rechten und linken Auge enden in Schicht 4C in getrennten Streifen (Augendominanzsäulen); Orientierungssäulen und Blobs durchziehen die Schichten außer IV.",
+   "image": "assets/figures/vl14-blobs-label.webp",
+   "iw": 660,
+   "ih": 814
+  },
+  {
+   "id": "vl14-kortikale-saeule-label",
+   "type": "label",
+   "topic": "V1: Kolumnen & Hyperkolumne",
+   "source": "slides",
+   "ref": "VL14 · Folien 24–25, 31, 37",
+   "stem": "Beschriften Sie das Schema einer kortikalen Säule (Hyperkolumne) in V1 mit ihren Ein- und Ausgängen und den RF-Typen.",
+   "src": {
+    "pdf": "VL14VisPerception.pdf",
+    "page": 37,
+    "crop": [
+     430,
+     90,
+     805,
+     472
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      588,
+      400,
+      613,
+      420
+     ],
+     "answer": "LGN-Eingänge (→ Schicht 4C)",
+     "accept": [
+      "LGN inputs",
+      "LGN-Eingang",
+      "LGN-Eingänge",
+      "Eingang vom LGN",
+      "Input aus dem LGN",
+      "thalamische Eingänge",
+      "LGN-Input"
+     ],
+     "x": 41.47,
+     "y": 80.5,
+     "w": 8.0,
+     "h": 6.54
+    },
+    {
+     "box": [
+      587,
+      452,
+      608,
+      468
+     ],
+     "answer": "LGN-Zellen (runde Zentrum-Umfeld-RF)",
+     "accept": [
+      "LGN cells",
+      "LGN-Zellen",
+      "LGN-Neurone",
+      "CGL-Zellen",
+      "LGN-Zelle"
+     ],
+     "x": 41.2,
+     "y": 94.11,
+     "w": 6.93,
+     "h": 5.5
+    },
+    {
+     "box": [
+      650,
+      438,
+      680,
+      458
+     ],
+     "answer": "Simple cell (einfache Zelle)",
+     "accept": [
+      "simple cell",
+      "einfache Zelle",
+      "simple cells",
+      "Simple-Zelle"
+     ],
+     "x": 58.0,
+     "y": 90.45,
+     "w": 9.33,
+     "h": 6.54
+    },
+    {
+     "box": [
+      715,
+      396,
+      752,
+      418
+     ],
+     "answer": "Complex cell (komplexe Zelle)",
+     "accept": [
+      "complex cell",
+      "komplexe Zelle",
+      "complex cells",
+      "Complex-Zelle"
+     ],
+     "x": 75.33,
+     "y": 79.45,
+     "w": 11.2,
+     "h": 7.07
+    },
+    {
+     "box": [
+      444,
+      161,
+      480,
+      191
+     ],
+     "answer": "Zum extrastriären Kortex",
+     "accept": [
+      "to extra-striate cortex",
+      "extrastriärer Kortex",
+      "extrastriärer Cortex",
+      "extrastriäre Areale",
+      "zum extrastriären Kortex",
+      "höhere visuelle Areale",
+      "V2"
+     ],
+     "x": 3.07,
+     "y": 17.93,
+     "w": 10.93,
+     "h": 9.16
+    },
+    {
+     "box": [
+      482,
+      362,
+      523,
+      382
+     ],
+     "answer": "Zum LGN (und Claustrum)",
+     "accept": [
+      "to LGN, claustrum",
+      "to LGN",
+      "zum LGN",
+      "zurück zum LGN",
+      "LGN",
+      "LGN und Claustrum",
+      "Claustrum",
+      "Rückprojektion zum LGN",
+      "Feedback zum LGN"
+     ],
+     "x": 13.2,
+     "y": 70.55,
+     "w": 12.27,
+     "h": 6.54
+    }
+   ],
+   "bank": [
+    "Hyper-complex cell",
+    "Amakrinzelle"
+   ],
+   "explanation": "Folie 37 (Briggs 2017): Die LGN-Eingänge enden in Schicht 4C; die runden Zentrum-Umfeld-RF der LGN-Zellen werden zu länglichen RF der simple cells kombiniert, mehrere simple cells konvergieren auf complex cells (Folien 24–25). Ausgänge der Säule: nach oben zum extrastriären Kortex, nach unten zu Colliculus superior und Pulvinar sowie zurück zum LGN (und Claustrum) – passend dazu stammen ca. 80 % der LGN-Eingänge aus dem Kortex (Folie 31). Eine Hyperkolumne enthält ca. 10<sup>5</sup>–10<sup>6</sup> Neurone.",
+   "image": "assets/figures/vl14-kortikale-saeule-label.webp",
+   "iw": 750,
+   "ih": 764
+  }
+ ]
+}

@@ -9,7 +9,6 @@
   "Retinale Zelltypen & ON/OFF-Wege",
   "Ganglienzellen & P/M-Pathways",
   "Sehbahn, LGN & Retinotopie",
-  "Visueller Cortex & rezeptive Felder",
   "Farbsehen & binokulares Sehen",
   "Erbkrankheiten & Gentherapie",
   "Zusammenfassung"
@@ -1643,35 +1642,6 @@
    "explanation": "Das Chromophor wird nicht im Stäbchen re-isomerisiert, sondern im RPE: RPE65 katalysiert den entscheidenden Schritt all-trans-Retinol → 11-cis-Retinol (Folie 31). Fällt RPE65 aus, fehlt 11-cis-Retinal → Nachtblindheit und Lebersche kongenitale Amaurose (LCA)."
   },
   {
-   "id": "vl13-laterale-inhibition",
-   "type": "single",
-   "topic": "Retinale Zelltypen & ON/OFF-Wege",
-   "source": "exam",
-   "exam": "WS23/24",
-   "ref": "VL13 · Folien 13, 16, 32",
-   "stem": "Wofür ist die laterale Inhibition in der Netzhaut vor allem wichtig?",
-   "options": [
-    {
-     "t": "Für das Farbensehen",
-     "correct": false
-    },
-    {
-     "t": "Für das Kontrastsehen (Kantenbetonung)",
-     "correct": true
-    },
-    {
-     "t": "Für die Dunkeladaptation der Stäbchen",
-     "correct": false
-    },
-    {
-     "t": "Für das räumliche Tiefensehen",
-     "correct": false
-    }
-   ],
-   "explanation": "Horizontalzellen – laut Folie 13 zuständig für „Signal Integration, Kontrast“ – hemmen benachbarte Bahnen. So entsteht die Zentrum-Umfeld-Organisation der rezeptiven Felder (Folie 16), die Helligkeitsunterschiede an Kanten verstärkt (Folie 32: die innere Retina verarbeitet u. a. Kontrast). Farbe entsteht durch den Vergleich der Zapfentypen, Tiefensehen durch binokulares Sehen.",
-   "note": "Optionen teilweise ergänzt. Protokoll-Option C („ist besonders ausgeprägt bei hoher Ortsfrequenz“) weggelassen, da fachlich nicht eindeutig zu bewerten. Lösung durch VL13 Folien 13 und 16 bestätigt."
-  },
-  {
    "id": "vl13-zelltypen-combo",
    "type": "combo",
    "topic": "Retinale Zelltypen & ON/OFF-Wege",
@@ -1986,7 +1956,7 @@
    "type": "single",
    "topic": "Ganglienzellen & P/M-Pathways",
    "source": "slides",
-   "ref": "VL13 · Folie 16",
+   "ref": "VL13 · Folie 16; VL14 · Folie 12",
    "stem": "Eine Ganglienzelle mit ON-Zentrum und hemmendem Umfeld wird mit Lichtflecken verschiedener Größe gereizt. Welche Antwort erwartet man bei einem großen Lichtfleck, der Zentrum <b>und</b> Umfeld bedeckt?",
    "options": [
     {
@@ -2120,7 +2090,7 @@
    "type": "single",
    "topic": "Ganglienzellen & P/M-Pathways",
    "source": "slides",
-   "ref": "VL13 · Folie 19",
+   "ref": "VL13 · Folie 19; VL14 · Folie 29",
    "stem": "Welche Zuordnung zu den Ganglienzell-Pathways ist laut Vorlesung richtig?",
    "options": [
     {
@@ -2140,40 +2110,7 @@
      "correct": false
     }
    ],
-   "explanation": "Folie 19: P(arvo)-Pathway = Farbe und Sehschärfe (Acuity) über Beta-Ganglienzellen; M(agno)-Pathway = Bewegung über Alpha-Ganglienzellen (beim Primaten: Midget- bzw. Parasol-Zellen, Lehrbuch). Das Beispielbild zeigt: Der M-Kanal liefert ein unscharfes, farbloses Bild, der P-Kanal Farbe und Details."
-  },
-  {
-   "id": "vl13-parvozellulaer",
-   "type": "multi",
-   "topic": "Ganglienzellen & P/M-Pathways",
-   "source": "exam",
-   "exam": "WS25/26",
-   "ref": "VL13 · Folien 19, 22 (80 %, tonisch: Lehrbuch)",
-   "stem": "Was trifft auf das parvozelluläre System zu?",
-   "options": [
-    {
-     "t": "Es dient vor allem dem Erkennen von Objekten (Form, Detail, Farbe).",
-     "correct": true
-    },
-    {
-     "t": "Etwa 80 % der retinalen Ganglienzellen gehören dazu.",
-     "correct": true
-    },
-    {
-     "t": "Die Zellen antworten tonisch (anhaltend).",
-     "correct": true
-    },
-    {
-     "t": "Die Zellen haben große rezeptive Felder und sind auf schnelle Bewegung spezialisiert.",
-     "correct": false
-    },
-    {
-     "t": "Es projiziert in die Schichten 1 und 2 des CGL.",
-     "correct": false
-    }
-   ],
-   "explanation": "Folie 19: P-Pathway = Farbwahrnehmung und Sehschärfe (Beta-GC) → „Was“-Information für die Objekterkennung; Bewegung ist Sache des M-Pathways (Alpha-GC). Folie 22: magnozelluläre Schichten 1–2, parvozelluläre 3–6. Lehrbuch: P-Zellen (Midget-Zellen) sind ca. 80 % der Ganglienzellen, haben kleine rezeptive Felder und antworten tonisch; M-Zellen phasisch mit großen Feldern.",
-   "note": "Protokoll nannte nur die drei richtigen Aussagen – zwei Ablenker ergänzt. Funktion und CGL-Schichten durch VL13 Folien 19 und 22 bestätigt; 80 % und tonische Antwort stehen nicht auf den Folien (Lehrbuch)."
+   "explanation": "Folie 19: P(arvo)-Pathway = Farbe und Sehschärfe (Acuity) über Beta-Ganglienzellen; M(agno)-Pathway = Bewegung über Alpha-Ganglienzellen (beim Primaten: Midget- bzw. Parasol-Ganglienzellen, VL14 Folie 29). Das Beispielbild zeigt: Der M-Kanal liefert ein unscharfes, farbloses Bild, der P-Kanal Farbe und Details."
   },
   {
    "id": "vl13-sehbahn-label",
@@ -2896,7 +2833,7 @@
    "type": "label",
    "topic": "Sehbahn, LGN & Retinotopie",
    "source": "slides",
-   "ref": "VL13 · Folie 22",
+   "ref": "VL13 · Folie 22; VL14 · Folie 31",
    "stem": "Beschriften Sie das Schema der retinalen Projektionen beider Augen.",
    "src": {
     "pdf": "VL13 Visuelles System.pdf",
@@ -3086,7 +3023,7 @@
    "type": "combo",
    "topic": "Sehbahn, LGN & Retinotopie",
    "source": "slides",
-   "ref": "VL13 · Folie 22",
+   "ref": "VL13 · Folie 22; VL14 · Folie 31",
    "stem": "Welche Aussagen zum Corpus geniculatum laterale (CGL/LGN) treffen zu?",
    "statements": [
     {
@@ -3116,29 +3053,11 @@
    "explanation": "Folie 22: Jede Schicht ist monokular – C (kontralateral) in 1, 4, 6, I (ipsilateral) in 2, 3, 5. Die magnozellulären Schichten (große Zellen, M-Kanal) liegen ventral, die parvozellulären (P-Kanal) dorsal. Binokulare Verschaltung entsteht erst in der Sehrinde."
   },
   {
-   "id": "vl13-cgl-zelltypen",
-   "type": "open",
-   "topic": "Sehbahn, LGN & Retinotopie",
-   "source": "exam",
-   "exam": "WS23/24",
-   "ref": "VL13 · Folien 19, 22 (koniozellulär: Lehrbuch)",
-   "stem": "Nennen Sie die 3 Zelltypen im Corpus geniculatum laterale (CGL).",
-   "points": [
-    "Parvozelluläre Zellen (P)",
-    "Magnozelluläre Zellen (M)",
-    "Koniozelluläre Zellen (K)"
-   ],
-   "need": 3,
-   "answer": "Magnozellulär: Schichten 1–2 (ventral), M-Pathway, Bewegung (Alpha-Ganglienzellen). Parvozellulär: Schichten 3–6 (dorsal), P-Pathway, Farbe und Sehschärfe (Beta-Ganglienzellen). Koniozellulär (Lehrbuch): kleine Zellen zwischen den Hauptschichten, Blau-Gelb-Information.",
-   "explanation": "Lösung laut Klausureinsicht: parvo-, magno- und koniozellulär. Die VL13-Folien zeigen die parvo- und magnozellulären Schichten (Folie 22) und die zugehörigen Pathways (Folie 19); die koniozellulären Zellen liegen laut Lehrbuch in den Zwischenschichten.",
-   "note": "Parvo- und magnozellulär durch VL13 Folie 22 bestätigt; koniozellulär steht nicht auf den Folien (Lehrbuch)."
-  },
-  {
    "id": "vl13-retinotopie",
    "type": "combo",
    "topic": "Sehbahn, LGN & Retinotopie",
    "source": "slides",
-   "ref": "VL13 · Folien 7, 20, 21, 23",
+   "ref": "VL13 · Folien 7, 20, 21, 23; VL14 · Folie 33",
    "stem": "Welche Aussagen zu retinotopen Karten treffen zu?",
    "statements": [
     {
@@ -3166,117 +3085,6 @@
     "ABCD"
    ],
    "explanation": "Folie 21: Ein Punkt auf der Retina entspricht einem Punkt im LGN und einem Punkt im visuellen Cortex. Folie 23: Die zentralen Grade um die Fovea belegen einen großen Teil der V1-Karte (kortikale Vergrößerung) – die Fovea ist das Zapfenmaximum („fovea cone peak“), Stäbchen fehlen dort (Folie 7). Folie 20: Der Input der oberen Netzhauthälfte endet oberhalb, der der unteren unterhalb der Fissura calcarina."
-  },
-  {
-   "id": "vl13-rezeptive-felder",
-   "type": "multi",
-   "topic": "Visueller Cortex & rezeptive Felder",
-   "source": "exam",
-   "exam": "WS23/24",
-   "ref": "VL13 · Folien 7, 16, 23 (teilweise) + Lehrbuch",
-   "stem": "Was trifft auf rezeptive Felder im visuellen System zu?",
-   "options": [
-    {
-     "t": "Sie sind umso größer, je weiter sie von der Fovea entfernt sind.",
-     "correct": true
-    },
-    {
-     "t": "Sie werden mit zunehmender Verarbeitungsebene (Netzhaut → CGL → V1 → …) größer.",
-     "correct": true
-    },
-    {
-     "t": "In V3–V5 gibt es keine rezeptiven Felder mehr.",
-     "correct": false
-    },
-    {
-     "t": "Sie sind immer rund.",
-     "correct": false
-    }
-   ],
-   "explanation": "In der Fovea liegen die Zapfen am dichtesten (Folie 7) und wenige Photorezeptoren konvergieren auf eine Ganglienzelle → kleine Felder, hohe Auflösung, große kortikale Repräsentation (Folie 23); in der Peripherie konvergieren viele → große Felder. Ganglienzellen haben Zentrum-Umfeld-Felder (Folie 16). Lehrbuch: Höhere Areale integrieren viele Eingänge → größere, komplexere Felder; in V1 sind sie z. B. länglich (orientierungsselektiv), also nicht immer rund, und auch V3–V5 haben rezeptive Felder.",
-   "note": "Nur teilweise auf den VL13-Folien (Exzentrizität indirekt über Folien 7 und 23); Größenzunahme mit der Verarbeitungsebene, V1-Feldformen und V3–V5 aus dem Lehrbuch."
-  },
-  {
-   "id": "vl13-visuelle-verarbeitung",
-   "type": "combo",
-   "topic": "Visueller Cortex & rezeptive Felder",
-   "source": "exam",
-   "exam": "WS23/24",
-   "ref": "Lehrbuch (nicht auf den VL13-Folien)",
-   "stem": "Was trifft auf die visuelle Verarbeitung zu?",
-   "statements": [
-    {
-     "t": "Es sind nur etwa 10 Cortexareale beteiligt.",
-     "correct": false
-    },
-    {
-     "t": "Die Verarbeitung geht nur bis V3.",
-     "correct": false
-    },
-    {
-     "t": "Etwa 60 % des Cortex sind an der visuellen Verarbeitung beteiligt.",
-     "correct": true
-    },
-    {
-     "t": "Die Verarbeitung der verschiedenen Eigenschaften (Form, Farbe, Bewegung …) dauert gleich lang.",
-     "correct": false
-    }
-   ],
-   "combos": [
-    "A",
-    "C",
-    "AB",
-    "CD",
-    "ABD"
-   ],
-   "explanation": "Lösung laut Klausureinsicht: nur C. Es sind weit mehr als 10 Areale (über 30) beteiligt, die Verarbeitung reicht weit über V3 hinaus (z. B. V4 Farbe, V5/MT Bewegung, inferotemporaler Cortex Objekte), und die Attribute werden unterschiedlich schnell verarbeitet. Die 60 % stammen aus der Klausurlösung (ohne Gewähr); in der Literatur werden beim Makaken gut 50 %, beim Menschen meist weniger (ca. 20–30 %) des Cortex genannt.",
-   "note": "Die 60 % stammen aus der Klausureinsicht („ohne Gewähr“). Die VL13-Folien behandeln die kortikale Verarbeitung nicht – Lösung nach Klausureinsicht und Lehrbuch."
-  },
-  {
-   "id": "vl13-complex-cells",
-   "type": "multi",
-   "topic": "Visueller Cortex & rezeptive Felder",
-   "source": "exam",
-   "exam": "WS25/26",
-   "ref": "Lehrbuch (nicht auf den VL13-Folien)",
-   "stem": "Was trifft auf komplexe Zellen (complex cells) im primären visuellen Cortex zu?",
-   "options": [
-    {
-     "t": "Sie integrieren die Information mehrerer einfacher Zellen (simple cells).",
-     "correct": true
-    },
-    {
-     "t": "Sie reagieren hauptsächlich auf statische Reize an einer genau definierten Position im rezeptiven Feld.",
-     "correct": false
-    },
-    {
-     "t": "Sie reagieren vor allem auf bewegte, orientierte Reize, weitgehend ortsunabhängig.",
-     "correct": true
-    },
-    {
-     "t": "Ihr rezeptives Feld hat – wie bei simple cells – klar getrennte ON- und OFF-Subregionen.",
-     "correct": false
-    }
-   ],
-   "explanation": "Simple cells: orientierungsselektiv mit getrennten ON-/OFF-Zonen, positionsabhängig. Complex cells: erhalten Eingang von mehreren simple cells → orientierungsselektiv, aber ortsinvariant, oft bewegungs(richtungs)selektiv (Hubel & Wiesel, Lehrbuch). Die VL13-Folien zeigen Richtungsselektivität nur auf Ebene der Ganglienzellen (Folie 16).",
-   "note": "Nicht auf den VL13-Folien – Lösung aus dem Lehrbuch."
-  },
-  {
-   "id": "vl13-hyperkolumne",
-   "type": "open",
-   "topic": "Visueller Cortex & rezeptive Felder",
-   "source": "exam",
-   "exam": "WS25/26",
-   "ref": "Lehrbuch (nicht auf den VL13-Folien)",
-   "stem": "Nennen Sie 3 Bestandteile einer Hyperkolumne im primären visuellen Cortex.",
-   "points": [
-    "Orientierungssäulen (alle Orientierungen über 180°)",
-    "Okuläre Dominanzsäulen (je eine für linkes und rechtes Auge)",
-    "Blobs (Cytochromoxidase-reich; Farbverarbeitung)"
-   ],
-   "need": 3,
-   "explanation": "Eine Hyperkolumne (~1 mm²) enthält alle Verarbeitungsmodule für einen Ort im Gesichtsfeld: Orientierungssäulen, Augendominanzsäulen beider Augen und Blobs (Farbe). Die VL13-Folien behandeln den visuellen Cortex nicht – Lehrbuchwissen.",
-   "note": "Nicht auf den VL13-Folien – Lösung aus dem Lehrbuch."
   },
   {
    "id": "vl13-farbensehen",
@@ -3524,31 +3332,6 @@
    ],
    "explanation": "Folie 31: RPE65 (im RPE) setzt all-trans-Retinol zu 11-cis-Retinol um; Mutationen → Nachtblindheit und LCA. Luxturna = humane RPE65-cDNA (CMV-Promotor, Kozak-Sequenz) in AAV2; Zulassung FDA 12/2017, EMA 11/2018. Kontroverse: wenige Patienten, sehr hohe Kosten (> 750.000 USD pro Auge), unklarer Versicherungsschutz, ab 2022 Berichte über geographische Atrophie, 2024 > 25 % mit schnellem Sehverlust. Die Reduktion all-trans-Retinal → all-trans-Retinol im Photorezeptor macht RDH8 (Folie 12).",
    "note": "Folie 31 schreibt „FPA Zulassung“ – gemeint ist die FDA."
-  },
-  {
-   "id": "vl13-visuelle-mechanismen",
-   "type": "open",
-   "topic": "Zusammenfassung",
-   "source": "exam",
-   "exam": "WS24/25",
-   "ref": "VL13 · Folie 32 (Zusammenfassung); Folien 14–16, 19, 22, 23, 28",
-   "stem": "Nennen Sie 3 der verschiedenen visuellen Verarbeitungsmechanismen.",
-   "points": [
-    "Verstärkung (Phototransduktionskaskade, innere Retina)",
-    "Reduktion in der inneren Retina (Konvergenz vieler Photorezeptoren auf wenige Ganglienzellen)",
-    "Kontrastverstärkung durch laterale Inhibition / Zentrum-Umfeld-Organisation",
-    "ON- und OFF-Bahnen (Bipolarzellen mit inhibitorischen bzw. exzitatorischen Glutamatrezeptoren)",
-    "Richtungs- und Orientierungsselektivität der Ganglienzellen",
-    "Parallele Verarbeitung in P- und M-Pathway (Farbe/Sehschärfe bzw. Bewegung)",
-    "Aufteilung rechts/links: partielle Kreuzung (nur nasale Fasern) im Chiasma → jede Hemisphäre verarbeitet das kontralaterale Gesichtsfeld; linkes/rechtes Auge in getrennten CGL-Schichten",
-    "Retinotope Organisation mit kortikaler Vergrößerung",
-    "Farbsehen durch Vergleich ≥ 2 Zapfentypen (Farbopponenz)",
-    "Binokulares Sehen: Summation und Stereoskopie",
-    "Hierarchische Verarbeitung im Cortex (simple → complex cells, Hyperkolumnen)"
-   ],
-   "need": 3,
-   "explanation": "Die Frage ist offen formuliert – jeder klar benannte Mechanismus zählt. Die Zusammenfassungsfolie 32 der VL13 nennt: Verstärkung, Reduktion und Kontrast in der inneren Retina; Richtung und Orientierung in Ganglienzellen; P/M-Pathways und rechts/links-Aufteilung; retinotope Organisation mit kortikaler Vergrößerung; Farbsehen mit ≥ 2 Zapfentypen; binokulare Summation und Stereoskopie. Am sichersten sind die auf Folie 32 ausdrücklich als Signalverarbeitung genannten Beispiele: Verstärkung, Reduktion, Kontrast (innere Retina) sowie Richtung, Orientierung (Ganglienzellen); die rechts/links-Aufteilung ist eher anatomische Organisation der Sehbahn.",
-   "note": "Musterlösung bisher aus Lehrbuchwissen; jetzt an die Zusammenfassungsfolie 32 der VL13 angepasst (kortikale Hierarchie als Lehrbuchpunkt behalten)."
   },
   {
    "id": "vl13-zusammenfassung",

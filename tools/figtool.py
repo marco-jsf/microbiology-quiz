@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Figure tool for "label" (Schaubild beschriften) questions.
 
-Slides are 960 x 540 pt PDFs. All coordinates in specs are PDF points
-(= pixels of a 72-dpi render), origin top-left.
+Most slides are 960 x 540 pt PDFs (VL14: A4 rotated to 842 x 595, VL16: 720 x 540).
+All coordinates in specs are PDF points of the page as displayed (rotation applied,
+= pixels of a 72-dpi render), origin top-left.
 
 Subcommands
   grid  <pdf> <page> <out.png> [--crop x0 y0 x1 y1]
@@ -131,12 +132,12 @@ def cmd_grid(a):
     d = ImageDraw.Draw(img)
     f = font(13)
     W, H = img.size
-    for v in range(0, 961, 50):
+    for v in range(0, int(W / s) + 1, 50):
         x = v * s
         d.line([(x, 0), (x, H)], fill=(255, 0, 0) if v % 100 == 0 else (255, 150, 150), width=1)
         d.text((x + 2, 2), str(v), fill=(200, 0, 0), font=f)
         d.text((x + 2, H - 16), str(v), fill=(200, 0, 0), font=f)
-    for v in range(0, 541, 50):
+    for v in range(0, int(H / s) + 1, 50):
         y = v * s
         d.line([(0, y), (W, y)], fill=(0, 0, 255) if v % 100 == 0 else (150, 150, 255), width=1)
         d.text((2, y + 2), str(v), fill=(0, 0, 200), font=f)
@@ -157,7 +158,8 @@ def cmd_sheet(a):
     for s in range(0, len(files), 9):
         sheet = Image.new('RGB', (3 * 480 + 8, 3 * 270 + 8), (40, 40, 40))
         for k, fn in enumerate(files[s:s + 9]):
-            im = Image.open(os.path.join(tmp, fn)).convert('RGB').resize((476, 266))
+            im = Image.open(os.path.join(tmp, fn)).convert('RGB')
+            im.thumbnail((476, 266))
             x, y = (k % 3) * 482 + 4, (k // 3) * 272 + 4
             sheet.paste(im, (x, y))
             pg = int(re.findall(r'\d+', fn)[-1])
@@ -180,9 +182,9 @@ def build_one(q, pdf_dir, preview_dir):
     if not os.path.exists(pdf):
         raise SystemExit(f'  ✗ PDF not found: {pdf}')
     page = int(src['page'])
-    crop = src.get('crop') or [0, 0, 960, 540]
     ws = words(pdf, page)
     img = render(pdf, page, SCALE)
+    crop = src.get('crop') or [0, 0, img.width / SCALE, img.height / SCALE]
     boxes = []
     for lab in q['labels']:
         if 'box' in lab:
@@ -231,8 +233,8 @@ def build_plain(q, key, suffix, pdf_dir):
     pdf = os.path.join(pdf_dir, src['pdf'])
     if not os.path.exists(pdf):
         raise SystemExit(f'  ✗ PDF not found: {pdf}')
-    crop = src.get('crop') or [0, 0, 960, 540]
     img = render(pdf, int(src['page']), SCALE)
+    crop = src.get('crop') or [0, 0, img.width / SCALE, img.height / SCALE]
     d = ImageDraw.Draw(img)
     for h in src.get('hide', []):
         pb = [(h[0] - PAD) * SCALE, (h[1] - PAD) * SCALE, (h[2] + PAD) * SCALE, (h[3] + PAD) * SCALE]
