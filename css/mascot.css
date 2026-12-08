@@ -130,7 +130,7 @@
 }
 .mascot-greet .mascot{
   --mascot-size:138px;--m-delay:.4s;
-  filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #fff) drop-shadow(0 0 14px #fff);
+  filter:drop-shadow(0 0 3px var(--c-bg)) drop-shadow(0 0 9px var(--c-bg)) drop-shadow(0 0 14px var(--c-bg));
   animation:mGreetIn .5s cubic-bezier(.3,1.45,.5,1) both,mGreetOut .4s cubic-bezier(.6,-.3,.8,.5) 3.2s forwards;
 }
 body.is-wide .mascot-greet{right:24px;bottom:0}

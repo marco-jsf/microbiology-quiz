@@ -4,15 +4,14 @@
    then by the module) hides the app behind it — with visibility, not `inert` on
    .wrap, which pwa.js would read as "busy". */
 
-:root{--ob-sky-1:#ADE3FD;--ob-sky-2:#D8F1FE}
 html.ob-gate,html.ob-gate body{overflow:hidden}
-html.ob-gate body{background:linear-gradient(180deg,var(--ob-sky-1) 0,var(--ob-sky-2) 210px,var(--c-bg) 440px) no-repeat var(--c-bg)}
+html.ob-gate body{background:linear-gradient(180deg,var(--c-sky-1) 0,var(--c-sky-2) 210px,var(--c-bg) 440px) no-repeat var(--c-bg)}
 html.ob-gate .wrap,html.ob-gate .mascot-greet{visibility:hidden}
 
 .ob{
   position:fixed;inset:0;z-index:70;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;outline:none;
-  background:linear-gradient(180deg,var(--ob-sky-1) 0,var(--ob-sky-2) 210px,var(--c-bg) 440px) no-repeat local,var(--c-bg);
+  background:linear-gradient(180deg,var(--c-sky-1) 0,var(--c-sky-2) 210px,var(--c-bg) 440px) no-repeat local,var(--c-bg);
   color:var(--c-ink);font-family:var(--font-body);
 }
 .ob [tabindex="-1"]:focus{outline:none}
@@ -24,11 +23,11 @@ html.ob-gate .wrap,html.ob-gate .mascot-greet{visibility:hidden}
 body.is-wide .ob-sky-box{max-width:760px}
 .ob-sky i{position:absolute;display:block}
 .ob-bub{border-radius:50%}
-.ob-b1{left:-28.72%;top:84px;width:172px;height:172px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.2))}
-.ob-b2{left:78.46%;top:28px;width:168px;height:168px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.25))}
-.ob-b3{left:10.77%;top:10px;width:78px;height:78px;background:rgba(255,255,255,.28)}
-.ob-b4{left:63.59%;top:54px;width:78px;height:78px;background:rgba(255,255,255,.32)}
-.ob-dia{border-radius:3px;background:#fff;transform:rotate(45deg)}
+.ob-b1{left:-28.72%;top:84px;width:172px;height:172px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.02))}
+.ob-b2{left:78.46%;top:28px;width:168px;height:168px;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.03))}
+.ob-b3{left:10.77%;top:10px;width:78px;height:78px;background:rgba(255,255,255,.05)}
+.ob-b4{left:63.59%;top:54px;width:78px;height:78px;background:rgba(255,255,255,.06)}
+.ob-dia{border-radius:3px;background:rgba(255,255,255,.75);transform:rotate(45deg)}
 .ob-d1{left:66.67%;top:78px;width:13px;height:13px}   /* above the wordmark */
 .ob-d2{left:10.26%;top:162px;width:15px;height:15px}
 .ob-drift-a{animation:obFloat 7s ease-in-out infinite}
@@ -49,7 +48,7 @@ body.is-wide .ob-sky-box{max-width:760px}
   align-items:center;
   padding:calc(var(--safe-t) + clamp(28px, 30dvh - 150px, 103px)) calc(28px + var(--safe-r)) calc(26px + var(--safe-b)) calc(28px + var(--safe-l));
 }
-.ob-brand{margin:0;color:var(--c-primary);font:700 30px/36px var(--font-head);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.ob-brand{margin:0;color:var(--c-primary-ink);font:700 30px/36px var(--font-head);letter-spacing:.08em;text-transform:uppercase;text-align:center}
 .ob-brand-sm{font-size:26px}
 .ob-logo{display:block;flex:none;height:50px;width:auto;margin:-7px 0}   /* wordmark: keep shapes and colour */
 .ob-stage{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:12px 0}
@@ -57,7 +56,7 @@ body.is-wide .ob-sky-box{max-width:760px}
 .ob .ob-mascot-hero{--mascot-size:min(290px, 76vw, 34dvh);width:min(290px, 76vw, 34dvh)}
 .ob .ob-mascot-created{--mascot-size:min(280px, 74vw, 33dvh);width:min(280px, 74vw, 33dvh)}
 .ob-claim{margin:0;font:600 28px/37px var(--font-head);text-align:center;text-wrap:balance;overflow-wrap:anywhere}
-.ob-claim span{color:var(--c-primary)}
+.ob-claim span{color:var(--c-primary-ink)}
 .ob-welcome-claim{margin-bottom:clamp(20px, 5dvh, 40px)}
 .ob-sub{margin:10px 0 clamp(20px, 4.3dvh, 36px);color:var(--c-muted);font:700 16px/24px var(--font-body);text-align:center;text-wrap:balance}
 .ob-tail{height:clamp(0px, 7dvh, 60px);flex:none}
@@ -67,12 +66,12 @@ body.is-wide .ob-sky-box{max-width:760px}
 .ob-link{
   display:flex;align-items:center;justify-content:center;align-self:center;flex:none;
   min-height:44px;margin-top:12px;padding:0 14px;border:0;border-radius:12px;background:transparent;
-  color:var(--c-primary);font:600 15px/1.2 var(--font-head);letter-spacing:.07em;text-transform:uppercase;text-align:center;
+  color:var(--c-primary-ink);font:600 15px/1.2 var(--font-head);letter-spacing:.07em;text-transform:uppercase;text-align:center;
   touch-action:manipulation;
 }
 .ob-link-hero{margin-top:16px}
 .ob-link:disabled{color:var(--c-icon-off);cursor:default}
-@media (hover:hover){.ob-link:not(:disabled):hover{color:var(--c-primary-edge)}}
+@media (hover:hover){.ob-link:not(:disabled):hover{color:var(--c-ink)}}
 
 /* ---------- forms ---------- */
 .ob-formscreen{
@@ -81,9 +80,9 @@ body.is-wide .ob-sky-box{max-width:760px}
 .ob-back{
   position:absolute;z-index:2;left:calc(14px + var(--safe-l));top:max(calc(var(--safe-t) + 3px), 12px);
   display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;
-  border:0;border-radius:14px;background:var(--c-surface);box-shadow:0 3px 0 rgba(9,90,150,.18);touch-action:manipulation;
+  border:0;border-radius:14px;background:var(--c-surface);box-shadow:0 3px 0 var(--c-shadow);touch-action:manipulation;
 }
-.ob-back:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 rgba(9,90,150,.18)}
+.ob-back:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--c-shadow)}
 .ob-back:disabled{opacity:.5;cursor:default}
 .ob-tori-small{display:flex;justify-content:center;flex:none}
 .ob .ob-mascot-form{--mascot-size:clamp(96px, 22dvh, 168px);width:clamp(96px, 22dvh, 168px)}

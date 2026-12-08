@@ -14,21 +14,21 @@
 .garden > canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 
 /* rarity / kind accents shared by shop, Vogelbuch and the garden cards:
-   --rar for lines and glows, --rar-ink for text (>= 4.5:1 on white and on its tint) */
-.rarity-normal{--rar:#A98042;--rar-ink:#566170;--rar-line:#E4E9EF;--rar-tint:#F6F1E6}
-.rarity-rare{--rar:#2F6FB5;--rar-ink:#1C5C99;--rar-line:#BFDBF7;--rar-tint:#EAF4FF}
-.rarity-epic{--rar:#7C45C8;--rar-ink:#6B35B8;--rar-line:#DCCBF5;--rar-tint:#F3ECFF}
-.deco-object{--rar:#4E8A3C;--rar-ink:#376B28;--rar-line:#E4E9EF;--rar-tint:#EDF6E4}
-.deco-effect{--rar:#C98F00;--rar-ink:#7A5200;--rar-line:#E4E9EF;--rar-tint:#FFF6DE}
+   --rar for lines and glows, --rar-ink for text (>= 4.5:1 on the surface and on its tint) */
+.rarity-normal{--rar:#B58C4C;--rar-ink:#D8C29A;--rar-line:var(--c-line);--rar-tint:#2D2A24}
+.rarity-rare{--rar:#4C8FD6;--rar-ink:#93C8FF;--rar-line:#28496D;--rar-tint:#162D48}
+.rarity-epic{--rar:#9A66E0;--rar-ink:#CDAEFF;--rar-line:#46356D;--rar-tint:#282047}
+.deco-object{--rar:#5FA34A;--rar-ink:#A8DC92;--rar-line:var(--c-line);--rar-tint:#1E301F}
+.deco-effect{--rar:#C98F00;--rar-ink:#FFD25C;--rar-line:var(--c-line);--rar-tint:#322A13}
 
 /* ---------- shop dialog ---------- */
 .shop-dialog{
   width:min(720px,calc(100vw - 48px));height:min(720px,calc(100dvh - 48px));max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;
   background:var(--c-surface);color:var(--c-ink);
-  border:0;border-radius:28px;box-shadow:0 6px 0 rgba(31,42,55,.18);
+  border:0;border-radius:28px;box-shadow:0 6px 0 var(--c-shadow);
 }
 .shop-dialog[open]{display:flex;flex-direction:column}
-.shop-dialog::backdrop{background:rgba(31,42,55,.45)}
+.shop-dialog::backdrop{background:var(--c-backdrop)}
 .shop-dialog [hidden]{display:none !important}
 /* open / close: a short lift-in and settle-out (closeShop adds .is-closing) */
 .shop-dialog[open]{animation:shopIn .32s cubic-bezier(.2,.85,.25,1.12)}
@@ -69,14 +69,14 @@
   height:44px;border:0;border-radius:12px;background:transparent;color:var(--c-muted);
   font:600 16px var(--font-head);cursor:pointer;touch-action:manipulation;
 }
-.shop-tab[aria-selected="true"]{background:var(--c-surface);color:var(--c-primary-edge);box-shadow:0 3px 0 #D3DBE3}
+.shop-tab[aria-selected="true"]{background:var(--c-raised);color:var(--c-primary-ink);box-shadow:0 3px 0 var(--c-shadow)}
 
 .shop-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 24px}
 .shop-note{margin:0 0 14px;font:700 14px/1.5 var(--font-body);color:var(--c-muted)}
 .shop-note b{color:var(--c-ink);font-variant-numeric:tabular-nums}
 /* inline link: the hit area is larger than the words */
 .shop-link{
-  position:relative;background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--c-primary-edge);cursor:pointer;
+  position:relative;background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--c-primary-ink);cursor:pointer;
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;
   text-decoration-color:var(--c-primary-light);
 }
@@ -123,7 +123,7 @@
 }
 .shop-buy .coin-ico{width:19px;height:19px;vertical-align:0}
 .shop-buy:active:not(:disabled):not(.is-short){transform:translateY(3px);box-shadow:0 1px 0 var(--c-primary-edge)}
-.shop-buy:disabled,.shop-buy.is-short{background:var(--c-track);color:var(--c-muted);box-shadow:0 4px 0 #C6CFD8}
+.shop-buy:disabled,.shop-buy.is-short{background:var(--c-track);color:var(--c-muted);box-shadow:0 4px 0 var(--c-edge-off)}
 .shop-buy:disabled{cursor:default;font-size:15px}
 .shop-buy.shake{animation:shopShake .35s ease}
 @keyframes shopShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -138,9 +138,9 @@
 }
 .shop-toggle{margin-top:auto;color:var(--c-muted)}
 .shop-toggle:active,.shop-place:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-line-strong)}
-.shop-toggle.on{background:var(--c-good-tint);border-color:#9AD9AE;box-shadow:0 4px 0 #9AD9AE;color:var(--c-good-ink)}
-.shop-toggle.on:active{box-shadow:0 1px 0 #9AD9AE}
-.shop-place{color:var(--c-primary-edge)}
+.shop-toggle.on{background:var(--c-good-tint);border-color:#2F7A4B;box-shadow:0 4px 0 #2F7A4B;color:var(--c-good-ink)}
+.shop-toggle.on:active{box-shadow:0 1px 0 #2F7A4B}
+.shop-place{color:var(--c-primary-ink)}
 .shop-tile.is-off .shop-sprite{opacity:.45;filter:saturate(.4)}
 
 .shop-close:focus-visible,.shop-tab:focus-visible,.shop-buy:focus-visible,.shop-toggle:focus-visible,
@@ -165,7 +165,7 @@
 .nest-dots{flex:none;display:inline-flex;align-items:flex-end;gap:5px;padding:5px 8px;border-radius:12px;background:var(--c-seg)}
 .nest-dot{
   display:block;width:12px;height:15px;
-  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;border:1.5px dashed #A9B4C0;
+  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;border:1.5px dashed var(--c-line-dash);
 }
 .nest-dot.t-normal{background:#FFF4DE;border:1.5px solid #A98042}
 .nest-dot.t-rare{background:#CFE6FF;border:1.5px solid #2F6FB5}
@@ -219,7 +219,7 @@
 .shop-tile.is-locked .shop-sprite{opacity:.3}
 .shop-tile.is-locked .shop-name{color:var(--c-muted)}
 .shop-bird .shop-sub{flex-wrap:wrap;gap:4px 8px}
-.shop-star{margin-left:7px;color:#946A00;font-size:15px}
+.shop-star{margin-left:7px;color:var(--c-coin);font-size:15px}
 .shop-vnames{font:700 12px/1.45 var(--font-body);color:var(--c-faint)}
 /* while none has hatched, the „?“ swatches say it */
 .shop-vnames:not(:has(.is-seen)){display:none}
@@ -248,9 +248,9 @@
 .shop-danger,.shop-plain{
   display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 18px;
   border:2px solid var(--c-line-strong);border-radius:14px;background:var(--c-surface);box-shadow:0 4px 0 var(--c-line-strong);
-  color:var(--c-primary-edge);font:600 15px/1.2 var(--font-head);cursor:pointer;touch-action:manipulation;
+  color:var(--c-primary-ink);font:600 15px/1.2 var(--font-head);cursor:pointer;touch-action:manipulation;
 }
-.shop-danger{color:var(--c-bad)}
+.shop-danger{color:var(--c-bad-ink)}
 .shop-danger:active,.shop-plain:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-line-strong)}
 .shop-danger.is-solid{border-color:transparent;background:var(--c-bad);box-shadow:0 4px 0 var(--c-bad-edge);color:#fff}
 .shop-danger.is-solid:active{box-shadow:0 1px 0 var(--c-bad-edge)}
@@ -267,18 +267,18 @@
 .shop-cel:focus{outline:none}
 .shop-cel-rays{
   position:absolute;left:50%;top:40%;width:900px;height:900px;margin:-450px 0 0 -450px;pointer-events:none;
-  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.85) 0deg 11deg,transparent 11deg 30deg);
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0deg 11deg,transparent 11deg 30deg);
   -webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);
   animation:celRays 16s linear infinite,celRaysIn .7s cubic-bezier(.2,.8,.3,1) both;
 }
 .shop-cel-stage{position:relative;width:128px;height:128px;display:grid;place-items:center;margin-bottom:6px}
 .shop-cel-glow{
   position:absolute;inset:-34px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--rar) 22%,transparent) 42%,transparent 68%);
+  background:radial-gradient(circle,color-mix(in srgb,var(--rar) 60%,transparent) 0%,color-mix(in srgb,var(--rar) 24%,transparent) 42%,transparent 68%);
   animation:celFade .5s ease-out both,celGlow 1.4s ease-in-out .5s infinite alternate;
 }
 .shop-cel-item{
-  position:relative;display:block;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(31,42,55,.14));
+  position:relative;display:block;image-rendering:pixelated;filter:drop-shadow(0 6px 0 var(--c-shadow));
   animation:celPop .75s cubic-bezier(.2,1.45,.4,1) both,celFloat 2.4s ease-in-out .75s infinite;
 }
 .shop-cel-item svg{display:block}
@@ -293,7 +293,7 @@
 .shop-cel-sub{position:relative;max-width:340px;font:700 15px/1.5 var(--font-body);color:var(--c-muted);animation:celUp .45s ease-out .4s both}
 .shop-cel-cost{
   position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:7px 16px;border-radius:16px;
-  background:var(--c-surface);box-shadow:0 4px 0 rgba(31,42,55,.14);color:var(--c-coin-ink);font:700 18px/1 var(--font-head);
+  background:var(--c-surface);box-shadow:0 4px 0 var(--c-shadow);color:var(--c-coin-ink);font:700 18px/1 var(--font-head);
   animation:celUp .45s ease-out .52s both;
 }
 .shop-cel-cost .coin-ico{width:19px;height:19px;vertical-align:0}

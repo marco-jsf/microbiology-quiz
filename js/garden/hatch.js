@@ -363,7 +363,7 @@ export function showHatch({ result, sprite, onName = null, onClose = null }) {
     }
   }
   function doFlash(rgb, a) {
-    flash.style.background = `radial-gradient(circle at 50% 45%, #fff, ${css(rgb, 0.7)} 32%, ${css(rgb, 0.35)} 60%, ${css(rgb, 0)} 88%)`;
+    flash.style.background = `radial-gradient(circle at 50% 45%, rgba(255,255,255,0.7), ${css(rgb, 0.7)} 32%, ${css(rgb, 0.35)} 60%, ${css(rgb, 0)} 88%)`;
     flash.style.setProperty('--fa', String(calm ? a * 0.5 : a));
     flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
   }

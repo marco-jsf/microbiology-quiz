@@ -21,7 +21,7 @@
 .gscreen-coins{position:absolute;z-index:5;left:14px;top:16px;pointer-events:none}
 .gscreen-coins .coin-pill{
   height:44px;padding:0 16px;gap:7px;border-radius:16px;background:var(--c-surface);
-  box-shadow:0 4px 0 rgba(31,42,55,.22);font-size:18px;
+  box-shadow:0 4px 0 var(--c-shadow);font-size:18px;
 }
 
 /* ---------- nest ---------- */
@@ -49,7 +49,7 @@
 .nest-slot.is-ready:nth-child(2) svg{animation-delay:.5s}
 .nest-slot.is-ready:nth-child(3) svg{animation-delay:1s}
 @keyframes nestWobble{0%,62%,100%{transform:none}68%{transform:rotate(-9deg)}76%{transform:rotate(8deg)}84%{transform:rotate(-5deg)}92%{transform:rotate(3deg)}}
-.nest-slot.is-empty{border-style:dashed;border-color:#C6CFD8;color:var(--c-faint)}
+.nest-slot.is-empty{border-style:dashed;border-color:var(--c-line-dash);color:var(--c-faint)}
 .nest-slot:disabled{cursor:default}
 .nest-slot:focus-visible{outline:3px solid var(--c-primary);outline-offset:2px}
 .nest-bar{display:block;width:70%;max-width:70px;height:10px;border-radius:5px;background:var(--c-track);overflow:hidden}
@@ -113,8 +113,8 @@ body.is-wide .gscreen-coins .coin-pill svg{width:26px;height:26px}
 body.is-wide .gscreen-nest{
   position:absolute;right:calc(18px + var(--safe-r));top:calc(18px + var(--safe-t));
   width:auto;margin:0;padding:8px 8px 11px;border-radius:21px;
-  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  box-shadow:0 3px 0 rgba(31,42,55,.16);
+  background:var(--c-glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 3px 0 var(--c-shadow);
 }
 /* the eggs say what this is; the title stays for screen readers */
 body.is-wide .gscreen-nest-title{

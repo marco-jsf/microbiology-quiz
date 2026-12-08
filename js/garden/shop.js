@@ -6,7 +6,7 @@
 //                      garden by the player; the pond (landscape) and the
 //                      ambient effects are bought once, then switched on/off.
 //   Vogelbuch (openBook) — not part of the shop (nothing is sold there): every
-//                      species, grouped by rarity, a black silhouette until it
+//                      species, grouped by rarity, a pale silhouette until it
 //                      first hatches; each with its three colour variants
 //                      (silhouette and „?“ until one has hatched).
 //
@@ -50,8 +50,8 @@ const VIEW_TITLE = { shop: 'Shop', book: 'Vogelbuch' };
 
 const TILE_W = 76, TILE_H = 62;        // CSS px of a tile's picture
 const SWATCH_W = 34, SWATCH_H = 30;    // CSS px of a variant swatch's picture
-const SILHOUETTE = '#000';             // locked bird in the Vögel tab
-const SWATCH_SILHOUETTE = '#06090d';   // undiscovered variant
+const SILHOUETTE = '#fff';             // locked bird in the Vögel tab
+const SWATCH_SILHOUETTE = '#fff';      // undiscovered variant
 
 let dialog, headEl, body, coinEl, titleEl, walletEl, tabsEl, io;
 let view = 'shop';                    // 'shop' | 'book'

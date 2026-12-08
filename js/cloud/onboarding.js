@@ -40,11 +40,11 @@ const ico = (size, color, body) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${STROKE} stroke="${color}">${body}</svg>`;
 const FAINT = 'var(--c-faint)';
 const ICON = {
-  back: ico(26, 'var(--c-primary-edge)', '<path d="M14.5 5l-7 7 7 7"/>'),
+  back: ico(26, 'var(--c-primary-ink)', '<path d="M14.5 5l-7 7 7 7"/>'),
   user: ico(22, FAINT, '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.8 4.2-5.5 7.5-5.5s6.1 1.7 7.5 5.5"/>'),
   lock: ico(22, FAINT, '<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
   eye: ico(22, FAINT, '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
-  eyeOff: ico(22, 'var(--c-primary)', '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/>'),
+  eyeOff: ico(22, 'var(--c-primary-ink)', '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/>'),
   check: ico(16, '#fff', '<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
 };
 

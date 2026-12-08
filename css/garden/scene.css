@@ -17,18 +17,18 @@
 
 /* ---------- card ---------- */
 .gs-card{
-  --rar:#A98042;--rar-ink:#566170;--rar-tint:#F6F1E6;
+  --rar:#B58C4C;--rar-ink:#D8C29A;--rar-tint:#2D2A24;
   position:absolute;top:8px;left:10px;z-index:1;
   width:324px;max-width:calc(100% - 20px);max-height:calc(100% - 18px);
   display:flex;flex-direction:column;
   pointer-events:auto;-webkit-tap-highlight-color:transparent;
-  background:var(--c-surface);border-radius:22px;box-shadow:0 6px 0 rgba(31,42,55,.22);
+  background:var(--c-surface);border-radius:22px;box-shadow:0 6px 0 var(--c-shadow);
   animation:gsCardIn .22s cubic-bezier(.2,.9,.3,1.2);
 }
 /* card on the right (bird stands on the left) */
 .gs-card.is-right{left:auto;right:10px}
-.gs-card.rarity-rare{--rar:#2F6FB5;--rar-ink:#1C5C99;--rar-tint:#EAF4FF}
-.gs-card.rarity-epic{--rar:#7C45C8;--rar-ink:#6B35B8;--rar-tint:#F3ECFF}
+.gs-card.rarity-rare{--rar:#4C8FD6;--rar-ink:#93C8FF;--rar-tint:#162D48}
+.gs-card.rarity-epic{--rar:#9A66E0;--rar-ink:#CDAEFF;--rar-tint:#282047}
 .gs-card.is-swap{animation:gsFadeIn .14s ease-out}
 .gs-card.is-leaving{animation:gsCardOut .14s ease-in forwards;pointer-events:none}
 @keyframes gsCardIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
@@ -62,7 +62,7 @@
 }
 .gs-frame::after{                       /* ring, drawn above the canvas */
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 0 0 2px rgba(31,42,55,.08);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.1);
 }
 .gs-frame--bird{
   /* a tiny slice of the garden: sky, then the grass the bird stands on */
@@ -112,7 +112,7 @@
 .gs-name-ico svg{display:block;width:14px;height:14px}
 .gs-name-ico .ok{display:none}
 .gs-name:focus-within .gs-name-ico,.gs-name.is-readonly .gs-name-ico{opacity:0}
-.gs-name.is-saved .gs-name-ico{opacity:1;color:var(--c-good)}
+.gs-name.is-saved .gs-name-ico{opacity:1;color:var(--c-good-ink)}
 .gs-name.is-saved .gs-name-ico .pen{display:none}
 .gs-name.is-saved .gs-name-ico .ok{display:block}
 
@@ -133,7 +133,7 @@
 }
 .gs-chip--rar{color:var(--rar-ink);background:var(--rar-tint)}
 .gs-chip--var{color:var(--c-coin-ink);background:var(--c-coin-tint)}
-.gs-swatch{flex:none;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(31,42,55,.3)}
+.gs-swatch{flex:none;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
 
 .gs-origin{font-size:13px;color:var(--c-muted)}
 .gs-origin-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
@@ -142,7 +142,7 @@
 .gs-sell,.gs-confirm-yes,.gs-confirm-no{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:2px 14px;
   border:2px solid var(--c-line-strong);border-radius:14px;background:var(--c-surface);box-shadow:0 3px 0 var(--c-line-strong);
-  color:var(--c-primary-edge);font:600 14px/1.2 var(--font-head);cursor:pointer;touch-action:manipulation;
+  color:var(--c-primary-ink);font:600 14px/1.2 var(--font-head);cursor:pointer;touch-action:manipulation;
 }
 .gs-sell{flex:none;margin:0 0 3px auto}
 .gs-sell:active,.gs-confirm-no:active{transform:translateY(2px);box-shadow:0 1px 0 var(--c-line-strong)}
@@ -161,7 +161,7 @@
 .gs-frame--egg{background:var(--rar-tint)}
 .gs-frame--egg::before{                 /* ready: a warm glow that breathes */
   content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
-  background:radial-gradient(closest-side at 50% 55%,#fff 20%,rgba(255,198,41,.55) 70%,transparent);
+  background:radial-gradient(closest-side at 50% 55%,rgba(255,226,140,.45) 20%,rgba(255,198,41,.25) 70%,transparent);
 }
 .gs-card.is-ready .gs-frame--egg::before{opacity:1;animation:gsGlow 2.6s ease-in-out infinite}
 @keyframes gsGlow{0%,100%{opacity:.5}50%{opacity:1}}
@@ -192,7 +192,7 @@
   width:max-content;max-width:calc(100% - 28px);
   padding:10px 20px 11px;border-radius:20px;text-align:center;
   pointer-events:none;user-select:none;-webkit-user-select:none;
-  background:var(--c-surface);box-shadow:0 5px 0 rgba(31,42,55,.22);
+  background:var(--c-surface);box-shadow:0 5px 0 var(--c-shadow);
   transform:translateX(-50%);
   animation:gsBannerIn .4s cubic-bezier(.2,.9,.3,1.25) both;
   transition:left .3s ease;
@@ -204,7 +204,7 @@
 .gs-banner.is-rare .gs-banner-title,.gs-banner.is-rare .gs-banner-sub{color:var(--c-coin-ink)}
 .gs-banner.is-rare::after{              /* one slow sheen across the gold banner */
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%) no-repeat;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%) no-repeat;
   background-size:250% 100%;background-position:100% 0;
   animation:gsSheen 1.6s .35s ease-out both;
 }

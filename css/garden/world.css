@@ -2,11 +2,11 @@
    cards and banners (scene.css) and the shop (garden.css) are shared
    with the 2D fallback garden. */
 
-/* loading: a wobbling egg under a pale sky */
+/* loading: a wobbling egg under an evening sky */
 .garden-loading{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;height:100%;
   padding:0 24px 24px;text-align:center;
-  color:#2F4A5E;font:600 18px/1.4 var(--font-head);background:linear-gradient(180deg,#DDF0FB 0%,#EAF6FD 55%,#DCEFCF 100%);
+  color:var(--c-ink);font:600 18px/1.4 var(--font-head);background:linear-gradient(180deg,#12304B 0%,#152B3C 55%,#17301F 100%);
 }
 .garden-loading::before{
   content:"";width:46px;height:56px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
@@ -34,15 +34,15 @@
 }
 .g3d-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;
-  background:var(--c-surface);border:0;border-radius:15px;box-shadow:0 4px 0 rgba(31,42,55,.22);
-  color:var(--c-primary-edge);font:600 15px/1.2 var(--font-head);white-space:nowrap;cursor:pointer;
+  background:var(--c-surface);border:0;border-radius:15px;box-shadow:0 4px 0 var(--c-shadow);
+  color:var(--c-primary-ink);font:600 15px/1.2 var(--font-head);white-space:nowrap;cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:transform .08s ease,box-shadow .08s ease,background-color .15s ease;
 }
-.g3d-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(31,42,55,.22)}
+.g3d-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--c-shadow)}
 .g3d-btn.on,.g3d-btn.is-gold{background:var(--c-primary);box-shadow:0 4px 0 var(--c-primary-edge);color:#fff}
 .g3d-btn.on:active:not(:disabled),.g3d-btn.is-gold:active:not(:disabled){box-shadow:0 1px 0 var(--c-primary-edge)}
-.g3d-btn:disabled{background:var(--c-track);box-shadow:0 4px 0 #C6CFD8;color:var(--c-muted);cursor:default}
+.g3d-btn:disabled{background:var(--c-track);box-shadow:0 4px 0 var(--c-edge-off);color:var(--c-muted);cursor:default}
 .g3d-btn:focus-visible{outline:3px solid var(--c-primary);outline-offset:2px}
 @media (hover:hover){
   .g3d-btn:hover:not(:disabled){filter:brightness(1.04)}
@@ -76,7 +76,7 @@ body.is-compact .garden:-webkit-full-screen{--hud-r:74px;--hud-b:0px}
 
 .g3d-clock{
   position:absolute;left:calc(var(--hud-l,0px) + 12px);bottom:calc(var(--hud-b,0px) + 12px);z-index:2;pointer-events:none;
-  background:rgba(255,255,255,.94);border-radius:999px;box-shadow:0 3px 0 rgba(31,42,55,.18);padding:5px 12px;
+  background:var(--c-glass);border-radius:999px;box-shadow:0 3px 0 var(--c-shadow);padding:5px 12px;
   font:600 13px/1.4 var(--font-head);font-variant-numeric:tabular-nums;color:var(--c-ink);
 }
 /* wide: the clock sits above the Füttern / Gestalten row */
@@ -86,17 +86,17 @@ body.is-wide .g3d-clock{left:calc(var(--hud-l,0px) + 2px)}
 .g3d-labels{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .g3d-tag{
   position:absolute;left:0;top:0;font:800 12px/1.25 var(--font-body);color:var(--c-ink);
-  background:var(--c-surface);padding:3px 9px;border-radius:9px;box-shadow:0 2px 0 rgba(31,42,55,.25);white-space:nowrap;margin-top:-6px;
+  background:var(--c-surface);padding:3px 9px;border-radius:9px;box-shadow:0 2px 0 var(--c-shadow);white-space:nowrap;margin-top:-6px;
 }
 .g3d-tag:not(.soft){background:var(--c-primary);box-shadow:0 2px 0 var(--c-primary-edge);color:#fff}
-.g3d-tag.soft{background:rgba(255,255,255,.94)}
+.g3d-tag.soft{background:var(--c-glass)}
 
 /* edit mode */
 .g3d-editbar,.g3d-objbar{
   position:absolute;left:calc(var(--hud-l,0px) + 10px);right:calc(var(--hud-r,0px) + 10px);margin:0 auto;width:fit-content;z-index:2;display:none;
   align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
   max-width:calc(100% - var(--hud-l,0px) - var(--hud-r,0px) - 20px);
-  background:var(--c-surface);border-radius:22px;padding:10px 10px 13px;box-shadow:0 5px 0 rgba(31,42,55,.22);
+  background:var(--c-surface);border-radius:22px;padding:10px 10px 13px;box-shadow:0 5px 0 var(--c-shadow);
 }
 .g3d-editbar{top:calc(var(--hud-t,0px) + 8px)}
 .g3d-objbar{bottom:calc(var(--hud-b,0px) + 14px)}
@@ -104,11 +104,11 @@ body.is-wide .g3d-clock{left:calc(var(--hud-l,0px) + 2px)}
 .g3d-editbar-text,.g3d-objname{padding:0 6px;font:800 14px/1.35 var(--font-body);color:var(--c-ink);text-align:center}
 body.is-compact .g3d-objname{flex-basis:100%}
 body.is-compact .g3d-editbar .g3d-btn,body.is-compact .g3d-objbar .g3d-btn{padding:0 12px}
-/* buttons on a white panel need an edge of their own */
+/* buttons on a panel need an edge of their own */
 .g3d-editbar .g3d-btn:not(.is-gold),.g3d-objbar .g3d-btn:not(.is-gold){
   border:2px solid var(--c-line-strong);box-shadow:0 3px 0 var(--c-line-strong);
 }
-.g3d-editbar .g3d-btn:disabled,.g3d-objbar .g3d-btn:disabled{border-color:transparent;box-shadow:0 3px 0 #C6CFD8}
+.g3d-editbar .g3d-btn:disabled,.g3d-objbar .g3d-btn:disabled{border-color:transparent;box-shadow:0 3px 0 var(--c-edge-off)}
 .garden.g3d.is-editing{box-shadow:inset 0 0 0 3px var(--c-primary-light)}
 .garden.g3d.is-editing .g3d-clock{display:none}
 
@@ -128,7 +128,7 @@ body.is-compact .g3d-editbar .g3d-btn,body.is-compact .g3d-objbar .g3d-btn{paddi
   position:absolute;top:calc(var(--hud-t,0px) + 78px);left:var(--hud-l,0px);right:var(--hud-r,0px);margin:0 auto;z-index:2;display:none;
   width:min(340px,calc(100% - var(--hud-l,0px) - var(--hud-r,0px) - 20px));
   max-height:calc(100% - var(--hud-t,0px) - var(--hud-b,0px) - 96px);overflow-y:auto;overscroll-behavior:contain;
-  background:var(--c-surface);border-radius:22px;padding:6px 12px 10px;box-shadow:0 5px 0 rgba(31,42,55,.22);
+  background:var(--c-surface);border-radius:22px;padding:6px 12px 10px;box-shadow:0 5px 0 var(--c-shadow);
 }
 .g3d-lager.show{display:block}
 .g3d-lager-row{display:flex;align-items:center;gap:10px;padding:8px 0 10px}
@@ -142,8 +142,8 @@ body.is-compact .g3d-editbar .g3d-btn,body.is-compact .g3d-objbar .g3d-btn{paddi
   position:absolute;left:calc(var(--hud-l,0px) + 12px);right:calc(var(--hud-r,0px) + 12px);margin:0 auto;width:fit-content;
   bottom:calc(var(--hud-b,0px) + 14px);z-index:2;
   transform:translateY(8px);opacity:0;pointer-events:none;
-  max-width:calc(100% - var(--hud-l,0px) - var(--hud-r,0px) - 24px);text-align:center;font:700 14px/1.4 var(--font-body);color:#fff;
-  background:var(--c-ink);border-radius:16px;box-shadow:0 4px 0 rgba(31,42,55,.25);padding:10px 16px;transition:.25s;
+  max-width:calc(100% - var(--hud-l,0px) - var(--hud-r,0px) - 24px);text-align:center;font:700 14px/1.4 var(--font-body);color:var(--c-bg);
+  background:var(--c-ink);border-radius:16px;box-shadow:0 4px 0 var(--c-shadow);padding:10px 16px;transition:.25s;
 }
 .g3d-hint.on{opacity:1;transform:none}
 /* a hint takes the clock's corner for its few seconds */

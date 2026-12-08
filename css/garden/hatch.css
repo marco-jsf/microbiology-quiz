@@ -4,20 +4,20 @@
 
 .hx{
   --hx-rgb:240,147,43;           /* effect colour (set inline by garden/hatch.js) */
-  --hx-bg:#FFF4DF;--hx-badge:#8A560E;--hx-edge:#F1DBAA;
+  --hx-bg:#2A2115;--hx-badge:#8A560E;--hx-ink:#FFCE7A;--hx-edge:#4A3A20;
   position:fixed;inset:0;z-index:1000;overflow:hidden;
   color:var(--c-ink);background:var(--hx-bg);font-family:var(--font-body);
   animation:hxIn .28s ease-out both;transition:background-color .45s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.hx--rare{--hx-bg:#EAF4FF;--hx-badge:#1C5C99;--hx-edge:#BFDBF7}
-.hx--epic{--hx-bg:#F2EBFF;--hx-badge:#6B35B8;--hx-edge:#D9C5F7}
-.hx.is-variant{--hx-bg:#FFF2C6;--hx-badge:#7A5200;--hx-edge:#F2D272}
-/* white light rays behind egg and bird */
+.hx--rare{--hx-bg:#10253C;--hx-badge:#1C5C99;--hx-ink:#93C8FF;--hx-edge:#1F4266}
+.hx--epic{--hx-bg:#221A3D;--hx-badge:#6B35B8;--hx-ink:#CDAEFF;--hx-edge:#3F2E68}
+.hx.is-variant{--hx-bg:#2D2609;--hx-badge:#7A5200;--hx-ink:#FFD866;--hx-edge:#574611}
+/* soft light rays behind egg and bird */
 .hx::before{
   content:"";position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;pointer-events:none;
   transform:translate(-50%,-50%);opacity:.5;transition:opacity .5s ease;
-  background:repeating-conic-gradient(from -5.5deg,#fff 0deg 11deg,transparent 11deg 45deg);
+  background:repeating-conic-gradient(from -5.5deg,rgba(var(--hx-rgb),.28) 0deg 11deg,transparent 11deg 45deg);
   -webkit-mask:radial-gradient(closest-side,#000 18%,transparent 66%);mask:radial-gradient(closest-side,#000 18%,transparent 66%);
   animation:hxSpin 90s linear infinite;
 }
@@ -63,14 +63,14 @@
 }
 .hx-egg::after{                  /* shadow on the ground */
   content:"";position:absolute;left:50%;bottom:4%;width:64%;height:20px;margin-left:-32%;z-index:-1;
-  border-radius:50%;background:var(--hx-badge);opacity:.14;
+  border-radius:50%;background:#000;opacity:.3;
 }
 .hx-egg canvas{display:block;image-rendering:pixelated}
 .hx-egg:focus-visible{outline:3px solid var(--c-primary)}
 .hx-birdwrap{grid-area:1/1;display:grid;place-items:center;position:relative;z-index:1}
-.hx-bird{display:block;image-rendering:pixelated;filter:drop-shadow(0 0 10px #fff)}
-.hx--epic .hx-bird{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 14px rgba(var(--hx-rgb),.55))}
-.hx.is-variant .hx-bird{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 14px rgba(238,170,0,.75))}
+.hx-bird{display:block;image-rendering:pixelated;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.hx--epic .hx-bird{filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 0 14px rgba(var(--hx-rgb),.55))}
+.hx.is-variant .hx-bird{filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 0 14px rgba(238,170,0,.75))}
 .hx-bird-fallback{font-size:72px;line-height:1}
 .hx-pop{animation:hxPop .6s cubic-bezier(.2,1.55,.35,1) both}
 @keyframes hxPop{0%{transform:translateY(30%) scale(.2);opacity:0}55%{opacity:1}100%{transform:none}}
@@ -87,12 +87,12 @@
 
 .hx-pips{flex:none;display:flex;gap:10px;min-height:16px}
 .hx-pips i{
-  width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(31,42,55,.16);
+  width:16px;height:16px;border-radius:50%;background:var(--c-track);box-shadow:0 3px 0 var(--c-shadow);
   transition:background .2s,transform .2s;
 }
 .hx-pips i.on{background:rgb(var(--hx-rgb));transform:scale(1.15)}
 
-/* the headline; after the hatch it heads the white card with the new bird */
+/* the headline; after the hatch it heads the card with the new bird */
 .hx-card{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
 .hx-title{
   margin:0;max-width:100%;font:600 24px/1.25 var(--font-head);color:var(--c-ink);
@@ -106,7 +106,7 @@
 .hx.is-revealed .hx-title::after{content:"!"}
 /* epic birds and rare colours: a slow shine runs through the name */
 .hx--epic.is-revealed .hx-title,.hx.is-variant .hx-title{
-  background:linear-gradient(100deg,var(--c-ink) 30%,var(--hx-badge) 45%,var(--hx-badge) 55%,var(--c-ink) 70%);
+  background:linear-gradient(100deg,var(--c-ink) 30%,var(--hx-ink) 45%,var(--hx-ink) 55%,var(--c-ink) 70%);
   background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:hxShine 2.6s linear infinite;
 }
@@ -123,7 +123,7 @@
 .hx-chips{display:contents}
 .hx-chip{
   display:inline-flex;align-items:center;min-height:26px;padding:2px 11px;border-radius:13px;
-  background:var(--hx-bg);color:var(--hx-badge);font:800 12.5px/1.3 var(--font-body);
+  background:var(--hx-bg);color:var(--hx-ink);font:800 12.5px/1.3 var(--font-body);
 }
 .hx-chip.is-var{background:var(--c-coin-tint);color:var(--c-coin-ink);box-shadow:inset 0 0 0 2px var(--c-coin)}
 .hx-fact{margin:0;font:700 14px/1.5 var(--font-body);max-width:38em}
@@ -148,10 +148,10 @@
 .hx-skip{
   position:absolute;z-index:4;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
   min-height:44px;padding:0 18px;border:0;border-radius:15px;cursor:pointer;
-  background:var(--c-surface);box-shadow:0 4px 0 rgba(31,42,55,.14);color:var(--c-muted);
+  background:var(--c-surface);box-shadow:0 4px 0 var(--c-shadow);color:var(--c-muted);
   font:600 15px/1 var(--font-head);touch-action:manipulation;
 }
-.hx-skip:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(31,42,55,.14)}
+.hx-skip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-shadow)}
 .hx-skip:focus-visible{outline:3px solid var(--c-primary);outline-offset:2px}
 
 /* bigger screens: more air */

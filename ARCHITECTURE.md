@@ -391,22 +391,25 @@ while a course loads cancels that switch (`app.cancelSwitch`).
 (clock, edit bar, Lager, cards, fullscreen) clear of the new chrome; no instruction caption; no bird list.
 Wide: the nest is only a small card with the three slots, top right (owner's wish: as much garden as possible);
 Shop and Vogelbuch are scene buttons there too, not part of the nest.
-Shop stays `dialog.shop-dialog` (tabs Eier/Deko, every existing state), Vogelbuch and hatch show in the light
-theme. On entering fullscreen before a hatch, leave fullscreen first.
+Shop stays `dialog.shop-dialog` (tabs Eier/Deko, every existing state), Vogelbuch and hatch show are dark like the
+rest. On entering fullscreen before a hatch, leave fullscreen first.
 
 ## Design
 Tokens (css/tokens.css; use these names):
 `--c-bg --c-surface --c-surface-2 --c-track --c-seg --c-line --c-line-strong --c-ink --c-muted --c-faint --c-icon-off`
-`--c-primary(#0D79C9) --c-primary-edge(#095A96) --c-primary-tint --c-primary-light --c-primary-shine`
+`--c-primary(#0D79C9) --c-primary-edge(#095A96) --c-primary-ink --c-primary-tint --c-primary-light --c-primary-shine`
 `--c-good --c-good-edge --c-good-tint --c-good-ink` `--c-bad --c-bad-edge --c-bad-tint --c-bad-ink`
-`--c-part --c-part-tint --c-part-ink` `--c-coin --c-coin-edge --c-coin-ink --c-coin-tint`
+`--c-part --c-part-tint --c-part-ink --c-part-fill --c-part-edge` `--c-coin --c-coin-edge --c-coin-ink --c-coin-tint`
 `--c-streak --c-streak-ink --c-streak-tint` `--font-head --font-body --safe-t --safe-b --tabbar-h --rail-w`.
 Legacy names `--bg --panel --panel2 --line --txt --mut --accent --good --bad --warn --appbar-h --nav-h` stay as
-light aliases for garden/account CSS.
+aliases for garden/account CSS.
 base.css owns: reset, `[hidden]{display:none!important}`, `.btn` (`.primary .ghost .good .bad .block`),
 `.coin-ico`, `.card .chip .seg .switch .bar .toast .sr-only`, sheets/dialogs and the pwa.js update screen
 `.upd-*` (a full-screen `<dialog>`; it waits while a round, the hatch show or another dialog is open).
-Light theme only. Chunky controls: solid 4–5px bottom edge (never blurred), radius 14–18, cards 20–26, touch
+Dark theme only (no light theme, no switch). `--c-primary/-good/-bad` fill surfaces that carry white text; blue,
+green or red text and icons on dark use the `-ink` shades. Depth and see-through colours are tokens too:
+`--c-raised --c-line-dash --c-edge-off --c-shadow --c-backdrop --c-glass --c-bg-clear --c-sky-1 --c-sky-2`.
+Lecture figures are white slides: they, and the pins and boxes on them, stay on white. Chunky controls: solid 4–5px bottom edge (never blurred), radius 14–18, cards 20–26, touch
 targets ≥ 44px, inputs ≥ 16px font. Fonts `Fredoka` (headings, buttons, numbers) and `Nunito` (text) with
 `ui-rounded`/system fallbacks; no web requests for fonts. Text contrast ≥ 4.5:1. Correct/wrong never by colour
 alone. Safe-area insets; reduced motion respected. No labels or hints that only repeat what is visible.
@@ -420,7 +423,7 @@ cheers on "Konto erstellt"; a tap on Tori replays wave/cheer. Tori also waves on
 
 ## index.html
 Keeps: the `three` import map (three@0.170.0) before module scripts, manifest and icon links,
-`viewport-fit=cover`, and the small inline script in `<head>` that sets `html.ob-gate` on an unlinked device. Light: `theme-color #ffffff`, apple status bar `default`, `color-scheme light`.
+`viewport-fit=cover`, and the small inline script in `<head>` that sets `html.ob-gate` on an unlinked device. Dark: `theme-color #111A24` (= `--c-bg`, also both colours in manifest.webmanifest), apple status bar `black`, `color-scheme dark`.
 Stylesheets in this order: fonts, tokens, base, shell, mascot, screens/{path,courses,practice,lesson,label,done,progress,garden},
 garden/{garden,scene,world}, account, onboarding. (`css/garden/hatch.css` is loaded by garden/hatch.js.)
 

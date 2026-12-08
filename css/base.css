@@ -17,7 +17,7 @@ h1{font-size:28px;font-weight:700}
 h2{font-size:20px}
 h3{font-size:17px}
 p{margin:0}
-a{color:var(--c-primary-edge)}
+a{color:var(--c-primary-ink)}
 img,svg{max-width:100%}
 svg{flex:none}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -38,7 +38,7 @@ kbd{font:700 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--c
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:50px;padding:0 20px;border-radius:17px;
   border:2px solid var(--c-line-strong);background:var(--c-surface);
-  box-shadow:0 4px 0 var(--c-line-strong);color:var(--c-primary-edge);
+  box-shadow:0 4px 0 var(--c-line-strong);color:var(--c-primary-ink);
   font:600 17px/1.15 var(--font-head);letter-spacing:.04em;text-align:center;text-decoration:none;
   transition:transform .08s ease,box-shadow .08s ease,background-color .15s ease;
   -webkit-user-select:none;user-select:none;touch-action:manipulation;
@@ -50,12 +50,12 @@ kbd{font:700 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--c
 .btn.good:active:not(:disabled){box-shadow:0 1px 0 var(--c-good-edge)}
 .btn.bad{border-color:transparent;background:var(--c-bad);box-shadow:0 5px 0 var(--c-bad-edge);color:#fff}
 .btn.bad:active:not(:disabled){box-shadow:0 1px 0 var(--c-bad-edge)}
-.btn.ghost{border-color:transparent;background:transparent;box-shadow:none;color:var(--c-primary-edge)}
+.btn.ghost{border-color:transparent;background:transparent;box-shadow:none;color:var(--c-primary-ink)}
 .btn.ghost:active:not(:disabled){transform:none;background:var(--c-primary-tint)}
-.btn.ghost.danger{color:var(--c-bad)}
+.btn.ghost.danger{color:var(--c-bad-ink)}
 .btn.block{display:flex;width:100%}
 .btn:disabled,.btn.primary:disabled,.btn.good:disabled,.btn.bad:disabled{
-  border-color:transparent;background:var(--c-track);box-shadow:0 5px 0 #C6CFD8;color:var(--c-muted);
+  border-color:transparent;background:var(--c-track);box-shadow:0 5px 0 var(--c-edge-off);color:var(--c-muted);
 }
 .btn.ghost:disabled{background:transparent;box-shadow:none}
 @media (hover:hover){
@@ -78,7 +78,7 @@ kbd{font:700 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--c
 }
 button.chip{min-height:44px;padding:0 14px;font-size:14px;cursor:pointer;transition:transform .08s ease;touch-action:manipulation}
 button.chip:active{transform:translateY(2px)}
-button.chip[aria-pressed="true"]{background:var(--c-primary-tint);border-color:var(--c-primary-light);color:var(--c-primary-edge)}
+button.chip[aria-pressed="true"]{background:var(--c-primary-tint);border-color:var(--c-primary-light);color:var(--c-primary-ink)}
 
 /* ---------- segmented control ---------- */
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--c-seg)}
@@ -86,9 +86,9 @@ button.chip[aria-pressed="true"]{background:var(--c-primary-tint);border-color:v
   min-height:44px;padding:0 10px;border:0;border-radius:12px;background:transparent;
   color:var(--c-muted);font:600 16px var(--font-head);touch-action:manipulation;
 }
-.seg > button:active{background:rgba(255,255,255,.6)}
+.seg > button:active{background:rgba(255,255,255,.06)}
 .seg > button[aria-pressed="true"],.seg > button[aria-selected="true"]{
-  background:var(--c-surface);box-shadow:0 3px 0 #D3DBE3;color:var(--c-primary-edge);
+  background:var(--c-raised);box-shadow:0 3px 0 var(--c-shadow);color:var(--c-primary-ink);
 }
 
 /* ---------- switch: <button role="switch" class="switch"><span>label</span><i class="switch-track"></i></button> ---------- */
@@ -103,7 +103,7 @@ button.chip[aria-pressed="true"]{background:var(--c-primary-tint);border-color:v
 }
 .switch-track::after{
   content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;
-  background:#fff;box-shadow:0 1px 2px rgba(31,42,55,.25);transition:transform .15s ease;
+  background:#fff;box-shadow:0 1px 2px var(--c-shadow);transition:transform .15s ease;
 }
 .switch[aria-checked="true"] .switch-track{background:var(--c-primary)}
 .switch[aria-checked="true"] .switch-track::after{transform:translateX(22px)}
@@ -139,8 +139,8 @@ button.chip[aria-pressed="true"]{background:var(--c-primary-tint);border-color:v
 }
 body.is-wide .toast-host,body.has-overlay .toast-host{bottom:calc(var(--safe-b) + 24px)}
 .toast{
-  max-width:100%;padding:12px 18px;border-radius:16px;background:var(--c-ink);color:#fff;
-  font:700 15px/1.35 var(--font-body);text-align:center;box-shadow:0 4px 0 rgba(31,42,55,.25);
+  max-width:100%;padding:12px 18px;border-radius:16px;background:var(--c-ink);color:var(--c-bg);
+  font:700 15px/1.35 var(--font-body);text-align:center;box-shadow:0 4px 0 var(--c-shadow);
   animation:toastIn .22s ease-out;
 }
 .toast.is-leaving{opacity:0;transform:translateY(6px);transition:opacity .22s ease,transform .22s ease}
@@ -148,12 +148,12 @@ body.is-wide .toast-host,body.has-overlay .toast-host{bottom:calc(var(--safe-b) 
 
 /* ---------- dialogs ---------- */
 dialog{color:var(--c-ink)}
-dialog::backdrop{background:rgba(31,42,55,.45)}
+dialog::backdrop{background:var(--c-backdrop)}
 
 /* confirm + "Runde beenden?" */
 .exit-dlg{
   width:calc(100% - 32px);max-width:420px;padding:24px 22px 20px;
-  border:0;border-radius:24px;background:var(--c-surface);box-shadow:0 6px 0 rgba(31,42,55,.18);
+  border:0;border-radius:24px;background:var(--c-surface);box-shadow:0 6px 0 var(--c-shadow);
 }
 .exit-ttl{font:600 21px/1.25 var(--font-head)}
 .exit-txt{margin:8px 0 0;color:var(--c-muted);font:700 15px/1.5 var(--font-body)}
@@ -172,7 +172,7 @@ body.is-compact .exit-btns{flex-direction:column-reverse}
   position:fixed;inset:0;margin:0;padding:0;border:0;
   width:100%;max-width:none;height:100%;height:100dvh;max-height:none;
   overflow:auto;overscroll-behavior:contain;
-  background:linear-gradient(180deg,#ADE3FD 0,#D8F1FE 210px,var(--c-bg) 440px) no-repeat local,var(--c-bg);
+  background:linear-gradient(180deg,var(--c-sky-1) 0,var(--c-sky-2) 210px,var(--c-bg) 440px) no-repeat local,var(--c-bg);
 }
 .upd-dlg[open]{animation:updIn .22s ease-out}
 @keyframes updIn{from{opacity:0}}
@@ -202,7 +202,7 @@ body.is-compact .exit-btns{flex-direction:column-reverse}
 .sheet{
   display:flex;flex-direction:column;padding:0;border:0;background:var(--c-surface);
   width:min(560px,calc(100vw - 48px));max-height:min(760px,calc(100dvh - 48px));
-  border-radius:26px;box-shadow:0 6px 0 rgba(31,42,55,.18);overflow:hidden;
+  border-radius:26px;box-shadow:0 6px 0 var(--c-shadow);overflow:hidden;
 }
 .sheet:not([open]){display:none}
 .sheet:focus{outline:none}

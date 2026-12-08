@@ -16,7 +16,7 @@
 .pg-tile-streak .pg-num{color:var(--c-streak-ink)}
 .pg-tile-streak.is-off .pg-num{color:var(--c-ink)}
 .pg-tile-streak.is-off .ico{filter:grayscale(1);opacity:.55}
-.pg-num-blue{color:var(--c-primary-edge)}
+.pg-num-blue{color:var(--c-primary-ink)}
 .pg-cap{font:800 12px/1.3 var(--font-body);color:var(--c-muted)}
 
 .pg-card{padding:14px;border-radius:20px;border:2px solid var(--c-line)}
@@ -52,9 +52,9 @@
 /* a day without answers keeps a stub on the baseline */
 .pg-day.is-zero .pg-day-bar{height:4px!important;border-radius:2px;background:var(--c-line-strong)}
 .pg-day-d{font:800 11px var(--font-body);color:var(--c-muted)}
-.pg-day.is-today .pg-day-d{color:var(--c-primary-edge)}
+.pg-day.is-today .pg-day-d{color:var(--c-primary-ink)}
 /* the goal: dashed line at goal height (above the weekday labels: 11px * line height + gap) */
-.pg-goal-line{position:absolute;left:0;right:0;bottom:calc(var(--goal) + 20px);border-top:2px dashed #A3AEBB;pointer-events:none}
+.pg-goal-line{position:absolute;left:0;right:0;bottom:calc(var(--goal) + 20px);border-top:2px dashed var(--c-icon-off);pointer-events:none}
 
 .pg-exam{justify-content:space-between;flex-wrap:wrap;column-gap:12px;min-height:58px;padding:6px 16px;border-radius:18px;font-size:16px;letter-spacing:.02em}
 .pg-exam-n{font:800 13px var(--font-body);letter-spacing:0}
@@ -78,13 +78,13 @@
 .pg-ch-name{min-width:0;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .pg-ch-pct{flex:none;color:var(--c-muted);font-variant-numeric:tabular-nums}
 .pg-ch-bar{display:block;height:11px;margin-top:6px;border-radius:6px;background:var(--c-track);overflow:hidden}
-.pg-ch-bar > span{display:block;height:100%;border-radius:6px;background:var(--chap)}
+.pg-ch-bar > span{display:block;height:100%;border-radius:6px;background:var(--chap);background:color-mix(in srgb,var(--chap) 76%,#fff)}
 .pg-ch-chev{display:flex;color:var(--c-faint);transition:transform .15s ease}
 .pg-ch.is-open .pg-ch-chev{transform:rotate(180deg)}
 .pg-ch-body{display:flex;flex-direction:column;gap:10px;padding:4px 12px 14px}
 .pg-ch-figs{font:700 13px var(--font-body);color:var(--c-muted)}
 .pg-ch-all{min-height:48px;font-size:16px}
-.pg-ch-all .ico{color:var(--c-primary)}
+.pg-ch-all .ico{color:var(--c-primary-ink)}
 .pg-topics{display:flex;flex-direction:column;gap:9px;margin:2px 0 0;padding:0;list-style:none}
 .pg-topic{
   display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 10px 8px 14px;
@@ -98,7 +98,7 @@
 .pg-topic-n{flex:none;font:800 13px var(--font-body);color:var(--c-muted);font-variant-numeric:tabular-nums}
 .pg-topic-go{
   display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:12px;
-  background:var(--c-primary-tint);color:var(--c-primary-edge);
+  background:var(--c-primary-tint);color:var(--c-primary-ink);
 }
 
 .pg-foot{display:flex;justify-content:center;margin-top:28px;padding-top:18px;border-top:2px solid var(--c-line)}

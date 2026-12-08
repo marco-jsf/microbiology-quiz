@@ -58,7 +58,7 @@
 .acct-more{margin-top:10px;border-top:2px solid var(--c-line);padding-top:6px}
 .acct-more summary{
   display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer;list-style:none;
-  color:var(--c-primary-edge);font:600 15px var(--font-head);border-radius:12px;
+  color:var(--c-primary-ink);font:600 15px var(--font-head);border-radius:12px;
 }
 .acct-more summary::-webkit-details-marker{display:none}
 .acct-more summary svg{transition:transform .15s ease}
@@ -75,7 +75,7 @@
 }
 .acct-choice > svg{grid-row:1 / span 2;width:44px;height:44px}
 .acct-choice:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--c-line-strong);background:var(--c-primary-tint)}
-.acct-choice b{align-self:end;font:600 17px/1.25 var(--font-head);color:var(--c-primary-edge)}
+.acct-choice b{align-self:end;font:600 17px/1.25 var(--font-head);color:var(--c-primary-ink)}
 .acct-choice span{align-self:start;margin-top:3px;color:var(--c-muted);font:700 13.5px/1.4 var(--font-body)}
 .acct-choice:disabled{opacity:.6;cursor:wait}
 .acct-choices + .acct-note{margin-top:18px}

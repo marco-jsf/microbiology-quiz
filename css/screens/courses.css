@@ -25,14 +25,14 @@
 }
 .course-title{grid-area:title;font:600 18px/1.2 var(--font-head);overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .course-sub{grid-area:sub;font:700 13px/1.35 var(--font-body);color:var(--c-muted)}
-.course-count{grid-area:count;padding-top:3px;font:800 13px/1.3 var(--font-body);color:var(--c-primary-edge)}
+.course-count{grid-area:count;padding-top:3px;font:800 13px/1.3 var(--font-body);color:var(--c-primary-ink)}
 .course-mark{
   position:absolute;top:-12px;right:16px;display:inline-flex;align-items:center;gap:3px;padding:4px 10px 4px 8px;
   border-radius:10px;white-space:nowrap;background:var(--c-primary);color:#fff;font:800 11px/1.2 var(--font-body);letter-spacing:.06em;text-transform:uppercase;
 }
 .course-busy{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:20px;
-  background:rgba(255,255,255,.9);color:var(--c-primary-edge);font:600 16px var(--font-head);
+  background:var(--c-glass);color:var(--c-primary-ink);font:600 16px var(--font-head);
 }
 .course-card.is-busy .course-ico{animation:coursePulse .9s ease-in-out infinite}
 @keyframes coursePulse{50%{transform:scale(.92)}}

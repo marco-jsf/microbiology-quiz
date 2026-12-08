@@ -1,35 +1,48 @@
-/* Design tokens (light theme only). Names are fixed by ARCHITECTURE.md "Design". */
+/* Design tokens (dark theme only). Names are fixed by ARCHITECTURE.md "Design". */
 :root{
-  color-scheme:light;
+  color-scheme:dark;
 
   /* surfaces and lines */
-  --c-bg:#FFFFFF;
-  --c-surface:#FFFFFF;
-  --c-surface-2:#F7F9FB;
-  --c-track:#EBEFF3;
-  --c-seg:#F0F3F6;
-  --c-line:#E4E9EF;
-  --c-line-strong:#DDE3EA;
+  --c-bg:#111A24;
+  --c-surface:#17222F;
+  --c-surface-2:#1D2A39;
+  --c-track:#2B3A4C;
+  --c-seg:#202E3E;
+  --c-raised:#2E4054;          /* the selected piece on a --c-seg track */
+  --c-line:#2A3A4C;
+  --c-line-strong:#3A4D63;
+  --c-line-dash:#4A5F77;       /* empty slots, unchecked boxes */
 
-  /* text and icons (ink 14:1, muted 6.4:1, faint 5:1 on white) */
-  --c-ink:#1F2A37;
-  --c-muted:#566170;
-  --c-faint:#657080;
-  --c-icon-off:#8792A0;
+  /* text and icons (ink 15:1, muted 8:1, faint 6:1 on --c-bg) */
+  --c-ink:#EDF3F9;
+  --c-muted:#ACBAC9;
+  --c-faint:#93A3B6;
+  --c-icon-off:#71839A;
 
-  /* primary */
+  /* primary: --c-primary fills (white text on it), --c-primary-ink is the blue for text and icons */
   --c-primary:#0D79C9;
   --c-primary-edge:#095A96;
-  --c-primary-tint:#E3F3FD;
-  --c-primary-light:#9AD0F5;
+  --c-primary-ink:#6CC3F7;
+  --c-primary-tint:#11324E;
+  --c-primary-light:#2E6D9E;
   --c-primary-shine:#4BB4F2;
 
   /* meaning (never by colour alone: always with icon or text) */
-  --c-good:#17803D;  --c-good-edge:#0F5C2B;  --c-good-tint:#E3F7E9;  --c-good-ink:#12612F;
-  --c-bad:#B4302F;   --c-bad-edge:#861F1F;   --c-bad-tint:#FDE8E6;   --c-bad-ink:#8F2423;
-  --c-part:#F2A100;  --c-part-tint:#FFF3D6;  --c-part-ink:#7A5200;
-  --c-coin:#FFC629;  --c-coin-edge:#C98F00;  --c-coin-ink:#7A5200;  --c-coin-tint:#FFF3D6;
-  --c-streak:#FF7A1A; --c-streak-ink:#A84300; --c-streak-tint:#FFF0E3;
+  --c-good:#17803D;  --c-good-edge:#0F5C2B;  --c-good-tint:#13301F;  --c-good-ink:#7ADD9F;
+  --c-bad:#B4302F;   --c-bad-edge:#861F1F;   --c-bad-tint:#371D22;   --c-bad-ink:#FFA29D;
+  --c-part:#F2A100;  --c-part-tint:#352A12;  --c-part-ink:#FFCB66;
+  --c-part-fill:#8A5E00; --c-part-edge:#5C3F00;
+  --c-coin:#FFC629;  --c-coin-edge:#C98F00;  --c-coin-ink:#FFD25C;  --c-coin-tint:#352A12;
+  --c-streak:#FF7A1A; --c-streak-ink:#FFA45E; --c-streak-tint:#382416;
+
+  /* depth: solid edges under floating things, dimming, frosted pills over the garden */
+  --c-edge-off:#1F2C3C;        /* under a disabled control */
+  --c-shadow:rgba(0,0,0,.42);
+  --c-backdrop:rgba(3,8,14,.72);
+  --c-glass:rgba(23,34,47,.92);
+  --c-bg-clear:rgba(17,26,36,0);   /* --c-bg faded out, for gradients */
+  --c-sky-1:#12446C;           /* night sky of the onboarding and the update screen */
+  --c-sky-2:#133250;
 
   /* type: no web requests for fonts, the named faces are used when installed */
   --font-head:"Fredoka","Fredoka One",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -44,7 +57,7 @@
   --tabbar-h:74px;
   --rail-w:228px;
 
-  /* legacy names, light, for garden/account CSS */
+  /* legacy names, for garden/account CSS */
   --bg:var(--c-bg);
   --panel:var(--c-surface);
   --panel2:var(--c-surface-2);

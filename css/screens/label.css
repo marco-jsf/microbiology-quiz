@@ -5,9 +5,13 @@
 .lab-stage{display:flex;flex-direction:column;gap:10px;min-width:0}
 
 /* ---------- figure ---------- */
-.lab-fig{min-width:0;border:2px solid var(--c-line);border-radius:20px;background:var(--c-surface);overflow:hidden}
+.lab-fig{min-width:0;border:2px solid var(--c-line);border-radius:20px;background:#fff;overflow:hidden}
 .lab-scroll{padding:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
 .lab-figure{
+  /* figures are printed slides: they, and the pins and boxes on them, stay on white */
+  --c-ink:#1F2A37;--c-primary-ink:#095A96;--c-primary-tint:#E3F3FD;
+  --c-good-tint:#E3F7E9;--c-good-ink:#12612F;--c-bad-tint:#FDE8E6;--c-bad-ink:#8F2423;
+  color:var(--c-ink);
   position:relative;width:100%;margin:0 auto;container-type:inline-size;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
 }
@@ -29,7 +33,7 @@ body.is-compact .lab-figure.is-wide-fig{
 .lab-pin{
   position:absolute;z-index:2;width:24px;height:24px;margin:-12px 0 0 -12px;padding:0;
   display:flex;align-items:center;justify-content:center;
-  border:2px solid var(--c-primary);border-radius:50%;background:#fff;color:var(--c-primary-edge);
+  border:2px solid var(--c-primary);border-radius:50%;background:#fff;color:var(--c-primary-ink);
   font:700 12px/1 var(--font-head);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:background-color .15s ease,box-shadow .15s ease;
 }
@@ -54,7 +58,7 @@ body.is-compact .lab-figure.is-wide-fig{
   border:2px dashed var(--c-primary);border-radius:10px;background:#fff;color:var(--c-ink);
   font:800 clamp(10px,2cqw,14px)/1.1 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
-.lab-box .bn{flex:none;font:700 1em/1 var(--font-head);color:var(--c-primary-edge)}
+.lab-box .bn{flex:none;font:700 1em/1 var(--font-head);color:var(--c-primary-ink)}
 .lab-box .bt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lab-box .bt:empty{display:none}
 /* tall boxes wrap their term onto two lines instead of cutting it off */
@@ -91,7 +95,7 @@ body.is-compact .lab-box.active > span{display:none}
 .lab-nav{display:flex;align-items:flex-start;gap:8px;min-width:0}
 .lab-step{
   flex:none;width:44px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;
-  border:2px solid var(--c-line-strong);border-radius:14px;background:#fff;color:var(--c-primary-edge);cursor:pointer;
+  border:2px solid var(--c-line-strong);border-radius:14px;background:var(--c-surface);color:var(--c-primary-ink);cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 .lab-step:active:not(:disabled){background:var(--c-primary-tint);transform:translateY(1px)}
@@ -99,9 +103,9 @@ body.is-compact .lab-box.active > span{display:none}
 .lab-rows{flex:1;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .lrow{
   display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;min-height:48px;padding:0 12px;box-sizing:border-box;
-  border:2px solid var(--c-line-strong);border-radius:14px;background:#fff;cursor:pointer;
+  border:2px solid var(--c-line-strong);border-radius:14px;background:var(--c-surface);cursor:pointer;
 }
-.lrow .bn{flex:none;min-width:1.1em;font:700 17px/1 var(--font-head);color:var(--c-primary-edge)}
+.lrow .bn{flex:none;min-width:1.1em;font:700 17px/1 var(--font-head);color:var(--c-primary-ink)}
 .lval{flex:1;min-width:0;padding:5px 0;font:800 15px/1.25 var(--font-body);color:var(--c-ink);overflow-wrap:anywhere}
 .lval.empty{color:var(--c-muted)}
 .linput{
@@ -129,7 +133,7 @@ body.is-compact .lab-box.active > span{display:none}
 .lab-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 7px;padding-bottom:3px}
 .chipb{
   max-width:100%;min-height:44px;padding:6px 12px;
-  border:2px solid var(--c-line-strong);border-radius:13px;background:#fff;box-shadow:0 3px 0 var(--c-line-strong);
+  border:2px solid var(--c-line-strong);border-radius:13px;background:var(--c-surface);box-shadow:0 3px 0 var(--c-line-strong);
   color:var(--c-ink);font:800 14px/1.2 var(--font-body);overflow-wrap:anywhere;cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
   transition:transform .08s ease,box-shadow .08s ease,background-color .12s ease;
