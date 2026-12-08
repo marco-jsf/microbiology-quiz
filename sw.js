@@ -13,7 +13,7 @@
      use. Requests to Firebase's servers are never touched. */
 
 // <precache> written by tools/build-sw.mjs from the committed files – do not edit by hand
-const VERSION = '561b2b7dc332';
+const VERSION = '778a39783a79';
 const ASSETS = [
 ["assets/birds/blue_macaw/Blue Macaw-Chew.json","3b3b3cdb93f17e92db183fb50a79f1712b9a3f7d"],
 ["assets/birds/blue_macaw/Blue Macaw-Chew.png","db73bc89120f0108c7c08ad0df9a951c4cf0de74"],
@@ -166,11 +166,11 @@ const ASSETS = [
 ["js/app/layout.js","c2956918b8e3c163bba554bb7beaee96213a389b"],
 ["js/app/router.js","90b01bad9d8b5ed50cc8e8575ce570617a4541ac"],
 ["js/app/shell.js","0931dc79713dff19d505c1dbb4ff6213a3526aaa"],
-["js/cloud/account-ui.js","07ec55a43fec169b7cf7e0e49ebccf03ef7f9288"],
+["js/cloud/account-ui.js","48379d2563fae6035730209af9bc628e2bfb239c"],
 ["js/cloud/config.js","fb11db85c078365035065f8d3388812c87e3c238"],
-["js/cloud/onboarding.js","89c2eb1aaa4fd8bb4b6e9e76e0ad7314a7a81d39"],
+["js/cloud/onboarding.js","bb067e2b5343cd6a46770fecce1710d249c8ae75"],
 ["js/cloud/saves.js","d87d8f357bde7c1898011204e3cac1be93d1dd10"],
-["js/cloud/sync.js","973a30a2cf7ac10f7098eb893a8f2a4fa1449825"],
+["js/cloud/sync.js","167049b52395ad1fb706ecfe306d618c835f1fbc"],
 ["js/core/activity.js","c2ac66ea04ae85c3ba73fc07231dd84093debc1c"],
 ["js/core/keys.js","6f5ff1997d2838540ebfc5a664b12eff98c99af0"],
 ["js/core/rounds.js","f6427b377e554df756ad61daab380d41daa28928"],

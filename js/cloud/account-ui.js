@@ -7,7 +7,7 @@
 // The syncing itself is in sync.js.
 
 import {
-  startCloud, onStatus, getStatus, signIn, signOut, unlinkDevice, syncNow, resolveChoice, normalizeUsername,
+  startCloud, onStatus, getStatus, signIn, signOut, unlinkDevice, syncNow, resolveChoice,
 } from './sync.js';
 import { esc } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -218,7 +218,7 @@ async function onSubmit(e) {
   e.preventDefault();
   if (busy) return;
   const f = e.target;
-  const user = normalizeUsername(f.user.value), pass = f.pass.value;
+  const user = f.user.value, pass = f.pass.value;
   busy = true; formError = ''; renderDialog();
   const r = await signIn(user, pass);
   busy = false;

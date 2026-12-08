@@ -341,7 +341,7 @@ async function onSubmit(e) {
   catch (err) { console.error('[onboarding] sign-in failed', err); r = { error: 'Das hat nicht geklappt. Bitte versuch es noch einmal.', code: 'other' }; }
   signing = false;
   if (r.ok) {
-    if (create && root) show('created', { user: normalizeUsername(user) });
+    if (create && root) show('created', { user: user.trim() });
     else finish();
     return;
   }

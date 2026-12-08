@@ -64,8 +64,15 @@ function firebase() {
   return fbPromise;
 }
 
-/* ---------- accounts ---------- */
+/* ---------- accounts ----------
+ * The account is the name in lower case, so signing in works however it is
+ * typed. Shown is the spelling from registering, kept as the account's
+ * displayName. */
 export function normalizeUsername(name) { return String(name || '').trim().toLowerCase(); }
+// `saved` if it is a spelling of the same name, else `name`.
+function spelling(saved, name) {
+  return saved && normalizeUsername(saved) === normalizeUsername(name) ? saved : name;
+}
 export function usernameProblem(name) {
   const n = normalizeUsername(name);
   if (n.length < 3) return 'Der Benutzername braucht mindestens 3 Zeichen.';
@@ -111,11 +118,18 @@ export async function signIn(username, password, { create = false } = {}) {
   let fb;
   try { fb = await firebase(); } catch (e) { return { error: 'Der Server ist gerade nicht erreichbar. Bist du online?', code: 'offline' }; }
   const { A, auth } = fb;
-  const user = normalizeUsername(username);
+  const typed = String(username).trim();
   try {
-    if (create) await A.createUserWithEmailAndPassword(auth, emailOf(user), password);
-    else await A.signInWithEmailAndPassword(auth, emailOf(user), password);
+    if (create) await A.createUserWithEmailAndPassword(auth, emailOf(typed), password);
+    else await A.signInWithEmailAndPassword(auth, emailOf(typed), password);
   } catch (e) { return { error: authMessage(e), code: AUTH_CODES[e?.code] || 'other' }; }
+  const account = auth.currentUser;
+  const user = spelling(account.displayName, typed);
+  // Accounts from before have no spelling yet: a sign-in with capitals adds it.
+  if (create || (!account.displayName && typed !== normalizeUsername(typed))) {
+    try { await A.updateProfile(account, { displayName: typed }); }
+    catch (e) { console.warn('[cloud] the spelling of the name was not saved', e); }
+  }
   const meta = S.readMeta();
   // Same account as before (it had expired): keep the link. Another one: start a
   // new link; the first sync decides what happens to this device's save.
@@ -202,6 +216,7 @@ async function syncOnce() {
   const { F, auth, db } = fb;
   const user = auth.currentUser;
   if (!user || user.uid !== meta.uid) { setStatus({ state: 'expired', user: meta.user }); return; }
+  meta.user = spelling(user.displayName, meta.user);   // may come from another device
   if (navigator.onLine === false) { setStatus({ state: 'offline', user: meta.user }); return; }
   setStatus({ state: 'syncing', user: meta.user, error: '' });
 
