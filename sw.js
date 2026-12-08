@@ -13,7 +13,7 @@
      use. Requests to Firebase's servers are never touched. */
 
 // <precache> written by tools/build-sw.mjs from the committed files – do not edit by hand
-const VERSION = '778a39783a79';
+const VERSION = 'ef4558a01219';
 const ASSETS = [
 ["assets/birds/blue_macaw/Blue Macaw-Chew.json","3b3b3cdb93f17e92db183fb50a79f1712b9a3f7d"],
 ["assets/birds/blue_macaw/Blue Macaw-Chew.png","db73bc89120f0108c7c08ad0df9a951c4cf0de74"],
@@ -156,11 +156,11 @@ const ASSETS = [
 ["data/neurobiologie/vl14-wahrnehmung.json","9a63f580fcf9cbf818f491fe580490c264198580"],
 ["data/neurobiologie/vl15-schlaganfall-tms.json","d1c13eec4cf219c83f42fa0c87f0b767766203d4"],
 ["data/neurobiologie/vl16-modellorganismen.json","5cd2de525101b58c159c40b08dc374bd895ca5fa"],
-["icons/apple-touch-icon.png","e48cfe675f596e02e6daf307034a5b5374356706"],
-["icons/favicon-64.png","e0869f88a06512874a8a6276d60d03090cae2aa4"],
-["icons/icon-192.png","71c3deb1207904b25b33ccc25cf266ecc74383dc"],
-["icons/icon-512.png","4c33c6eac8394b2c97b002ec57b4f2b1c80f956b"],
-["icons/maskable-512.png","cf282c7299060f3e7c9ea833ce02441b46dbccd5"],
+["icons/apple-touch-icon.png","a61d4f09e7cd1c7312afcf12423c0ab95937db80"],
+["icons/favicon-64.png","646e636d46583163f913a7f8543e699955814b0b"],
+["icons/icon-192.png","b19364e89f4095cfc8cb79f126cb0f53dee8da8c"],
+["icons/icon-512.png","2ada17fbb002aac152fb31f3d1d573000f33fe9a"],
+["icons/maskable-512.png","cd271ee4f081b70cbf47d3abfb834fefcf6c8e9f"],
 ["index.html","f40dc28014297a3257082025820a7fda3f18c411"],
 ["js/app/app.js","c43c88252ff4346092a91f3b4d93a783537aa966"],
 ["js/app/layout.js","c2956918b8e3c163bba554bb7beaee96213a389b"],
