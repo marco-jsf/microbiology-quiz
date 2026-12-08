@@ -18,8 +18,14 @@ const BEAK_HI = '#FFD25E';
 const BEAK_LO = '#EE8A00';
 const FOOT = '#FF9420';
 
-// one wing, folded back, drawn for the right-hand side; the left one is its mirror image
-const WING_SVG = `<g class="m-wing">
+// One wing in its two drawings, for the right-hand side (the left one is the mirror image).
+// css/mascot.css shows one of them: folded at rest, spread while waving or cheering.
+// Folded, the flight feathers run down and inwards, like a perched parrot's.
+const WING_SVG = `<g class="m-folded">
+  <path fill="${WING}" d="M166 102C187 112 199 134 199 155C199 171 196 181 191 189C193 194 189 199 184 197C184 204 179 209 172 208C170 214 162 218 154 216C151 215 151 212 154 210C158 205 160 198 160 190C150 164 150 126 166 102Z"/>
+  <path fill="${DEEP}" d="M197.5 170C196 178 194 184 191 189C193 194 189 199 184 197C184 204 179 209 172 208C170 214 162 218 154 216C151 215 151 212 154 210C158 205 160 198 160 190C166 192 172 189 174 184C178 188 185 185 186 179C190 181 196 177 197.5 170Z"/>
+</g>
+<g class="m-wing">
   <path fill="${WING}" d="M170 121C186 124 198 144 202 163C205 177 210 187 218 194C220 196 219 199 216 199C210 200 204 198 199 195C200 200 202 203 204 205C206 208 204 210 201 209C194 209 188 205 185 201C185 204 184 207 183 209C182 212 179 212 177 209C167 200 159 182 157 163C155 143 159 123 170 121Z"/>
   <path fill="${DEEP}" d="M203.5 171C206 181 210.5 188 218 194C220 196 219 199 216 199C210 200 204 198 199 195C200 200 202 203 204 205C206 208 204 210 201 209C194 209 188 205 185 201C185 204 184 207 183 209C182 212 179 212 177 209C171 204 166 196 163 187C169 191 176 189 179 183C183 188 192 187 195 180C198 180 202 176 203.5 171Z"/>
 </g>`;
@@ -64,6 +70,8 @@ const SVG = `<svg viewBox="0 0 240 260" aria-hidden="true" focusable="false">
               <circle cx="94.5" cy="98" r="2.1" fill="#fff"/>
               <circle cx="138.5" cy="98" r="2.1" fill="#fff"/>
             </g>
+            <!-- a blink swaps the whole eyes for these closed lids; nothing is squashed -->
+            <path class="m-eyes-blink" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round" d="M80 89Q94 103 108 89M132 89Q146 103 160 89"/>
           </g>
           <path class="m-eyes-happy" fill="none" stroke="${INK}" stroke-width="7.5" stroke-linecap="round" d="M80 95Q94 74 108 95M132 95Q146 74 160 95"/>
 
