@@ -13,7 +13,7 @@
      use. Requests to Firebase's servers are never touched. */
 
 // <precache> written by tools/build-sw.mjs from the committed files – do not edit by hand
-const VERSION = '672f49d6977c';
+const VERSION = '4ecdfe2a0020';
 const ASSETS = [
 ["assets/birds/blue_macaw/Blue Macaw-Chew.json","3b3b3cdb93f17e92db183fb50a79f1712b9a3f7d"],
 ["assets/birds/blue_macaw/Blue Macaw-Chew.png","db73bc89120f0108c7c08ad0df9a951c4cf0de74"],
@@ -97,6 +97,8 @@ const ASSETS = [
 ["assets/birds/toucan/Toucan-Peck.png","e3224fdbbec3d189736cc7228e2b6b4b7dc0b387"],
 ["assets/birds/toucan/Toucan-Walk/Bounce.json","9d626df4128d690f8c99c02b05f54abf5f119dad"],
 ["assets/birds/toucan/Toucan-Walk/Bounce.png","49e9260c85f247d600c98f00e7b80de95d0dd5d8"],
+["assets/brand/unitori-white.svg","5c1ed1222bedf0305302400252afc9104d00dc33"],
+["assets/brand/unitori.svg","d7362d8109ecaee6bd363e19ac0cab2006f5ffc8"],
 ["assets/figures/vl07-gaba-struktur-stem.webp","51d22e69780934f4858b8865224264988a467d58"],
 ["assets/figures/vl07-serotonin-zeichnen-answer.webp","c1ad6a6772050fb8c8f43bf10c3f21235246272a"],
 ["assets/figures/vl07-struktur-name-stem.webp","5bdc0471ae328e7dae9c45de5f4a27142c824c2b"],
@@ -119,7 +121,7 @@ const ASSETS = [
 ["assets/fonts/nunito-latin.woff2","e1188184cb73bf77d4e7896f739ad64b38f61bd9"],
 ["assets/garden-background.png","316390941bd746414a7530f19ad8468c97e828de"],
 ["assets/garden-preview.jpg","8635b18655614c484990d1fbaee9972d2322937e"],
-["css/account.css","ff682e025bbcef4ba1083c48d3ded5c37cb1e2a7"],
+["css/account.css","81809bf7a6ce838320c94e517fa794805717b66c"],
 ["css/base.css","5ffb321e5ee106cbf62e271e1d401a1737695cee"],
 ["css/fonts.css","77ac3a7dc8013a9914cf3746f860965c3ef62541"],
 ["css/garden/garden.css","54547266fab035c71d0892034ef86e9e2027e4b6"],
@@ -127,6 +129,7 @@ const ASSETS = [
 ["css/garden/scene.css","5619b14ddca952fde927fa51ceda64163e32da72"],
 ["css/garden/world.css","169bbdf5b39014f433c661df156df885ccf527f0"],
 ["css/mascot.css","1e3707a3cce602f4e8a360509a6c7f3d0e61d745"],
+["css/onboarding.css","bc46710fe6fd0188b733f5c6221104d5bb4985ac"],
 ["css/screens/courses.css","2c22b0380c28f719a7e121bcefec44c1431bd8e4"],
 ["css/screens/done.css","9b3bc3f61d13fbd96cfffafcd3c9b786b583c14c"],
 ["css/screens/garden.css","112a7ce34d05449dfe90d2ea151ce1291773f2a9"],
@@ -158,15 +161,16 @@ const ASSETS = [
 ["icons/icon-192.png","71c3deb1207904b25b33ccc25cf266ecc74383dc"],
 ["icons/icon-512.png","4c33c6eac8394b2c97b002ec57b4f2b1c80f956b"],
 ["icons/maskable-512.png","cf282c7299060f3e7c9ea833ce02441b46dbccd5"],
-["index.html","5608df61d05baa177d699ed2555fcd2714e78554"],
+["index.html","f40dc28014297a3257082025820a7fda3f18c411"],
 ["js/app/app.js","c43c88252ff4346092a91f3b4d93a783537aa966"],
 ["js/app/layout.js","c2956918b8e3c163bba554bb7beaee96213a389b"],
 ["js/app/router.js","90b01bad9d8b5ed50cc8e8575ce570617a4541ac"],
 ["js/app/shell.js","0931dc79713dff19d505c1dbb4ff6213a3526aaa"],
-["js/cloud/account-ui.js","5c6d5c34f73c2ffb0befee560f2c186e5f1c56ec"],
+["js/cloud/account-ui.js","07ec55a43fec169b7cf7e0e49ebccf03ef7f9288"],
 ["js/cloud/config.js","fb11db85c078365035065f8d3388812c87e3c238"],
+["js/cloud/onboarding.js","89c2eb1aaa4fd8bb4b6e9e76e0ad7314a7a81d39"],
 ["js/cloud/saves.js","d87d8f357bde7c1898011204e3cac1be93d1dd10"],
-["js/cloud/sync.js","0b7ecfbfc28d737842df95b8176d417c2f1614b1"],
+["js/cloud/sync.js","973a30a2cf7ac10f7098eb893a8f2a4fa1449825"],
 ["js/core/activity.js","c2ac66ea04ae85c3ba73fc07231dd84093debc1c"],
 ["js/core/keys.js","6f5ff1997d2838540ebfc5a664b12eff98c99af0"],
 ["js/core/rounds.js","f6427b377e554df756ad61daab380d41daa28928"],
@@ -199,7 +203,7 @@ const ASSETS = [
 ["js/garden/store.js","9e078e57e6a11b71dd7dba5253f430b4bbeaa65d"],
 ["js/garden/ui.js","0319dd62d325f70660e4310e1037a8718d3909dc"],
 ["js/garden/variants.js","ab878dcad739b7053cbc524255ace0c4e13467ec"],
-["js/main.js","aacdb1acbcf9ffdc45d54eb663333f01c199bda0"],
+["js/main.js","2139ae78d954c4093d72837ce608af412426fe76"],
 ["js/pwa.js","a73e0a2559bd083618c0204fa0add3e8bae6f8de"],
 ["js/quiz/session.js","d6e450aee89995be73f11d7c93128334a215cc36"],
 ["js/quiz/types/choice.js","829ac5b2056ef06575515b98b83c4810f32f1bee"],

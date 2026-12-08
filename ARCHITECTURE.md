@@ -29,9 +29,9 @@ js/ui/                  dom.js icons.js components.js mascot.js
 js/quiz/                session.js types/{index,choice,open,label,order}.js
 js/screens/             path courses-sheet practice lesson done progress garden
 js/garden/              store data variants art ui scene2d shop hatch sprites  scene3d/*
-js/cloud/               config saves sync account-ui
+js/cloud/               config saves sync account-ui onboarding
 js/pwa.js               import-free, own script tag (it is how a broken deploy gets replaced)
-css/tokens.css base.css shell.css mascot.css screens/*.css garden/*.css account.css
+css/tokens.css base.css shell.css mascot.css screens/*.css garden/*.css account.css onboarding.css
 tools/                  validate.py figtool.py build-sw.mjs test-*.mjs
 ```
 
@@ -81,7 +81,8 @@ A link counts as shared only with `meta.uid` of the signed-in account, an intege
 ### Cloud
 Firestore `saves/{uid}` keeps exactly `{srs,wallet,garden,rev,user,updatedAt}`: the deployed rules reject any
 other field and old builds drop unknown ones. **No rules change, no new field, default (unnamed) Firebase app,
-same USER_DOMAIN and persistence.** Accounts stay optional.
+same USER_DOMAIN and persistence.** Every player has an account: a device that is not linked
+(no `uid` in `neuroCloudV1`) shows the onboarding instead of the app (see cloud below).
 
 - Progress of other courses travels inside the `srs` string as flat entries `"<courseId>:<questionId>"`
   (question ids never contain `:`); neurobiologie entries stay bare.
@@ -253,7 +254,8 @@ app.openShop(section);                   // 'eggs'|'decor' → go('garden'), wai
 Boot order (main.js): layout classes → shell → app listeners ('cloudsave:applied', storage, wallet, garden) →
 adoptPackedProgress → loadRegistry → loadCourse(saved), falling back to DEFAULT_COURSE without overwriting
 `nq:course`, else an error screen with retry → openProgress → backfillActivity → mount path →
-initAccount (also after a load failure).
+initAccount (also after a load failure). `initOnboarding` runs before loadRegistry, so signing in works
+even when the content does not load; `greetOnce` is skipped while the onboarding is open.
 On 'cloudsave:applied': adoptPackedProgress, reloadProgress, reloadGarden, backfillActivity,
 notifyWalletChanged, emit 'progress' and 'cloud'.
 
@@ -325,9 +327,31 @@ export function initAccount();            // once: starts sync and listeners
 export function openAccountDialog();
 export function onAccountStatus(fn);      // → unsubscribe; called at once with
    // {state:'off'|'syncing'|'ok'|'pending'|'offline'|'error'|'expired'|'choice', user, at, error}
+// onboarding.js
+export function initOnboarding();         // once, at boot before the course loads
+export function onboardingOpen();         // → true while it covers the app
 // sync.js writes localStorage, then dispatches window 'cloudsave:applied' {parts}
+// sync.js signIn(user, pass, {create}) → {ok} | {error, code}; code 'username' 'password' 'taken'
+//   'credentials' 'offline' 'rate' 'storage' 'other'. passwordProblem(p) next to usernameProblem(name).
 ```
 Wording: "Konto", "Anmelden", "Registrieren".
+
+**Onboarding** (onboarding.js, css/onboarding.css): welcome (wordmark `assets/brand/unitori.svg`, shapes and
+colour unchanged; `unitori-white.svg` for blue surfaces; "Los geht’s" / "Ich habe schon ein Konto") →
+"Konto erstellen" (name, password, repeat) → "Konto erstellt" → Weiter → app; or "Willkommen zurück!" → app
+(a "which save?" question opens on top as the account dialog). It is the only registration UI; the account
+dialog keeps its signed-in, expired (sign in again / "Gerät trennen") and save-choice views and has no view
+for an unlinked device (it closes when the device becomes unlinked).
+- **Gate:** shown exactly while the device is not linked (no `uid` in the sync meta); a linked device never
+  sees it, also offline or expired. index.html sets `html.ob-gate` before the first paint (same check), so
+  neither the app nor the onboarding flashes. Re-checked on every sync status change and when another tab
+  links/unlinks the device (storage event on `neuroCloudV1`, only when the uid changes; then `startCloud()`
+  here too). While its own `signIn()` runs it waits for the result.
+- Not a `<dialog>` (the save-choice dialog and the pwa.js update prompt open on top). `html.ob-gate` hides
+  `.wrap` with `visibility`, never `inert` on `.wrap` (pwa.js would hold back the update prompt).
+- Forms are built once and updated in place (focus and values never lost); validation from `usernameProblem`/
+  `passwordProblem`; "name taken" under the name, wrong credentials under the password, other errors in the
+  form; busy "Einen Moment …"; Escape = back.
 
 ## Screens: behaviour
 **Lesson** (focus mode on every size): fixed top bar (close, progress, coins); one scrolling body (kicker
@@ -387,15 +411,17 @@ targets ≥ 44px, inputs ≥ 16px font. Fonts `Fredoka` (headings, buttons, numb
 `ui-rounded`/system fallbacks; no web requests for fonts. Text contrast ≥ 4.5:1. Correct/wrong never by colour
 alone. Safe-area insets; reduced motion respected. No labels or hints that only repeat what is visible.
 Birds never talk: no speech bubbles, no mascot next to feedback or questions.
-**Tori**, the mascot (js/ui/mascot.js, css/mascot.css), appears in two places only: after boot Tori peeks up on the
-path, waves once and leaves (`greetOnce`, never blocks a tap), and cheers on the done screen
-(`mascot({anim:'cheer'})`).
+**Tori**, the mascot (js/ui/mascot.js, css/mascot.css), appears in these places only: after boot Tori peeks up on the
+path, waves once and leaves (`greetOnce`, never blocks a tap; not under the onboarding), cheers on the done
+screen (`mascot({anim:'cheer'})`), and in the onboarding: waves on the welcome screen, sits idle above the
+forms (eyes closed, `data-pose="shy"` from css/onboarding.css, while a hidden password field has focus) and
+cheers on "Konto erstellt"; a tap on Tori replays wave/cheer.
 
 ## index.html
 Keeps: the `three` import map (three@0.170.0) before module scripts, manifest and icon links,
-`viewport-fit=cover`. Light: `theme-color #ffffff`, apple status bar `default`, `color-scheme light`.
+`viewport-fit=cover`, and the small inline script in `<head>` that sets `html.ob-gate` on an unlinked device. Light: `theme-color #ffffff`, apple status bar `default`, `color-scheme light`.
 Stylesheets in this order: fonts, tokens, base, shell, mascot, screens/{path,courses,practice,lesson,label,done,progress,garden},
-garden/{garden,scene,world}, account. (`css/garden/hatch.css` is loaded by garden/hatch.js.)
+garden/{garden,scene,world}, account, onboarding. (`css/garden/hatch.css` is loaded by garden/hatch.js.)
 
 ## Adding things
 - **Course:** folder `data/<id>/`, entry in `data/courses.json`, `python3 tools/validate.py`.

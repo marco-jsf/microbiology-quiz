@@ -1,0 +1,17 @@
+<!-- Unitori wordmark in white, for blue surfaces. Same shapes as unitori.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 13 583 156" role="img" aria-label="Unitori">
+  <title>Unitori</title>
+  <g fill="none" stroke="#FFFFFF" stroke-width="31" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 75V110A35 35 0 0 0 70 110V75"/>
+    <path d="M115 145V110A35 35 0 0 1 185 110V145"/>
+    <path d="M230 77V145"/>
+    <path d="M280 51V126A19 19 0 0 0 299 145H303M272 79H306"/>
+    <circle cx="380" cy="110" r="35"/>
+    <path d="M456 145V110A35 35 0 0 1 491 75H493"/>
+    <path d="M533 77V145"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="230" cy="39" r="18"/>
+    <circle cx="533" cy="39" r="18"/>
+  </g>
+</svg>

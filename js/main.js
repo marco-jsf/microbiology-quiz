@@ -6,6 +6,7 @@ import { initAccount, onAccountStatus } from './cloud/account-ui.js';
 import { app, setupLayout, setupShell, setupListeners, loadStart } from './app/app.js';
 import { showAccountStatus } from './app/shell.js';
 import { greetOnce } from './ui/mascot.js';
+import { initOnboarding, onboardingOpen } from './cloud/onboarding.js';
 
 function startAccount() {
   try {
@@ -21,10 +22,13 @@ async function boot() {
   // iOS Safari shows :active (the pressed buttons) only if a touch listener exists.
   document.addEventListener('touchstart', () => {}, { passive: true });
   try { adoptPackedProgress(); } catch (e) { console.error('[boot] adopting packed progress failed', e); }
+  // before the course loads: signing in never waits for (or depends on) the content
+  initOnboarding();
   try { await loadStart(); }
   catch (e) { console.error('[boot] failed', e); }
   startAccount();                                   // also after a failed load
-  if (app.tab === 'path') greetOnce();              // Tori waves hello (not on the error screen)
+  // Tori waves hello (not on the error screen, not under the onboarding)
+  if (app.tab === 'path' && !onboardingOpen()) greetOnce();
 }
 
 boot();

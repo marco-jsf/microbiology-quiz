@@ -1,8 +1,10 @@
-// The Konto dialog: sign in, register, see whether everything is saved, sign
-// out, and — on the first sign-in on a device that has its own save — choose
-// which garden to keep. The buttons that open it belong to the shell and the
-// path header (they draw the status from onAccountStatus). The syncing itself
-// is in sync.js.
+// The Konto dialog of a linked device: see whether everything is saved, sign
+// out, sign in again after the sign-in expired (or "Gerät trennen"), and — on
+// the first sign-in on a device that has its own save — choose which garden to
+// keep. Registering and the first sign-in are the onboarding (onboarding.js);
+// an unlinked device has no Konto dialog. The buttons that open it belong to
+// the shell and the path header (they draw the status from onAccountStatus).
+// The syncing itself is in sync.js.
 
 import {
   startCloud, onStatus, getStatus, signIn, signOut, unlinkDevice, syncNow, resolveChoice, normalizeUsername,
@@ -11,7 +13,7 @@ import { esc } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { confirmDialog } from '../ui/components.js';
 
-let dlg = null, view = 'signin', busy = false, formError = '', started = false;
+let dlg = null, busy = false, formError = '', started = false;
 let choiceDismissed = false;   // "Später": the question does not pop up again by itself
 
 function ago(t) {
@@ -57,34 +59,23 @@ function lessonOpen() {
 }
 
 /* ---------- views ---------- */
+// Signed out by Firebase (expired) while the device stays linked: sign in again
+// with the same name, or unlink the device (the onboarding takes over then).
 function signinForm(st) {
-  const create = view === 'create';
-  const expired = st.state === 'expired';
   return `
-    <div class="acct-hero">${icon('account', 52)}<p class="acct-lead">${expired ? 'Du bist abgemeldet worden. Melde dich wieder an, dann geht es weiter, wo du warst.'
-      : 'Mit einem Konto sind Lernstand, Münzen und Garten auf all deinen Geräten gleich.'}</p></div>
-    ${expired ? '' : `<div class="seg acct-seg" role="tablist">
-      <button type="button" role="tab" data-view="signin" aria-selected="${!create}">Anmelden</button>
-      <button type="button" role="tab" data-view="create" aria-selected="${create}">Registrieren</button>
-    </div>`}
+    <div class="acct-hero">${icon('account', 52)}<p class="acct-lead">Du bist abgemeldet worden. Melde dich wieder an, dann geht es weiter, wo du warst.</p></div>
     <form class="acct-form" novalidate>
       <label>Benutzername
         <input name="user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"
-          value="${esc(expired ? st.user : '')}" ${expired ? 'readonly' : ''} required>
+          value="${esc(st.user || '')}" readonly required>
       </label>
       <label>Passwort
-        <input name="pass" type="password" autocomplete="${create ? 'new-password' : 'current-password'}" minlength="6" required>
+        <input name="pass" type="password" autocomplete="current-password" minlength="6" required>
       </label>
-      ${create ? `<label>Passwort wiederholen
-        <input name="pass2" type="password" autocomplete="new-password" minlength="6" required>
-      </label>
-      <p class="acct-note">Benutzername: 3–20 Zeichen, a–z, Ziffern, - und _. Passwort: mindestens 6 Zeichen.<br>
-        Dein Spielstand auf diesem Gerät wird in das neue Konto übernommen.</p>
-      <p class="acct-warn"><b>Merk dir dein Passwort gut</b> – es gibt keine E-Mail zum Zurücksetzen.</p>` : ''}
       <p class="acct-err" role="alert">${esc(formError)}</p>
       <div class="acct-actions">
-        ${expired ? `<button type="button" class="btn ghost danger" data-act="unlink" ${busy ? 'disabled' : ''}>Gerät trennen</button>` : ''}
-        <button type="submit" class="btn primary" ${busy ? 'disabled' : ''}>${busy ? 'Einen Moment …' : create ? 'Registrieren' : 'Anmelden'}</button>
+        <button type="button" class="btn ghost danger" data-act="unlink" ${busy ? 'disabled' : ''}>Gerät trennen</button>
+        <button type="submit" class="btn primary" ${busy ? 'disabled' : ''}>${busy ? 'Einen Moment …' : 'Anmelden'}</button>
       </div>
     </form>`;
 }
@@ -124,9 +115,9 @@ function choiceView(st) {
     <div class="acct-actions"><button type="button" class="btn ghost" data-act="later">Später</button></div>`;
 }
 
-// Which view: sign-in (off/expired), the open save question, else the account.
+// Which view: sign-in again (expired), the open save question, else the account.
 function viewOf(st) {
-  if (st.state === 'off' || st.state === 'expired') return 'signin';
+  if (st.state === 'expired') return 'signin';
   if (st.choice) return 'choice';
   return 'account';
 }
@@ -169,6 +160,7 @@ function buildDialog() {
 }
 
 export function openAccountDialog() {
+  if (isOff(getStatus())) return;                  // not linked: the onboarding signs in
   if (!dlg) buildDialog();
   formError = '';
   if (!dlg.open) dlg.showModal();
@@ -183,7 +175,6 @@ async function onDialogClick(e) {
   const act = t.dataset.act;
   if (act === 'close' || act === 'later') { dlg.close(); return; }
   if (busy) return;
-  if (t.dataset.view) { view = t.dataset.view; formError = ''; renderDialog(); return; }
   if (t.dataset.keep) {
     busy = true; renderDialog();
     await resolveChoice(t.dataset.keep);
@@ -201,7 +192,7 @@ async function onDialogClick(e) {
     if (!ok) return;
     busy = true; renderDialog();
     await unlinkDevice();
-    busy = false; view = 'signin'; renderDialog();
+    busy = false; renderDialog();                   // closed by onChange: the onboarding takes over
   }
   if (act === 'signout') {
     busy = true; renderDialog();
@@ -227,14 +218,9 @@ async function onSubmit(e) {
   e.preventDefault();
   if (busy) return;
   const f = e.target;
-  const expired = getStatus().state === 'expired';
   const user = normalizeUsername(f.user.value), pass = f.pass.value;
-  const create = view === 'create' && !expired;
-  if (create && f.pass2 && pass !== f.pass2.value) {
-    formError = 'Die beiden Passwörter sind nicht gleich.'; renderDialog(); return;
-  }
   busy = true; formError = ''; renderDialog();
-  const r = await signIn(user, pass, { create });
+  const r = await signIn(user, pass);
   busy = false;
   formError = r.error || '';
   renderDialog();
@@ -248,8 +234,12 @@ function closeSoonIfDone() {
   if (done()) setTimeout(() => { if (dlg.open && done()) dlg.close(); }, 900);
 }
 
+// Not linked and no save question open (e.g. after "Gerät trennen").
+const isOff = st => st.state === 'off' && !st.choice;
+
 function onChange(st) {
   if (!st.choice) choiceDismissed = false;
+  if (isOff(st)) { if (dlg?.open) dlg.close(); return; }   // out of the onboarding's way
   if (st.state === 'choice' && !choiceDismissed && !dlg?.open && !lessonOpen() && !document.querySelector('dialog[open]')) {
     openAccountDialog();
   } else renderDialog();

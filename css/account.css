@@ -18,8 +18,6 @@
 
 .acct-note{margin:12px 0 0;color:var(--c-muted);font:700 13.5px/1.5 var(--font-body)}
 .acct-note b{color:var(--c-ink)}
-.acct-warn{margin:0;padding:11px 14px;border-radius:16px;background:var(--c-part-tint);color:var(--c-part-ink);font:700 13.5px/1.5 var(--font-body)}
-.acct-warn b{font-weight:900}
 .acct-err{margin:12px 0 0;color:var(--c-bad-ink);font:800 14.5px/1.4 var(--font-body)}
 .acct-err:not(:empty){padding:10px 14px;border-radius:14px;background:var(--c-bad-tint)}
 .acct-err:empty{margin:0}
@@ -40,8 +38,6 @@
 .acct-dialog [data-dot="bad"] .acct-dot{background:var(--c-bad)}
 @keyframes acctSpin{to{transform:rotate(360deg)}}
 
-.acct-seg{margin-bottom:16px}
-
 .acct-form{display:flex;flex-direction:column;gap:12px}
 .acct-form label{display:flex;flex-direction:column;gap:6px;color:var(--c-muted);font:800 13px/1.3 var(--font-body)}
 .acct-form input{
@@ -50,7 +46,6 @@
 }
 .acct-form input:focus{outline:none;border-color:var(--c-primary);background:var(--c-surface);box-shadow:0 0 0 3px var(--c-primary-tint)}
 .acct-form input[readonly]{background:var(--c-seg);color:var(--c-muted)}
-.acct-form .acct-note{margin-top:0}
 .acct-form .acct-err{margin-top:0}
 .acct-form .acct-err:empty{display:none}
 .acct-form .acct-actions{margin-top:8px}

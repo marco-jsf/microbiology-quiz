@@ -13,6 +13,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Unitori">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- onboarding gate, before the first paint: a device not linked to an account (no uid in the sync link
+     neuroCloudV1) starts on the welcome screen of js/cloud/onboarding.js, never with a flash of the app -->
+<script>
+try { var obLink = JSON.parse(localStorage.getItem('neuroCloudV1') || 'null'); if (!(obLink && obLink.uid)) document.documentElement.classList.add('ob-gate'); }
+catch (e) { document.documentElement.classList.add('ob-gate'); }
+</script>
 <!-- three.js for the 2.5D garden (js/garden/scene3d/), loaded only when the garden tab opens -->
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
@@ -34,6 +40,7 @@
 <link rel="stylesheet" href="css/garden/scene.css">
 <link rel="stylesheet" href="css/garden/world.css">
 <link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/onboarding.css">
 </head>
 <body class="is-compact" data-tab="path">
 <div class="wrap" id="app">

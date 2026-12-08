@@ -45,9 +45,9 @@ js/
   garden/              Garten-Katalog (data.js), Farbvarianten (variants.js), Spielstand (store.js),
                        Pixel-Grafik, Shop + Vogelbuch, Schlüpfen, 2D-Szene (Rückfall ohne WebGL2) und
                        scene3d/ – der 2.5D-Garten (Three.js, wird erst beim Öffnen des Garten-Tabs geladen)
-  cloud/               optionales Konto: Anmeldung und Abgleich des Spielstands (Firebase)
+  cloud/               Konto (Pflicht, Willkommen → Registrieren/Anmelden) und Abgleich des Spielstands (Firebase)
   pwa.js               registriert den Service Worker, fragt bei neuer Version „Jetzt aktualisieren?“
-css/                   tokens.css, base.css, shell.css, screens/*.css, garden/*.css, account.css
+css/                   tokens.css, base.css, shell.css, screens/*.css, garden/*.css, account.css, onboarding.css
 sw.js                  Service Worker: alle App-Dateien offline, neue Version erst nach Bestätigung
 manifest.webmanifest   macht die App installierbar (Name, Farben, icons/)
 data/

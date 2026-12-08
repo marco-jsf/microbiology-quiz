@@ -1,0 +1,145 @@
+/* Onboarding (js/cloud/onboarding.js): welcome, "Konto erstellen", "Willkommen
+   zurück!", "Konto erstellt". Covers the whole app while this device is not
+   linked to an account. html.ob-gate (set by index.html before the first paint,
+   then by the module) hides the app behind it — with visibility, not `inert` on
+   .wrap, which pwa.js would read as "busy". */
+
+:root{--ob-sky-1:#ADE3FD;--ob-sky-2:#D8F1FE}
+html.ob-gate,html.ob-gate body{overflow:hidden}
+html.ob-gate body{background:linear-gradient(180deg,var(--ob-sky-1) 0,var(--ob-sky-2) 210px,var(--c-bg) 440px) no-repeat var(--c-bg)}
+html.ob-gate .wrap,html.ob-gate .mascot-greet{visibility:hidden}
+
+.ob{
+  position:fixed;inset:0;z-index:70;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;outline:none;
+  background:linear-gradient(180deg,var(--ob-sky-1) 0,var(--ob-sky-2) 210px,var(--c-bg) 440px) no-repeat local,var(--c-bg);
+  color:var(--c-ink);font-family:var(--font-body);
+}
+.ob [tabindex="-1"]:focus{outline:none}
+.ob-screen{position:relative;min-height:100%;display:flex;flex-direction:column}
+
+/* ---------- sky: bubbles and diamonds, drifting a little ---------- */
+.ob-sky{position:absolute;left:0;right:0;top:0;height:430px;overflow:hidden;pointer-events:none}
+.ob-sky-box{position:relative;height:100%;max-width:560px;margin:0 auto}
+body.is-wide .ob-sky-box{max-width:760px}
+.ob-sky i{position:absolute;display:block}
+.ob-bub{border-radius:50%}
+.ob-b1{left:-28.72%;top:84px;width:172px;height:172px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.2))}
+.ob-b2{left:78.46%;top:28px;width:168px;height:168px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.25))}
+.ob-b3{left:10.77%;top:10px;width:78px;height:78px;background:rgba(255,255,255,.28)}
+.ob-b4{left:63.59%;top:54px;width:78px;height:78px;background:rgba(255,255,255,.32)}
+.ob-dia{border-radius:3px;background:#fff;transform:rotate(45deg)}
+.ob-d1{left:66.67%;top:78px;width:13px;height:13px}   /* above the wordmark */
+.ob-d2{left:10.26%;top:162px;width:15px;height:15px}
+.ob-drift-a{animation:obFloat 7s ease-in-out infinite}
+.ob-drift-b{animation:obFloat 9s ease-in-out -3s infinite}
+.ob-twinkle-a{animation:obTwinkle 3.6s ease-in-out infinite}
+.ob-twinkle-b{animation:obTwinkle 3.6s ease-in-out -1.8s infinite}
+@keyframes obFloat{50%{translate:0 9px}}
+@keyframes obTwinkle{50%{scale:.72;opacity:.7}}
+
+/* ---------- the column: the phone design, centred on wider screens ---------- */
+.ob-col{
+  position:relative;flex:1 0 auto;display:flex;flex-direction:column;
+  width:100%;max-width:420px;margin:0 auto;
+}
+
+/* welcome and "Konto erstellt" */
+.ob-hero{
+  align-items:center;
+  padding:calc(var(--safe-t) + clamp(28px, 30dvh - 150px, 103px)) calc(28px + var(--safe-r)) calc(26px + var(--safe-b)) calc(28px + var(--safe-l));
+}
+.ob-brand{margin:0;color:var(--c-primary);font:700 30px/36px var(--font-head);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.ob-brand-sm{font-size:26px}
+.ob-logo{display:block;flex:none;height:50px;width:auto;margin:-7px 0}   /* wordmark: keep shapes and colour */
+.ob-stage{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:12px 0}
+.ob-tori{display:block;padding:0;border:0;border-radius:28px;background:transparent;cursor:pointer;touch-action:manipulation;line-height:0}
+.ob .ob-mascot-hero{--mascot-size:min(290px, 76vw, 34dvh);width:min(290px, 76vw, 34dvh)}
+.ob .ob-mascot-created{--mascot-size:min(280px, 74vw, 33dvh);width:min(280px, 74vw, 33dvh)}
+.ob-claim{margin:0;font:600 28px/37px var(--font-head);text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+.ob-claim span{color:var(--c-primary)}
+.ob-welcome-claim{margin-bottom:clamp(20px, 5dvh, 40px)}
+.ob-sub{margin:10px 0 clamp(20px, 4.3dvh, 36px);color:var(--c-muted);font:700 16px/24px var(--font-body);text-align:center;text-wrap:balance}
+.ob-tail{height:clamp(0px, 7dvh, 60px);flex:none}
+
+/* buttons */
+.ob .ob-btn{flex:none;width:100%;height:54px;min-height:54px;padding:0 16px;letter-spacing:.07em;text-transform:uppercase}
+.ob-link{
+  display:flex;align-items:center;justify-content:center;align-self:center;flex:none;
+  min-height:44px;margin-top:12px;padding:0 14px;border:0;border-radius:12px;background:transparent;
+  color:var(--c-primary);font:600 15px/1.2 var(--font-head);letter-spacing:.07em;text-transform:uppercase;text-align:center;
+  touch-action:manipulation;
+}
+.ob-link-hero{margin-top:16px}
+.ob-link:disabled{color:var(--c-icon-off);cursor:default}
+@media (hover:hover){.ob-link:not(:disabled):hover{color:var(--c-primary-edge)}}
+
+/* ---------- forms ---------- */
+.ob-formscreen{
+  padding:max(calc(var(--safe-t) + 15px), 24px) calc(24px + var(--safe-r)) calc(20px + var(--safe-b)) calc(24px + var(--safe-l));
+}
+.ob-back{
+  position:absolute;z-index:2;left:calc(14px + var(--safe-l));top:max(calc(var(--safe-t) + 3px), 12px);
+  display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;
+  border:0;border-radius:14px;background:var(--c-surface);box-shadow:0 3px 0 rgba(9,90,150,.18);touch-action:manipulation;
+}
+.ob-back:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 rgba(9,90,150,.18)}
+.ob-back:disabled{opacity:.5;cursor:default}
+.ob-tori-small{display:flex;justify-content:center;flex:none}
+.ob .ob-mascot-form{--mascot-size:clamp(96px, 22dvh, 168px);width:clamp(96px, 22dvh, 168px)}
+.ob-title{margin:12px 0 20px;font:600 28px/34px var(--font-head);text-align:center}
+.ob-form{flex:1 0 auto;display:flex;flex-direction:column}
+.ob-fields{display:flex;flex-direction:column;gap:12px}
+
+.ob-field{
+  display:flex;align-items:center;gap:12px;height:56px;padding:0 6px 0 16px;
+  border-radius:17px;border:2px solid var(--c-line-strong);background:var(--c-surface-2);
+  transition:border-color .12s ease,background-color .12s ease,box-shadow .12s ease;
+}
+.ob-field > svg{flex:none}
+.ob-field:focus-within{border-color:var(--c-primary);background:var(--c-surface);box-shadow:0 0 0 4px var(--c-primary-tint)}
+.ob-field.is-error{border-color:var(--c-bad);background:var(--c-surface)}
+.ob-field.is-error:focus-within{box-shadow:0 0 0 4px var(--c-bad-tint)}
+.ob-in{
+  flex:1;min-width:0;height:44px;padding:0;border:0;outline:0;background:transparent;
+  color:var(--c-ink);font:800 16px var(--font-body);   /* 16px: iOS does not zoom */
+}
+.ob-in::placeholder{color:var(--c-faint);opacity:1}
+.ob-in:focus-visible{outline:0}
+.ob-eye{
+  display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;
+  border:0;border-radius:12px;background:transparent;touch-action:manipulation;
+}
+.ob-eye svg + svg,.ob-eye.is-on svg:first-child{display:none}
+.ob-eye.is-on svg + svg{display:block}
+.ob-ok{
+  display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;margin-right:9px;
+  border-radius:50%;background:var(--c-good);
+}
+.ob-ferr{margin:-4px 4px 0;color:var(--c-bad-ink);font:800 13px/18px var(--font-body)}
+.ob-err{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:var(--c-bad-tint);color:var(--c-bad-ink);font:800 14px/1.4 var(--font-body)}
+.ob-grow{flex:1 0 20px}
+
+/* ---------- Tori looks away (eyes closed) while a hidden password is typed ---------- */
+.ob .mascot :is(.m-eyes-open,.m-eyes-happy){transition:opacity .12s}
+.ob .mascot[data-pose="shy"] .m-eyes-happy{opacity:1}
+.ob .mascot[data-pose="shy"] .m-eyes-open{opacity:0}
+.ob .mascot[data-pose="shy"] .m-lean{animation:none;transform:rotate(-5deg)}
+
+/* tablets and desktops: the button stays with the fields, the whole form centred */
+@media (min-width:600px) and (min-height:600px){
+  .ob-formscreen{justify-content:center}
+  .ob-form{flex:none}
+  .ob-grow{flex:0 0 24px}
+}
+
+/* the narrowest phones: keep the placeholders whole */
+@media (max-width:340px){
+  .ob-field{gap:8px;padding-left:12px}
+  .ob-in::placeholder{font-size:14px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ob-sky i{animation:none}
+  .ob-field,.ob .mascot :is(.m-eyes-open,.m-eyes-happy){transition:none}
+}

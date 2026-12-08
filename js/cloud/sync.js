@@ -15,7 +15,8 @@
 // in memory (js/app/app.js).
 //
 // Firebase is only loaded on a device linked to an account, or when someone
-// opens the sign-in dialog. Default (unnamed) Firebase app, as always: another
+// signs in (onboarding.js, or the account dialog after an expired sign-in).
+// Default (unnamed) Firebase app, as always: another
 // name would change where the sign-in is kept and sign every device out.
 
 import { firebaseConfig, SDK, USER_DOMAIN, USERNAME_RE } from './config.js';
@@ -72,6 +73,9 @@ export function usernameProblem(name) {
   if (!USERNAME_RE.test(n)) return 'Erlaubt sind Buchstaben a–z, Ziffern, - und _ (keine Umlaute oder Leerzeichen).';
   return '';
 }
+export function passwordProblem(password) {
+  return !password || password.length < 6 ? 'Das Passwort braucht mindestens 6 Zeichen.' : '';
+}
 const emailOf = name => `${normalizeUsername(name)}@${USER_DOMAIN}`;
 
 const AUTH_ERRORS = {
@@ -88,28 +92,37 @@ const AUTH_ERRORS = {
 function authMessage(e) {
   return AUTH_ERRORS[e?.code] || `Das hat nicht geklappt (${e?.code || e?.message || 'unbekannter Fehler'}).`;
 }
+// What kind of problem, so a form can show it next to the right field.
+const AUTH_CODES = {
+  'auth/invalid-credential': 'credentials', 'auth/invalid-login-credentials': 'credentials',
+  'auth/wrong-password': 'credentials', 'auth/user-not-found': 'credentials',
+  'auth/email-already-in-use': 'taken', 'auth/weak-password': 'password',
+  'auth/too-many-requests': 'rate', 'auth/network-request-failed': 'offline',
+};
 
 // Sign in (create = false) or register, then link this device to the account.
-// Resolves to { ok: true } or { error: 'message for the player' }.
+// Resolves to { ok: true } or { error: 'message for the player', code }, code one of
+// 'username' 'password' 'taken' 'credentials' 'offline' 'rate' 'storage' 'other'.
 export async function signIn(username, password, { create = false } = {}) {
   const problem = usernameProblem(username);
-  if (problem) return { error: problem };
-  if (!password || password.length < 6) return { error: 'Das Passwort braucht mindestens 6 Zeichen.' };
+  if (problem) return { error: problem, code: 'username' };
+  const weak = passwordProblem(password);
+  if (weak) return { error: weak, code: 'password' };
   let fb;
-  try { fb = await firebase(); } catch (e) { return { error: 'Der Server ist gerade nicht erreichbar. Bist du online?' }; }
+  try { fb = await firebase(); } catch (e) { return { error: 'Der Server ist gerade nicht erreichbar. Bist du online?', code: 'offline' }; }
   const { A, auth } = fb;
   const user = normalizeUsername(username);
   try {
     if (create) await A.createUserWithEmailAndPassword(auth, emailOf(user), password);
     else await A.signInWithEmailAndPassword(auth, emailOf(user), password);
-  } catch (e) { return { error: authMessage(e) }; }
+  } catch (e) { return { error: authMessage(e), code: AUTH_CODES[e?.code] || 'other' }; }
   const meta = S.readMeta();
   // Same account as before (it had expired): keep the link. Another one: start a
   // new link; the first sync decides what happens to this device's save.
   if (!meta || meta.uid !== auth.currentUser.uid) {
     if (!S.writeMeta({ uid: auth.currentUser.uid, user })) {
       try { await A.signOut(auth); } catch (e) { }
-      return { error: 'Auf diesem Gerät ist kein Speicherplatz mehr frei.' };
+      return { error: 'Auf diesem Gerät ist kein Speicherplatz mehr frei.', code: 'storage' };
     }
     choice = null;
     setStatus({ choice: null });
