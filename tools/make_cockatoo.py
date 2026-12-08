@@ -70,7 +70,7 @@ import dove_rig as rig
 
 NAME = 'Cockatoo'
 OUT = os.path.join(rig.REPO, 'assets/birds/cockatoo')
-SIZE = 0.94          # garden-data.js `size`: 64 * 0.94 / 30 = 2.0 screen px per art px, ~60 px tall
+SIZE = 0.94          # garden/data.js `size`: 64 * 0.94 / 30 = 2.0 screen px per art px, ~60 px tall
 
 # ---------------------------------------------------------------- palette ---
 # 'K' = the #000000 outline (like the dove pack).  Every region a variant may
@@ -88,7 +88,7 @@ PAL = {
     'F': '#62626e', 'f': '#4a4a55',                                   # feet: front leg, back leg
 }
 
-# Rare colour variants (ids as in js/garden-variants.js): full palettes, same
+# Rare colour variants (ids as in js/garden/variants.js): full palettes, same
 # keys.  The card is the genus Cacatua, so close relatives are its colour forms
 # (as for the toucan and the macaw).  All three are exact palette swaps.
 VARIANTS = {

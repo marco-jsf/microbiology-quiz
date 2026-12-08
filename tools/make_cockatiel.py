@@ -45,7 +45,7 @@ DOVE_ASE = os.path.join(DOVE_DIR, 'Collared Dove.ase')
 DOVE_JSON = os.path.join(DOVE_DIR, 'Collared Dove.json')
 DOVE_PNG = os.path.join(DOVE_DIR, 'Collared Dove.png')
 
-SIZE = 0.79          # garden-data.js `size`: 64*0.79/27 = 1.87 screen px per art px, same as the dove
+SIZE = 0.79          # garden/data.js `size`: 64*0.79/27 = 1.87 screen px per art px, same as the dove
 CELL = 64            # frame cell size (same as the dove sheet)
 GROUND_Y = 48        # feet row of every grounded dove frame (frame-local)
 
@@ -71,7 +71,7 @@ PAL = {
     'B': '#aeacb0', 'b': '#5a585d',      # beak: upper mandible / hook tip, in the body greys
 }
 # Lutino: the yellow colour morph. Same drawing, own palette; one of the
-# cockatiel's rare variants (js/garden-variants.js) - drawn as a sheet because
+# cockatiel's rare variants (js/garden/variants.js) - drawn as a sheet because
 # its red eye and pale beak need colours the normal sheet shares with others.
 # Yellow body, deeper golden face and crest, orange cheek, cream wing
 # streak, pale horn beak, pink feet, red eye, warm dark-brown outline.

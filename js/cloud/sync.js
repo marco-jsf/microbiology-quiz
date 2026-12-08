@@ -10,15 +10,16 @@
 //   • writes inside a transaction, and firestore.rules only accept a write that
 //     raises `rev` by one — so it never overwrites a save from another device
 //     it hasn't merged.
-// How two saves are merged: js/cloud/saves.js.
+// How two saves are merged: js/cloud/saves.js. After writing localStorage it
+// dispatches window 'cloudsave:applied' {parts}; the app reloads what it holds
+// in memory (js/app/app.js).
 //
 // Firebase is only loaded on a device linked to an account, or when someone
-// opens the sign-in dialog.
+// opens the sign-in dialog. Default (unnamed) Firebase app, as always: another
+// name would change where the sign-in is kept and sign every device out.
 
 import { firebaseConfig, SDK, USER_DOMAIN, USERNAME_RE } from './config.js';
 import * as S from './saves.js';
-import { reloadSaves } from '../engine.js';
-import { reloadGarden } from '../garden-store.js';
 
 const PUSH_DELAY = 4000;       // ms of quiet after a local change before it is pushed
 const MIN_GAP = 8000;          // ms between two syncs started by local changes
@@ -33,8 +34,10 @@ const WATCH_EVERY = 2000;      // ms between checks of the local save for change
  *        'offline'  no connection; changes are pushed later
  *        'error'    the last sync failed (message in `error`)
  *        'expired'  the device is linked but signed out — sign in again
- *        'choice'   first sign-in on a device with its own save: keep which?  */
-let status = { state: 'off', user: null, at: 0, error: '' };
+ *        'choice'   first sign-in on a device with its own save: keep which?
+ * choice: {device, cloud} summaries while that question is open (it stays set
+ *         through 'syncing', 'offline' and 'error' until it is answered). */
+let status = { state: 'off', user: null, at: 0, error: '', choice: null };
 const listeners = new Set();
 export function getStatus() { return { ...status }; }
 export function onStatus(fn) { listeners.add(fn); fn(getStatus()); return () => listeners.delete(fn); }
@@ -86,7 +89,7 @@ function authMessage(e) {
   return AUTH_ERRORS[e?.code] || `Das hat nicht geklappt (${e?.code || e?.message || 'unbekannter Fehler'}).`;
 }
 
-// Sign in (create = false) or create an account, then link this device to it.
+// Sign in (create = false) or register, then link this device to the account.
 // Resolves to { ok: true } or { error: 'message for the player' }.
 export async function signIn(username, password, { create = false } = {}) {
   const problem = usernameProblem(username);
@@ -103,7 +106,15 @@ export async function signIn(username, password, { create = false } = {}) {
   const meta = S.readMeta();
   // Same account as before (it had expired): keep the link. Another one: start a
   // new link; the first sync decides what happens to this device's save.
-  if (!meta || meta.uid !== auth.currentUser.uid) S.writeMeta({ uid: auth.currentUser.uid, user });
+  if (!meta || meta.uid !== auth.currentUser.uid) {
+    if (!S.writeMeta({ uid: auth.currentUser.uid, user })) {
+      try { await A.signOut(auth); } catch (e) { }
+      return { error: 'Auf diesem Gerät ist kein Speicherplatz mehr frei.' };
+    }
+    choice = null;
+    setStatus({ choice: null });
+  }
+  metaBroken = false;
   setStatus({ state: 'syncing', user, error: '' });
   startLoops();
   await syncNow();
@@ -111,11 +122,18 @@ export async function signIn(username, password, { create = false } = {}) {
 }
 
 // Sign out and wipe this device's save (it is in the cloud), so the next
-// person starts fresh. If changes could not be pushed, returns
-// { unsynced: true } and does nothing unless force is set.
+// person starts fresh. Changes the cloud does not have yet are pushed first;
+// if that fails, returns { unsynced: true } and does nothing unless force is
+// set. A forced sign-out keeps a backup of the device's save first (and keeps
+// the save if even that cannot be written: { error }).
 export async function signOut({ force = false } = {}) {
-  if (isDirty()) await syncNow();
-  if (isDirty() && !force) return { unsynced: true };
+  if (S.hasUnsynced() && S.readMeta()?.uid) await syncNow();
+  if (S.hasUnsynced()) {
+    if (!force) return { unsynced: true };
+    if (!S.backup({ device: S.readLocal(), reason: 'signout' })) {
+      return { error: 'Die Sicherung auf diesem Gerät hat nicht geklappt. Du bleibst angemeldet.' };
+    }
+  }
   try { const { A, auth } = await firebase(); await A.signOut(auth); } catch (e) { /* offline: the local link is dropped anyway */ }
   stopLoops();
   S.clearLocal();
@@ -123,19 +141,32 @@ export async function signOut({ force = false } = {}) {
   return { ok: true };
 }
 
+// 'Gerät trennen' (expired sign-in, e.g. a forgotten password): only the link
+// is removed; the save stays on this device and keeps working offline.
+export async function unlinkDevice() {
+  stopLoops();
+  try { if (fbPromise) { const { A, auth } = await firebase(); await A.signOut(auth); } } catch (e) { }
+  S.clearMeta();
+  choice = null;
+  setStatus({ state: 'off', user: null, error: '', choice: null });
+  return { ok: true };
+}
+
 /* ---------- syncing ---------- */
+// For the push timers only: changes since the last finished sync.
 function isDirty() {
   const meta = S.readMeta();
   return !!(meta?.base && !S.sameSave(S.readLocal(), meta.base));
 }
 
-let running = null, again = false, choice = null, lastSyncAt = 0;
+let running = null, again = false, choice = null, lastSyncAt = 0, metaBroken = false;
 
 // Runs a sync now; while one is running, one more is queued.
 export function syncNow() {
   if (running) { again = true; return running; }
   running = (async () => {
     try { do { again = false; await syncOnce(); } while (again); }
+    catch (e) { console.error('[cloud] sync failed', e); setStatus({ state: 'error', error: e?.message || String(e) }); }
     finally { running = null; lastSyncAt = Date.now(); }
   })();
   return running;
@@ -143,15 +174,16 @@ export function syncNow() {
 
 // First sign-in on a device that has a save of its own, and the account
 // already has a different one: keep 'cloud' or 'device' garden and coins
-// (learning progress is merged either way).
+// (learning progress and daily activity are merged either way).
 export function resolveChoice(keep) {
   choice = keep === 'device' ? 'device' : 'cloud';
   return syncNow();
 }
 
 async function syncOnce() {
+  if (metaBroken) return;
   const meta = S.readMeta();
-  if (!meta?.uid) { setStatus({ state: 'off', user: null }); return; }
+  if (!meta?.uid) { setStatus({ state: 'off', user: null, choice: null }); return; }
   let fb;
   try { fb = await firebase(); } catch (e) { setStatus({ state: 'offline', user: meta.user }); return; }
   const { F, auth, db } = fb;
@@ -169,10 +201,13 @@ async function syncOnce() {
       const remote = snap.exists() ? snap.data() : null;
       local = S.readLocal();
       const m = S.readMeta();                     // another tab may have synced meanwhile
-      let p;
-      if (keep && remote) p = { result: S.mergeFirstLink(local, S.pick(remote), keep), push: true };
-      else p = S.plan(local, remote, m?.uid === user.uid ? m : null);
+      const p = S.decide(local, remote, m?.uid === user.uid ? m : null, keep);
       if (p.needsChoice) return { needsChoice: true, remote: S.pick(remote) };
+      // A "which save?" answer: keep both saves as they were, in case the
+      // choice was wrong, before anything is written (no backup, no write).
+      if (p.firstLink && !S.backup({ device: local, cloud: S.pick(remote), reason: 'choice' })) {
+        throw new Error('Speicher voll');
+      }
       let rev = remote ? remote.rev : 0;
       if (p.push) {
         rev += 1;
@@ -191,28 +226,29 @@ async function syncOnce() {
     setStatus({ state: 'choice', choice: { device: S.summarize(local), cloud: S.summarize(out.remote) } });
     return;
   }
-  if (keep) {
-    // Keep what was given up, in case the choice was wrong.
-    S.backup(keep === 'device' ? { cloud: out.remote } : { device: local });
-    choice = null;
-  }
+  if (keep) choice = null;
   apply(local, out.result, out.rev, meta);
 }
 
 // The cloud now holds `result` at revision `rev`. Bring this device there too —
 // on top of anything the player did while the sync was running.
 function apply(localAtSync, result, rev, meta) {
-  const now = S.readLocal();
-  const final = S.sameSave(now, localAtSync) ? result : S.mergeChanged(localAtSync, now, result);
-  const wrote = S.writeLocal(final);
-  S.writeMeta({ uid: meta.uid, user: meta.user, rev, base: result, at: Date.now() });
-  if (wrote.length) {
-    reloadSaves();
-    if (wrote.includes('garden')) reloadGarden();
-    window.dispatchEvent(new CustomEvent('cloudsave:applied', { detail: { parts: wrote } }));
+  const r = S.applyResult(localAtSync, result, rev, meta);
+  if (r.wrote.length) window.dispatchEvent(new CustomEvent('cloudsave:applied', { detail: { parts: r.wrote } }));
+  if (!r.metaOk) {
+    // Without a saved link the next merge would start from an old base and
+    // count the same coins twice: stop until the app is opened again.
+    metaBroken = true;
+    stopLoops();
+    setStatus({ state: 'error', error: 'Speicher voll', choice: null });
+    return;
   }
-  if (isDirty()) { setStatus({ state: 'pending', at: Date.now() }); schedulePush(); }
-  else setStatus({ state: 'ok', at: Date.now() });
+  if (r.failed.length) {
+    setStatus({ state: 'error', error: 'Speichern auf diesem Gerät hat nicht geklappt', choice: null });
+    return;
+  }
+  if (isDirty()) { setStatus({ state: 'pending', at: Date.now(), choice: null }); schedulePush(); }
+  else setStatus({ state: 'ok', at: Date.now(), choice: null });
 }
 
 /* ---------- when to sync ---------- */

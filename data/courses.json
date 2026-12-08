@@ -1,0 +1,28 @@
+[
+  {
+    "id": "neurobiologie",
+    "title": "Neurobiologie",
+    "subtitle": "Vorlesungen & Altklausuren",
+    "icon": "brain",
+    "color": "#0D79C9",
+    "unit": "Vorlesung",
+    "examLabel": "Altklausur",
+    "chapters": [
+      "vl01-neuroglia.json",
+      "vl02-neurone.json",
+      "vl03-energetik.json",
+      "vl04-stammzellen.json",
+      "vl05-entwicklung.json",
+      "vl07-neurotransmitter.json",
+      "vl08-gaba.json",
+      "vl09-glutamat.json",
+      "vl10-dopamin.json",
+      "vl11-neuromodulatoren.json",
+      "vl12-kanalopathien.json",
+      "vl13-sehsystem.json",
+      "vl14-wahrnehmung.json",
+      "vl15-schlaganfall-tms.json",
+      "vl16-modellorganismen.json"
+    ]
+  }
+]

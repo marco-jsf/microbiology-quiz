@@ -1,0 +1,193 @@
+/* Hatching show (js/garden/hatch.js): a full-screen overlay over the whole app.
+   Phone first: everything in one centred column that scrolls when the
+   keyboard is up; desktop just gets more room. Loaded by garden/hatch.js. */
+
+.hx{
+  --hx-rgb:240,147,43;           /* effect colour (set inline by garden/hatch.js) */
+  --hx-bg:#FFF4DF;--hx-badge:#8A560E;--hx-edge:#F1DBAA;
+  position:fixed;inset:0;z-index:1000;overflow:hidden;
+  color:var(--c-ink);background:var(--hx-bg);font-family:var(--font-body);
+  animation:hxIn .28s ease-out both;transition:background-color .45s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.hx--rare{--hx-bg:#EAF4FF;--hx-badge:#1C5C99;--hx-edge:#BFDBF7}
+.hx--epic{--hx-bg:#F2EBFF;--hx-badge:#6B35B8;--hx-edge:#D9C5F7}
+.hx.is-variant{--hx-bg:#FFF2C6;--hx-badge:#7A5200;--hx-edge:#F2D272}
+/* white light rays behind egg and bird */
+.hx::before{
+  content:"";position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;pointer-events:none;
+  transform:translate(-50%,-50%);opacity:.5;transition:opacity .5s ease;
+  background:repeating-conic-gradient(from -5.5deg,#fff 0deg 11deg,transparent 11deg 45deg);
+  -webkit-mask:radial-gradient(closest-side,#000 18%,transparent 66%);mask:radial-gradient(closest-side,#000 18%,transparent 66%);
+  animation:hxSpin 90s linear infinite;
+}
+.hx.is-revealed::before{opacity:.9}
+@keyframes hxSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hx [hidden]{display:none!important}
+.hx.hx-out{animation:hxOut .22s ease-in forwards}
+@keyframes hxIn{from{opacity:0}}
+@keyframes hxOut{to{opacity:0}}
+
+.hx-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hx-flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3}
+.hx-flash.go{animation:hxFlash .75s ease-out}
+@keyframes hxFlash{0%{opacity:var(--fa,.8)}100%{opacity:0}}
+
+.hx-scroll{
+  position:absolute;inset:0;z-index:1;display:flex;overflow-y:auto;overscroll-behavior:contain;
+  padding:max(66px,calc(env(safe-area-inset-top) + 58px)) max(20px,env(safe-area-inset-right))
+          max(24px,calc(env(safe-area-inset-bottom) + 8px)) max(20px,env(safe-area-inset-left));
+}
+.hx-col{margin:auto;width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.hx.is-revealed .hx-col{min-height:min(100%,820px)}
+
+/* the badge on top */
+.hx-head{flex:none;max-width:100%}
+.hx-kicker{
+  display:inline-block;padding:7px 18px;border-radius:16px;background:var(--hx-badge);color:#fff;
+  font:600 15px/1.35 var(--font-head);letter-spacing:.08em;text-transform:uppercase;
+}
+.hx.is-revealed .hx-kicker{animation:hxBadge .5s .1s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes hxBadge{from{transform:scale(0)}}
+
+/* the egg / the bird on its broken shell */
+.hx-stage{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;
+  width:100%;min-height:min(34vh,270px);
+}
+.hx.is-revealed .hx-stage{flex:1 0 auto;min-height:0}
+.hx-egg{
+  position:relative;grid-area:1/1;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  /* round: the focus ring (iOS shows it on the programmatic focus too) reads as a halo, not a frame */
+  touch-action:manipulation;border-radius:50%;outline-offset:4px;user-select:none;-webkit-user-select:none;
+}
+.hx-egg::after{                  /* shadow on the ground */
+  content:"";position:absolute;left:50%;bottom:4%;width:64%;height:20px;margin-left:-32%;z-index:-1;
+  border-radius:50%;background:var(--hx-badge);opacity:.14;
+}
+.hx-egg canvas{display:block;image-rendering:pixelated}
+.hx-egg:focus-visible{outline:3px solid var(--c-primary)}
+.hx-birdwrap{grid-area:1/1;display:grid;place-items:center;position:relative;z-index:1}
+.hx-bird{display:block;image-rendering:pixelated;filter:drop-shadow(0 0 10px #fff)}
+.hx--epic .hx-bird{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 14px rgba(var(--hx-rgb),.55))}
+.hx.is-variant .hx-bird{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 14px rgba(238,170,0,.75))}
+.hx-bird-fallback{font-size:72px;line-height:1}
+.hx-pop{animation:hxPop .6s cubic-bezier(.2,1.55,.35,1) both}
+@keyframes hxPop{0%{transform:translateY(30%) scale(.2);opacity:0}55%{opacity:1}100%{transform:none}}
+.hx-shells{display:none;grid-area:2/1;margin-top:-14px;line-height:0}
+.hx-shells svg{width:220px;height:78px}
+.hx.is-revealed .hx-shells{display:block;animation:hxPop .5s cubic-bezier(.2,1.4,.35,1) both}
+
+.hx-hint{
+  grid-area:1/1;align-self:end;justify-self:center;font-size:34px;line-height:1;opacity:0;pointer-events:none;
+  transform:translate(56px,6px);z-index:2;
+}
+.hx-hint.on{animation:hxHint 1.1s ease-in-out infinite}
+@keyframes hxHint{0%,100%{opacity:.9;transform:translate(56px,6px)}50%{opacity:1;transform:translate(48px,-8px)}}
+
+.hx-pips{flex:none;display:flex;gap:10px;min-height:16px}
+.hx-pips i{
+  width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(31,42,55,.16);
+  transition:background .2s,transform .2s;
+}
+.hx-pips i.on{background:rgb(var(--hx-rgb));transform:scale(1.15)}
+
+/* the headline; after the hatch it heads the white card with the new bird */
+.hx-card{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hx-title{
+  margin:0;max-width:100%;font:600 24px/1.25 var(--font-head);color:var(--c-ink);
+  overflow-wrap:anywhere;text-wrap:balance;
+}
+.hx.is-revealed .hx-card{
+  padding:18px 20px 22px;border-radius:26px;background:var(--c-surface);box-shadow:0 6px 0 var(--hx-edge);
+  animation:hxUp .45s cubic-bezier(.2,.9,.3,1.08) both;
+}
+.hx.is-revealed .hx-title{font-size:32px;font-weight:700}
+.hx.is-revealed .hx-title::after{content:"!"}
+/* epic birds and rare colours: a slow shine runs through the name */
+.hx--epic.is-revealed .hx-title,.hx.is-variant .hx-title{
+  background:linear-gradient(100deg,var(--c-ink) 30%,var(--hx-badge) 45%,var(--hx-badge) 55%,var(--c-ink) 70%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:hxShine 2.6s linear infinite;
+}
+@keyframes hxShine{from{background-position:120% 0}to{background-position:-100% 0}}
+
+/* about the new bird + naming */
+.hx-panel{
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;
+  animation:hxUp .45s cubic-bezier(.2,.9,.3,1.08) both;
+}
+@keyframes hxUp{from{opacity:0;transform:translateY(26px)}}
+.hx-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;margin-top:-6px}
+.hx-latin{font:italic 700 14px/1.4 var(--font-body);color:var(--c-muted)}
+.hx-chips{display:contents}
+.hx-chip{
+  display:inline-flex;align-items:center;min-height:26px;padding:2px 11px;border-radius:13px;
+  background:var(--hx-bg);color:var(--hx-badge);font:800 12.5px/1.3 var(--font-body);
+}
+.hx-chip.is-var{background:var(--c-coin-tint);color:var(--c-coin-ink);box-shadow:inset 0 0 0 2px var(--c-coin)}
+.hx-fact{margin:0;font:700 14px/1.5 var(--font-body);max-width:38em}
+.hx-name{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left}
+.hx-name-q{font:800 13px/1.3 var(--font-body);color:var(--c-muted)}
+.hx-name input{
+  width:100%;height:50px;padding:0 14px;border-radius:15px;
+  font:800 16px var(--font-body);          /* 16px: no zoom-in on iPhone */
+  color:var(--c-ink);background:var(--c-surface-2);border:2px solid var(--c-line-strong);outline:none;
+}
+.hx-name input::placeholder{color:var(--c-faint);font-weight:700}
+.hx-name input:focus{border-color:var(--c-primary);background:var(--c-surface);box-shadow:0 0 0 3px var(--c-primary-tint)}
+.hx-go{
+  flex:none;width:100%;height:54px;margin-top:2px;border:0;border-radius:17px;cursor:pointer;
+  background:var(--c-primary);box-shadow:0 5px 0 var(--c-primary-edge);color:#fff;
+  font:600 18px/1 var(--font-head);letter-spacing:.06em;text-transform:uppercase;touch-action:manipulation;
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.hx-go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--c-primary-edge)}
+.hx-go:focus-visible{outline:3px solid var(--c-primary);outline-offset:3px}
+
+.hx-skip{
+  position:absolute;z-index:4;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
+  min-height:44px;padding:0 18px;border:0;border-radius:15px;cursor:pointer;
+  background:var(--c-surface);box-shadow:0 4px 0 rgba(31,42,55,.14);color:var(--c-muted);
+  font:600 15px/1 var(--font-head);touch-action:manipulation;
+}
+.hx-skip:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(31,42,55,.14)}
+.hx-skip:focus-visible{outline:3px solid var(--c-primary);outline-offset:2px}
+
+/* bigger screens: more air */
+@media (min-width:700px) and (min-height:700px){
+  .hx-col{gap:18px}
+  .hx-stage{min-height:min(36vh,320px)}
+}
+/* short phones (and phones held sideways): keep it compact */
+@media (max-height:700px){
+  .hx.is-revealed .hx-scroll{padding-top:max(16px,calc(env(safe-area-inset-top) + 8px));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .hx-col{gap:8px}
+  .hx-stage{min-height:26vh}
+  .hx.is-revealed .hx-card{padding:10px 16px 15px}
+  .hx.is-revealed .hx-title{font-size:26px}
+  .hx-panel{gap:8px}
+  .hx-meta{margin-top:-4px}
+  .hx-shells{margin-top:-12px}
+  .hx-shells svg{width:164px;height:58px}
+  .hx-go{height:50px}
+}
+@media (max-height:620px){
+  .hx-fact{display:none}
+}
+/* phones held sideways: after it hatched, the bird on the left and the card on the right */
+@media (orientation:landscape) and (max-height:520px){
+  .hx.is-revealed .hx-col{
+    width:min(840px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);column-gap:22px;row-gap:4px;
+    grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head card" "stage card";align-items:center;
+  }
+  .hx.is-revealed .hx-head{grid-area:head}
+  .hx.is-revealed .hx-stage{grid-area:stage;min-height:0}
+  .hx.is-revealed .hx-card{grid-area:card;align-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .hx,.hx.hx-out,.hx::before,.hx-pop,.hx-panel,.hx.is-revealed .hx-card,.hx.is-revealed .hx-kicker,.hx.is-revealed .hx-shells{animation:none}
+  .hx{transition:none}
+  .hx-hint.on{animation:none;opacity:.9}
+  .hx--epic.is-revealed .hx-title,.hx.is-variant .hx-title{animation:none}
+}

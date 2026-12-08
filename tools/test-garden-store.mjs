@@ -1,13 +1,13 @@
-// Tests for the garden save model in js/garden-store.js (decor pieces that the
+// Tests for the garden save model in js/garden/store.js (decor pieces that the
 // player places herself, the nest position, and the migration of old saves).
 //
 // Run from the project root:   node tools/test-garden-store.mjs
 //
 // No test framework and no browser: localStorage is a Map-backed mock that
-// exists BEFORE the modules are imported (engine.js and garden-store.js read
-// it at import time). Every scenario loads a fresh garden-store instance via a
+// exists BEFORE the modules are imported (core/wallet.js and garden/store.js read
+// it at import time). Every scenario loads a fresh garden/store.js instance via a
 // cache-busting query, so its top-level load() runs against the save the
-// scenario wrote. engine.js (the coin wallet) is shared between instances; it
+// scenario wrote. core/wallet.js (the coin wallet) is shared between instances; it
 // re-reads its key on every call, so writing 'microbioCoinsV1' is enough.
 
 import assert from 'node:assert/strict';
@@ -24,12 +24,12 @@ globalThis.localStorage = {
 const KEY = 'microbioBirdsV1';
 const COIN_KEY = 'microbioCoinsV1';
 
-const data = await import('../js/garden-data.js');
-const { variantsOf } = await import('../js/garden-variants.js');
-const engine = await import('../js/engine.js');
+const data = await import('../js/garden/data.js');
+const { variantsOf } = await import('../js/garden/variants.js');
+const engine = await import('../js/core/wallet.js');
 
 let instance = 0;
-async function freshStore() { return import(`../js/garden-store.js?s=${++instance}`); }
+async function freshStore() { return import(`../js/garden/store.js?s=${++instance}`); }
 
 // Wipe the mock and write the given garden save (object or raw string) and wallet.
 function seed({ garden, coins = 5000 } = {}) {
@@ -463,6 +463,39 @@ await scenario('11. legacy exports still exist with the same names', async () =>
     'storeDecor', 'requestPlacement', 'nestPosition', 'setNestPosition',
   ];
   for (const n of names) assert.ok(n in S, `export ${n}`);
+});
+
+await scenario('12. an unreadable garden is copied to the backup key before the starter garden replaces it', async () => {
+  const truncated = JSON.stringify(OLD_SAVE).slice(0, -9);
+  for (const bad of [truncated, '{"birds":[{"uid":"b1","species":"flamingo"}]}', '[1]', '"x"']) {
+    seed({ garden: bad });
+    const S = await freshStore();
+    assert.equal(mem.get('microbioBirdsV1-backup'), bad, bad);
+    assert.equal(S.listBirds().length, 1);
+    assert.deepEqual(saved().owned, { pigeon: 1 });
+  }
+  // the backup key already holds something: kept as it was
+  seed({ garden: truncated });
+  mem.set('microbioBirdsV1-backup', 'earlier');
+  await freshStore();
+  assert.equal(mem.get('microbioBirdsV1-backup'), 'earlier');
+  // nothing to keep (no key, '{}', 'null'), or a readable save: no backup
+  for (const g of [undefined, '{}', 'null', OLD_SAVE]) {
+    seed({ garden: g });
+    await freshStore();
+    assert.equal(mem.get('microbioBirdsV1-backup'), undefined, String(g));
+  }
+});
+
+await scenario('13. the backup cannot be written: the unreadable garden is not overwritten on load', async () => {
+  seed({ garden: '{"owned":{"pigeon"' });
+  const real = globalThis.localStorage.setItem;
+  globalThis.localStorage.setItem = (k, v) => { if (k === 'microbioBirdsV1-backup') throw new Error('QuotaExceededError'); real(k, v); };
+  try {
+    const S = await freshStore();
+    assert.equal(mem.get(KEY), '{"owned":{"pigeon"');
+    assert.equal(S.listBirds().length, 1, 'the app still runs on a starter garden in memory');
+  } finally { globalThis.localStorage.setItem = real; }
 });
 
 const failed = results.filter(r => !r).length;

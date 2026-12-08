@@ -1,0 +1,1063 @@
+{
+ "note": "Figure-labelling questions kept as test data: the catalogue has none since 2026-12-08, the question type stays in the app.",
+ "questions": [
+  {
+   "id": "vl01-myelin-querschnitt-label",
+   "type": "label",
+   "topic": "Myelin: Aufbau & Zusammensetzung",
+   "source": "slides",
+   "ref": "VL01 · Folien 19–21",
+   "stem": "Beschriften Sie das Schema eines myelinisierten Axons mit den elektronenmikroskopischen Ausschnitten.",
+   "src": {
+    "pdf": "VL01Neuroglia 2026.pdf",
+    "page": 20,
+    "crop": [
+     55,
+     104,
+     905,
+     540
+    ]
+   },
+   "labels": [
+    {
+     "find": "inner tongue",
+     "answer": "innere Zunge (inner tongue)",
+     "accept": [
+      "inner tongue",
+      "innere Zunge",
+      "inner loop",
+      "adaxonale Zunge"
+     ],
+     "x": 11.43,
+     "y": 13.08,
+     "w": 9.2,
+     "h": 4.37
+    },
+    {
+     "find": "outer tongue",
+     "answer": "äußere Zunge (outer tongue)",
+     "accept": [
+      "outer tongue",
+      "äußere Zunge",
+      "aeussere Zunge",
+      "outer loop",
+      "abaxonale Zunge"
+     ],
+     "x": 11.35,
+     "y": 16.89,
+     "w": 9.36,
+     "h": 4.37
+    },
+    {
+     "find": "axon",
+     "answer": "Axon",
+     "accept": [
+      "axon"
+     ],
+     "x": 16.06,
+     "y": 20.51,
+     "w": 3.78,
+     "h": 4.37
+    },
+    {
+     "find": "compacted myelin",
+     "answer": "kompaktes Myelin (compacted myelin)",
+     "accept": [
+      "compacted myelin",
+      "compact myelin",
+      "kompaktes Myelin",
+      "kompaktiertes Myelin"
+     ],
+     "x": 8.31,
+     "y": 23.59,
+     "w": 12.86,
+     "h": 4.37
+    },
+    {
+     "find": "Juxtaparanodal loops",
+     "answer": "paranodale Schleifen (Folie: juxtaparanodal loops)",
+     "accept": [
+      "juxtaparanodal loops",
+      "paranodal loops",
+      "paranodale Schleifen",
+      "Paranodalschleifen",
+      "juxtaparanodale Schleifen"
+     ],
+     "x": 51.84,
+     "y": 6.79,
+     "w": 10.78,
+     "h": 8.22
+    },
+    {
+     "box": [
+      570,
+      307,
+      671,
+      324
+     ],
+     "answer": "Ranvier-Schnürring (node of Ranvier)",
+     "accept": [
+      "node of Ranvier",
+      "Ranvier",
+      "Schnürring",
+      "Ranvierscher Schnürring",
+      "Ranvier-Schnürring"
+     ],
+     "x": 60.29,
+     "y": 45.99,
+     "w": 12.47,
+     "h": 5.05
+    },
+    {
+     "box": [
+      447,
+      408,
+      511,
+      424
+     ],
+     "answer": "Internodium (internode)",
+     "accept": [
+      "internode",
+      "Internodium",
+      "Internodien"
+     ],
+     "x": 45.82,
+     "y": 69.15,
+     "w": 8.12,
+     "h": 4.82
+    }
+   ],
+   "bank": [
+    "Schmidt-Lanterman-Einkerbung",
+    "Axoninitialsegment"
+   ],
+   "explanation": "Innere und äußere Zunge sind nicht-kompaktierte Zytoplasmaränder derselben Myelinscheide, dazwischen liegt das kompakte Myelin. Am Ranvier-Schnürring setzen die Lamellen als zytoplasmagefüllte paranodale Schleifen am Axon an (Paranodium; die Folie nennt sie „juxtaparanodal loops“). Das Juxtaparanodium ist der angrenzende Abschnitt unter dem kompakten Myelin (Kv1-Kanäle) – dort gibt es keine Schleifen; der myelinisierte Abschnitt zwischen zwei Schnürringen ist das Internodium.",
+   "image": "assets/figures/vl01-myelin-querschnitt-label.webp",
+   "iw": 1400,
+   "ih": 718
+  },
+  {
+   "id": "vl05-rueckenmark-schema",
+   "type": "label",
+   "topic": "Hirnbläschen & Rückenmark",
+   "source": "slides",
+   "ref": "VL05 · Folie 17",
+   "stem": "Beschriften Sie die Gliederung des frühen Neuralrohrs (links) und das adulte Rückenmark (rechts).",
+   "src": {
+    "pdf": "VL05Entwicklungsneurobiologie.pdf",
+    "page": 17,
+    "crop": [
+     10,
+     248,
+     712,
+     350
+    ],
+    "hide": [
+     [
+      243,
+      264,
+      278,
+      285
+     ],
+     [
+      397,
+      254,
+      441,
+      284
+     ],
+     [
+      234,
+      294,
+      278,
+      321
+     ],
+     [
+      397,
+      307,
+      441,
+      338
+     ]
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      155,
+      267,
+      198,
+      278
+     ],
+     "answer": "Deckplatte",
+     "accept": [
+      "roof plate",
+      "Deckplatte"
+     ],
+     "x": 20.3,
+     "y": 16.18,
+     "w": 6.84,
+     "h": 15.69
+    },
+    {
+     "box": [
+      155,
+      285,
+      198,
+      296
+     ],
+     "answer": "Flügelplatte",
+     "accept": [
+      "alar plate",
+      "Flügelplatte"
+     ],
+     "x": 20.3,
+     "y": 33.82,
+     "w": 6.84,
+     "h": 15.69
+    },
+    {
+     "box": [
+      155,
+      313,
+      199,
+      324
+     ],
+     "answer": "Grundplatte",
+     "accept": [
+      "basal plate",
+      "Grundplatte",
+      "Basalplatte"
+     ],
+     "x": 20.3,
+     "y": 61.27,
+     "w": 6.98,
+     "h": 15.69
+    },
+    {
+     "box": [
+      155,
+      331,
+      198,
+      342
+     ],
+     "answer": "Bodenplatte",
+     "accept": [
+      "floor plate",
+      "Bodenplatte"
+     ],
+     "x": 20.3,
+     "y": 78.92,
+     "w": 6.84,
+     "h": 15.69
+    },
+    {
+     "box": [
+      18,
+      300,
+      60,
+      328
+     ],
+     "answer": "Zone der vegetativen Neurone",
+     "accept": [
+      "vegetative Neurone",
+      "Zone der vegetativen Neurone",
+      "intermediäre Zone",
+      "viszeromotorische Zone"
+     ],
+     "x": 0.78,
+     "y": 48.53,
+     "w": 6.7,
+     "h": 32.35
+    },
+    {
+     "box": [
+      663,
+      273,
+      704,
+      283
+     ],
+     "answer": "Hinterhorn",
+     "accept": [
+      "Hinterhorn",
+      "Cornu posterius",
+      "dorsal horn"
+     ],
+     "x": 92.66,
+     "y": 22.06,
+     "w": 6.55,
+     "h": 14.71
+    },
+    {
+     "box": [
+      663,
+      313,
+      705,
+      323
+     ],
+     "answer": "Vorderhorn",
+     "accept": [
+      "Vorderhorn",
+      "Cornu anterius",
+      "ventral horn"
+     ],
+     "x": 92.66,
+     "y": 61.27,
+     "w": 6.7,
+     "h": 14.71
+    },
+    {
+     "box": [
+      471,
+      292,
+      497,
+      312
+     ],
+     "answer": "Seitenhorn",
+     "accept": [
+      "Seitenhorn",
+      "Cornu laterale",
+      "lateral horn"
+     ],
+     "x": 65.31,
+     "y": 40.69,
+     "w": 4.42,
+     "h": 24.51
+    },
+    {
+     "box": [
+      663,
+      292,
+      708,
+      303
+     ],
+     "answer": "Zentralkanal",
+     "accept": [
+      "Zentralkanal",
+      "Canalis centralis",
+      "central canal"
+     ],
+     "x": 92.66,
+     "y": 40.69,
+     "w": 7.12,
+     "h": 15.69
+    }
+   ],
+   "explanation": "Flügelplatte (dorsal, sensorisch) → Hinterhorn; Grundplatte (ventral, motorisch) → Vorderhorn; Zone der vegetativen Neurone → Seitenhorn. Deck- und Bodenplatte sind die dorsale bzw. ventrale Mittellinie (Signalzentren).",
+   "image": "assets/figures/vl05-rueckenmark-schema.webp",
+   "iw": 1400,
+   "ih": 203
+  },
+  {
+   "id": "vl10-bahnen-schema",
+   "type": "label",
+   "topic": "Modulatorische Systeme & dopaminerge Bahnen",
+   "source": "slides",
+   "ref": "VL10 · Folien 5–6",
+   "stem": "Beschriften Sie die dopaminergen Zellgruppen und ihre Zielgebiete im Sagittalschnitt.",
+   "src": {
+    "pdf": "VL10Dopamine Neurotransmission_11Nov26.pdf",
+    "page": 5,
+    "crop": [
+     12,
+     78,
+     440,
+     346
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      18,
+      135,
+      73,
+      150
+     ],
+     "answer": "Frontaler Cortex",
+     "accept": [
+      "frontal cortex",
+      "Frontalcortex",
+      "präfrontaler Cortex",
+      "PFC",
+      "Frontallappen",
+      "Frontalhirn"
+     ],
+     "x": 0.82,
+     "y": 20.34,
+     "w": 14.02,
+     "h": 7.46
+    },
+    {
+     "box": [
+      284,
+      105,
+      318,
+      116
+     ],
+     "answer": "Striatum",
+     "accept": [
+      "Corpus striatum",
+      "Neostriatum"
+     ],
+     "x": 62.97,
+     "y": 9.14,
+     "w": 9.11,
+     "h": 5.97
+    },
+    {
+     "box": [
+      34,
+      223,
+      81,
+      245
+     ],
+     "answer": "Nucleus accumbens",
+     "accept": [
+      "Ncl. accumbens",
+      "accumbens",
+      "NAc",
+      "Nucleus accumbens"
+     ],
+     "x": 4.56,
+     "y": 53.17,
+     "w": 12.15,
+     "h": 10.07
+    },
+    {
+     "box": [
+      354,
+      186,
+      413,
+      196
+     ],
+     "answer": "Substantia nigra",
+     "accept": [
+      "SN",
+      "Substantia nigra pars compacta",
+      "SNc"
+     ],
+     "x": 79.32,
+     "y": 39.37,
+     "w": 14.95,
+     "h": 5.6
+    },
+    {
+     "box": [
+      371,
+      199,
+      389,
+      212
+     ],
+     "answer": "A9",
+     "accept": [
+      "A 9"
+     ],
+     "x": 83.29,
+     "y": 44.22,
+     "w": 5.37,
+     "h": 6.72
+    },
+    {
+     "box": [
+      352,
+      247,
+      433,
+      258
+     ],
+     "answer": "Ventrales tegmentales Areal (VTA)",
+     "accept": [
+      "VTA",
+      "ventral tegmental area",
+      "ventrales Tegmentum",
+      "ventrales tegmentales Areal"
+     ],
+     "x": 78.86,
+     "y": 62.13,
+     "w": 20.09,
+     "h": 5.97
+    },
+    {
+     "box": [
+      377,
+      261,
+      402,
+      275
+     ],
+     "answer": "A10",
+     "accept": [
+      "A 10"
+     ],
+     "x": 84.7,
+     "y": 67.35,
+     "w": 7.01,
+     "h": 7.09
+    },
+    {
+     "box": [
+      84,
+      279,
+      116,
+      298
+     ],
+     "answer": "Nucleus arcuatus",
+     "accept": [
+      "Arcuate nucleus",
+      "Ncl. arcuatus",
+      "arcuatus",
+      "Nucleus arcuatus"
+     ],
+     "x": 16.24,
+     "y": 74.07,
+     "w": 8.64,
+     "h": 8.96
+    },
+    {
+     "box": [
+      57,
+      281,
+      82,
+      295
+     ],
+     "answer": "A12",
+     "accept": [
+      "A 12"
+     ],
+     "x": 9.93,
+     "y": 74.81,
+     "w": 7.01,
+     "h": 7.09
+    }
+   ],
+   "bank": [
+    "A6",
+    "Locus coeruleus",
+    "Raphe-Kerne"
+   ],
+   "explanation": "A9 (Substantia nigra) → Striatum = nigrostriatale Bahn (Motorik); A10 (VTA) → Ncl. accumbens/limbisches System = mesolimbisch (Belohnung) und → frontaler Cortex = mesokortikal (exekutive Funktionen); A12 (Ncl. arcuatus) → Hypophysenstiel = tuberoinfundibulär (Hemmung der Prolaktinfreisetzung).",
+   "image": "assets/figures/vl10-bahnen-schema.webp",
+   "iw": 856,
+   "ih": 536
+  },
+  {
+   "id": "vl13-projektionen-label",
+   "type": "label",
+   "topic": "Sehbahn, LGN & Retinotopie",
+   "source": "slides",
+   "ref": "VL13 · Folie 20",
+   "stem": "Beschriften Sie die retinalen Projektionen in der Lateralansicht und den Ausschnitt der Sehrinde (medial).",
+   "src": {
+    "pdf": "VL13 Visuelles System.pdf",
+    "page": 20,
+    "crop": [
+     38,
+     122,
+     925,
+     445
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      96,
+      131,
+      188,
+      146
+     ],
+     "answer": "Seitenventrikel",
+     "accept": [
+      "lateral ventricle",
+      "Seitenventrikel",
+      "Ventriculus lateralis",
+      "lateraler Ventrikel"
+     ],
+     "x": 6.26,
+     "y": 2.01,
+     "w": 10.94,
+     "h": 6.19
+    },
+    {
+     "box": [
+      118,
+      397,
+      164,
+      411
+     ],
+     "answer": "Chiasma opticum",
+     "accept": [
+      "chiasm",
+      "Chiasma",
+      "Sehnervenkreuzung",
+      "optic chiasm"
+     ],
+     "x": 8.74,
+     "y": 84.37,
+     "w": 5.75,
+     "h": 5.88
+    },
+    {
+     "box": [
+      160,
+      424,
+      238,
+      437
+     ],
+     "answer": "Meyer-Schleife",
+     "accept": [
+      "Meyer's loop",
+      "Meyersche Schleife",
+      "Meyer loop",
+      "Meyer-Schlinge"
+     ],
+     "x": 13.47,
+     "y": 92.72,
+     "w": 9.36,
+     "h": 5.57
+    },
+    {
+     "box": [
+      239,
+      382,
+      299,
+      423
+     ],
+     "answer": "Corpus geniculatum laterale (CGL/LGN)",
+     "accept": [
+      "lateral geniculate nucleus",
+      "LGN",
+      "CGL",
+      "Corpus geniculatum laterale",
+      "seitlicher Kniehöcker",
+      "lateral geniculate body",
+      "lateraler Kniehöcker",
+      "äußerer Kniehöcker",
+      "Nucleus geniculatus lateralis"
+     ],
+     "x": 22.38,
+     "y": 79.72,
+     "w": 7.33,
+     "h": 14.24
+    },
+    {
+     "box": [
+      319,
+      359,
+      370,
+      387
+     ],
+     "answer": "Sehstrahlung (Radiatio optica)",
+     "accept": [
+      "optic radiation",
+      "Sehstrahlung",
+      "Radiatio optica",
+      "Tractus geniculocalcarinus",
+      "geniculo-calcarine tract"
+     ],
+     "x": 31.4,
+     "y": 72.6,
+     "w": 6.31,
+     "h": 10.22
+    },
+    {
+     "box": [
+      381,
+      215,
+      430,
+      257
+     ],
+     "answer": "Primäre Sehrinde (V1)",
+     "accept": [
+      "primary visual cortex",
+      "V1",
+      "Sehrinde",
+      "primäre Sehrinde",
+      "Area striata",
+      "primärer visueller Cortex",
+      "Area 17",
+      "striate cortex",
+      "primary visual area",
+      "striärer Cortex"
+     ],
+     "x": 38.39,
+     "y": 28.02,
+     "w": 6.09,
+     "h": 14.55
+    },
+    {
+     "box": [
+      776,
+      251,
+      895,
+      267
+     ],
+     "answer": "Input der oberen Netzhauthälfte",
+     "accept": [
+      "superior retina input",
+      "obere Retina",
+      "obere Netzhaut",
+      "superiore Retina",
+      "obere Netzhauthälfte",
+      "Input der oberen Retina",
+      "Input der oberen Netzhaut",
+      "oberer Retina-Input",
+      "obere Retinahälfte",
+      "unteres Gesichtsfeld"
+     ],
+     "x": 82.92,
+     "y": 39.16,
+     "w": 13.98,
+     "h": 6.5
+    },
+    {
+     "box": [
+      776,
+      282,
+      872,
+      296
+     ],
+     "answer": "Fissura calcarina",
+     "accept": [
+      "calcarine fissure",
+      "Sulcus calcarinus",
+      "Kalkarinafurche",
+      "Fissura calcarina",
+      "Calcarina",
+      "calcarine sulcus"
+     ],
+     "x": 82.92,
+     "y": 48.76,
+     "w": 11.39,
+     "h": 5.88
+    },
+    {
+     "box": [
+      776,
+      307,
+      887,
+      324
+     ],
+     "answer": "Input der unteren Netzhauthälfte",
+     "accept": [
+      "inferior retina input",
+      "untere Retina",
+      "untere Netzhaut",
+      "inferiore Retina",
+      "untere Netzhauthälfte",
+      "Input der unteren Retina",
+      "Input der unteren Netzhaut",
+      "unterer Retina-Input",
+      "untere Retinahälfte",
+      "oberes Gesichtsfeld"
+     ],
+     "x": 82.92,
+     "y": 56.5,
+     "w": 13.08,
+     "h": 6.81
+    }
+   ],
+   "bank": [
+    "Colliculus superior",
+    "Tractus opticus"
+   ],
+   "explanation": "Lateralansicht: Chiasma → Tractus opticus → CGL (Thalamus) → Sehstrahlung zur primären Sehrinde am Okzipitalpol. Fasern aus der unteren Netzhauthälfte ziehen als Meyer-Schleife bogenförmig durch den Temporallappen (Lehrbuch). In der Sehrinde (Medialansicht) endet der Input der oberen Netzhauthälfte oberhalb, der der unteren Netzhauthälfte unterhalb der Fissura calcarina. Lehrbuch: Die obere Netzhauthälfte sieht das untere Gesichtsfeld (Projektion in den Cuneus oberhalb der Fissura calcarina), die untere Netzhauthälfte das obere Gesichtsfeld (Gyrus lingualis unterhalb).",
+   "image": "assets/figures/vl13-projektionen-label.webp",
+   "iw": 1400,
+   "ih": 510
+  },
+  {
+   "id": "vl16-neuronenzahlen-label",
+   "type": "label",
+   "topic": "Warum einfache Modellorganismen?",
+   "source": "slides",
+   "ref": "VL16 · Folie 5",
+   "stem": "Beschriften Sie die Übersicht „Fewer neurons = Lower complexity“ mit den Neuronenzahlen der abgebildeten Organismen.",
+   "src": {
+    "pdf": "VL16EinfacheNervensysteme.pdf",
+    "page": 5,
+    "crop": [
+     5,
+     110,
+     710,
+     500
+    ]
+   },
+   "labels": [
+    {
+     "find": "302",
+     "answer": "302",
+     "accept": [
+      "302"
+     ],
+     "x": 0.85,
+     "y": 18.72,
+     "w": 4.96,
+     "h": 5.56
+    },
+    {
+     "find": "100,000",
+     "answer": "100.000",
+     "accept": [
+      "100000",
+      "100.000",
+      "100 000",
+      "10^5",
+      "hunderttausend"
+     ],
+     "x": 11.14,
+     "y": 36.49,
+     "w": 9.91,
+     "h": 5.56
+    },
+    {
+     "find": "100,000",
+     "nth": 1,
+     "answer": "100.000",
+     "accept": [
+      "100000",
+      "100.000",
+      "100 000",
+      "10^5",
+      "hunderttausend"
+     ],
+     "x": 30.53,
+     "y": 54.2,
+     "w": 9.92,
+     "h": 5.55
+    },
+    {
+     "find": "10,000,000",
+     "answer": "10.000.000",
+     "accept": [
+      "10000000",
+      "10.000.000",
+      "10 Millionen",
+      "10 Mio",
+      "10^7"
+     ],
+     "x": 39.87,
+     "y": 69.07,
+     "w": 13.46,
+     "h": 5.55
+    },
+    {
+     "find": "100,000,000,000",
+     "answer": "100.000.000.000",
+     "accept": [
+      "100000000000",
+      "100.000.000.000",
+      "100 Milliarden",
+      "100 Mrd",
+      "10^11",
+      "86 Milliarden"
+     ],
+     "x": 51.88,
+     "y": 88.1,
+     "w": 19.82,
+     "h": 5.55
+    }
+   ],
+   "explanation": "Folie 5: 302 Neurone (<i>C. elegans</i>), je 100.000 bei <i>Drosophila</i> und der Zebrafischlarve, 10 Millionen beim adulten Zebrafisch und 10<sup>11</sup> beim Menschen. Folie 52 nennt für den Menschen 86 Milliarden – beide Angaben stehen in der Vorlesung, abgefragt ist hier die Zahl von Folie 5.",
+   "image": "assets/figures/vl16-neuronenzahlen-label.webp",
+   "iw": 1400,
+   "ih": 774,
+   "bank": [
+    "10.000",
+    "1.000.000",
+    "1.000.000.000"
+   ]
+  },
+  {
+   "id": "vl10-synthese-schema",
+   "type": "label",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "slides",
+   "ref": "VL07 · Folien 23–27",
+   "stem": "Beschriften Sie das Schema der Katecholamin-Biosynthese (Zwischenprodukte und Enzyme).",
+   "src": {
+    "pdf": "VL07Neurotransmitters.pdf",
+    "page": 23,
+    "crop": [
+     482,
+     75,
+     675,
+     565
+    ]
+   },
+   "labels": [
+    {
+     "box": [
+      520,
+      123,
+      575,
+      137
+     ],
+     "answer": "L-Tyrosin",
+     "accept": [
+      "Tyrosin",
+      "L-Tyrosine",
+      "Tyrosine",
+      "Tyr"
+     ],
+     "x": 18.39,
+     "y": 9.29,
+     "w": 31.09,
+     "h": 3.88
+    },
+    {
+     "box": [
+      551,
+      144,
+      659,
+      169
+     ],
+     "answer": "Tyrosinhydroxylase (TH)",
+     "accept": [
+      "Tyrosinhydroxylase",
+      "Tyrosin-Hydroxylase",
+      "tyrosine hydroxylase",
+      "TH"
+     ],
+     "x": 34.46,
+     "y": 13.57,
+     "w": 58.55,
+     "h": 6.12
+    },
+    {
+     "box": [
+      527,
+      227,
+      569,
+      242
+     ],
+     "answer": "L-DOPA",
+     "accept": [
+      "DOPA",
+      "Levodopa",
+      "Dihydroxyphenylalanin",
+      "L-Dihydroxyphenylalanin"
+     ],
+     "x": 22.02,
+     "y": 30.51,
+     "w": 24.35,
+     "h": 4.08
+    },
+    {
+     "box": [
+      550,
+      249,
+      643,
+      274
+     ],
+     "answer": "DOPA-Decarboxylase (AADC)",
+     "accept": [
+      "DOPA-Decarboxylase",
+      "DOPA decarboxylase",
+      "DDC",
+      "AADC",
+      "aromatische L-Aminosäure-Decarboxylase"
+     ],
+     "x": 33.94,
+     "y": 35.0,
+     "w": 50.78,
+     "h": 6.12
+    },
+    {
+     "box": [
+      521,
+      331,
+      574,
+      345
+     ],
+     "answer": "Dopamin",
+     "accept": [
+      "Dopamine",
+      "DA"
+     ],
+     "x": 18.91,
+     "y": 51.73,
+     "w": 30.05,
+     "h": 3.88
+    },
+    {
+     "box": [
+      550,
+      353,
+      655,
+      377
+     ],
+     "answer": "Dopamin-β-Hydroxylase (DBH)",
+     "accept": [
+      "Dopamin-beta-Hydroxylase",
+      "Dopamine beta-hydroxylase",
+      "DBH",
+      "Dopamin-b-Hydroxylase"
+     ],
+     "x": 33.94,
+     "y": 56.22,
+     "w": 56.99,
+     "h": 5.92
+    },
+    {
+     "box": [
+      509,
+      434,
+      587,
+      449
+     ],
+     "answer": "Noradrenalin",
+     "accept": [
+      "Norepinephrin",
+      "Norepinephrine",
+      "NA",
+      "NE"
+     ],
+     "x": 12.69,
+     "y": 72.76,
+     "w": 43.01,
+     "h": 4.08
+    },
+    {
+     "box": [
+      551,
+      455,
+      653,
+      490
+     ],
+     "answer": "Phenylethanolamin-N-Methyltransferase (PNMT)",
+     "accept": [
+      "PNMT",
+      "Phenylethanolamine N-methyltransferase",
+      "Phenylethanolamin-N-Methyltransferase"
+     ],
+     "x": 34.46,
+     "y": 77.04,
+     "w": 55.44,
+     "h": 8.16
+    },
+    {
+     "box": [
+      517,
+      546,
+      579,
+      561
+     ],
+     "answer": "Adrenalin",
+     "accept": [
+      "Epinephrin",
+      "Epinephrine"
+     ],
+     "x": 16.84,
+     "y": 95.61,
+     "w": 34.72,
+     "h": 4.08
+    }
+   ],
+   "bank": [
+    "Tryptophanhydroxylase",
+    "5-Hydroxytryptophan",
+    "Monoaminoxidase (MAO)"
+   ],
+   "explanation": "Alle Katecholamine stammen von der proteinogenen Aminosäure Tyrosin. Die TH (BH₄, O₂) ist geschwindigkeitsbestimmend; die DOPA-Decarboxylase braucht Pyridoxalphosphat, die DBH Ascorbat + O₂, die PNMT S-Adenosylmethionin als Methyldonor.",
+   "image": "assets/figures/vl10-synthese-schema.webp",
+   "iw": 386,
+   "ih": 980
+  }
+ ]
+}

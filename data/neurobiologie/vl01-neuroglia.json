@@ -1,0 +1,1206 @@
+{
+ "id": "vl01",
+ "title": "VL01 · Neuroglia",
+ "short": "Glia",
+ "color": "#3fa7a0",
+ "topics": [
+  "Zellzahlen & Glia-Typen",
+  "Oligodendrozyten: Herkunft & Entwicklung",
+  "Myelin: Aufbau & Zusammensetzung",
+  "Oligodendrozyten: Funktionen & Pathologie",
+  "Astrozyten: Herkunft & Zytoarchitektur",
+  "Astrozyten: Blut-Hirn-Schranke & Metabolismus",
+  "Astrozyten: Synapsen, Netzwerk & Pathologie",
+  "Mikroglia"
+ ],
+ "questions": [
+  {
+   "id": "vl01-neokortex-haeufigste-zellen",
+   "type": "combo",
+   "topic": "Zellzahlen & Glia-Typen",
+   "source": "exam",
+   "exam": "WS24/25",
+   "ref": "VL01 · Folien 12–14, 58",
+   "stem": "Beurteilen Sie die folgenden Aussagen zum menschlichen Neokortex:",
+   "statements": [
+    {
+     "t": "Die häufigsten Zellen im Neokortex sind Oligodendrozyten.",
+     "correct": true
+    },
+    {
+     "t": "Die häufigsten Zellen im Neokortex sind Astrozyten.",
+     "correct": false
+    },
+    {
+     "t": "Die häufigsten Zellen im Neokortex sind Neuronen.",
+     "correct": false
+    },
+    {
+     "t": "Das Verhältnis von Gliazellen zu Neuronen ist bei Frauen und Männern sehr unterschiedlich.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "A",
+    "B",
+    "C",
+    "CD"
+   ],
+   "explanation": "Laut Folie (Pelvig et al. 2008) sind ~42 % aller neokortikalen Zellen Oligodendrozyten (75 % der nicht-neuronalen Zellen), Astrozyten nur ~9 %. Gliazellen (27,9 Mrd. ♀ / 38,9 Mrd. ♂) sind zahlreicher als Neurone; Männer haben absolut mehr Zellen, das Glia-Neuron-Verhältnis ist aber ähnlich (≈ 1,3 vs. 1,5).",
+   "note": "Lösung im Protokoll nicht überliefert. Die Folie hebt Oligodendrozyten als häufigste Zellen hervor (42 %); rein rechnerisch liegen Neurone (♀ ≈ 21,4 Mrd.) und Oligodendrozyten (♀ 21,0 Mrd.) bei Frauen fast gleichauf."
+  },
+  {
+   "id": "vl01-astrozyten-anteil",
+   "type": "single",
+   "topic": "Zellzahlen & Glia-Typen",
+   "source": "slides",
+   "ref": "VL01 · Folien 14, 58",
+   "stem": "Welchen Anteil an allen neokortikalen Zellen (Neurone + Glia) machen Astrozyten laut Vorlesung aus?",
+   "options": [
+    {
+     "t": "ca. 9 %",
+     "correct": true
+    },
+    {
+     "t": "ca. 20 %",
+     "correct": false
+    },
+    {
+     "t": "ca. 42 %",
+     "correct": false
+    },
+    {
+     "t": "ca. 75 %",
+     "correct": false
+    }
+   ],
+   "explanation": "Astrozyten: 9 % aller Zellen bzw. 20 % der nicht-neuronalen Zellen (4,8 Mrd. ♀ / 7,8 Mrd. ♂). Die Werte 42 % bzw. 75 % gelten für Oligodendrozyten."
+  },
+  {
+   "id": "vl01-oligo-glia-aussagen-ws2526",
+   "type": "multi",
+   "topic": "Zellzahlen & Glia-Typen",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL01 · Folien 14, 16, 22, 28, 59–60; VL04 · Folie 18",
+   "stem": "Welche Aussagen zu Oligodendrozyten und Gliazellen treffen zu?",
+   "options": [
+    {
+     "t": "Myelin besteht hauptsächlich aus Proteinen.",
+     "correct": false
+    },
+    {
+     "t": "Ein Oligodendrozyt bildet ca. 40 Myelinscheiden.",
+     "correct": true
+    },
+    {
+     "t": "Oligodendrozyten sind der häufigste Gliazelltyp im Neokortex.",
+     "correct": true
+    },
+    {
+     "t": "Astrozyten sind der häufigste Gliazelltyp im Neokortex.",
+     "correct": false
+    },
+    {
+     "t": "Der häufigste Zelltyp im Kortex sind Neurone.",
+     "correct": false
+    },
+    {
+     "t": "Das Verhältnis Glia : Neuron ist bei Frauen und Männern sehr unterschiedlich.",
+     "correct": false
+    },
+    {
+     "t": "Radialgliazellen (RGC) stammen aus dem Endoderm.",
+     "correct": false
+    },
+    {
+     "t": "Radialgliazellen können zu Oligodendrozyten differenzieren.",
+     "correct": true
+    }
+   ],
+   "explanation": "Myelin = 80 % Lipide / 20 % Proteine. Ein kortikaler Oligodendrozyt bildet 30–50 Scheiden. 75 % der nicht-neuronalen Zellen sind Oligodendrozyten (Astrozyten 20 %), sie stellen ~42 % aller Zellen. Radialglia geht aus dem Neuroepithel (Neuroektoderm) hervor und ist die Stammzelle für Neurone, Astrozyten und Oligodendrozyten.",
+   "note": "Im Protokoll nur als Stichwortliste ohne Lösung überliefert; als Mehrfachauswahl ausformuliert. „40 Myelinscheiden“ als richtig gewertet (Folie: 30–50). Glia-Neuron-Verhältnis im Protokoll nur „unterschiedlich“ – hier wie WS24/25 als „sehr unterschiedlich“ (falsch) formuliert."
+  },
+  {
+   "id": "vl01-oligo-linie-order",
+   "type": "order",
+   "topic": "Oligodendrozyten: Herkunft & Entwicklung",
+   "source": "slides",
+   "ref": "VL01 · Folie 16",
+   "stem": "Bringen Sie die Stadien der Oligodendrozyten-Entwicklung in die richtige Reihenfolge.",
+   "items": [
+    "Neurale Stammzelle",
+    "Oligodendrozyten-Vorläuferzelle (OPC)",
+    "Prä-Oligodendrozyt",
+    "Prämyelinisierender Oligodendrozyt",
+    "Reifer myelinisierender Oligodendrozyt"
+   ],
+   "explanation": "Neurale Stammzelle → OPC (proliferiert, wandert) → Prä-Oligodendrozyt → prämyelinisierender Oligodendrozyt (stark verzweigte Fortsätze) → reifer, myelinisierender Oligodendrozyt mit Myelinscheiden."
+  },
+  {
+   "id": "vl01-oligo-ursprung-wellen",
+   "type": "single",
+   "topic": "Oligodendrozyten: Herkunft & Entwicklung",
+   "source": "slides",
+   "ref": "VL01 · Folie 15",
+   "stem": "Aus welcher Region stammt die erste, ventrale Welle von Oligodendrozyten-Vorläufern im Vorderhirn (Maus, E12.5)?",
+   "options": [
+    {
+     "t": "Mediale Ganglienhügel / anteriore entopedunkuläre Area (Nkx2.1⁺)",
+     "correct": true
+    },
+    {
+     "t": "Laterale und kaudale Ganglienhügel (Gsh2⁺)",
+     "correct": false
+    },
+    {
+     "t": "Dorsale Ventrikulärzone (Emx1⁺)",
+     "correct": false
+    },
+    {
+     "t": "Subgranuläre Zone des Gyrus dentatus",
+     "correct": false
+    }
+   ],
+   "explanation": "Drei Wellen: E12.5 Nkx2.1 (MGE/AEP, SHH-abhängig, bis P10 eliminiert) → E15.5 Gsh2 (LGE/CGE, persistieren postnatal) → P0 Emx1 (dorsale Ventrikulärzone, SHH-unabhängig, besiedeln Corpus callosum und Kortex)."
+  },
+  {
+   "id": "vl01-oligo-ursprung-aussagen",
+   "type": "multi",
+   "topic": "Oligodendrozyten: Herkunft & Entwicklung",
+   "source": "slides",
+   "ref": "VL01 · Folie 15",
+   "stem": "Welche Aussagen zu den Ursprüngen der Oligodendrozyten im Vorderhirn treffen zu?",
+   "options": [
+    {
+     "t": "Die OPCs der ersten ventralen Welle (Nkx2.1) werden bis P10 eliminiert.",
+     "correct": true
+    },
+    {
+     "t": "Die Spezifizierung der dorsalen OPCs (Emx1) ist SHH-unabhängig.",
+     "correct": true
+    },
+    {
+     "t": "Dorsale Oligodendrozyten verdrängen ventrale aus dem dorsalen Territorium.",
+     "correct": true
+    },
+    {
+     "t": "Dorsale OPCs werden bei Remyelinisierung verstärkt rekrutiert.",
+     "correct": true
+    },
+    {
+     "t": "Alle Oligodendrozyten entstehen erst nach der Geburt aus dorsalen Zonen.",
+     "correct": false
+    },
+    {
+     "t": "Die Spezifizierung der ventralen OPCs (Nkx2.1) ist SHH-unabhängig.",
+     "correct": false
+    }
+   ],
+   "explanation": "Ventrale Wellen (Nkx2.1, Gsh2) sind SHH-abhängig und embryonal; die dorsale Emx1-Welle (P0) ist SHH-unabhängig, wandert in Corpus callosum und Kortex, verdrängt ventrale OLs und differenziert bei Remyelinisierung besonders gut."
+  },
+  {
+   "id": "vl01-radialglia-combo",
+   "type": "combo",
+   "topic": "Oligodendrozyten: Herkunft & Entwicklung",
+   "source": "slides",
+   "ref": "VL01 · Folien 16, 59–60; VL04 · Folie 18",
+   "stem": "Welche Aussagen zu Radialgliazellen (RGC) treffen zu?",
+   "statements": [
+    {
+     "t": "Sie stammen aus dem Endoderm.",
+     "correct": false
+    },
+    {
+     "t": "Sie gehen aus Neuroepithelzellen hervor.",
+     "correct": true
+    },
+    {
+     "t": "Sie können Oligodendrozyten und Astrozyten hervorbringen.",
+     "correct": true
+    },
+    {
+     "t": "Sie bilden zuerst Astrozyten und erst danach Neurone.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "BC",
+    "ABC",
+    "BCD",
+    "CD",
+    "AB"
+   ],
+   "explanation": "Neuroepithelzellen (Neuroektoderm) → Radialglia. RGC sind die neuralen Stammzellen für Neurone, Astrozyten, Oligodendrozyten und Ependym – zeitlich erst neurogen, dann gliogen (Gliogenic Switch)."
+  },
+  {
+   "id": "vl01-myelin-aussagen-ws2425",
+   "type": "combo",
+   "topic": "Myelin: Aufbau & Zusammensetzung",
+   "source": "exam",
+   "exam": "WS24/25",
+   "ref": "VL01 · Folien 20–23, 28, 41",
+   "stem": "Beurteilen Sie die folgenden Aussagen zu Myelin und Oligodendrozyten:",
+   "statements": [
+    {
+     "t": "Myelin im ZNS dient der schnelleren Konduktion (Erregungsleitung).",
+     "correct": true
+    },
+    {
+     "t": "Die äußere und die innere „tongue“ werden von unterschiedlichen Oligodendrozyten gebildet.",
+     "correct": false
+    },
+    {
+     "t": "Myelin besteht zu 90 % aus Proteinen.",
+     "correct": false
+    },
+    {
+     "t": "Oligodendrozyten myelinisieren ca. 40 Axone.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "AD",
+    "AB",
+    "BC",
+    "CD"
+   ],
+   "explanation": "Myelin beschleunigt die Leitung (saltatorisch) und spart Platz und Energie. Innere und äußere Zunge sind die nicht-kompaktierten Ränder derselben Scheide – also desselben Oligodendrozyten. Myelin = 80 % Lipide / 20 % Proteine. Ein kortikaler Oligodendrozyt bildet 30–50 Scheiden um verschiedene Axone.",
+   "note": "Im Protokoll ist „B und C“ doppelt aufgeführt; die vierte Kombination wurde durch „C und D“ ersetzt. Lösung nicht überliefert; „40 Axone“ liegt im Folienbereich 30–50 und gilt daher als richtig."
+  },
+  {
+   "id": "vl01-mbp-major-dense-line",
+   "type": "single",
+   "topic": "Myelin: Aufbau & Zusammensetzung",
+   "source": "slides",
+   "ref": "VL01 · Folien 22–23",
+   "stem": "Welches Protein verbindet im kompakten Myelin die zytoplasmatischen Membranseiten und bildet damit die „major dense line“?",
+   "options": [
+    {
+     "t": "MBP (Myelin-basisches Protein)",
+     "correct": true
+    },
+    {
+     "t": "PLP (Proteolipid-Protein 1)",
+     "correct": false
+    },
+    {
+     "t": "MAG (Myelin-assoziiertes Glykoprotein)",
+     "correct": false
+    },
+    {
+     "t": "CNPase (Nukleotid-Phosphodiesterase)",
+     "correct": false
+    }
+   ],
+   "explanation": "MBP sitzt an der zytoplasmatischen Seite und „verklebt“ die inneren Membranblätter (major dense line). PLP ist ein Transmembranprotein (Intraperiod-Linie); MAG und CNPase gehören zum nicht-kompakten Myelin."
+  },
+  {
+   "id": "vl01-myelinproteine-multi",
+   "type": "multi",
+   "topic": "Myelin: Aufbau & Zusammensetzung",
+   "source": "slides",
+   "ref": "VL01 · Folien 22–23",
+   "stem": "Welche Aussagen zu den Myelinproteinen treffen zu?",
+   "options": [
+    {
+     "t": "PLP steht für Proteolipid-Protein 1.",
+     "correct": true
+    },
+    {
+     "t": "MAG steht für Myelin-assoziiertes Glykoprotein.",
+     "correct": true
+    },
+    {
+     "t": "CNPase steht für 2′,3′-zyklische-Nukleotid-3′-Phosphodiesterase.",
+     "correct": true
+    },
+    {
+     "t": "MAG und CNPase finden sich vor allem im kompakten Myelin.",
+     "correct": false
+    },
+    {
+     "t": "Proteine machen etwa 80 % des Myelins aus.",
+     "correct": false
+    },
+    {
+     "t": "GFAP ist ein typisches Strukturprotein des Myelins.",
+     "correct": false
+    }
+   ],
+   "explanation": "PLP, MAG, MBP und CNPase sind die Myelinproteine der Folie. MAG und CNPase liegen im nicht-kompakten Myelin. Myelin besteht zu 80 % aus Lipiden und nur zu 20 % aus Proteinen. GFAP ist der Zytoskelett-Marker der Astrozyten."
+  },
+  {
+   "id": "vl01-myelinscheiden-pro-oligo",
+   "type": "single",
+   "topic": "Myelin: Aufbau & Zusammensetzung",
+   "source": "slides",
+   "ref": "VL01 · Folien 27–28, 55",
+   "stem": "Wie viele Myelinscheiden kann ein kortikaler Oligodendrozyt im Durchschnitt gleichzeitig bilden?",
+   "options": [
+    {
+     "t": "60–100",
+     "correct": false
+    },
+    {
+     "t": "30–50",
+     "correct": true
+    },
+    {
+     "t": "20–30",
+     "correct": false
+    },
+    {
+     "t": "5–20",
+     "correct": false
+    },
+    {
+     "t": "1–5",
+     "correct": false
+    }
+   ],
+   "explanation": "30–50 Scheiden um verschiedene Axone – und zwar innerhalb weniger Stunden (Czopka et al. 2013). Eine Schwann-Zelle im PNS myelinisiert dagegen nur ein einziges Internodium."
+  },
+  {
+   "id": "vl01-oligo-morphologie-offen",
+   "type": "open",
+   "topic": "Myelin: Aufbau & Zusammensetzung",
+   "source": "slides",
+   "ref": "VL01 · Folien 17–24, 55",
+   "stem": "Beschreiben Sie in Stichworten die Morphologie eines Oligodendrozyten und seiner Myelinscheiden.",
+   "points": [
+    "Zellkörper mit Verbindungsfortsätzen (connecting processes) zu den Scheiden",
+    "30–50 Myelinscheiden um verschiedene Axone",
+    "Kompaktes Myelin (80 % Lipide, 20 % Proteine; MBP, PLP)",
+    "Nicht-kompakte Bereiche: innere/äußere Zunge, paranodale Schleifen (MAG, CNPase)",
+    "Gliederung entlang des Axons: Ranvier-Schnürring – Paranodium – Juxtaparanodium – Internodium"
+   ],
+   "need": 4,
+   "explanation": "Zusammenfassung „Morphology“: 30–50 Scheiden um verschiedene Axone, komplexe Kompaktierungsproteine, Schnürringe/Paranodien/Internodien sowie kompakte und nicht-kompakte Bereiche."
+  },
+  {
+   "id": "vl01-myelin-axondicke",
+   "type": "single",
+   "topic": "Oligodendrozyten: Funktionen & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folien 30–39",
+   "stem": "Ein unmyelinisiertes Axon braucht für eine Leitungsgeschwindigkeit von 25 m/s einen Durchmesser von ca. 1000 µm. Wie dick muss ein myelinisiertes Axon für dieselbe Geschwindigkeit sein?",
+   "options": [
+    {
+     "t": "ca. 500 µm",
+     "correct": false
+    },
+    {
+     "t": "ca. 100 µm",
+     "correct": false
+    },
+    {
+     "t": "ca. 50 µm",
+     "correct": false
+    },
+    {
+     "t": "ca. 10 µm",
+     "correct": false
+    },
+    {
+     "t": "ca. 5 µm",
+     "correct": true
+    },
+    {
+     "t": "ca. 1 µm",
+     "correct": false
+    }
+   ],
+   "explanation": "~5 µm. Ohne Myelin steigt die Geschwindigkeit nur langsam mit dem Durchmesser (Folie: 1 mm ≙ 25 m/s; nach Kabeltheorie v ~ √d), mit Myelin etwa linear (v ~ d). Laut Folie braucht das unmyelinisierte Tintenfisch-Riesenaxon ~5000× mehr Energie und ~1500× mehr Platz als ein gleich schnelles myelinisiertes Froschaxon."
+  },
+  {
+   "id": "vl01-myelin-mechanismus",
+   "type": "single",
+   "topic": "Oligodendrozyten: Funktionen & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folien 33–36, 40",
+   "stem": "Wodurch beschleunigt Myelin die Erregungsleitung?",
+   "options": [
+    {
+     "t": "Senkung der Membrankapazität → saltatorische Leitung zwischen den Schnürringen",
+     "correct": true
+    },
+    {
+     "t": "Erhöhung der Na⁺-Kanaldichte entlang des gesamten Internodiums",
+     "correct": false
+    },
+    {
+     "t": "Aktive Weiterleitung des Aktionspotenzials innerhalb der Myelinlamellen",
+     "correct": false
+    },
+    {
+     "t": "Erhöhung der Membrankapazität → mehr gespeicherte Ladung pro Fläche",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie: „myelinated axons speed up conduction by reducing membrane capacitance“. Na⁺-Kanäle sitzen konzentriert an den Ranvier-Schnürringen; das isolierte Internodium wird passiv überbrückt, das AP nur an den Schnürringen regeneriert."
+  },
+  {
+   "id": "vl01-oligo-funktionen-offen",
+   "type": "open",
+   "topic": "Oligodendrozyten: Funktionen & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folien 41, 47, 52, 55–56",
+   "stem": "Nennen Sie 3 Funktionen von Oligodendrozyten.",
+   "points": [
+    "Isolation der Axone (insulation)",
+    "Schnelle, saltatorische AP-Weiterleitung",
+    "Platz- und Energieersparnis",
+    "Trophische/metabolische Unterstützung des Axons (Laktat/Pyruvat via MCT1 → MCT2)",
+    "Plastizität neuronaler Netzwerke (adaptive Myelinisierung)"
+   ],
+   "need": 3,
+   "explanation": "Die fünf Funktionen der Zusammenfassung: Insulation, schnelle AP-Weiterleitung, Platz- und Energieersparnis, trophische Unterstützung und neuronale Netzwerkplastizität."
+  },
+  {
+   "id": "vl01-oligo-metabolik-multi",
+   "type": "multi",
+   "topic": "Oligodendrozyten: Funktionen & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folien 42–47",
+   "stem": "Welche Aussagen zur metabolischen Unterstützung des Axons durch Oligodendrozyten treffen zu?",
+   "options": [
+    {
+     "t": "Oligodendrozyten nehmen Glukose auf und geben Laktat/Pyruvat über MCT1 ab.",
+     "correct": true
+    },
+    {
+     "t": "Das Axon nimmt Laktat/Pyruvat über MCT2 auf.",
+     "correct": true
+    },
+    {
+     "t": "Offene zytoplasmatische Kanäle im Myelin sind für die trophische Unterstützung nötig.",
+     "correct": true
+    },
+    {
+     "t": "Veränderte (verschlossene) zytoplasmatische Kanäle führen zu axonaler Degeneration.",
+     "correct": true
+    },
+    {
+     "t": "Oligodendrozyten liefern dem Axon direkt ATP über Gap Junctions.",
+     "correct": false
+    },
+    {
+     "t": "Die Versorgung erfolgt ausschließlich über den Ranvier-Schnürring.",
+     "correct": false
+    }
+   ],
+   "explanation": "„Metabolic support for long term axonal integrity“: Glukose → Pyruvat/Laktat → MCT1 (Oligodendrozyt) → periaxonaler Raum → MCT2 (Axon). Geliefert werden Monocarboxylate, kein ATP – und zwar entlang des Internodiums über die innere Zunge, nicht nur am Schnürring."
+  },
+  {
+   "id": "vl01-netzwerkplastizitaet",
+   "type": "single",
+   "topic": "Oligodendrozyten: Funktionen & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folien 50–52",
+   "stem": "Was versteht die Vorlesung unter „neuronal network plasticity“ durch Oligodendrozyten?",
+   "options": [
+    {
+     "t": "Lernabhängige Anpassung der Myelinisierung, die Leitungszeiten abstimmt (Koinzidenz)",
+     "correct": true
+    },
+    {
+     "t": "Bildung neuer Synapsen direkt zwischen Oligodendrozyten und Dendriten",
+     "correct": false
+    },
+    {
+     "t": "Rückdifferenzierung reifer Oligodendrozyten zu Neuronen nach Lernen",
+     "correct": false
+    },
+    {
+     "t": "Phagozytose überzähliger Synapsen durch Oligodendrozyten",
+     "correct": false
+    }
+   ],
+   "explanation": "Bonetto et al. 2022: Internodienlänge, Myelindicke (g-Ratio) und Myelinisierungsgrad sind variabel. Nach Lernen/Umweltänderung wird die Myelinisierung so angepasst, dass Signale aus A und B gleichzeitig in C ankommen und ein AP auslösen. Synapsen-Phagozytose ist eine Mikroglia-Funktion."
+  },
+  {
+   "id": "vl01-g-ratio",
+   "type": "single",
+   "topic": "Oligodendrozyten: Funktionen & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folie 51",
+   "stem": "Wie ist die g-Ratio einer myelinisierten Nervenfaser definiert?",
+   "options": [
+    {
+     "t": "Axondurchmesser / Durchmesser der myelinisierten Faser (d/D)",
+     "correct": true
+    },
+    {
+     "t": "Durchmesser der myelinisierten Faser / Axondurchmesser (D/d)",
+     "correct": false
+    },
+    {
+     "t": "Internodienlänge / Axondurchmesser",
+     "correct": false
+    },
+    {
+     "t": "Myelindicke / Internodienlänge",
+     "correct": false
+    }
+   ],
+   "explanation": "g = d/D (Axondurchmesser durch Gesamtfaserdurchmesser) – je kleiner die g-Ratio, desto dicker das Myelin. Sie ist neben Internodienlänge und Myelinisierungsgrad ein Stellglied der adaptiven Myelinisierung."
+  },
+  {
+   "id": "vl01-oligo-pathologie",
+   "type": "multi",
+   "topic": "Oligodendrozyten: Funktionen & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folien 53–54",
+   "stem": "Mit welchen Erkrankungen bringt die Vorlesung Oligodendrozyten- bzw. Myelinpathologie in Verbindung?",
+   "options": [
+    {
+     "t": "Multiple Sklerose",
+     "correct": true
+    },
+    {
+     "t": "Epilepsie",
+     "correct": true
+    },
+    {
+     "t": "Alzheimer-Krankheit",
+     "correct": true
+    },
+    {
+     "t": "Parkinson-Krankheit",
+     "correct": true
+    },
+    {
+     "t": "Brugada-Syndrom",
+     "correct": false
+    },
+    {
+     "t": "Duchenne-Muskeldystrophie",
+     "correct": false
+    }
+   ],
+   "explanation": "Pathologie-Folien: MS (De-/Remyelinisierung, kortikale Läsionen), Epilepsie, Alzheimer (Myelin-Debris, Neuroinflammation, Aβ/Tau) und Parkinson (Energieversagen kaum myelinisierter nigrostriataler DA-Neurone). Brugada ist eine kardiale Na⁺-Kanalopathie, Duchenne eine Muskelerkrankung."
+  },
+  {
+   "id": "vl01-astro-ursprung-order",
+   "type": "order",
+   "topic": "Astrozyten: Herkunft & Zytoarchitektur",
+   "source": "slides",
+   "ref": "VL01 · Folie 60",
+   "stem": "Bringen Sie die Stadien der Radialglia-Linie in die zeitlich richtige Reihenfolge.",
+   "items": [
+    "Neuroepithelzelle",
+    "Neurogene Radialglia (bildet Neurone)",
+    "Gliogene Radialglia (bildet Astrozyten)",
+    "V-SVZ-Astrozyt (adulte neurale Stammzelle)",
+    "Interneuron des Bulbus olfactorius"
+   ],
+   "explanation": "Neuroepithel → Radialglia (erst neurogen, dann gliogen) → V-SVZ-Astrozyt, der im Erwachsenen noch Interneurone des Bulbus olfactorius hervorbringt."
+  },
+  {
+   "id": "vl01-astro-entstehung-single",
+   "type": "single",
+   "topic": "Astrozyten: Herkunft & Zytoarchitektur",
+   "source": "slides",
+   "ref": "VL01 · Folien 59–60",
+   "stem": "Welche Aussage zur Entstehung von Astrozyten trifft zu?",
+   "options": [
+    {
+     "t": "Radialglia bildet zuerst Neurone und erst danach Astrozyten.",
+     "correct": true
+    },
+    {
+     "t": "Astrozyten entstehen vor den Neuronen direkt aus Neuroepithelzellen.",
+     "correct": false
+    },
+    {
+     "t": "Astrozyten wandern als Vorläufer aus dem Dottersack ins ZNS ein.",
+     "correct": false
+    },
+    {
+     "t": "Astrozyten stammen von Neuralleistenzellen ab.",
+     "correct": false
+    }
+   ],
+   "explanation": "Astrozyten sind neuroektodermal: Neuroepithel → Radialglia → nach der neurogenen Phase gliogene Radialglia → Astrozyten. Aus dem Dottersack stammen die Mikroglia, aus der Neuralleiste die Glia des PNS (Schwann-Zellen)."
+  },
+  {
+   "id": "vl01-astro-zytoarchitektur-multi",
+   "type": "multi",
+   "topic": "Astrozyten: Herkunft & Zytoarchitektur",
+   "source": "slides",
+   "ref": "VL01 · Folien 61–65",
+   "stem": "Welche Aussagen zur Zytoarchitektur von Astrozyten treffen zu?",
+   "options": [
+    {
+     "t": "GFAP (saures Gliafaserprotein) ist ein astrozytenspezifisches Zytoskelettprotein.",
+     "correct": true
+    },
+    {
+     "t": "GFAP färbt nur die Hauptfortsätze, nicht das feine Membrannetz (sichtbar mit LCK-GFP).",
+     "correct": true
+    },
+    {
+     "t": "Astrozyten kontaktieren mit ihren Endfüßen Blutgefäße.",
+     "correct": true
+    },
+    {
+     "t": "Bergmann-Glia (Kleinhirn) und Müller-Zellen (Retina) sind spezialisierte astrozytäre Gliaformen.",
+     "correct": true
+    },
+    {
+     "t": "Astrozyten besitzen nur wenige, kaum verzweigte Fortsätze.",
+     "correct": false
+    },
+    {
+     "t": "Astrozyten bilden die Myelinscheiden im ZNS.",
+     "correct": false
+    }
+   ],
+   "explanation": "Astrozyten: spezifisches Zytoskelett (GFAP) plus ausgedehntes „schwammartiges“ Membrannetz, das erst LCK-GFP vollständig zeigt. Zellkörper → Fortsätze → Endfüße an Blutgefäßen. Myelin bilden Oligodendrozyten."
+  },
+  {
+   "id": "vl01-bhs-funktionen",
+   "type": "multi",
+   "topic": "Astrozyten: Blut-Hirn-Schranke & Metabolismus",
+   "source": "slides",
+   "ref": "VL01 · Folien 66–67",
+   "stem": "Welche Aufgaben übernehmen Astrozyten als Hauptkomponente der Blut-Hirn-Schranke?",
+   "options": [
+    {
+     "t": "Kontrolle des Blutflusses",
+     "correct": true
+    },
+    {
+     "t": "Management der Nährstoffversorgung",
+     "correct": true
+    },
+    {
+     "t": "Abtransport von Abfallstoffen",
+     "correct": true
+    },
+    {
+     "t": "Bildung der Tight Junctions zwischen benachbarten Astrozyten",
+     "correct": false
+    },
+    {
+     "t": "Produktion des Liquor cerebrospinalis",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie: „Major component of the Blood Brain Barrier – control blood flow, managing nutrient, waste transport“. Die Tight Junctions liegen zwischen Endothelzellen; Liquor bildet das Epithel des Plexus choroideus."
+  },
+  {
+   "id": "vl01-bhs-tight-junctions",
+   "type": "single",
+   "topic": "Astrozyten: Blut-Hirn-Schranke & Metabolismus",
+   "source": "slides",
+   "ref": "VL01 · Folie 66",
+   "stem": "Zwischen welchen Zellen liegen die Tight Junctions, die die Blut-Hirn-Schranke abdichten?",
+   "options": [
+    {
+     "t": "Zwischen den Endothelzellen der Kapillare",
+     "correct": true
+    },
+    {
+     "t": "Zwischen benachbarten Astrozyten-Endfüßen",
+     "correct": false
+    },
+    {
+     "t": "Zwischen Perizyten und Basalmembran",
+     "correct": false
+    },
+    {
+     "t": "Zwischen Mikroglia und Neuronen",
+     "correct": false
+    }
+   ],
+   "explanation": "Die eigentliche Barriere sind Endothelzellen mit Tight Junctions; Basalmembran, Perizyten und Astrozyten-Endfüße umgeben und regulieren sie."
+  },
+  {
+   "id": "vl01-gefaesskontakte-pro-astrozyt",
+   "type": "single",
+   "topic": "Astrozyten: Blut-Hirn-Schranke & Metabolismus",
+   "source": "slides",
+   "ref": "VL01 · Folien 69–70",
+   "stem": "Mit wie vielen Blutgefäßen hat ein einzelner Astrozyt laut Vorlesung typischerweise Kontakt?",
+   "options": [
+    {
+     "t": "meist 0 (nur wenige Astrozyten mit Gefäßkontakt)",
+     "correct": false
+    },
+    {
+     "t": "immer genau 1",
+     "correct": false
+    },
+    {
+     "t": "meist ca. 3 (Spanne 1–9)",
+     "correct": true
+    },
+    {
+     "t": "meist ca. 20 (Spanne 10–30)",
+     "correct": false
+    },
+    {
+     "t": "meist über 100",
+     "correct": false
+    }
+   ],
+   "explanation": "Hösli et al. 2022 (n = 697): Alle Astrozyten haben Gefäßkontakt, die meisten zu ~2–5 Gefäßen (Gipfel bei 3). So nehmen sie Glukose aus dem Blut auf und geben sie weiter."
+  },
+  {
+   "id": "vl01-gehirn-glukoseverbrauch",
+   "type": "single",
+   "topic": "Astrozyten: Blut-Hirn-Schranke & Metabolismus",
+   "source": "slides",
+   "ref": "VL01 · Folie 68",
+   "stem": "Das menschliche Gehirn macht ca. 2 % des Körpergewichts aus. Welchen Anteil der Glukose verbraucht es?",
+   "options": [
+    {
+     "t": "ca. 2 %",
+     "correct": false
+    },
+    {
+     "t": "ca. 5 %",
+     "correct": false
+    },
+    {
+     "t": "ca. 20 %",
+     "correct": true
+    },
+    {
+     "t": "ca. 50 %",
+     "correct": false
+    }
+   ],
+   "explanation": "~20 % der Glukose bei ~2 % des Körpergewichts – daher die Schlüsselrolle der Astrozyten bei Import, Verarbeitung, Speicherung und Weitergabe der Glukose."
+  },
+  {
+   "id": "vl01-glukose-astrozyt-offen",
+   "type": "open",
+   "topic": "Astrozyten: Blut-Hirn-Schranke & Metabolismus",
+   "source": "slides",
+   "ref": "VL01 · Folien 72–75",
+   "stem": "„Glucose in the brain“: Nennen und erläutern Sie kurz die 4 Aufgaben der Astrozyten im Glukosestoffwechsel des Gehirns.",
+   "points": [
+    "Import: Aufnahme von Glukose aus dem Blut über GLUT1 (Endfüße an der BHS)",
+    "Refine: Glykolyse zu Pyruvat/Laktat; Pentosephosphatweg (NADPH → Schutz vor ROS)",
+    "Storage: Speicherung als Glykogen",
+    "Relay: Weitergabe von Laktat über MCTs an Neurone (Astrozyten-Neuron-Laktat-Shuttle)"
+   ],
+   "need": 4,
+   "explanation": "Import – refine – storage – relay: Astrozyten sind die Energiebrücke vom Blut zu den Neuronen. Im Neuron wird Laktat (LDH) zu Pyruvat → Acetyl-CoA → Citratzyklus → ATP. Folie 75: „Major trophic support of the neurons and other glia cells“."
+  },
+  {
+   "id": "vl01-laktat-shuttle-combo",
+   "type": "combo",
+   "topic": "Astrozyten: Blut-Hirn-Schranke & Metabolismus",
+   "source": "slides",
+   "ref": "VL01 · Folien 72–75",
+   "stem": "Welche Aussagen zum Astrozyten-Neuron-Laktat-Shuttle treffen zu?",
+   "statements": [
+    {
+     "t": "Astrozyten nehmen Glukose über GLUT1 aus dem Blut auf.",
+     "correct": true
+    },
+    {
+     "t": "Laktat gelangt über MCTs vom Astrozyten ins Neuron und wird dort zu Pyruvat umgesetzt.",
+     "correct": true
+    },
+    {
+     "t": "Astrozyten liefern den Neuronen direkt ATP.",
+     "correct": false
+    },
+    {
+     "t": "Glykogen wird vor allem in Neuronen gespeichert.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "AB",
+    "ABC",
+    "A",
+    "BD",
+    "ABD"
+   ],
+   "explanation": "Astrozyten: GLUT1-Import, Glykolyse, Glykogenspeicher, Laktat-Export über MCTs. Neurone (GLUT3) setzen Laktat via LDH zu Pyruvat um und gewinnen ATP mitochondrial – ATP selbst wird nicht übertragen."
+  },
+  {
+   "id": "vl01-synapsen-pro-astrozyt",
+   "type": "single",
+   "topic": "Astrozyten: Synapsen, Netzwerk & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folien 80–82",
+   "stem": "Wie viele Synapsen werden von einem einzelnen Astrozyten kontaktiert?",
+   "options": [
+    {
+     "t": "Maus ca. 100, Mensch ca. 1 000",
+     "correct": false
+    },
+    {
+     "t": "Maus ca. 1 000, Mensch ca. 10 000",
+     "correct": false
+    },
+    {
+     "t": "Maus ca. 10 000, Mensch ca. 100 000",
+     "correct": false
+    },
+    {
+     "t": "Maus ca. 100 000, Mensch ca. 2 000 000",
+     "correct": true
+    },
+    {
+     "t": "Maus ca. 2 000 000, Mensch ca. 100 000",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie: 100 000 (Maus) bzw. 2 000 000 (Mensch) – deshalb braucht ein Astrozyt so viele feine Fortsätze."
+  },
+  {
+   "id": "vl01-feine-fortsaetze-offen",
+   "type": "open",
+   "topic": "Astrozyten: Synapsen, Netzwerk & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folien 76–84",
+   "stem": "„Why does it need so many tiny processes?“ – Erklären Sie, wozu ein Astrozyt so viele feine Fortsätze benötigt (3 Aspekte).",
+   "points": [
+    "Kontakt zu sehr vielen Synapsen (Maus ~100 000, Mensch ~2 Mio.) – dritte Komponente der Synapse",
+    "K⁺-Pufferung über K⁺-Kanäle",
+    "Aufnahme und Recycling von Glutamat über Glutamattransporter",
+    "Registrierung synaptischer Aktivität (mGluR → Ca²⁺ ↑) und Gliotransmitter-Freisetzung",
+    "Umhüllung der Ranvier-Schnürringe (perinodale Astrozyten) – strukturelle/schützende Rolle"
+   ],
+   "need": 3,
+   "explanation": "Das „schwammartige“ Membrannetz erlaubt Kontakt zu enormen Synapsenzahlen und zu Schnürringen: Ionen- und Neurotransmitter-Aufnahme sowie strukturelle und schützende Funktion (Folie 84)."
+  },
+  {
+   "id": "vl01-astro-funktionen-ws2324",
+   "type": "open",
+   "topic": "Astrozyten: Synapsen, Netzwerk & Pathologie",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL01 · Folien 67, 72–75, 84–87",
+   "stem": "Nennen Sie 3 der vielen Funktionen von Astrozyten.",
+   "points": [
+    "Bestandteil der Blut-Hirn-Schranke (Endfüße: Blutfluss, Nährstoffe, Abfalltransport)",
+    "Energiebrücke Blut → Neuron: Glukoseimport, Glykogenspeicher, Laktat-Shuttle",
+    "Trophische Unterstützung von Neuronen und anderen Gliazellen",
+    "K⁺-Pufferung",
+    "Neurotransmitter-Aufnahme und -Recycling (Glutamattransporter)",
+    "Synapsenbildung, -reifung und -funktion (tripartite Synapse, Gliotransmitter)",
+    "Regulation von Blut- und glymphatischem Fluss",
+    "Interaktion mit Immunzellen / Rolle bei Entzündung"
+   ],
+   "need": 3,
+   "explanation": "Zusammenfassung „Astrocytes“: Schutz des ZNS über die BHS, synaptische Funktion durch Neurotransmitter-Aufnahme, trophische Unterstützung/Energiebrücke vom Blut ins ZNS und Schlüsselrolle bei der Immunität.",
+   "note": "Freie Frage 29 (WS23/24), hier in drei Teilfragen aufgeteilt (Funktionen, Kontaktstrukturen, Kommunikation)."
+  },
+  {
+   "id": "vl01-astro-kontakte-ws2324",
+   "type": "open",
+   "topic": "Astrozyten: Synapsen, Netzwerk & Pathologie",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL01 · Folien 61, 69–70, 78–83",
+   "stem": "Mit welchen Strukturen (3) haben Astrozyten hauptsächlich Kontakt?",
+   "points": [
+    "Blutgefäße (Endfüße, Blut-Hirn-Schranke)",
+    "Synapsen (tripartite Synapse)",
+    "Ranvier-Schnürringe (perinodale Astrozyten)"
+   ],
+   "explanation": "Jeder Astrozyt hat Gefäßkontakt (meist ~3 Gefäße), umhüllt ~100 000 (Maus) bis 2 Mio. (Mensch) Synapsen und umgibt Ranvier-Schnürringe. Untereinander sind Astrozyten zusätzlich zu einem Netzwerk gekoppelt.",
+   "note": "Teil 2 der freien Frage 29 (WS23/24)."
+  },
+  {
+   "id": "vl01-astro-kommunikation-ws2324",
+   "type": "open",
+   "topic": "Astrozyten: Synapsen, Netzwerk & Pathologie",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL01 · Folien 71, 78–79",
+   "stem": "Können Astrozyten untereinander und/oder mit Neuronen kommunizieren? Wenn ja, wie?",
+   "points": [
+    "Ja – sowohl untereinander als auch mit Neuronen",
+    "Untereinander: Kopplung über Gap Junctions (Connexine) zu einem Astrozyten-Netzwerk",
+    "Neuron → Astrozyt: synaptisches Glutamat aktiviert metabotrope Glutamatrezeptoren → [Ca²⁺]i ↑",
+    "Astrozyt → Neuron: Ca²⁺-abhängige Freisetzung von Gliotransmittern",
+    "Indirekt: K⁺-Pufferung, Glutamat-Aufnahme und Laktat-Shuttle beeinflussen die neuronale Aktivität"
+   ],
+   "need": 4,
+   "explanation": "Astrozyten bilden ein gekoppeltes Netzwerk (Folie „Astrocyte network“). An der tripartiten Synapse registrieren sie Glutamat über mGluR, reagieren mit Ca²⁺-Anstieg und setzen Gliotransmitter frei, die die Synapse modulieren.",
+   "note": "Teil 3 der freien Frage 29 (WS23/24). Gap Junctions/Connexine sind auf Folie 71 nur als Symbole im Netzwerk-Schema dargestellt – Begriff aus Lehrbuchwissen ergänzt."
+  },
+  {
+   "id": "vl01-astro-aussagen-ws2526",
+   "type": "multi",
+   "topic": "Astrozyten: Synapsen, Netzwerk & Pathologie",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL01 · Folien 66–83",
+   "stem": "Welche Aussagen zu Astrozyten treffen zu?",
+   "options": [
+    {
+     "t": "Sie haben nur Kontakt zum Soma der Neurone.",
+     "correct": false
+    },
+    {
+     "t": "Sie sind an Synapsen lokalisiert (tripartite Synapse).",
+     "correct": true
+    },
+    {
+     "t": "Sie sind Bestandteil der Blut-Hirn-Schranke.",
+     "correct": true
+    },
+    {
+     "t": "Sie sind am Metabolismus der Neurone beteiligt.",
+     "correct": true
+    }
+   ],
+   "explanation": "Astrozyten kontaktieren Blutgefäße, Synapsen und Ranvier-Schnürringe – nicht nur das Soma. Sie sind Hauptkomponente der BHS und versorgen Neurone metabolisch (Glukoseimport, Glykogen, Laktat-Shuttle).",
+   "note": "Im Protokoll nur Stichworte („nur am Soma“, „Bei Synapse“, „Blut-Hirnschranke“, „An Metabolismus von Neuron beteiligt“) ohne Lösung; als Aussagen ausformuliert."
+  },
+  {
+   "id": "vl01-reaktive-astrozyten",
+   "type": "multi",
+   "topic": "Astrozyten: Synapsen, Netzwerk & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folien 85–86",
+   "stem": "Welche Aussagen zu reaktiven Astrozyten (Pathologie) treffen zu?",
+   "options": [
+    {
+     "t": "Sie können trophische Unterstützung verlieren oder aktiv neurotoxisch wirken.",
+     "correct": true
+    },
+    {
+     "t": "Sie nehmen weniger Neurotransmitter auf bzw. recyceln weniger.",
+     "correct": true
+    },
+    {
+     "t": "Sie können proliferieren und Narben bzw. Grenzen bilden.",
+     "correct": true
+    },
+    {
+     "t": "Sie können periphere Immunzellen eingrenzen oder Entzündungen verstärken.",
+     "correct": true
+    },
+    {
+     "t": "Sie fördern grundsätzlich die Synapsenbildung.",
+     "correct": false
+    },
+    {
+     "t": "Sie sind wie physiologische Astrozyten strikt postmitotisch.",
+     "correct": false
+    }
+   ],
+   "explanation": "Physiologische Astrozyten sind postmitotisch und unterstützen Neurone, Transmitter-Recycling und Synapsen. Reaktive Astrozyten verlieren diese Funktionen (weniger Synapsenbildung, veränderte neuronale Aktivität), proliferieren, bilden Narben und modulieren Immunreaktionen."
+  },
+  {
+   "id": "vl01-astro-zusammenfassung-combo",
+   "type": "combo",
+   "topic": "Astrozyten: Synapsen, Netzwerk & Pathologie",
+   "source": "slides",
+   "ref": "VL01 · Folie 87",
+   "stem": "Welche Aussagen fassen die Rolle von Astrozyten korrekt zusammen?",
+   "statements": [
+    {
+     "t": "Sie schützen das ZNS als Teil der Blut-Hirn-Schranke.",
+     "correct": true
+    },
+    {
+     "t": "Sie unterstützen die synaptische Funktion durch Neurotransmitter-Aufnahme.",
+     "correct": true
+    },
+    {
+     "t": "Sie sind trophische Stütze und Energiebrücke vom Blut ins ZNS.",
+     "correct": true
+    },
+    {
+     "t": "Sie bilden die Myelinscheiden der Axone im ZNS.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "ABCD",
+    "AB",
+    "CD",
+    "BCD"
+   ],
+   "explanation": "Die vier Kernrollen laut Folie: BHS-Schutz, synaptische Funktion (Transmitter-Aufnahme), trophische Unterstützung/Energiebrücke und Rolle bei der Immunität. Myelin bilden Oligodendrozyten (ZNS) bzw. Schwann-Zellen (PNS)."
+  },
+  {
+   "id": "vl01-mikroglia-vorlaeufer",
+   "type": "single",
+   "topic": "Mikroglia",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL04 · Folien 38–40; VL01 · Folie 13",
+   "stem": "Aus welchen Zellen entstehen Mikroglia?",
+   "options": [
+    {
+     "t": "Hämatopoetische Vorläuferzellen",
+     "correct": true
+    },
+    {
+     "t": "Monozyten",
+     "correct": false
+    },
+    {
+     "t": "Makrophagen",
+     "correct": false
+    },
+    {
+     "t": "Radialgliazellen",
+     "correct": false
+    }
+   ],
+   "explanation": "Mikroglia gehen aus hämatopoetischen (erythromyeloischen) Vorläufern des Dottersacks hervor, die über eine primitive Makrophagen-Vorstufe früh in die Hirnanlage einwandern. Sie stammen nicht von Knochenmark-Monozyten und – anders als Neurone, Astrozyten und Oligodendrozyten – nicht von Radialglia ab.",
+   "note": "Mikroglia werden in VL01 nur im Zelltyp-Schema gezeigt; Ursprung: VL04 (Folien 38–40) und Lehrbuchwissen. Protokoll-Lösung (A) übernommen – „Makrophagen“ ist nur die Zwischenstufe, nicht die Ursprungszelle."
+  },
+  {
+   "id": "vl01-mikroglia-dottersack",
+   "type": "single",
+   "topic": "Mikroglia",
+   "source": "exam",
+   "exam": "WS24/25, WS25/26",
+   "ref": "VL04 · Folien 38–40",
+   "stem": "Woher stammen die meisten Mikroglia ab?",
+   "options": [
+    {
+     "t": "Definitive Hämatopoese im Dottersack",
+     "correct": false
+    },
+    {
+     "t": "Definitive Hämatopoese in der fetalen Leber",
+     "correct": false
+    },
+    {
+     "t": "Primitive Hämatopoese im Dottersack",
+     "correct": true
+    },
+    {
+     "t": "Primitive Hämatopoese in der fetalen Leber",
+     "correct": false
+    }
+   ],
+   "explanation": "Mikroglia entstehen aus primitiven Makrophagen-Vorläufern der frühen Dottersack-Hämatopoese (Blutinseln, erythromyeloische Vorläufer) und erhalten sich danach lokal selbst. Die definitive Hämatopoese (AGM → fetale Leber → Knochenmark) liefert dagegen u. a. die Monozyten.",
+   "note": "WS25/26 nur als Stichwort „Entstehung Mikroglia: primitive Makrophagen aus Dottersack“ überliefert. Thema wird in VL04 behandelt (primitive/EMP-Hämatopoese, iPSC-Mikroglia)."
+  },
+  {
+   "id": "vl01-mikroglia-nicht-zutreffend",
+   "type": "single",
+   "topic": "Mikroglia",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL04 · Folien 37–40",
+   "stem": "Was trifft auf Mikroglia <b>nicht</b> zu?",
+   "options": [
+    {
+     "t": "Sie gehen aus Vorläuferzellen des Dottersacks hervor.",
+     "correct": false
+    },
+    {
+     "t": "Sie sind plastisch und reagieren schnell auf Schäden im Nervensystem.",
+     "correct": false
+    },
+    {
+     "t": "Sie sind die einzigen Makrophagen im Gehirn.",
+     "correct": true
+    },
+    {
+     "t": "Sie können Synapsen phagozytieren (synaptic pruning).",
+     "correct": false
+    }
+   ],
+   "explanation": "Mikroglia sind die Makrophagen des Parenchyms – daneben gibt es grenzständige Makrophagen (perivaskulär, meningeal, Plexus choroideus) und bei Entzündung eingewanderte Monozyten/Makrophagen.",
+   "note": "Optionen A und D im Protokoll nicht überliefert („…“) – sinnvoll ergänzt. Protokoll-Lösung C bestätigt."
+  },
+  {
+   "id": "vl01-mikroglia-funktion-combo",
+   "type": "combo",
+   "topic": "Mikroglia",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL04 · Folie 37; VL01 · Folie 66",
+   "stem": "Was trifft auf die Funktion von Mikroglia zu?",
+   "statements": [
+    {
+     "t": "Homöostase der Myelinisierung",
+     "correct": true
+    },
+    {
+     "t": "Sie phagozytieren Synapsen.",
+     "correct": true
+    },
+    {
+     "t": "Sie bilden mit ihren Endfüßen die Blut-Hirn-Schranke.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "A",
+    "B",
+    "AB",
+    "ABC"
+   ],
+   "explanation": "Mikroglia räumen Myelin-Debris ab und regulieren Myelinwachstum, -integrität und Remyelinisierung; sie phagozytieren Synapsen (synaptic pruning, „synapse engulfment“). Endfüße an der BHS bilden Astrozyten.",
+   "note": "Aussage C im Protokoll nicht überliefert – ergänzt, ebenso die Kombination „A, B und C“. Protokoll-Lösung „A und B“ bestätigt; die Myelin-Homöostase ist Lehrbuchwissen (nicht auf den Folien)."
+  },
+  {
+   "id": "vl01-mikroglia-beteiligung",
+   "type": "multi",
+   "topic": "Mikroglia",
+   "source": "exam",
+   "exam": "WS24/25",
+   "ref": "VL04 · Folie 37; VL01 · Folien 53–54",
+   "stem": "Woran sind Mikroglia beteiligt?",
+   "options": [
+    {
+     "t": "Neurogenese",
+     "correct": true
+    },
+    {
+     "t": "Liquorproduktion",
+     "correct": false
+    },
+    {
+     "t": "Modulation der Neuronenaktivität",
+     "correct": true
+    },
+    {
+     "t": "MS-Pathologie",
+     "correct": true
+    }
+   ],
+   "explanation": "Mikroglia beeinflussen neurale Stammzellen/Radialglia (Phagozytose, weniger Stress- und Interferon-Antwort), fördern synchronisierte neuronale Aktivität und tragen bei MS zu Neuroinflammation und Demyelinisierung bei. Liquor bildet das Epithel des Plexus choroideus.",
+   "note": "Lösung nicht überliefert; begründet mit VL04 Folie 37 (Mikroglia in Organoiden) und Lehrbuchwissen (MS)."
+  },
+  {
+   "id": "vl01-mikroglia-knochenmark",
+   "type": "single",
+   "topic": "Mikroglia",
+   "source": "slides",
+   "ref": "VL04 · Folie 40",
+   "stem": "Nach klassischer Knochenmarktransplantation (Ganzkörperbestrahlung + Spender-Knochenmark) werden nur ~2 % der Mikroglia durch Spenderzellen ersetzt. Warum?",
+   "options": [
+    {
+     "t": "Mikroglia sind eine embryonal angelegte, sich lokal selbst erneuernde Population.",
+     "correct": true
+    },
+    {
+     "t": "Mikroglia werden lebenslang aus Radialgliazellen nachgebildet.",
+     "correct": false
+    },
+    {
+     "t": "Spenderzellen werden im Gehirn sofort von Astrozyten phagozytiert.",
+     "correct": false
+    },
+    {
+     "t": "Mikroglia sind postmitotisch und grundsätzlich nicht ersetzbar.",
+     "correct": false
+    }
+   ],
+   "explanation": "Mikroglia stammen aus der Dottersack-Hämatopoese und erhalten sich selbst; Knochenmark-Monozyten tragen normalerweise kaum bei. Erst wenn die Nische geleert wird (z. B. CSF1R-Hemmung), gelingt ein Ersatz von > 80–90 %."
+  }
+ ]
+}

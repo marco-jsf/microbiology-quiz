@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate chapter JSON files against data/schema.md.
+"""Validate the course registry and chapter JSON files against data/schema.md.
 
-  python3 tools/validate.py                 # all registered chapters + any data/vl*.json
-  python3 tools/validate.py data/vl01-neuroglia.json
+  python3 tools/validate.py                 # every chapter of every course in data/courses.json
+  python3 tools/validate.py data/neurobiologie/vl01-neuroglia.json   # single files (ids checked per call)
 """
 import glob, json, os, re, sys
 from collections import Counter
@@ -16,6 +16,15 @@ def check_html(s, where, errs):
     for tag in re.findall(r'</?\s*([a-zA-Z0-9]+)', s or ''):
         if tag.lower() not in ALLOWED_TAGS:
             errs.append(f'{where}: unerlaubtes HTML-Tag <{tag}>')
+
+
+COURSE_ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{1,39}$')
+COURSE_FIELDS = ('id', 'title', 'subtitle', 'icon', 'color', 'unit', 'chapters')
+DEFAULT_COURSE = 'neurobiologie'
+# Firestore rejects an srs string of 800000 characters or more (firestore.rules);
+# one answered question takes up to ~200 characters in it.
+SRS_LIMIT = 800000
+CHARS_PER_ENTRY = 200
 
 
 def check_file(path, seen_ids):
@@ -32,6 +41,8 @@ def check_file(path, seen_ids):
     for q in ch.get('questions', []):
         qid = q.get('id', '?')
         w = f'{os.path.basename(path)}:{qid}'
+        if ':' in str(qid):
+            errs.append(f'{w}: ID darf kein ":" enthalten')
         if qid in seen_ids:
             errs.append(f'{w}: doppelte ID (auch in {seen_ids[qid]})')
         seen_ids[qid] = os.path.basename(path)
@@ -115,17 +126,93 @@ def check_file(path, seen_ids):
     return errs, warns
 
 
+def report(f, errs):
+    try:
+        ch = json.load(open(f, encoding='utf-8')) if not errs or 'JSON' not in errs[0] else {'questions': []}
+    except Exception:
+        ch = {'questions': []}
+    c = Counter(q.get('type') for q in ch.get('questions', []))
+    src = Counter(q.get('source') for q in ch.get('questions', []))
+    print(f'{os.path.basename(f):40s} {len(ch.get("questions", [])):3d} Fragen  ' +
+          ' '.join(f'{k}:{c[k]}' for k in sorted(c)) + f'  | exam:{src["exam"]} slides:{src["slides"]}')
+    return len(ch.get('questions', []))
+
+
+def load_registry(all_e):
+    path = os.path.join(ROOT, 'data', 'courses.json')
+    try:
+        reg = json.load(open(path, encoding='utf-8'))
+    except Exception as e:
+        all_e.append(f'data/courses.json: {e}')
+        return []
+    if not isinstance(reg, list) or not reg:
+        all_e.append('data/courses.json: muss eine nicht-leere Liste sein')
+        return []
+    ids = set()
+    for c in reg:
+        cid = c.get('id') if isinstance(c, dict) else None
+        if not isinstance(c, dict) or not isinstance(cid, str) or not COURSE_ID_RE.match(cid):
+            all_e.append(f'data/courses.json: ungültige Themen-ID {cid!r}')
+            continue
+        if cid in ids:
+            all_e.append(f'data/courses.json: Thema "{cid}" doppelt')
+        ids.add(cid)
+        for k in COURSE_FIELDS:
+            if not c.get(k):
+                all_e.append(f'data/courses.json: {cid}: Feld "{k}" fehlt/leer')
+        if not isinstance(c.get('chapters'), list) or not c.get('chapters'):
+            all_e.append(f'data/courses.json: {cid}: keine Kapitel-Dateien')
+        elif len(set(c['chapters'])) != len(c['chapters']):
+            all_e.append(f'data/courses.json: {cid}: Kapitel-Datei doppelt')
+    if DEFAULT_COURSE not in ids:
+        all_e.append(f'data/courses.json: Standard-Thema "{DEFAULT_COURSE}" fehlt')
+    return [c for c in reg if isinstance(c, dict) and isinstance(c.get('id'), str) and COURSE_ID_RE.match(c['id'])]
+
+
 def main():
-    files = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, 'data', 'vl*.json')) + glob.glob(os.path.join(ROOT, 'data', 'x*.json')))
-    seen, all_e, all_w = {}, [], []
-    for f in files:
-        e, w = check_file(f, seen)
-        all_e += e; all_w += w
-        ch = json.load(open(f, encoding='utf-8')) if not e or 'JSON' not in e[0] else {'questions': []}
-        c = Counter(q.get('type') for q in ch.get('questions', []))
-        src = Counter(q.get('source') for q in ch.get('questions', []))
-        print(f'{os.path.basename(f):40s} {len(ch.get("questions", [])):3d} Fragen  ' +
-              ' '.join(f'{k}:{c[k]}' for k in sorted(c)) + f'  | exam:{src["exam"]} slides:{src["slides"]}')
+    all_e, all_w = [], []
+    total = 0
+    if sys.argv[1:]:
+        seen = {}
+        for f in sys.argv[1:]:
+            e, w = check_file(f, seen)
+            all_e += e; all_w += w
+            total += report(f, e)
+    else:
+        for c in load_registry(all_e):
+            cid = c['id']
+            print(f'== {cid} ==')
+            seen, chap_ids, n = {}, {}, 0
+            folder = os.path.join(ROOT, 'data', cid)
+            for name in c.get('chapters') or []:
+                f = os.path.join(folder, name)
+                if not os.path.isfile(f):
+                    all_e.append(f'{cid}: Kapitel-Datei fehlt: data/{cid}/{name}')
+                    continue
+                e, w = check_file(f, seen)
+                all_e += e; all_w += w
+                n += report(f, e)
+                try:
+                    chid = json.load(open(f, encoding='utf-8')).get('id')
+                except Exception:
+                    chid = None
+                if chid is not None:
+                    if chid in chap_ids:
+                        all_e.append(f'{cid}: Kapitel-ID "{chid}" doppelt ({chap_ids[chid]}, {name})')
+                    chap_ids[chid] = name
+            if n == 0:
+                all_e.append(f'{cid}: keine Fragen geladen (0 Dateien/Fragen)')
+            if os.path.isdir(folder):
+                listed = set(c.get('chapters') or [])
+                for extra in sorted(os.listdir(folder)):
+                    if extra.endswith('.json') and extra not in listed:
+                        all_w.append(f'{cid}: data/{cid}/{extra} ist nicht in data/courses.json eingetragen')
+            total += n
+        est = total * CHARS_PER_ENTRY
+        print(f'\n{total} Fragen in allen Themen; Cloud-Spielstand bis ca. {est} von {SRS_LIMIT} Zeichen')
+        if est >= SRS_LIMIT * 0.75:
+            all_w.append(f'Alle Fragen beantwortet ergäben ca. {est} Zeichen im Cloud-Spielstand '
+                         f'(Grenze {SRS_LIMIT}): Format oder Firestore-Regeln vorher anpassen')
     for w in all_w: print('⚠', w)
     for e in all_e: print('✗', e)
     print(f'\n{len(all_e)} Fehler, {len(all_w)} Warnungen')

@@ -1,0 +1,1270 @@
+{
+ "id": "vl12",
+ "title": "VL12 · Kanalopathien",
+ "short": "Kanäle",
+ "color": "#c86b4c",
+ "topics": [
+  "Kanalopathien: Definition",
+  "Brugada-Syndrom & Mutationseffekte",
+  "Muskel-Kanalopathien: HyperPP",
+  "Migräne & FHM",
+  "Epilepsie: Definition & Klassifikation",
+  "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+  "Dravet-Syndrom & GEFS+ (SCN1A)",
+  "Kompensation & genetischer Hintergrund"
+ ],
+ "questions": [
+  {
+   "id": "vl12-kanalopathie",
+   "type": "single",
+   "topic": "Kanalopathien: Definition",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL12 · Folien 2, 19",
+   "stem": "Was ist eine Kanalopathie?",
+   "options": [
+    {
+     "t": "Eine Erkrankung durch eine Mutation in einem Ionenkanal(gen)",
+     "correct": true
+    },
+    {
+     "t": "Eine Erkrankung durch Mutationen in einem G-Protein-gekoppelten Rezeptor",
+     "correct": false
+    },
+    {
+     "t": "Eine Erkrankung durch Verstopfung von Liquorkanälen",
+     "correct": false
+    },
+    {
+     "t": "Eine Erkrankung durch Autoantikörper gegen Transporter",
+     "correct": false
+    }
+   ],
+   "explanation": "Laut Folie ist eine Kanalopathie (channelopathy) eine Erkrankung, die durch Dysfunktionen von Ionenkanälen ausgelöst wird – vererbt oder erworben (de novo) und in verschiedenen Organen (ZNS, Niere, Herz, Muskel). Beispiele aus der VL: <i>SCN5A</i> → Brugada-Syndrom, <i>SCN1A</i> → Dravet/GEFS+/FHM3. GPCR-Mutationen sind keine Kanalopathien.",
+   "note": "Zwei Ablenker ergänzt. Lösung durch VL12 Folien 2/19 bestätigt."
+  },
+  {
+   "id": "vl12-kanalopathie-combo",
+   "type": "combo",
+   "topic": "Kanalopathien: Definition",
+   "source": "slides",
+   "ref": "VL12 · Folien 2, 5, 10",
+   "stem": "Welche Aussagen zu Ionenkanälen und Kanalopathien treffen zu?",
+   "statements": [
+    {
+     "t": "Ionenkanäle werden ausschließlich nach ihrer Ionenselektivität klassifiziert.",
+     "correct": false
+    },
+    {
+     "t": "Kanalopathien können vererbt oder erworben (de novo) sein.",
+     "correct": true
+    },
+    {
+     "t": "Kanalopathien betreffen ausschließlich das zentrale Nervensystem.",
+     "correct": false
+    },
+    {
+     "t": "Aktionspotentiale beruhen auf spannungsabhängigen Ionenkanälen, die postsynaptische Antwort bei der synaptischen Transmission auf ligandenabhängigen Ionenkanälen.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "B",
+    "ABD",
+    "BCD",
+    "BD",
+    "CD"
+   ],
+   "explanation": "Kanalopathien betreffen verschiedene Systeme und Organe (ZNS, Niere, Herz, Muskel). Klassifiziert wird nach Selektivität, Öffnungsmechanismus und Ort der Expression. Folie 10: Aktionspotentiale – spannungsabhängig; synaptische Transmission – ligandenabhängig (die postsynaptischen Rezeptorkanäle; präsynaptisch öffnen zusätzlich spannungsabhängige Ca²⁺-Kanäle). Take-home: „Ionenkanäle sind sehr unterschiedlich in ihrer Funktion und damit auch in der Klassifikation.“ Hinweis: Die Folie setzt „erworben“ mit „de novo“ gleich. Im Lehrbuch ist eine De-novo-Mutation genetisch (nur nicht von den Eltern geerbt); „erworbene“ Kanalopathien im engeren Sinn entstehen z. B. durch Autoantikörper oder Toxine. Für Aussage B spielt das keine Rolle – richtig ist sie in beiden Lesarten."
+  },
+  {
+   "id": "vl12-brugada",
+   "type": "single",
+   "topic": "Brugada-Syndrom & Mutationseffekte",
+   "source": "exam",
+   "exam": "WS23/24, WS25/26",
+   "ref": "VL12 · Folien 20–22",
+   "stem": "Welcher Kanal ist beim Brugada-Syndrom betroffen?",
+   "options": [
+    {
+     "t": "Kalium-Kanal",
+     "correct": false
+    },
+    {
+     "t": "Natrium-Kanal",
+     "correct": true
+    },
+    {
+     "t": "Chlorid-Kanal",
+     "correct": false
+    },
+    {
+     "t": "Calcium-Kanal",
+     "correct": false
+    }
+   ],
+   "explanation": "Brugada-Syndrom: <i>SCN5A</i> kodiert den kardialen Na⁺-Kanal Na<sub>V</sub>1.5; ca. 20 % der Patienten haben eine <i>SCN5A</i>-Mutation. Folgen: Arrhythmien, Kammerflimmern, plötzlicher Herztod. Die gezeigten Mutationen (z. B. R104W) bewirken einen Funktionsverlust, teils dominant-negativ.",
+   "note": "Lösung durch VL12 Folien 20–21 bestätigt."
+  },
+  {
+   "id": "vl12-brugada-merkmale",
+   "type": "multi",
+   "topic": "Brugada-Syndrom & Mutationseffekte",
+   "source": "slides",
+   "ref": "VL12 · Folien 20–21",
+   "stem": "Welche Aussagen zum Brugada-Syndrom treffen laut Vorlesung zu?",
+   "options": [
+    {
+     "t": "Verlängerung und Wölbung des ST-Segments in den rechtspräkordialen Ableitungen V1–V3",
+     "correct": true
+    },
+    {
+     "t": "Etwa 80 % der Patienten haben eine Mutation in <i>SCN5A</i>.",
+     "correct": false
+    },
+    {
+     "t": "Kammerflimmern und plötzlicher Herztod",
+     "correct": true
+    },
+    {
+     "t": "Typisch sind ST-Veränderungen in den linkspräkordialen Ableitungen V4–V6.",
+     "correct": false
+    },
+    {
+     "t": "Etwa 20 % der Patienten haben eine Mutation in <i>SCN5A</i>.",
+     "correct": true
+    },
+    {
+     "t": "<i>SCN5A</i> kodiert den neuronalen Na⁺-Kanal Na<sub>V</sub>1.1.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 20: Inzidenz 5–66 pro 10.000, ca. 20 % mit <i>SCN5A</i>-Mutation, Arrhythmien und plötzlicher Tod; EKG-Veränderungen in V1–V3. <i>SCN5A</i> kodiert Na<sub>V</sub>1.5 (Herz), <i>SCN1A</i> dagegen Na<sub>V</sub>1.1. Lehrbuch: Das typische Brugada-EKG zeigt eine gewölbte ST-<b>Hebung</b> („coved type“) in V1–V3; die Folie spricht von „Verlängerung und Wölbung“ – gemeint ist dasselbe Bild."
+  },
+  {
+   "id": "vl12-dominant-negativ",
+   "type": "single",
+   "topic": "Brugada-Syndrom & Mutationseffekte",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL12 · Folien 22–24, 74",
+   "stem": "Was bedeutet eine dominant-negative Mutation?",
+   "options": [
+    {
+     "t": "Sie zeigt nur bei rezessiven Erkrankungen einen Phänotyp.",
+     "correct": false
+    },
+    {
+     "t": "Sie ist nur bei homozygoten Erbanlagen relevant.",
+     "correct": false
+    },
+    {
+     "t": "Das mutierte Allel hemmt die Funktion des gesunden Allels.",
+     "correct": true
+    },
+    {
+     "t": "Das mutierte Allel führt nur zu halbierter Proteinmenge (Haploinsuffizienz).",
+     "correct": false
+    }
+   ],
+   "explanation": "Take-home (Folie 24): „Dominant negativer Effekt: Das mutierte Protein inhibiert auch das gesunde Protein.“ Beispiel <i>SCN5A</i> (Folie 22): Koexpression von Wildtyp und R104W senkt den Na⁺-Strom weit unter die Hälfte – mehr als der reine Ausfall eines Allels (Haploinsuffizienz) erklären würde.",
+   "note": "Vierte Option ergänzt. Lösung C laut Klausureinsicht WS23/24, durch VL12 Folien 22–24 bestätigt."
+  },
+  {
+   "id": "vl12-dn-experiment",
+   "type": "single",
+   "topic": "Brugada-Syndrom & Mutationseffekte",
+   "source": "slides",
+   "ref": "VL12 · Folien 21–22",
+   "stem": "Na<sub>V</sub>1.5-Kanäle wurden exprimiert: Wildtyp (WT) allein, die Brugada-Mutante R104W allein und WT + R104W zusammen. Welcher Befund belegt einen dominant-negativen Effekt?",
+   "options": [
+    {
+     "t": "R104W allein leitet mehr Strom als WT allein, weil die Inaktivierung gestört ist.",
+     "correct": false
+    },
+    {
+     "t": "WT + R104W leitet etwa gleich viel Strom wie WT allein, R104W wird nicht eingebaut.",
+     "correct": false
+    },
+    {
+     "t": "WT + R104W leitet genau die Hälfte des WT-Stroms (reiner Gendosis-Effekt).",
+     "correct": false
+    },
+    {
+     "t": "WT + R104W leitet deutlich weniger als die Hälfte des WT-Stroms, obwohl WT-Kanäle vorhanden sind.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 22: R104W allein leitet keinen Strom; in Koexpression mit WT sinkt die Spitzenstromdichte von ca. –170 auf ca. –30 pA/pF (ähnlich WT + R121W). Das defekte Protein hemmt also zusätzlich das intakte. WT + R878C liegt dazwischen."
+  },
+  {
+   "id": "vl12-gof-lof-definitionen",
+   "type": "open",
+   "topic": "Brugada-Syndrom & Mutationseffekte",
+   "source": "slides",
+   "ref": "VL12 · Folien 23–24, 60, 74",
+   "stem": "Definieren Sie gain-of-function, loss-of-function und dominant-negativen Effekt.",
+   "points": [
+    "Gain-of-function: Mutation führt zu erhöhter Funktion des Proteins (z. B. SCN2A/NaV1.2)",
+    "Loss-of-function: Mutation führt zu erniedrigter (oder keiner) Funktion des Proteins (z. B. KCNQ2/Kv7.2)",
+    "Dominant-negativer Effekt: Das mutierte Protein inhibiert auch das gesunde Protein (z. B. SCN5A-R104W)"
+   ],
+   "explanation": "Diese drei Begriffe sind Kernlernziele (Folien 23 und 74). Beim dominant-negativen Effekt ist der Funktionsverlust größer, als der Ausfall eines Allels allein erklären würde."
+  },
+  {
+   "id": "vl12-hyperpp-gen",
+   "type": "single",
+   "topic": "Muskel-Kanalopathien: HyperPP",
+   "source": "slides",
+   "ref": "VL12 · Folien 25–27",
+   "stem": "Welches Gen bzw. welcher Kanal ist bei der hyperkaliämischen periodischen Paralyse (HyperPP) mutiert?",
+   "options": [
+    {
+     "t": "<i>SCN5A</i> – Na<sub>V</sub>1.5 (kardialer Na⁺-Kanal)",
+     "correct": false
+    },
+    {
+     "t": "<i>CLCN1</i> – ClC-1 (Cl⁻-Kanal des Skelettmuskels)",
+     "correct": false
+    },
+    {
+     "t": "<i>CACNA1A</i> – Ca<sub>V</sub>2.1 (P/Q-Typ-Ca²⁺-Kanal)",
+     "correct": false
+    },
+    {
+     "t": "<i>SCN4A</i> – Na<sub>V</sub>1.4 (Na⁺-Kanal des Skelettmuskels)",
+     "correct": true
+    }
+   ],
+   "explanation": "HyperPP: Mutationen im Na<sub>V</sub>1.4-Natriumkanal (<i>SCN4A</i>). <i>SCN5A</i> → Brugada; <i>CLCN1</i> → Myotonie (zusammen mit <i>SCN4A</i> in der Übersicht, Folie 25); <i>CACNA1A</i> → FHM1, Ataxie, tottering-Maus."
+  },
+  {
+   "id": "vl12-hyperpp-combo",
+   "type": "combo",
+   "topic": "Muskel-Kanalopathien: HyperPP",
+   "source": "slides",
+   "ref": "VL12 · Folien 25–28",
+   "stem": "Welche Aussagen zur hyperkaliämischen periodischen Paralyse (HyperPP) treffen zu?",
+   "statements": [
+    {
+     "t": "Typisch sind Attacken von Muskelschwäche bei erniedrigtem K⁺-Serumspiegel.",
+     "correct": false
+    },
+    {
+     "t": "Die Mutation stört die Inaktivierung des Na⁺-Kanals; das Ruhemembranpotential ist dadurch viel depolarisierter.",
+     "correct": true
+    },
+    {
+     "t": "Ursache sind Mutationen im Cl⁻-Kanal ClC-1 (<i>CLCN1</i>) des Skelettmuskels.",
+     "correct": false
+    },
+    {
+     "t": "Auslöser sind Ruhe nach körperlicher Aktivität, kaliumreiche Kost und Stress.",
+     "correct": true
+    },
+    {
+     "t": "Kanalopathien mit sehr ähnlichen Phänotypen können bei unterschiedlichen Organismen auftreten (z. B. Mensch und Pferd).",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "BDE",
+    "BD",
+    "ABDE",
+    "BCDE",
+    "DE"
+   ],
+   "explanation": "HyperPP: episodische Muskelschwäche der Gliedmaßen bei <b>erhöhtem</b> K⁺-Serumspiegel. Ursache sind Mutationen im Na<sub>V</sub>1.4-Kanal (<i>SCN4A</i>), nicht im ClC-1 (<i>CLCN1</i> → Myotonie). Gestörte Inaktivierung → persistierender Na⁺-Strom → Dauerdepolarisation; nach einer kurzen Salve bleibt die Muskelfaser depolarisiert und unerregbar (Paralyse). Take-home (Folie 28): ähnliche Phänotypen bei verschiedenen Organismen."
+  },
+  {
+   "id": "vl12-hyperpp-paralyse",
+   "type": "open",
+   "topic": "Muskel-Kanalopathien: HyperPP",
+   "source": "slides",
+   "ref": "VL12 · Folie 27",
+   "stem": "Die Abbildung zeigt oben Na⁺-Ströme (Voltage-Clamp), unten das Membranpotential einer Muskelfaser auf Strompulse (Current-Clamp), jeweils für Wildtyp und HyperPP. Erklären Sie anhand der Abbildung, warum die gestörte Inaktivierung von Na<sub>V</sub>1.4 zur Lähmung führt.",
+   "stemSrc": {
+    "pdf": "VL12Channelopathies.pdf",
+    "page": 27,
+    "crop": [
+     255,
+     198,
+     665,
+     488
+    ]
+   },
+   "points": [
+    "HyperPP: nach dem Na⁺-Spitzenstrom bleibt ein persistierender Na⁺-Strom (gestörte Inaktivierung)",
+    "Wildtyp: ein Aktionspotential, danach Rückkehr zum Ruhepotential (ca. –85 mV)",
+    "HyperPP: nach einer kurzen AP-Salve bleibt die Faser dauerhaft depolarisiert (ca. –30 mV)",
+    "In der Dauerdepolarisation bleiben die Na⁺-Kanäle inaktiviert → keine weiteren APs, auch nicht auf den 2. Reiz",
+    "Unerregbare Muskelfaser = Lähmung (periodische Paralyse)"
+   ],
+   "explanation": "Folie 27: Mutationen in Na<sub>V</sub>1.4 (<i>SCN4A</i>) stören die Inaktivierung → Ruhemembranpotential viel depolarisierter. Auslöser sind Ruhe nach körperlicher Aktivität, kaliumreiche Kost und Stress – erhöhtes K⁺ depolarisiert zusätzlich.",
+   "stemImage": "assets/figures/vl12-hyperpp-paralyse-stem.webp"
+  },
+  {
+   "id": "vl12-kullmann",
+   "type": "multi",
+   "topic": "Muskel-Kanalopathien: HyperPP",
+   "source": "slides",
+   "ref": "VL12 · Folien 25, 29, 37",
+   "stem": "Welche Zuordnungen von Erkrankung und Gen entsprechen der Übersicht neurologischer Kanalopathien (Kullmann 2010)?",
+   "options": [
+    {
+     "t": "Myotonie – <i>SCN4A</i> und <i>CLCN1</i>",
+     "correct": true
+    },
+    {
+     "t": "Myasthenie – <i>SCN5A</i> und <i>KCNQ2</i>",
+     "correct": false
+    },
+    {
+     "t": "Periodische Paralyse – <i>SCN4A</i>, <i>KCNJ2</i>, <i>CACNA1S</i>",
+     "correct": true
+    },
+    {
+     "t": "Hyperekplexie (excessive startle) – <i>GLRA1</i> und <i>GLRB</i> (Glycinrezeptor)",
+     "correct": true
+    },
+    {
+     "t": "Zerebelläre Ataxie – <i>SCN9A</i>",
+     "correct": false
+    },
+    {
+     "t": "Migräne – <i>SCN1A</i> und <i>CACNA1A</i>",
+     "correct": true
+    }
+   ],
+   "explanation": "Übersicht (Kullmann, Annu Rev Neurosci 2010): Ataxie – <i>KCNA1</i>, <i>KCNC3</i>, <i>CACNA1A</i>; Schmerz/Erythromelalgie – <i>SCN9A</i>; Myasthenie – nikotinische AChR-Gene (<i>CHRNA1</i> …); Epilepsie u. a. <i>SCN1A/1B/2A</i>, <i>KCNQ2/3</i>, <i>CACNA1H</i>, <i>GABRA1/B3/G2</i>, <i>CHRNA2/A4/B2</i>."
+  },
+  {
+   "id": "vl12-migraene",
+   "type": "multi",
+   "topic": "Migräne & FHM",
+   "source": "slides",
+   "ref": "VL12 · Folien 30–32, 36",
+   "stem": "Welche Aussagen zur Migräne und zur familiären hemiplegischen Migräne (FHM) treffen zu?",
+   "options": [
+    {
+     "t": "Migräne: wiederkehrende Kopfschmerzen, oft mit vegetativen Begleiterscheinungen, zum Teil mit Aura",
+     "correct": true
+    },
+    {
+     "t": "Die FHM ist eine Migräneform ohne Aura, aber mit dauerhafter Hemiparese.",
+     "correct": false
+    },
+    {
+     "t": "Die Aura entsteht durch eine kortikale Streudepolarisation (ca. 3–5 mm/min).",
+     "correct": true
+    },
+    {
+     "t": "Die FHM ist mit einer Prävalenz von ca. 1:100 eine häufige Migräneform.",
+     "correct": false
+    },
+    {
+     "t": "Der Kopfschmerz entsteht durch Aktivierung des trigeminovaskulären Systems.",
+     "correct": true
+    },
+    {
+     "t": "Die FHM ist eine seltene Migräne mit Aura und zusätzlich reversibler Hemiparese.",
+     "correct": true
+    }
+   ],
+   "explanation": "FHM: selten (Prävalenz 1:10.000), Migräne mit Aura (visuelle, sensorische und sprachliche Störungen) plus reversible Hemiparese; kann durch Ionenkanaldefekte verursacht werden (Take-home, Folie 36). Aura = kortikale Streudepolarisation (3–5 mm/min), Kopfschmerz = trigeminovaskuläres System. Migräne betrifft oft junge Frauen."
+  },
+  {
+   "id": "vl12-fhm-gene",
+   "type": "open",
+   "topic": "Migräne & FHM",
+   "source": "slides",
+   "ref": "VL12 · Folien 32–33",
+   "stem": "Nennen Sie für FHM1, FHM2 und FHM3 jeweils das betroffene Gen und das kodierte Protein.",
+   "points": [
+    "FHM1: CACNA1A → porenbildende α1-Untereinheit von CaV2.1 (P/Q-Typ-Ca²⁺-Kanal)",
+    "FHM2: ATP1A2 → α2-Untereinheit der Na⁺/K⁺-ATPase (in Astrozyten)",
+    "FHM3: SCN1A → α1-Untereinheit von NaV1.1"
+   ],
+   "explanation": "Merkhilfe: FHM1 = präsynaptischer Ca²⁺-Kanal (Glutamatfreisetzung), FHM2 = Na⁺/K⁺-Pumpe der Astrozyten (K⁺- und Glutamat-Clearance), FHM3 = Na⁺-Kanal der inhibitorischen Interneurone. FHM2 ist streng genommen ein Pumpen-, kein Kanaldefekt."
+  },
+  {
+   "id": "vl12-fhm2",
+   "type": "single",
+   "topic": "Migräne & FHM",
+   "source": "slides",
+   "ref": "VL12 · Folien 32–33",
+   "stem": "Welche FHM-Form beruht auf einem Pumpen- statt auf einem Ionenkanaldefekt, und wo ist das betroffene Protein exprimiert?",
+   "options": [
+    {
+     "t": "FHM1 – α1-Untereinheit der Na⁺/K⁺-ATPase (<i>CACNA1A</i>) in Purkinje-Zellen",
+     "correct": false
+    },
+    {
+     "t": "FHM2 – α2-Untereinheit der Na⁺/K⁺-ATPase (<i>ATP1A2</i>) in Astrozyten",
+     "correct": true
+    },
+    {
+     "t": "FHM3 – Glutamattransporter EAAT1 (<i>SCN1A</i>) in Astrozyten",
+     "correct": false
+    },
+    {
+     "t": "FHM2 – α1-Untereinheit von Ca<sub>V</sub>2.1 (<i>ATP1A2</i>) in der Präsynapse",
+     "correct": false
+    }
+   ],
+   "explanation": "<i>ATP1A2</i> kodiert die α2-Untereinheit der Na⁺/K⁺-ATPase in Astrozyten (FHM2). <i>CACNA1A</i> kodiert Ca<sub>V</sub>2.1 (FHM1), <i>SCN1A</i> Na<sub>V</sub>1.1 (FHM3); EAAT1 ist im Schema der astrozytäre Glutamattransporter."
+  },
+  {
+   "id": "vl12-fhm3-modell",
+   "type": "multi",
+   "topic": "Migräne & FHM",
+   "source": "slides",
+   "ref": "VL12 · Folien 34–35",
+   "stem": "Welche Befunde zeigt das FHM3-Mausmodell (<i>Scn1a</i>-L1649Q-knock-in, mut/wt)?",
+   "options": [
+    {
+     "t": "Erhöhte Aktivität (mehr Aktionspotentiale) inhibitorischer Neurone",
+     "correct": true
+    },
+    {
+     "t": "Verminderte Aktivität inhibitorischer Neurone durch Funktionsverlust von Na<sub>V</sub>1.1",
+     "correct": false
+    },
+    {
+     "t": "Erhöhter persistierender Na⁺-Strom",
+     "correct": true
+    },
+    {
+     "t": "Niedrigere extrazelluläre K⁺-Spitzenkonzentration während der Streudepolarisation",
+     "correct": false
+    },
+    {
+     "t": "Häufigere kortikale Streudepolarisationen (CSD) mit schnellerer Ausbreitung",
+     "correct": true
+    },
+    {
+     "t": "Die Mutation liegt im <i>Cacna1a</i>-Gen und betrifft Ca<sub>V</sub>2.1.",
+     "correct": false
+    }
+   ],
+   "explanation": "L1649Q ist eine gain-of-function-Mutation in Na<sub>V</sub>1.1: mehr persistierender Na⁺-Strom → hyperaktive Interneurone; in mut/wt-Mäusen sind CSD-Frequenz, CSD-Ausbreitungsgeschwindigkeit und [K⁺]ₑ-Peak erhöht. Gegenstück: Funktionsverlust von Na<sub>V</sub>1.1 verursacht Epilepsie (Dravet/GEFS+)."
+  },
+  {
+   "id": "vl12-anfall-epilepsie",
+   "type": "single",
+   "topic": "Epilepsie: Definition & Klassifikation",
+   "source": "slides",
+   "ref": "VL12 · Folien 38, 47",
+   "stem": "Wie unterscheidet die Vorlesung einen epileptischen Anfall von einer Epilepsie?",
+   "options": [
+    {
+     "t": "Anfall: tritt nur bei genetischer Veranlagung auf; Epilepsie: jeder einzelne provozierte Anfall",
+     "correct": false
+    },
+    {
+     "t": "Anfall: immer generalisiert mit Bewusstseinsverlust; Epilepsie: ausschließlich fokale Anfälle",
+     "correct": false
+    },
+    {
+     "t": "Anfall: Verhaltensänderung durch abnormale (hyperaktive) Hirnaktivität; Epilepsie: wiederholt unprovozierte Anfälle",
+     "correct": true
+    },
+    {
+     "t": "Anfall: Erkrankung mit wiederholten Anfällen; Epilepsie: einmaliger, durch Fieber provozierter Krampf",
+     "correct": false
+    }
+   ],
+   "explanation": "„Jeder kann einen Anfall haben!“ – Epilepsie liegt erst bei einer Erkrankung mit wiederholt unprovoziert auftretenden Anfällen vor. Take-home (Folie 47): Epilepsie ist komplex, hat viele Ursachen (Gendefekte, Trauma, Infektion) und führt zu verschiedenen Anfallstypen."
+  },
+  {
+   "id": "vl12-anfallsklassifikation",
+   "type": "multi",
+   "topic": "Epilepsie: Definition & Klassifikation",
+   "source": "slides",
+   "ref": "VL12 · Folien 40–46",
+   "stem": "Welche Aussagen zur Anfallsklassifikation treffen zu?",
+   "options": [
+    {
+     "t": "Bei einfach-fokalen Anfällen ist das Bewusstsein nicht gestört.",
+     "correct": true
+    },
+    {
+     "t": "Absencen gehören zu den fokalen Anfällen.",
+     "correct": false
+    },
+    {
+     "t": "Komplex-fokale Anfälle gehen mit einer Störung des Bewusstseins einher (dyskognitiv).",
+     "correct": true
+    },
+    {
+     "t": "Astatische Anfälle sind tonische Anfälle mit erhöhtem Muskeltonus.",
+     "correct": false
+    },
+    {
+     "t": "Fokale Anfälle können sich zu sekundär generalisierten Anfällen (bilaterale Konvulsion) entwickeln.",
+     "correct": true
+    },
+    {
+     "t": "Bei generalisierten Anfällen zeigt im EEG nur eine einzelne Ableitung Anfallsaktivität.",
+     "correct": false
+    }
+   ],
+   "explanation": "Generalisiert: Absencen, myoklonische, astatische (= atonische) und tonisch-klonische Anfälle; im EEG sind alle Ableitungen gleichzeitig betroffen (Folie 45). Beim fokalen, sekundär generalisierten Anfall beginnt die Aktivität in einzelnen Ableitungen und breitet sich dann aus (Folie 46)."
+  },
+  {
+   "id": "vl12-eeg-generalisiert",
+   "type": "single",
+   "topic": "Epilepsie: Definition & Klassifikation",
+   "source": "slides",
+   "ref": "VL12 · Folien 45–46",
+   "stem": "Welcher Anfallstyp ist in diesem EEG dargestellt?",
+   "stemSrc": {
+    "pdf": "VL12Channelopathies.pdf",
+    "page": 45,
+    "crop": [
+     168,
+     71,
+     795,
+     498
+    ],
+    "hide": [
+     [
+      398,
+      73,
+      435,
+      84
+     ],
+     [
+      605,
+      73,
+      679,
+      84
+     ]
+    ]
+   },
+   "options": [
+    {
+     "t": "Generalisierter Anfall – die Anfallsaktivität beginnt gleichzeitig in allen Ableitungen",
+     "correct": true
+    },
+    {
+     "t": "Fokaler Anfall, sekundär generalisiert – Beginn in einzelnen Ableitungen, dann Ausbreitung",
+     "correct": false
+    },
+    {
+     "t": "Fokaler Anfall ohne Ausbreitung – die Anfallsaktivität bleibt auf wenige Ableitungen begrenzt",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 45 (generalisierter Anfall): Alle Ableitungen beider Hemisphären zeigen ab demselben Zeitpunkt Anfallsaktivität. Beim fokalen, sekundär generalisierten Anfall (Folie 46) beginnt sie dagegen in einzelnen Ableitungen und breitet sich zeitversetzt aus.",
+   "stemImage": "assets/figures/vl12-eeg-generalisiert-stem.webp"
+  },
+  {
+   "id": "vl12-eeg-fokal",
+   "type": "single",
+   "topic": "Epilepsie: Definition & Klassifikation",
+   "source": "slides",
+   "ref": "VL12 · Folien 45–46",
+   "stem": "Welcher Anfallstyp ist in diesem EEG dargestellt? (Ableitungen farbig nach Elektrodengruppen)",
+   "stemSrc": {
+    "pdf": "VL12Channelopathies.pdf",
+    "page": 46,
+    "crop": [
+     146,
+     74,
+     818,
+     500
+    ],
+    "hide": [
+     [
+      272,
+      75,
+      352,
+      84
+     ],
+     [
+      742,
+      75,
+      813,
+      84
+     ]
+    ]
+   },
+   "options": [
+    {
+     "t": "Generalisierter Anfall – die Anfallsaktivität beginnt gleichzeitig in allen Ableitungen",
+     "correct": false
+    },
+    {
+     "t": "Fokaler Anfall, sekundär generalisiert – Beginn in einzelnen Ableitungen, dann Ausbreitung",
+     "correct": true
+    },
+    {
+     "t": "Fokaler Anfall ohne Ausbreitung – die Anfallsaktivität bleibt auf wenige Ableitungen begrenzt",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 46: Die Anfallsaktivität beginnt in einzelnen Ableitungen (A2/A3, dann B3/B4) und erfasst zeitversetzt immer mehr Ableitungen (C, D) – fokaler Anfall mit Entwicklung zum sekundär generalisierten Anfall (Ausbreitung in bilaterale Konvulsion). Beim primär generalisierten Anfall (Folie 45) setzen alle Ableitungen gleichzeitig ein.",
+   "stemImage": "assets/figures/vl12-eeg-fokal-stem.webp"
+  },
+  {
+   "id": "vl12-aetiologie",
+   "type": "combo",
+   "topic": "Epilepsie: Definition & Klassifikation",
+   "source": "slides",
+   "ref": "VL12 · Folien 42, 44, 48",
+   "stem": "Welche Aussagen zur Einteilung der Epilepsien nach ihrer Ursache treffen zu?",
+   "statements": [
+    {
+     "t": "Idiopathisch bedeutet genetisch bedingt.",
+     "correct": true
+    },
+    {
+     "t": "Kryptogen bedeutet durch eine Infektion bedingt.",
+     "correct": false
+    },
+    {
+     "t": "Symptomatisch bedeutet strukturell oder metabolisch bedingt.",
+     "correct": true
+    },
+    {
+     "t": "Idiopathische (genetische) Epilepsien machen ca. 40 % aller Epilepsien aus; typisch sind generalisierte Spike-wave-Komplexe im EEG bei normalem MRT.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "AC",
+    "ABD",
+    "ACD",
+    "CD",
+    "ABCD"
+   ],
+   "explanation": "Kryptogen = Ursache unbekannt. Idiopathisch (= genetisch): ca. 40 % aller Epilepsien, EEG mit generalisierten Spike-wave-Komplexen, MRT unauffällig – im Gegensatz zu symptomatischen Epilepsien mit struktureller oder metabolischer Ursache."
+  },
+  {
+   "id": "vl12-generalisierte-anfaelle",
+   "type": "open",
+   "topic": "Epilepsie: Definition & Klassifikation",
+   "source": "slides",
+   "ref": "VL12 · Folien 43–44",
+   "stem": "Nennen Sie 3 Typen generalisierter Anfälle.",
+   "points": [
+    "Absencen",
+    "Myoklonische Anfälle",
+    "Astatische (= atonische) Anfälle",
+    "Tonisch-klonische Anfälle (Grand mal)",
+    "Tonische Anfälle (ILAE/Lehrbuch, nicht auf der Folie)",
+    "Klonische Anfälle (ILAE/Lehrbuch, nicht auf der Folie)"
+   ],
+   "need": 3,
+   "explanation": "Folie 44 nennt vier generalisierte Anfallstypen: Absencen, myoklonische, astatische (= atonische) und tonisch-klonische Anfälle (Grand mal); nach der ILAE-Klassifikation (1981/2017) sind auch rein tonische und rein klonische Anfälle generalisiert (2017 zusätzlich z. B. epileptische Spasmen) – fachlich richtig, aber nicht auf der Folie. Sekundär generalisierte Anfälle zählen nicht dazu, denn sie beginnen fokal. Fokale Anfälle werden nach Bewusstsein (einfach-fokal = erhalten, komplex-fokal = gestört/dyskognitiv) und Ausbreitung (Entwicklung zu sekundär generalisierten Anfällen) eingeteilt."
+  },
+  {
+   "id": "vl12-epilepsie-ursachen",
+   "type": "open",
+   "topic": "Epilepsie: Definition & Klassifikation",
+   "source": "slides",
+   "ref": "VL12 · Folie 47",
+   "stem": "Epilepsie ist laut Take-home-Message eine komplexe Erkrankung. Nennen Sie die drei dort genannten Ursachen und die Konsequenz für das Krankheitsbild.",
+   "points": [
+    "Gendefekte (genetisch/idiopathisch)",
+    "Trauma",
+    "Infektion",
+    "Folge: verschiedene Anfallstypen möglich"
+   ],
+   "explanation": "Take-home (Folie 47): „Epilepsie ist eine komplexe Erkrankung, die durch viele Ursachen entstehen kann (Gendefekte, Trauma, Infektion) und daher auch zu verschiedenen Anfallstypen führen kann.“ Einteilung nach Ursache (Folie 42): idiopathisch (= genetisch), symptomatisch (= strukturell/metabolisch), kryptogen (= unbekannt)."
+  },
+  {
+   "id": "vl12-syndrom-tabelle",
+   "type": "multi",
+   "topic": "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+   "source": "slides",
+   "ref": "VL12 · Folie 49",
+   "stem": "Welche Zuordnungen Gen (Protein) → genetisches Epilepsie-Syndrom treffen zu?",
+   "options": [
+    {
+     "t": "<i>CHRNA4</i> (nAChR) → autosomal-dominante nächtliche Frontallappenepilepsie (ADNFLE)",
+     "correct": true
+    },
+    {
+     "t": "<i>PRRT2</i> (präsynaptisches Protein) → juvenile myoklonische Epilepsie (JME)",
+     "correct": false
+    },
+    {
+     "t": "<i>KCNQ2/KCNQ3</i> (K<sub>V</sub>7.2/7.3) → selbstlimitierte familiäre neonatale Epilepsie (SelFNE)",
+     "correct": true
+    },
+    {
+     "t": "<i>SCN2A</i> (Na<sub>V</sub>1.2) → autosomal-dominante laterale Temporallappenepilepsie (ADLTLE)",
+     "correct": false
+    },
+    {
+     "t": "<i>GABRG2</i> (GABA<sub>A</sub>-Rezeptor) → GEFS+",
+     "correct": true
+    },
+    {
+     "t": "<i>LGI1</i> (kein Ionenkanal) → selbstlimitierte familiäre infantile Epilepsie (SelFIE)",
+     "correct": false
+    },
+    {
+     "t": "<i>CACNA1H</i> (Ca²⁺-Kanal) → kindliche Absence-Epilepsie (CAE)",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 49: <i>PRRT2</i> → SelFIE; <i>SCN2A</i> → SelFNIE; <i>LGI1</i> (kein Ionenkanal!) → ADLTLE; <i>EFHC1</i> und <i>GABRA1</i> → JME (<i>GABRA1</i> auch CAE); <i>SCN1B/SCN1A</i>, <i>GABRG2</i> und <i>STX1B</i> → GEFS+.",
+   "note": "Auf der Folie als „CHRN4A“ geschrieben; gemeint ist CHRNA4 (α4-Untereinheit des nAChR)."
+  },
+  {
+   "id": "vl12-nicht-kanal-gene",
+   "type": "multi",
+   "topic": "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+   "source": "slides",
+   "ref": "VL12 · Folie 49",
+   "stem": "Welche dieser Epilepsie-Gene kodieren laut Vorlesung <b>kein</b> Ionenkanal- bzw. Rezeptorkanal-Protein? (4 richtig)",
+   "options": [
+    {
+     "t": "<i>LGI1</i>",
+     "correct": true
+    },
+    {
+     "t": "<i>CHRNA4</i>",
+     "correct": false
+    },
+    {
+     "t": "<i>PRRT2</i>",
+     "correct": true
+    },
+    {
+     "t": "<i>GABRG2</i>",
+     "correct": false
+    },
+    {
+     "t": "<i>STX1B</i>",
+     "correct": true
+    },
+    {
+     "t": "<i>CACNA1H</i>",
+     "correct": false
+    },
+    {
+     "t": "<i>EFHC1</i>",
+     "correct": true
+    },
+    {
+     "t": "<i>KCNQ2</i>",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 49: <i>LGI1</i> („non ion channel“, ADLTLE), <i>PRRT2</i> und <i>STX1B</i> (präsynaptische Proteine; SelFIE bzw. GEFS+) und <i>EFHC1</i> (Myoclonin1, JME) sind keine Kanäle. Kanäle sind dagegen <i>CHRNA4</i> (nAChR, ligandengesteuert), <i>GABRG2</i> (GABA<sub>A</sub>-Rezeptor), <i>CACNA1H</i> (Ca²⁺-Kanal) und <i>KCNQ2</i> (K<sub>V</sub>7.2). Nicht jede genetische Epilepsie ist also eine Kanalopathie.",
+   "note": "Auf der Folie als „CHRN4A“ geschrieben; gemeint ist CHRNA4. Dass Myoclonin1 (EFHC1) kein Ionenkanal ist, steht nicht ausdrücklich auf der Folie (Lehrbuchwissen)."
+  },
+  {
+   "id": "vl12-benigne-reihenfolge",
+   "type": "order",
+   "topic": "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+   "source": "slides",
+   "ref": "VL12 · Folien 50, 54",
+   "stem": "Ordnen Sie die Gene nach dem typischen Erkrankungsbeginn der benignen (selbstlimitierten) familiären Epilepsien, die sie verursachen (früheste zuerst).",
+   "items": [
+    "<i>KCNQ2/3</i> (K<sub>V</sub>7.2/7.3)",
+    "<i>SCN2A</i> (Na<sub>V</sub>1.2)",
+    "<i>PRRT2</i>"
+   ],
+   "explanation": "<i>KCNQ2/3</i> → SelFNE (selbstlimitierte familiäre <b>neonatale</b> Epilepsie, 1.–3. Lebenswoche); <i>SCN2A</i> → SelFNIE (neonatal/infantil, 1.–3. Monat); <i>PRRT2</i> → SelFIE (infantil, 3. Monat bis 1. Jahr). Merkhilfe: N = neonatal, NI = neonatal/infantil, I = infantil."
+  },
+  {
+   "id": "vl12-benigne-nicht",
+   "type": "single",
+   "topic": "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+   "source": "slides",
+   "ref": "VL12 · Folien 50, 54, 62",
+   "stem": "Was trifft auf die benignen (selbstlimitierenden) Epilepsie-Syndrome des Kindesalters <b>nicht</b> zu?",
+   "options": [
+    {
+     "t": "Medikamente sind nur für kurze Zeit notwendig.",
+     "correct": false
+    },
+    {
+     "t": "Anfälle im Erwachsenenalter treten nur selten auf.",
+     "correct": false
+    },
+    {
+     "t": "Die Anfälle sind meist therapieresistent und bleiben lebenslang bestehen.",
+     "correct": true
+    },
+    {
+     "t": "Die Kinder entwickeln sich normal.",
+     "correct": false
+    }
+   ],
+   "explanation": "Benigne Syndrome: nur kurz Medikamente, selten Anfälle im Erwachsenenalter, normale Entwicklung. Therapieresistenz ist dagegen typisch für das Dravet-Syndrom (<i>SCN1A</i>, Folie 62)."
+  },
+  {
+   "id": "vl12-m-strom",
+   "type": "combo",
+   "topic": "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+   "source": "slides",
+   "ref": "VL12 · Folien 51–53",
+   "stem": "Welche Aussagen zu K<sub>V</sub>7.2/K<sub>V</sub>7.3-Kanälen und dem M-Strom treffen zu?",
+   "statements": [
+    {
+     "t": "Der M-Strom aktiviert schnell und inaktiviert rasch.",
+     "correct": false
+    },
+    {
+     "t": "K<sub>V</sub>7.2/7.3 (kodiert durch <i>KCNQ2</i>/<i>KCNQ3</i>) erzeugen den M-Strom, einen spannungsabhängigen K⁺-Strom im Subschwellenbereich.",
+     "correct": true
+    },
+    {
+     "t": "Muskarinische Agonisten wie Acetylcholin blockieren den M-Strom; das Neuron feuert dann repetitiv.",
+     "correct": true
+    },
+    {
+     "t": "K<sub>V</sub>7.2/7.3 werden ausschließlich im Gehirn exprimiert.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "B",
+    "AB",
+    "BCD",
+    "ABC",
+    "BC"
+   ],
+   "explanation": "M-Strom: langsam aktivierend, nicht-inaktivierend, im Subschwellenbereich aktiv → Bremse der Erregbarkeit. Nach Blockade durch Acetylcholin feuert die Zelle bei gleicher Strominjektion viele APs statt nur eines (Folie 52). Expression in Cortex, Hippocampus, Zerebellum und im peripheren Nervensystem. Eine loss-of-function-Mutante (N258S, Folie 53) leitet praktisch keinen Strom → Übererregbarkeit."
+  },
+  {
+   "id": "vl12-kcnq2-entwicklung",
+   "type": "single",
+   "topic": "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+   "source": "slides",
+   "ref": "VL12 · Folie 57",
+   "stem": "Wie lässt sich erklären, dass Anfälle bei <i>KCNQ2</i>-Mutationen typischerweise in den ersten Lebenswochen auftreten?",
+   "options": [
+    {
+     "t": "<i>KCNQ2</i> wird erst im Schulalter exprimiert; vorher übernimmt Na<sub>V</sub>1.6 seine Funktion.",
+     "correct": false
+    },
+    {
+     "t": "<i>KCNQ2</i> wird nur in der Fetalzeit exprimiert und ist nach der Geburt verschwunden.",
+     "correct": false
+    },
+    {
+     "t": "<i>KCNQ3</i> ist um die Geburt besonders stark exprimiert und hemmt den mutierten Kanal.",
+     "correct": false
+    },
+    {
+     "t": "<i>KCNQ2</i> ist um die Geburt besonders stark exprimiert; später nimmt es ab, <i>KCNQ3</i> zu.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 57 (Kanaumi et al. 2008, Pyramidenzellen im Hippocampus): <i>KCNQ2</i> ist von der 29. Gestationswoche bis zum 3. Lebensmonat stark exprimiert (2+), im Schulalter kaum noch; <i>KCNQ3</i> steigt im Lauf der Entwicklung an. Die zeitliche Expression erklärt den frühen Beginn (1.–3. Woche) – ein Beispiel für Modifier durch Expression zu bestimmten Entwicklungszeitpunkten."
+  },
+  {
+   "id": "vl12-nav12-ais",
+   "type": "single",
+   "topic": "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+   "source": "slides",
+   "ref": "VL12 · Folien 58–59",
+   "stem": "Warum sind die Anfälle bei <i>SCN2A</i>-Mutationen (SelFNIE) altersabhängig und selbstlimitierend?",
+   "options": [
+    {
+     "t": "Na<sub>V</sub>1.2 wird nur transient am Axoninitialsegment exprimiert und ab ca. P30 durch Na<sub>V</sub>1.6 ersetzt.",
+     "correct": true
+    },
+    {
+     "t": "Na<sub>V</sub>1.6 wird nur transient am Axoninitialsegment exprimiert und ab ca. P30 durch Na<sub>V</sub>1.2 ersetzt.",
+     "correct": false
+    },
+    {
+     "t": "Ankyrin G verschwindet nach der Neugeborenenzeit vom Axoninitialsegment, Na⁺-Kanäle werden diffus verteilt.",
+     "correct": false
+    },
+    {
+     "t": "Na<sub>V</sub>1.2 wird erst im Erwachsenenalter exprimiert und dort durch K<sub>V</sub>7.2 gehemmt.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 59 (Liao et al. 2010, Maus): Am AIS (Marker Ankyrin G) dominiert früh postnatal (P1–P15) Na<sub>V</sub>1.2; ab P30 übernimmt Na<sub>V</sub>1.6. Die gain-of-function-Mutation in Na<sub>V</sub>1.2 wirkt daher nur in einem Entwicklungsfenster (beim Menschen Beginn im 1.–3. Monat)."
+  },
+  {
+   "id": "vl12-scn2a-stammbaum",
+   "type": "single",
+   "topic": "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+   "source": "slides",
+   "ref": "VL12 · Folien 56, 60",
+   "stem": "Stammbaum einer Familie mit <i>SCN2A</i>-Varianten (Pfeil: erkranktes Kind) sowie Na⁺-Ströme der Na<sub>V</sub>1.2-Varianten (Stromspuren und Strom-Spannungs-Kurve). Welche Interpretation trifft zu?",
+   "stemSrc": {
+    "pdf": "VL12Channelopathies.pdf",
+    "page": 56,
+    "crop": [
+     155,
+     78,
+     812,
+     486
+    ],
+    "hide": [
+     [
+      695,
+      98,
+      781,
+      221
+     ]
+    ]
+   },
+   "options": [
+    {
+     "t": "p.Gly1522Ala allein erhöht die Na⁺-Stromdichte deutlich (gain-of-function) und erklärt die Erkrankung.",
+     "correct": false
+    },
+    {
+     "t": "Das Kind hat beide Varianten geerbt: p.Gly1522Ala vom Vater, p.Arg1882Gly von der Mutter.",
+     "correct": false
+    },
+    {
+     "t": "Erst die Kombination beider Varianten erhöht die Na⁺-Stromdichte deutlich (gain-of-function).",
+     "correct": true
+    },
+    {
+     "t": "Die Kombination beider Varianten verringert die Na⁺-Stromdichte deutlich (loss-of-function).",
+     "correct": false
+    }
+   ],
+   "explanation": "Vater (nicht betroffen): p.Gly1522Ala/+, Mutter: Wildtyp → p.Arg1882Gly ist beim Kind de novo entstanden. Strom-Spannungs-Kurve: Wildtyp und p.Gly1522Ala ca. –450 pA/pF, p.Arg1882Gly etwas weniger, die Kombination p.Gly1522Ala/p.Arg1882Gly ca. –750 pA/pF → gain-of-function. Deshalb ist der Vater mit p.Gly1522Ala allein gesund. Take-home (Folie 60): <i>SCN2A</i> als Beispiel für gain-of-function.",
+   "stemImage": "assets/figures/vl12-scn2a-stammbaum-stem.webp"
+  },
+  {
+   "id": "vl12-gof-lof-beispiele",
+   "type": "single",
+   "topic": "Genetische Epilepsien: KCNQ2/3 & SCN2A",
+   "source": "slides",
+   "ref": "VL12 · Folien 53, 56, 60",
+   "stem": "Welche Zuordnung entspricht der Take-home-Message zu gain- und loss-of-function?",
+   "options": [
+    {
+     "t": "<i>KCNQ2</i>: gain-of-function (größerer K<sub>V</sub>7.2-Strom); <i>SCN2A</i>: loss-of-function (kleinere Na<sub>V</sub>1.2-Stromdichte)",
+     "correct": false
+    },
+    {
+     "t": "<i>KCNQ2</i> und <i>SCN2A</i>: beide loss-of-function mit dominant-negativem Effekt auf den Wildtyp",
+     "correct": false
+    },
+    {
+     "t": "<i>KCNQ2</i>: loss-of-function (kleinerer K<sub>V</sub>7.2-Strom); <i>SCN2A</i>: gain-of-function (größere Na<sub>V</sub>1.2-Stromdichte)",
+     "correct": true
+    },
+    {
+     "t": "<i>KCNQ2</i> und <i>SCN2A</i>: beide gain-of-function mit gestörter Inaktivierung des Kanals",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 60: Die K<sub>V</sub>7.2-Mutante leitet deutlich weniger Strom (LoF); Na<sub>V</sub>1.2 mit p.Gly1522Ala/p.Arg1882Gly erreicht eine deutlich höhere Stromdichte als der Wildtyp (ca. –750 statt –450 pA/pF, GoF). Beide machen Neurone übererregbar – einmal fehlt die K⁺-Bremse, einmal strömt zu viel Na⁺ ein."
+  },
+  {
+   "id": "vl12-dravet-gefs",
+   "type": "combo",
+   "topic": "Dravet-Syndrom & GEFS+ (SCN1A)",
+   "source": "slides",
+   "ref": "VL12 · Folien 62–63",
+   "stem": "Welche Aussagen zum Dravet-Syndrom und zu GEFS+ treffen zu?",
+   "statements": [
+    {
+     "t": "Das Dravet-Syndrom ist eine schwere frühkindliche myoklonische Epilepsie und meist therapieresistent.",
+     "correct": true
+    },
+    {
+     "t": "<i>SCN1A</i> kodiert den Natriumkanal Na<sub>V</sub>1.2.",
+     "correct": false
+    },
+    {
+     "t": "70–80 % der Dravet-Fälle gehen auf <i>SCN1A</i>-Defekte zurück, meist de-novo-Varianten mit Funktionsverlust.",
+     "correct": true
+    },
+    {
+     "t": "GEFS+ ist die schwerere Form und entsteht meist de novo.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "A",
+    "ACD",
+    "BC",
+    "AC",
+    "ABC"
+   ],
+   "explanation": "GEFS+ (generalisierte Epilepsie mit Fieberkrämpfen plus) ist die mildere, meist vererbte Form. <i>SCN1A</i> kodiert Na<sub>V</sub>1.1 (<i>SCN2A</i> → Na<sub>V</sub>1.2). Bei der GEFS+-Mutation R1648H zeigen heterozygote Patienten einen sehr variablen Phänotyp."
+  },
+  {
+   "id": "vl12-gefs-gene",
+   "type": "multi",
+   "topic": "Dravet-Syndrom & GEFS+ (SCN1A)",
+   "source": "slides",
+   "ref": "VL12 · Folie 49",
+   "stem": "Welche Gene sind laut Vorlesung mit GEFS+ (generalisierte Epilepsie mit Fieberkrämpfen plus) assoziiert? (3 richtig)",
+   "options": [
+    {
+     "t": "<i>GABRA1</i>",
+     "correct": false
+    },
+    {
+     "t": "<i>SCN1B</i>/<i>SCN1A</i>",
+     "correct": true
+    },
+    {
+     "t": "<i>EFHC1</i>",
+     "correct": false
+    },
+    {
+     "t": "<i>GABRG2</i>",
+     "correct": true
+    },
+    {
+     "t": "<i>PRRT2</i>",
+     "correct": false
+    },
+    {
+     "t": "<i>STX1B</i>",
+     "correct": true
+    },
+    {
+     "t": "<i>CHRNA4</i>",
+     "correct": false
+    }
+   ],
+   "explanation": "GEFS+: <i>SCN1B</i>/<i>SCN1A</i> (Na<sub>V</sub>β1, Na<sub>V</sub>1.1), <i>GABRG2</i> (GABA<sub>A</sub>-Rezeptor) und <i>STX1B</i> (präsynaptisches Protein). Juvenile myoklonische Epilepsie (JME): <i>EFHC1</i> (Myoclonin1) und <i>GABRA1</i> (GABA<sub>A</sub>-Rezeptor, auch CAE). <i>PRRT2</i> → SelFIE, <i>CHRNA4</i> → ADNFLE.",
+   "note": "Auf der Folie als „CHRN4A“ geschrieben; gemeint ist CHRNA4."
+  },
+  {
+   "id": "vl12-scn1a-maus",
+   "type": "multi",
+   "topic": "Dravet-Syndrom & GEFS+ (SCN1A)",
+   "source": "slides",
+   "ref": "VL12 · Folien 63–66",
+   "stem": "Welche Aussagen zur GEFS+-Mutation R1648H und zum entsprechenden <i>Scn1a</i>-knock-in-Mausmodell (RH) treffen zu?",
+   "options": [
+    {
+     "t": "R1648H ist eine Aminosäuresubstitution im Spannungssensor (S4) der Domäne IV von Na<sub>V</sub>1.1.",
+     "correct": true
+    },
+    {
+     "t": "Hippocampale Pyramidenzellen heterozygoter Tiere feuern deutlich mehr Aktionspotentiale.",
+     "correct": false
+    },
+    {
+     "t": "Homozygote Tiere (RH/RH) sterben früher als heterozygote und Wildtyp-Tiere.",
+     "correct": true
+    },
+    {
+     "t": "Heterozygote und homozygote Tiere haben spontane Anfälle.",
+     "correct": true
+    },
+    {
+     "t": "Heterozygote Tiere sterben ebenso früh wie homozygote.",
+     "correct": false
+    },
+    {
+     "t": "Hippocampale Interneurone heterozygoter Tiere feuern deutlich weniger Aktionspotentiale.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 64: RH/RH sterben etwa zwischen dem 15. und 26. Lebenstag, RH/+ überleben wie Wildtyp. Folien 65–66: In RH/+ ist das Feuerverhalten der Pyramidenzellen unverändert, das der Interneurone stark reduziert – Funktionsverlust in hemmenden Zellen."
+  },
+  {
+   "id": "vl12-interneuron-paradox",
+   "type": "open",
+   "topic": "Dravet-Syndrom & GEFS+ (SCN1A)",
+   "source": "slides",
+   "ref": "VL12 · Folien 61, 65–67",
+   "stem": "Erklären Sie, warum ein Funktionsverlust des Na⁺-Kanals Na<sub>V</sub>1.1 (<i>SCN1A</i>) – entgegen der Intuition – zu epileptischen Anfällen führt.",
+   "points": [
+    "NaV1.1 ist v. a. in inhibitorischen (GABAergen) Interneuronen funktionell wichtig (zellspezifische Expression)",
+    "Funktionsverlust → Interneurone feuern weniger Aktionspotentiale (Scn1a-RH/+-Maus)",
+    "Feuerverhalten der Pyramidenzellen bleibt unverändert",
+    "Weniger Hemmung (Disinhibition) → Übererregbarkeit des Netzwerks → Anfälle",
+    "Take-home: Wegen spezifischer Expression kann eine Mutation einen Effekt gegen die Intuition zeigen"
+   ],
+   "explanation": "Take-home (Folie 67): Eine loss- oder gain-of-function-Mutation kann aufgrund einer spezifischen Expression einen Effekt zeigen, der gegen die (eigene) Intuition ist. Spiegelbildlich macht die gain-of-function-Mutation L1649Q in Na<sub>V</sub>1.1 die Interneurone hyperaktiv (FHM3)."
+  },
+  {
+   "id": "vl12-scn1a-gof-lof",
+   "type": "single",
+   "topic": "Dravet-Syndrom & GEFS+ (SCN1A)",
+   "source": "slides",
+   "ref": "VL12 · Folien 32, 34, 62, 65–67",
+   "stem": "Welche Aussage zu Mutationen im <i>SCN1A</i>-Gen (Na<sub>V</sub>1.1) trifft zu?",
+   "options": [
+    {
+     "t": "Gain-of-function führt zum Dravet-Syndrom, Funktionsverlust zur familiären hemiplegischen Migräne (FHM3).",
+     "correct": false
+    },
+    {
+     "t": "Funktionsverlust führt zu Epilepsie (Dravet/GEFS+), gain-of-function (L1649Q) zur familiären hemiplegischen Migräne (FHM3).",
+     "correct": true
+    },
+    {
+     "t": "Mutationen in <i>SCN1A</i> verursachen ausschließlich Migräne, aber keine Epilepsie.",
+     "correct": false
+    },
+    {
+     "t": "Funktionsverlust führt zur hyperkaliämischen periodischen Paralyse, gain-of-function zum Brugada-Syndrom.",
+     "correct": false
+    }
+   ],
+   "explanation": "Dasselbe Gen, entgegengesetzte Effekte: Loss-of-function schwächt die Interneurone (Disinhibition → Epilepsie), gain-of-function (L1649Q, mehr persistierender Na⁺-Strom) macht sie hyperaktiv (→ Streudepolarisation, FHM3). HyperPP: <i>SCN4A</i>; Brugada: <i>SCN5A</i>."
+  },
+  {
+   "id": "vl12-kompensation",
+   "type": "single",
+   "topic": "Kompensation & genetischer Hintergrund",
+   "source": "exam",
+   "exam": "WS24/25",
+   "ref": "VL12 · Folien 69–70, 73–74",
+   "stem": "Welcher kompensatorische Mechanismus des Organismus auf eine Mutation in einem Ionenkanal ist am plausibelsten?",
+   "options": [
+    {
+     "t": "Überexpression des mutierten Gens, um mehr Kanalprotein bereitzustellen",
+     "correct": false
+    },
+    {
+     "t": "Überexpression anderer Ionenkanäle, die die Funktion teilweise übernehmen",
+     "correct": true
+    },
+    {
+     "t": "Reduktion aller Ionenkanäle, um das Gleichgewicht der Ströme zu wahren",
+     "correct": false
+    },
+    {
+     "t": "Verringerte Expression aller Kanaluntereinheiten im betroffenen Neuron",
+     "correct": false
+    }
+   ],
+   "explanation": "Beispiel tottering-Maus (Folien 69–70): Bei defektem Ca<sub>V</sub>2.1 (P/Q-Typ) übernimmt in Neuronen des basalen Vorderhirns der L-Typ-Ca²⁺-Kanal (Ca<sub>V</sub>1) einen größeren Anteil – der Ca²⁺-Strom bleibt normal. Take-home (Folie 73): Der Organismus kann auf vielen Ebenen eine Mutation in einem Kanal kompensieren. Mehr mutiertes Protein oder weniger Kanäle insgesamt kompensieren nicht.",
+   "note": "Protokoll unvollständig – vierte Option sinngemäß ergänzt, Lösung nicht überliefert. Lösung durch VL12 Folien 69–70 bestätigt (L-Typ-Kanal kompensiert den CaV2.1-Defekt)."
+  },
+  {
+   "id": "vl12-tottering",
+   "type": "multi",
+   "topic": "Kompensation & genetischer Hintergrund",
+   "source": "slides",
+   "ref": "VL12 · Folien 69–70",
+   "stem": "Welche Aussagen zum <i>tottering</i>-Mausmodell treffen zu?",
+   "options": [
+    {
+     "t": "Die Mutation liegt im <i>CACNA1A</i>-Gen, das Ca<sub>V</sub>2.1 (P/Q-Typ) kodiert.",
+     "correct": true
+    },
+    {
+     "t": "Nifedipin ist ein Antagonist des P/Q-Typ-Kanals Ca<sub>V</sub>2.1.",
+     "correct": false
+    },
+    {
+     "t": "Die Tiere zeigen Absencen und motorische Defizite.",
+     "correct": true
+    },
+    {
+     "t": "In Purkinje-Zellen, die hauptsächlich Ca<sub>V</sub>2.1 exprimieren, ist der Ca²⁺-Strom reduziert.",
+     "correct": true
+    },
+    {
+     "t": "In Neuronen des basalen Vorderhirns macht Ca<sub>V</sub>2.1 nahezu den gesamten Ca²⁺-Strom aus.",
+     "correct": false
+    },
+    {
+     "t": "In Neuronen des basalen Vorderhirns ist der Ca²⁺-Strom kaum verändert, weil L-Typ-Kanäle den Defekt kompensieren.",
+     "correct": true
+    }
+   ],
+   "explanation": "Nifedipin ist ein Ca<sub>V</sub>1-(L-Typ-)Antagonist: In tottering-Neuronen hemmt es einen größeren Anteil des HVA-Ca²⁺-Stroms (ca. 47 % statt 28 %) – der L-Typ-Kanal kompensiert. Neurone des basalen Vorderhirns exprimieren alle Ca²⁺-Kanäle (Ca<sub>V</sub>2.1 nur ca. 30 %); Purkinje-Zellen hängen hauptsächlich von Ca<sub>V</sub>2.1 ab."
+  },
+  {
+   "id": "vl12-scn1a-mauslinien",
+   "type": "single",
+   "topic": "Kompensation & genetischer Hintergrund",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL12 · Folien 71–72",
+   "stem": "Was ist laut Vorlesung die Ursache dafür, dass dieselbe <i>Scn1a</i>-Mutation in verschiedenen Mauslinien unterschiedliche Phänotypen zeigt?",
+   "options": [
+    {
+     "t": "Eine Linie hat eine GABA-Rezeptor-Mutation und ist deswegen anfälliger.",
+     "correct": true
+    },
+    {
+     "t": "Die Unterschiede sind Artefakte der Experimente.",
+     "correct": false
+    },
+    {
+     "t": "Ein Rezeptor wird von einer Linie nicht exprimiert.",
+     "correct": false
+    },
+    {
+     "t": "Eine Linie hat weniger Aktivität von Interneuronen.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 72: Auf 129Sv-Hintergrund führt eine <i>Scn1a</i>-Mutation bzw. ein Knock-out zu keinen Anfällen und keinem Interneuron-Defizit, auf C57BL/6 zu schweren Anfällen und einem Defizit der Interneuron-Erregbarkeit. Ursache: <b>erniedrigte</b> (nicht fehlende) Expression eines GABA-Rezeptors durch eine genetische Variante in C57BL/6 (in der Literatur <i>Gabra2</i>) – diese Linie ist deshalb anfälliger. Die geringere Interneuron-Aktivität ist Teil des Phänotyps (Folge), nicht die Ursache des Unterschieds.",
+   "note": "Optionen wortnah am Protokoll. Lösung nicht im Protokoll – nach VL12 Folie 72 gewählt. „Rezeptor wird nicht exprimiert“ ist falsch, weil die Folie nur eine erniedrigte Expression nennt; „weniger Aktivität von Interneuronen“ beschreibt den Phänotyp der C57BL/6-Linie, nicht die Ursache."
+  },
+  {
+   "id": "vl12-hintergrund",
+   "type": "combo",
+   "topic": "Kompensation & genetischer Hintergrund",
+   "source": "slides",
+   "ref": "VL12 · Folien 71–72",
+   "stem": "Welche Aussagen zum Einfluss des genetischen Hintergrunds auf <i>Scn1a</i>-Mausmodelle (Dravet-Syndrom) treffen zu?",
+   "statements": [
+    {
+     "t": "Auf 129Sv-Hintergrund zeigen die Interneurone ein deutliches Erregbarkeitsdefizit.",
+     "correct": false
+    },
+    {
+     "t": "Auf C57BL/6-Hintergrund führt eine <i>Scn1a</i>-Mutation oder ein Knock-out zu schweren Anfällen.",
+     "correct": true
+    },
+    {
+     "t": "In C57BL/6 ist ein GABA-Rezeptor durch eine genetische Variante erniedrigt exprimiert.",
+     "correct": true
+    },
+    {
+     "t": "Ein Inzuchtstamm bildet jeweils nur einen Ausschnitt der Phänotyp-Variabilität ab, die in der menschlichen Population vorkommt.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "BC",
+    "BCD",
+    "ABCD",
+    "CD",
+    "AB"
+   ],
+   "explanation": "129Sv: keine Anfälle, kein Interneuron-Defizit. Folie 71: Inzuchtstämme (A, B, C) sind genetisch einheitlich und liegen jeweils an einer Stelle der Schweregrad-Verteilung, die beim Menschen kontinuierlich ist – der genetische Hintergrund spielt eine wichtige Rolle."
+  },
+  {
+   "id": "vl12-modifier",
+   "type": "open",
+   "topic": "Kompensation & genetischer Hintergrund",
+   "source": "slides",
+   "ref": "VL12 · Folien 67, 73–74",
+   "stem": "„It is never so easy“: Nennen Sie die zwei Arten von Modifiern von Ionenkanaldefekten aus der Vorlesung mit je einem Beispiel.",
+   "points": [
+    {
+     "t": "Expression in bestimmten Zellen – z. B. NaV1.1 v. a. in Interneuronen (SCN1A)",
+     "g": "Expression (Zelltyp/Entwicklung)"
+    },
+    {
+     "t": "Expression zu bestimmten Entwicklungszeitpunkten – z. B. NaV1.2 → NaV1.6 am AIS, KCNQ2 perinatal",
+     "g": "Expression (Zelltyp/Entwicklung)"
+    },
+    {
+     "t": "Kompensation durch andere Gene – z. B. L-Typ-Ca²⁺-Kanal bei der tottering-Maus (CaV2.1-Defekt)",
+     "g": "Kompensation (andere Gene/System)"
+    },
+    {
+     "t": "Genetischer Hintergrund/System – z. B. Scn1a-Mutation: 129Sv ohne, C57BL/6 mit Anfällen",
+     "g": "Kompensation (andere Gene/System)"
+    }
+   ],
+   "explanation": "Folie 74 fasst zusammen: gain-/loss-of-function, dominant-negativer Effekt – plus Modifier: Expression des Proteins in bestimmten Zellen oder zu bestimmten Entwicklungszeitpunkten sowie Kompensation durch andere Gene oder im System. Take-home (Folie 73): Der Organismus kann auf vielen Ebenen eine Mutation in einem Kanal kompensieren."
+  }
+ ]
+}

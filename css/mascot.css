@@ -1,0 +1,142 @@
+/* Tori, the parrot mascot (js/ui/mascot.js). Size him with --mascot-size (his width). */
+
+.mascot{width:var(--mascot-size,160px);max-width:100%;aspect-ratio:240/260;flex:none;line-height:0}
+.mascot svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* pivot points, in the drawing's own coordinates */
+.mascot :is(.m-shadow,.m-jump,.m-lean,.m-breathe,.m-crest,.m-tail,.m-eyes,.m-wing,.m-face){transform-box:view-box}
+.mascot .m-shadow{transform-origin:120px 222px}
+.mascot .m-jump{transform-origin:120px 220px}
+.mascot :is(.m-lean,.m-breathe){transform-origin:120px 204px}
+.mascot .m-crest{transform-origin:124px 48px}
+.mascot .m-tail{transform-origin:104px 186px}
+.mascot .m-eyes{transform-origin:120px 90px}
+.mascot .m-wing{transform-origin:168px 132px}
+.mascot .m-spark{transform-box:fill-box;transform-origin:center;opacity:0}
+
+.mascot .m-eyes-happy,.mascot .m-mouth-open{opacity:0}
+.mascot[data-anim="cheer"] :is(.m-eyes-happy,.m-mouth-open){opacity:1}
+.mascot[data-anim="cheer"] :is(.m-eyes-open,.m-mouth-closed){opacity:0}
+.mascot[data-anim="cheer"] .m-beak{transform:translateY(-3px)}
+
+/* ---------- idle: breathing, blinking, a flick of the tail ---------- */
+.mascot .m-breathe{animation:mBreathe 3.2s ease-in-out infinite}
+.mascot .m-eyes{animation:mBlink 4.4s linear infinite}
+.mascot .m-tail{animation:mTail 3.2s ease-in-out infinite}
+@keyframes mBreathe{50%{transform:scale(1.014,.982)}}
+@keyframes mBlink{0%,91%,97%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes mTail{50%{transform:rotate(-4deg)}}
+
+/* ---------- wave: lift the wing, three waves, put it down ----------
+   --m-delay lets him arrive before he starts. */
+.mascot[data-anim="wave"]{--m-wave:2.5s}
+.mascot[data-anim="wave"] .m-wing-r .m-wing{animation:mWave var(--m-wave) ease-in-out var(--m-delay,0s) both}
+.mascot[data-anim="wave"] .m-wing-l .m-wing{animation:mWaveOther var(--m-wave) ease-in-out var(--m-delay,0s) both}
+.mascot[data-anim="wave"] .m-lean{animation:mWaveLean var(--m-wave) ease-in-out var(--m-delay,0s) both}
+.mascot[data-anim="wave"] .m-crest{animation:mWaveCrest var(--m-wave) ease-in-out var(--m-delay,0s) both}
+.mascot[data-anim="wave"] .m-mouth-open{animation:mTalkOpen var(--m-wave) linear var(--m-delay,0s) both}
+.mascot[data-anim="wave"] .m-mouth-closed{animation:mTalkClosed var(--m-wave) linear var(--m-delay,0s) both}
+.mascot[data-anim="wave"] .m-beak{animation:mTalkBeak var(--m-wave) linear var(--m-delay,0s) both}
+@keyframes mWave{
+  0%{transform:translate(0,0) rotate(0)}
+  7%{transform:translate(0,0) rotate(10deg)}
+  21%{transform:translate(5px,-3px) rotate(-108deg)}
+  33%{transform:translate(5px,-3px) rotate(-77deg)}
+  45%{transform:translate(5px,-3px) rotate(-112deg)}
+  57%{transform:translate(5px,-3px) rotate(-77deg)}
+  69%{transform:translate(5px,-3px) rotate(-112deg)}
+  80%{transform:translate(5px,-3px) rotate(-94deg)}
+  93%{transform:translate(0,0) rotate(7deg)}
+  100%{transform:translate(0,0) rotate(0)}
+}
+@keyframes mWaveOther{0%,100%{transform:rotate(0)}21%,80%{transform:rotate(-6deg)}}
+@keyframes mWaveLean{
+  0%,100%{transform:rotate(0)}
+  21%{transform:rotate(-6deg)}
+  33%{transform:rotate(-3deg)}
+  45%{transform:rotate(-6deg)}
+  57%{transform:rotate(-3deg)}
+  69%{transform:rotate(-6deg)}
+  80%{transform:rotate(-4deg)}
+}
+@keyframes mWaveCrest{0%,100%{transform:rotate(0)}21%,45%,69%{transform:rotate(9deg)}33%,57%{transform:rotate(-4deg)}}
+@keyframes mTalkOpen{0%,15%{opacity:0}16%,84%{opacity:1}85%,100%{opacity:0}}
+@keyframes mTalkClosed{0%,15%{opacity:1}16%,84%{opacity:0}85%,100%{opacity:1}}
+@keyframes mTalkBeak{0%,15%{transform:translateY(0)}16%,84%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
+
+/* ---------- cheer: two jumps with both wings up, then a happy bounce ---------- */
+.mascot[data-anim="cheer"] .m-jump{animation:mJump 2.2s linear var(--m-delay,0s) both}
+.mascot[data-anim="cheer"] .m-shadow{animation:mShadow 2.2s linear var(--m-delay,0s) both}
+.mascot[data-anim="cheer"] .m-wing{animation:mFlap 2.2s ease-in-out var(--m-delay,0s) both,
+  mFlutter 1.3s ease-in-out calc(var(--m-delay,0s) + 2.2s) infinite}
+.mascot[data-anim="cheer"] .m-crest{animation:mCheerCrest 2.2s ease-in-out var(--m-delay,0s) both}
+.mascot[data-anim="cheer"] .m-breathe{animation:mBounce 1.3s ease-in-out calc(var(--m-delay,0s) + 2.2s) infinite}
+.mascot[data-anim="cheer"] .m-spark{animation:mSpark 1s ease-out calc(var(--m-delay,0s) + .35s) 2}
+.mascot[data-anim="cheer"] .m-sparks > g:nth-child(2n) .m-spark{animation-delay:calc(var(--m-delay,0s) + .55s)}
+.mascot[data-anim="cheer"] .m-sparks > g:nth-child(3n) .m-spark{animation-delay:calc(var(--m-delay,0s) + .75s)}
+@keyframes mJump{
+  0%{transform:translateY(0) scale(1,1)}
+  9%{transform:translateY(0) scale(1.07,.9)}
+  14%{transform:translateY(-6px) scale(.95,1.07)}
+  24%{transform:translateY(-34px) scale(1,1)}
+  34%{transform:translateY(-6px) scale(.96,1.05)}
+  38%{transform:translateY(0) scale(1.07,.91)}
+  46%{transform:translateY(0) scale(.98,1.02)}
+  52%{transform:translateY(0) scale(1.07,.9)}
+  57%{transform:translateY(-8px) scale(.94,1.08)}
+  68%{transform:translateY(-44px) scale(1,1)}
+  79%{transform:translateY(-8px) scale(.96,1.05)}
+  83%{transform:translateY(0) scale(1.09,.89)}
+  91%{transform:translateY(0) scale(.98,1.03)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+@keyframes mShadow{
+  0%,38%,52%,83%,100%{transform:scale(1)}
+  24%{transform:scale(.68)}
+  68%{transform:scale(.58)}
+}
+@keyframes mFlap{
+  0%{transform:translate(0,0) rotate(0)}
+  9%{transform:translate(0,0) rotate(16deg)}
+  22%{transform:translate(5px,-3px) rotate(-104deg)}
+  30%{transform:translate(4px,-2px) rotate(-64deg)}
+  40%{transform:translate(1px,0) rotate(-8deg)}
+  52%{transform:translate(0,0) rotate(14deg)}
+  64%{transform:translate(5px,-3px) rotate(-110deg)}
+  72%{transform:translate(5px,-3px) rotate(-72deg)}
+  80%{transform:translate(5px,-3px) rotate(-104deg)}
+  100%{transform:translate(5px,-3px) rotate(-80deg)}
+}
+@keyframes mFlutter{0%,100%{transform:translate(5px,-3px) rotate(-80deg)}50%{transform:translate(5px,-3px) rotate(-104deg)}}
+@keyframes mBounce{0%,100%{transform:scale(1,1)}25%{transform:scale(1.035,.955)}60%{transform:scale(.98,1.028)}}
+@keyframes mCheerCrest{0%,52%,100%{transform:rotate(0)}24%,68%{transform:rotate(-9deg)}40%,84%{transform:rotate(11deg)}}
+@keyframes mSpark{
+  0%{opacity:0;transform:scale(.2) rotate(0)}
+  35%{opacity:1;transform:scale(1.15) rotate(20deg)}
+  100%{opacity:0;transform:scale(.5) rotate(45deg)}
+}
+
+/* ---------- greeting: peeks up from the bottom corner of the path, waves, leaves ---------- */
+.mascot-greet{
+  position:fixed;z-index:45;pointer-events:none;
+  right:calc(6px + var(--safe-r));bottom:calc(var(--tabbar-h) + var(--safe-b) - 1px);
+}
+.mascot-greet .mascot{
+  --mascot-size:138px;--m-delay:.4s;
+  filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #fff) drop-shadow(0 0 14px #fff);
+  animation:mGreetIn .5s cubic-bezier(.3,1.45,.5,1) both,mGreetOut .4s cubic-bezier(.6,-.3,.8,.5) 3.2s forwards;
+}
+body.is-wide .mascot-greet{right:24px;bottom:0}
+body.is-wide .mascot-greet .mascot{--mascot-size:190px}
+body.has-overlay .mascot-greet,body:not([data-tab="path"]) .mascot-greet{display:none}
+@keyframes mGreetIn{from{opacity:0;transform:translateY(75%)}}
+@keyframes mGreetOut{to{opacity:0;transform:translateY(75%)}}
+
+/* ---------- reduced motion: the same poses, held still ---------- */
+@media (prefers-reduced-motion:reduce){
+  .mascot,.mascot *{animation:none!important}
+  .mascot[data-anim="wave"] .m-wing-r .m-wing{transform:translate(5px,-3px) rotate(-96deg)}
+  .mascot[data-anim="wave"] .m-mouth-open{opacity:1}
+  .mascot[data-anim="wave"] .m-mouth-closed{opacity:0}
+  .mascot[data-anim="cheer"] .m-wing{transform:translate(5px,-3px) rotate(-92deg)}
+}

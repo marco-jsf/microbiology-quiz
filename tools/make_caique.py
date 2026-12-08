@@ -47,7 +47,7 @@ Palette (27 keys).  Every region a variant recolours has its own key(s):
   G g D back + wing coverts    P p flight feathers   L tail
   F f front / back foot
 Variants (exact palette swaps of the normal sheet; the card is the genus
-Pionites, see js/garden-variants.js):
+Pionites, see js/garden/variants.js):
   blackheaded (Grünzügelpapagei)  C X N black, Q orange band, Z green lores,
                                   Y y yellow-orange, T t orange thighs,
                                   beak, eye ring and feet dark grey
@@ -75,7 +75,7 @@ import dove_rig as rig
 
 NAME = 'Caique'
 OUT = os.path.join(rig.REPO, 'assets/birds/caique')
-SIZE = 0.68          # garden-data.js `size`: idle box 24 px tall -> 64*0.68/24 = 1.81 screen px per art px (~44 px)
+SIZE = 0.68          # garden/data.js `size`: idle box 24 px tall -> 64*0.68/24 = 1.81 screen px per art px (~44 px)
 
 # ---------------------------------------------------------------- palette ---
 PAL = {
@@ -99,9 +99,9 @@ PAL = {
 }
 # Keys that look alike here (X/C, Q/N, Z/Y) differ by one hex unit, so every
 # variant below stays an exact palette swap of the normal sheet (a `map` in
-# js/garden-variants.js, no extra sheet).
+# js/garden/variants.js, no extra sheet).
 
-# Rare colour variants (ids as in js/garden-variants.js): full palettes, same
+# Rare colour variants (ids as in js/garden/variants.js): full palettes, same
 # keys.  The card is the genus (Pionites), so its relative and that relative's
 # mutation count as colour forms, as for the toucan and the macaw.
 VARIANTS = {

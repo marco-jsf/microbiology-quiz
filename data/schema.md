@@ -1,13 +1,38 @@
-# Datenmodell — eine JSON-Datei pro Vorlesung
+# Datenmodell — Themen und Kapitel
 
-Jede Datei in `data/` ist ein Kapitel (= eine Vorlesung). Registriert werden die
-Dateien in `js/data.js` (`CHAPTER_FILES`). Alle Inhalte sind **deutsch**;
+Die App kennt mehrere **Themen** (Kurse, z. B. `neurobiologie`). Jedes Thema hat
+einen Ordner `data/<themaId>/`; jede JSON-Datei darin ist ein Kapitel (bei
+Neurobiologie = eine Vorlesung). Registriert werden Themen und Kapitel-Dateien in
+`data/courses.json` (Reihenfolge = Reihenfolge in der App). Alle Inhalte sind **deutsch**;
 Fachbegriffe, die auf den Folien englisch stehen, stehen in Klammern dabei
 (z. B. „Axoninitialsegment (AIS)“, „Gliogenic Switch“).
 
+## Themen-Liste `data/courses.json`
+
+```jsonc
+[
+  {
+    "id": "neurobiologie",            // = Ordnername; a–z, 0–9, "-" (2–40 Zeichen), nie umbenennen
+    "title": "Neurobiologie",         // Themenauswahl
+    "subtitle": "Vorlesungen & Altklausuren",
+    "icon": "brain",                  // Name aus js/ui/icons.js
+    "color": "#0D79C9",
+    "unit": "Vorlesung",              // wie ein Kapitel in diesem Thema heißt
+    "examLabel": "Altklausur",        // optional: Name für Fragen mit source "exam"
+    "chapters": ["vl01-neuroglia.json", "vl02-neurone.json"]   // Dateien in data/<id>/
+  }
+]
+```
+Neues Thema: Ordner `data/<id>/` anlegen, Eintrag hier ergänzen, `python3 tools/validate.py`.
+Der Lernfortschritt eines Themas liegt unter `nq:srs:<id>` (Neurobiologie: weiter `neuroQuizV1`).
+Alle Fragen aller Themen zusammen sollten unter ca. 4000 bleiben (Größengrenze des
+Cloud-Spielstands); `validate.py` warnt vorher.
+
+## Kapitel `data/<themaId>/<datei>.json`
+
 ```jsonc
 {
-  "id": "vl01",                       // eindeutig
+  "id": "vl01",                       // eindeutig im Thema
   "title": "VL01 · Neuroglia",        // Kapitelauswahl / Dashboard
   "short": "Glia",                    // kurzes Label
   "color": "#3fa7a0",                 // Akzentfarbe
@@ -20,7 +45,7 @@ Fachbegriffe, die auf den Folien englisch stehen, stehen in Klammern dabei
 
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `id` | ✓ | stabil, kebab-case, mit Kapitelpräfix: `vl01-mikroglia-ursprung`. Fortschritt hängt an der ID, also nie umbenennen. Zieht eine Frage in ein anderes Kapitel um, alte → neue ID in `ID_ALIASES` (js/engine.js) eintragen. |
+| `id` | ✓ | stabil, kebab-case, mit Kapitelpräfix: `vl01-mikroglia-ursprung`; eindeutig im Thema, ohne `:`. Fortschritt hängt an der ID, also nie umbenennen. Zieht eine Neurobiologie-Frage in ein anderes Kapitel um, alte → neue ID in `ID_ALIASES` (js/core/srs.js) eintragen. |
 | `type` | ✓ | `single` · `multi` · `combo` · `open` · `label` · `order` |
 | `topic` | ✓ | genau einer der Einträge aus `topics` |
 | `source` | ✓ | `exam` (aus Gedankenprotokoll) · `slides` (aus den Folien erstellt) · `book` (Lehrbuchwissen, nur wo Folien fehlen) |
@@ -115,8 +140,9 @@ ergänzt werden (Wortbank oder Freitext).
 - `answer` = kanonische Lösung (wie in der Vorlesung benannt). `accept` = weitere
   akzeptierte Schreibweisen (englisch/deutsch, Abkürzungen). Groß-/Kleinschreibung,
   Bindestriche und kleine Tippfehler toleriert die App selbst.
-- `python3 tools/figtool.py build data/<kapitel>.json --pdf-dir <Folienordner>` rendert das
-  Bild nach `assets/figures/<id>.webp` und schreibt `image`, `iw`, `ih` und je Label
+- `python3 tools/figtool.py build data/<themaId>/<kapitel>.json --pdf-dir <Folienordner>` rendert das
+  Bild nach `assets/figures/<id>.webp` (Neurobiologie) bzw. `assets/figures/<themaId>/<id>.webp`
+  (alle anderen Themen) und schreibt `image`, `iw`, `ih` und je Label
   `x, y, w, h` (Prozent des Bildes) zurück in die JSON. Diese Felder nie von Hand pflegen.
 - Wertung: Anteil richtig beschrifteter Felder.
 
@@ -138,4 +164,4 @@ Gleiches Format wie `src` bei `label` (`pdf`, `page`, `crop`, optional `hide`).
   Optionen („…“) sinnvoll ergänzen und das in `note` vermerken. Die Lösung muss durch
   die Folien (oder gesichertes Lehrbuchwissen) gedeckt sein.
 - Jede `single`/`multi`-Frage hat ≥ 1 richtige Option; `single` genau eine.
-- Prüfen: `python3 tools/validate.py` (Schema, IDs, Topics, Bilder).
+- Prüfen: `python3 tools/validate.py` (Themen-Liste, Schema, IDs je Thema, Topics, Bilder).

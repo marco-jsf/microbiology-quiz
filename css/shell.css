@@ -1,0 +1,132 @@
+/* App frame (js/app/shell.js): tab bar at the bottom when compact, side rail
+   when wide (slim and floating on the garden tab), #screen and #overlay. */
+
+.wrap{position:relative;min-height:100vh;min-height:100dvh}
+#screen{display:block;min-width:0;outline:none}
+#overlay{
+  position:fixed;inset:0;z-index:60;overflow:auto;overscroll-behavior:contain;
+  background:var(--c-bg);outline:none;
+}
+body.has-overlay{overflow:hidden}
+
+/* ---------- tabs (shared) ---------- */
+.tabbar{background:var(--c-surface)}
+.tabbar button{border:0;background:transparent;color:var(--c-muted);padding:0;-webkit-user-select:none;user-select:none}
+.tab,.rail-account{
+  position:relative;display:flex;align-items:center;
+  border:2px solid transparent!important;border-radius:16px;color:var(--c-muted);
+}
+.tab[aria-current="page"]{border-color:var(--c-primary-light)!important;background:var(--c-primary-tint)!important;color:var(--c-primary-edge)!important}
+@media (hover:hover){.tab:not([aria-current="page"]):hover,.rail-account:hover{background:var(--c-surface-2)!important}}
+.tab-ico{position:relative;display:inline-flex;flex:none;transition:transform .08s ease}
+.tab,.rail-account{touch-action:manipulation}
+.tab:active .tab-ico,.rail-account:active .tab-ico{transform:scale(.88)}
+.tab[aria-current="page"] .ico{animation:tabPop .32s ease-out}
+@keyframes tabPop{40%{transform:translateY(-2px) scale(1.1)}}
+.tl-short{display:none}
+
+/* ready egg: dot on Garten (the text is in .tab-news for screen readers) */
+.tab-dot{
+  position:absolute;top:-3px;right:-5px;width:13px;height:13px;border-radius:50%;
+  background:var(--c-streak);box-shadow:0 0 0 2.5px var(--c-surface);animation:newsPulse 1.6s ease-in-out infinite;
+}
+@keyframes newsPulse{50%{transform:scale(1.25)}}
+
+/* account status dot */
+.rail-account .acct-dot{
+  position:absolute;top:-1px;right:-3px;width:12px;height:12px;border-radius:50%;
+  background:var(--c-icon-off);box-shadow:0 0 0 2.5px var(--c-surface);
+}
+.rail-account[data-dot="ok"] .acct-dot{background:var(--c-good)}
+.rail-account[data-dot="busy"] .acct-dot{background:var(--c-part);animation:newsPulse 1.2s ease-in-out infinite}
+.rail-account[data-dot="bad"] .acct-dot{background:var(--c-bad)}
+
+/* course button (rail; the compact path header has its own) */
+.rail-course{
+  display:flex;align-items:center;gap:8px;width:100%;min-height:58px;padding:6px 8px 6px 6px!important;
+  border:2px solid var(--c-line)!important;border-radius:18px;background:var(--c-surface)!important;
+  box-shadow:0 4px 0 var(--c-line);color:var(--c-ink)!important;text-align:left;
+}
+.rail-course:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-line)}
+@media (hover:hover){.rail-course:hover{background:var(--c-surface-2)!important}}
+.rail-course-ico{
+  display:flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:13px;
+  background:var(--course,var(--c-primary));color:#fff;
+}
+.rail-course-txt{
+  flex:1;min-width:0;font:600 16px/1.2 var(--font-head);overflow:hidden;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+}
+
+/* ---------- compact: bottom tab bar ---------- */
+body.is-compact .wrap{padding-bottom:calc(var(--tabbar-h) + var(--safe-b))}
+body.is-compact #screen{padding:var(--safe-t) var(--safe-r) 0 var(--safe-l)}
+body.is-compact .tabbar{
+  position:fixed;z-index:50;left:0;right:0;bottom:0;height:calc(var(--tabbar-h) + var(--safe-b));
+  padding:6px calc(8px + var(--safe-r)) calc(6px + var(--safe-b)) calc(8px + var(--safe-l));
+  border-top:2px solid var(--c-line);
+}
+body.is-compact .rail-course,body.is-compact .rail-account{display:none}
+body.is-compact .tabbar-tabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:4px;
+  height:100%;max-width:608px;margin:0 auto;
+}
+body.is-compact .tab{flex-direction:column;justify-content:center;gap:2px;min-width:0;font:800 12px/1.1 var(--font-body)}
+@media (orientation:landscape) and (max-height:520px){
+  :root{--tabbar-h:54px}
+  body.is-compact .tabbar{padding-top:4px;padding-bottom:calc(4px + var(--safe-b))}
+  body.is-compact .tab{flex-direction:row;gap:8px;font-size:13px}
+  body.is-compact .tab .ico{width:26px;height:26px}
+}
+
+/* ---------- wide: side rail ---------- */
+body.is-wide .wrap{display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr)}
+body.is-wide .tabbar{
+  position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:8px;
+  padding:calc(22px + var(--safe-t)) 16px calc(18px + var(--safe-b)) calc(16px + var(--safe-l));
+  border-right:2px solid var(--c-line);overflow-y:auto;
+}
+body.is-wide .rail-course{margin-bottom:14px}
+body.is-wide .tabbar-tabs{display:flex;flex-direction:column;gap:8px}
+body.is-wide .tab,body.is-wide .rail-account{
+  gap:14px;min-height:56px;padding:0 12px;font:600 17px/1.2 var(--font-head);text-align:left;
+}
+body.is-wide .tab .ico,body.is-wide .rail-account .ico{width:34px;height:34px}
+body.is-wide .rail-account{margin-top:auto}
+body.is-wide #screen{padding:0 var(--safe-r) 0 0}
+
+/* wide, Garten: the garden fills the window, the rail floats slim on top of it */
+body.is-wide[data-tab="garden"]{--shell-left:128px}
+body.is-wide[data-tab="garden"] .wrap{grid-template-columns:minmax(0,1fr)}
+body.is-wide[data-tab="garden"] .tabbar{
+  position:fixed;z-index:40;top:calc(18px + var(--safe-t));bottom:calc(18px + var(--safe-b));left:calc(18px + var(--safe-l));
+  width:92px;height:auto;padding:14px 8px;gap:10px;align-items:stretch;
+  border:0;border-radius:28px;box-shadow:0 6px 0 rgba(31,42,55,.2);
+}
+body.is-wide[data-tab="garden"] .tabbar-tabs{gap:10px}
+body.is-wide[data-tab="garden"] .tab,body.is-wide[data-tab="garden"] .rail-account{
+  flex-direction:column;justify-content:center;gap:4px;min-height:0;padding:8px 0;border-radius:18px;
+  font:800 12px/1.1 var(--font-body);text-align:center;
+}
+body.is-wide[data-tab="garden"] .tab .ico,body.is-wide[data-tab="garden"] .rail-account .ico{width:36px;height:36px}
+body.is-wide[data-tab="garden"] .tl-full{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+}
+body.is-wide[data-tab="garden"] .tl-short{display:inline}
+body.is-wide[data-tab="garden"] .rail-account .tl-full{position:static;width:auto;height:auto;clip:auto;clip-path:none}
+body.is-wide[data-tab="garden"] .rail-course{justify-content:center;min-height:0;padding:6px!important;margin-bottom:4px;box-shadow:none}
+body.is-wide[data-tab="garden"] .rail-course-txt{display:none}
+body.is-wide[data-tab="garden"] #screen{padding:0}
+
+/* ---------- screen states ---------- */
+.screen-loading{padding:48px 24px;text-align:center;color:var(--c-muted);font:600 17px var(--font-head)}
+.screen-error{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:560px;margin:0 auto;padding:40px 22px}
+.screen-error h1{font-size:24px}
+.screen-error p{color:var(--c-muted)}
+.boot-err{font-weight:800}
+.stub-screen{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:24px 20px}
+
+@media (prefers-reduced-motion:reduce){
+  .tab-ico,.rail-course{transition:none}
+  .tab-dot,.rail-account .acct-dot,.tab[aria-current="page"] .ico{animation:none!important}
+}

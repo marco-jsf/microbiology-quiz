@@ -424,13 +424,13 @@ def idle_box(sheet, tags):
 
 
 def size_for(sheet, tags, art_px=DOVE_ART_PX):
-    """garden-data.js `size` giving `art_px` screen px per art px (64 * size / idle height)."""
+    """garden/data.js `size` giving `art_px` screen px per art px (64 * size / idle height)."""
     return round(art_px * idle_box(sheet, tags)[1] / 64, 2)
 
 
 def swap(sheet, m):
     """The sheet with the exact palette swap `m` ({hex: hex}) applied, like
-    garden-art.js paletteSwapPixels does at runtime."""
+    garden/art.js paletteSwapPixels does at runtime."""
     lut = {tuple(int(a[i:i + 2], 16) for i in (1, 3, 5)): tuple(int(b[i:i + 2], 16) for i in (1, 3, 5))
            for a, b in m.items()}
     out = sheet.copy()
@@ -449,7 +449,7 @@ def build(name, art, out_dir=None, variants=None, strict=True, allow_open=(), pr
 
     variants = {id: palette} (full palettes with the same keys as art.pal).  A
     variant that is an exact palette swap of the normal sheet becomes a `map`
-    for js/garden-variants.js; one that is not (e.g. a red eye where the normal
+    for js/garden/variants.js; one that is not (e.g. a red eye where the normal
     eye shares the outline's black) gets its own sheet <name>-<Id>.{png,json}.
 
     Writes <out_dir>/<name>.{png,json} and the variant sheets that are needed

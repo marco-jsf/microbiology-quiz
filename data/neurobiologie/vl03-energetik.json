@@ -1,0 +1,1204 @@
+{
+ "id": "vl03",
+ "title": "VL03 + VL06 · Energetik & Mitochondrien",
+ "short": "Energetik",
+ "color": "#e0a030",
+ "topics": [
+  "Mitochondrien: Aufbau & Genom",
+  "Dynamik & Biogenese",
+  "Energiebedarf des Gehirns & Pumpen",
+  "Energiegewinnung, Redox & ATP",
+  "Glykolyse, Citratzyklus & OXPHOS",
+  "ROS & Antioxidantien",
+  "Pentosephosphatweg & Glutathion",
+  "Substrat-Shuttling & Laktat-Shuttle"
+ ],
+ "questions": [
+  {
+   "id": "vl03-mtdna-gene",
+   "type": "single",
+   "topic": "Mitochondrien: Aufbau & Genom",
+   "source": "slides",
+   "ref": "VL06 · Folien 6, 10",
+   "stem": "Wie viele Gene enthält das menschliche mitochondriale Genom (mtDNA) und wofür kodieren sie?",
+   "options": [
+    {
+     "t": "37 Gene: 2 rRNAs, 22 tRNAs und 13 Proteinuntereinheiten (v. a. OXPHOS)",
+     "correct": true
+    },
+    {
+     "t": "37 Gene, die alle für Untereinheiten der Atmungskettenkomplexe kodieren",
+     "correct": false
+    },
+    {
+     "t": "ca. 1100–1500 Gene, die das gesamte mitochondriale Proteom kodieren",
+     "correct": false
+    },
+    {
+     "t": "22 Gene für rRNAs und 2 für tRNAs; Proteine sind ausschließlich nukleär kodiert",
+     "correct": false
+    }
+   ],
+   "explanation": "Die ~16 kb große, zirkuläre mtDNA kodiert nur 37 Gene. Das mitochondriale Proteom umfasst aber 1100–1500 Proteine – weniger als 1 % davon sind mitochondrial kodiert, der Rest wird im Kern kodiert, im Cytosol synthetisiert und importiert."
+  },
+  {
+   "id": "vl03-mtdna-vs-kern",
+   "type": "combo",
+   "topic": "Mitochondrien: Aufbau & Genom",
+   "source": "slides",
+   "ref": "VL03 · Folie 8",
+   "stem": "Welche Aussagen zum Vergleich von mitochondrialer (mtDNA) und nukleärer DNA treffen zu?",
+   "statements": [
+    {
+     "t": "Die mtDNA ist zirkulär, ~16 kb groß und liegt in Hunderten bis Tausenden Kopien pro Zelle vor.",
+     "correct": true
+    },
+    {
+     "t": "Die mtDNA wird maternal vererbt und rekombiniert nicht (nur Replikation).",
+     "correct": true
+    },
+    {
+     "t": "Die mtDNA enthält zahlreiche Introns und ist durch Histone geschützt.",
+     "correct": false
+    },
+    {
+     "t": "Die mtDNA hat eine niedrigere Mutationsrate als die Kern-DNA.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "AB",
+    "ABC",
+    "ABD",
+    "A",
+    "BCD"
+   ],
+   "explanation": "mtDNA: zirkulär, 16 kb, maternal, 100e–1000e Kopien/Zelle, dicht gepackt ohne Introns, keine Rekombination, häufige Mutationen. Schutz nur durch Nukleoide (Nukleoprotein-Komplexe) statt Histone; Reparatur u. a. über POLG, Twinkle, APE1."
+  },
+  {
+   "id": "vl03-mito-fakten",
+   "type": "multi",
+   "topic": "Mitochondrien: Aufbau & Genom",
+   "source": "slides",
+   "ref": "VL06 · Folien 5–6; VL03 · Folien 4–5",
+   "stem": "Welche Aussagen zu Mitochondrien treffen zu?",
+   "options": [
+    {
+     "t": "Eine eukaryotische Zelle enthält etwa 100–10.000 Mitochondrien.",
+     "correct": true
+    },
+    {
+     "t": "Jedes Mitochondrium enthält 2–10 Kopien seines Genoms.",
+     "correct": true
+    },
+    {
+     "t": "Das mitochondriale Proteom umfasst ca. 1100–1500 Proteine, weniger als 1 % davon mitochondrial kodiert.",
+     "correct": true
+    },
+    {
+     "t": "Mitochondrien sind außer an OXPHOS auch an Ca²⁺-Pufferung und Lipidstoffwechsel beteiligt.",
+     "correct": true
+    },
+    {
+     "t": "Mitochondrial und nukleär kodierte Atmungsketten-Untereinheiten werden unabhängig vom Energiebedarf assembliert.",
+     "correct": false
+    },
+    {
+     "t": "Die mtDNA wird sowohl maternal als auch paternal vererbt.",
+     "correct": false
+    }
+   ],
+   "explanation": "Mitochondrien sind endosymbiotischen Ursprungs, daher eigenes Genom – aber unter dualer Kontrolle: mt- und kernkodierte Untereinheiten der Atmungskette müssen zeitlich exakt und passend zum Energiebedarf assembliert werden. Vererbung nur maternal."
+  },
+  {
+   "id": "vl03-proteinimport",
+   "type": "combo",
+   "topic": "Mitochondrien: Aufbau & Genom",
+   "source": "slides",
+   "ref": "VL06 · Folien 7–8",
+   "stem": "Welche Aussagen zum Import mitochondrialer Proteine treffen zu?",
+   "statements": [
+    {
+     "t": "Matrixproteine tragen eine N-terminale Präsequenz mit positiv geladenen Aminosäuren, die vom Tom-Komplex der Außenmembran erkannt wird.",
+     "correct": true
+    },
+    {
+     "t": "Nach Passage des Tom-Komplexes bindet die Präsequenz an den Tim23-Komplex der Innenmembran.",
+     "correct": true
+    },
+    {
+     "t": "Ein Importmotor mit Hsp70 treibt die Translokation in die Matrix unter ATP-Hydrolyse an; die Präsequenz wird von der MPP abgespalten.",
+     "correct": true
+    },
+    {
+     "t": "Innenmembranproteine mit mehreren Transmembrandomänen werden ausschließlich über eine N-terminale Präsequenz und Tim23 eingebaut.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "AB",
+    "ABCD",
+    "AC",
+    "BCD"
+   ],
+   "explanation": "Präsequenz-Weg: Tom → Tim23 → Hsp70-Importmotor (ATP) → MPP. Polytope Innenmembranproteine haben interne Signalsequenzen und gelangen über Tim9-Tim10-Chaperone zum Tim22-Komplex; mtDNA-kodierte Innenmembranproteine werden über Oxa1 eingebaut."
+  },
+  {
+   "id": "vl03-heteroplasmie-discussion",
+   "type": "open",
+   "topic": "Mitochondrien: Aufbau & Genom",
+   "source": "slides",
+   "ref": "VL03 · Folien 9–10; VL06 · Folie 10",
+   "stem": "Discussion: Wie ist es möglich, dass die mtDNA bei Geburt eine Heteroplasmie bzw. Mutationsrate von nahezu null aufweist? Was passiert im weiteren Leben?",
+   "points": [
+    "Weibliche Keimbahn schützt die mtDNA durch metabolische Ruhe (Quieszenz/Dormanz)",
+    "Nur maternale Vererbung – väterliche Mitochondrien werden nach der Befruchtung abgebaut (LC3-assoziierter, phagozytose-ähnlicher Weg)",
+    "Im Laufe des Lebens nimmt die somatische Heteroplasmie zu (verschiedene mtDNA-Varianten nebeneinander)",
+    "Typisch sind häufige mtDNA-Deletionen (Region ND4–ND5)"
+   ],
+   "need": 3,
+   "explanation": "„Mitochondria are similar at birth and then become more diverse“: Keimbahn-Schutz → nahezu einheitliche mtDNA; danach akkumulieren somatische Mutationen und Deletionen (ND4–ND5 häufig deletiert, ND1 stabil)."
+  },
+  {
+   "id": "vl03-heteroplasmie-def",
+   "type": "single",
+   "topic": "Mitochondrien: Aufbau & Genom",
+   "source": "slides",
+   "ref": "VL06 · Folie 10; VL03 · Folie 7",
+   "stem": "Was versteht man unter Heteroplasmie?",
+   "options": [
+    {
+     "t": "Das Nebeneinander unterschiedlicher mtDNA-Varianten (z. B. Wildtyp und deletiert) in einer Zelle bzw. einem Gewebe",
+     "correct": true
+    },
+    {
+     "t": "Die ausschließlich maternale Vererbung der mtDNA mitsamt den Mitochondrien der Eizelle",
+     "correct": false
+    },
+    {
+     "t": "Die Aufteilung des mitochondrialen Proteoms auf nukleär und mitochondrial kodierte Proteine",
+     "correct": false
+    },
+    {
+     "t": "Die Fusion zweier Mitochondrien mit vollständiger Durchmischung ihres Matrixinhalts",
+     "correct": false
+    }
+   ],
+   "explanation": "„Not all mitochondria are the same“: In der Keimbahn ist die mtDNA einheitlich; mit dem Alter entstehen somatisch veränderte Mitochondrien (z. B. häufige mtDNA-Deletionen) neben unveränderten."
+  },
+  {
+   "id": "vl03-biogenese-prozesse",
+   "type": "open",
+   "topic": "Dynamik & Biogenese",
+   "source": "slides",
+   "ref": "VL03 · Folien 13–14, 19",
+   "stem": "Discussion: Nennen Sie 5 Prozesse, die an der mitochondrialen Biogenese beteiligt sind.",
+   "points": [
+    "Fission (Teilung)",
+    "Fusion",
+    "Ersatz/Turnover des nukleär und mitochondrial kodierten Proteoms (Proteinimport über TOM)",
+    "Membranerneuerung/-synthese",
+    "Transkriptionsfaktor-initiierte mtDNA-Replikation (PGC-1α → NRF-1/2, TFAM)",
+    "Mitophagie",
+    "Piecemeal-Mitophagie",
+    "Mitochondrial derived vesicles (MDVs)"
+   ],
+   "need": 5,
+   "explanation": "Biogenese = Bildung neuer Mitochondrien durch Wachstum und Teilung bestehender (nicht de novo) – Teamwork von Kern- und mt-Genom."
+  },
+  {
+   "id": "vl03-biogenese-de-novo",
+   "type": "single",
+   "topic": "Dynamik & Biogenese",
+   "source": "slides",
+   "ref": "VL03 · Folien 13–14, 18",
+   "stem": "Discussion: Mitochondrien werden nicht „de novo“ gebildet. Wie wird das mitochondriale Netzwerk stattdessen aufrechterhalten?",
+   "options": [
+    {
+     "t": "Durch Wachstum und Teilung bestehender Mitochondrien, kombiniert mit Fusion, Turnover und Mitophagie",
+     "correct": true
+    },
+    {
+     "t": "Durch Abschnürung neuer Mitochondrien von der Kernhülle unter Mitnahme nukleärer DNA",
+     "correct": false
+    },
+    {
+     "t": "Durch Neubildung aus ER-Membranen, in die neu synthetisierte mtDNA eingeschleust wird",
+     "correct": false
+    },
+    {
+     "t": "Ausschließlich durch Übernahme von Mitochondrien aus benachbarten Astrozyten",
+     "correct": false
+    }
+   ],
+   "explanation": "Mitochondriale Biogenese = „growth and division of existing ones“: Membransynthese, Proteinimport, mtDNA-Replikation, mitochondrial derived vesicles, piecemeal mitophagy und abschließende Fission."
+  },
+  {
+   "id": "vl03-pgc1a",
+   "type": "single",
+   "topic": "Dynamik & Biogenese",
+   "source": "slides",
+   "ref": "VL03 · Folie 14",
+   "stem": "Welcher Faktor aktiviert nukleäre Transkriptionsfaktoren wie NRF-1/2 (und darüber den mitochondrialen Transkriptionsfaktor TFAM) und löst so die mtDNA-Replikation bei der mitochondrialen Biogenese aus?",
+   "options": [
+    {
+     "t": "PGC-1α",
+     "correct": true
+    },
+    {
+     "t": "PINK1",
+     "correct": false
+    },
+    {
+     "t": "Parkin",
+     "correct": false
+    },
+    {
+     "t": "P5CS",
+     "correct": false
+    }
+   ],
+   "explanation": "PGC-1α ist der Hauptregulator der mitochondrialen Biogenese – genauer ein Transkriptions-Koaktivator von NRF-1/2; diese induzieren TFAM, den kernkodierten mitochondrialen Transkriptionsfaktor A, der an der mtDNA wirkt. PINK1 und Parkin vermitteln dagegen die Mitophagie; P5CS markiert eine spezialisierte Mitochondrien-Subpopulation."
+  },
+  {
+   "id": "vl03-p5cs",
+   "type": "single",
+   "topic": "Dynamik & Biogenese",
+   "source": "slides",
+   "ref": "VL06 · Folie 15; VL03 · Folie 17",
+   "stem": "Zellulärer ATP-Bedarf erzeugt metabolisch unterschiedliche Subpopulationen von Mitochondrien. Was kennzeichnet die P5CS-positiven filamentösen Mitochondrien?",
+   "options": [
+    {
+     "t": "Keine Cristae, keine Atmungskettenkomplexe, keine mtDNA – sie teilen/fusionieren untereinander",
+     "correct": true
+    },
+    {
+     "t": "Besonders dichte Cristae mit hoher ATP-Synthase-Dichte für maximale ATP-Produktion",
+     "correct": false
+    },
+    {
+     "t": "Eigene mtDNA ohne Cristae – sie fusionieren nur mit ATP-produzierenden Mitochondrien",
+     "correct": false
+    },
+    {
+     "t": "Sie sind die Hauptquelle von Superoxid durch Elektronenlecks an Komplex I",
+     "correct": false
+    }
+   ],
+   "explanation": "P5CS (Prolin-Synthese aus Glutamat, reduktiver Weg) sitzt in filamentösen Mitochondrien ohne Cristae, Komplexe und mtDNA, getrennt von den ATP-Synthase-positiven OXPHOS-Mitochondrien."
+  },
+  {
+   "id": "vl03-gehirn-energieanteil",
+   "type": "single",
+   "topic": "Energiebedarf des Gehirns & Pumpen",
+   "source": "slides",
+   "ref": "VL06 · Folie 17; VL03 · Folie 20",
+   "stem": "Welchen Anteil am Körpergewicht bzw. am Energiebedarf des Körpers hat das menschliche Gehirn etwa?",
+   "options": [
+    {
+     "t": "~2 % des Körpergewichts, ~20 % des Energiebedarfs",
+     "correct": true
+    },
+    {
+     "t": "~20 % des Körpergewichts, ~2 % des Energiebedarfs",
+     "correct": false
+    },
+    {
+     "t": "~2 % des Körpergewichts, ~2 % des Energiebedarfs",
+     "correct": false
+    },
+    {
+     "t": "~10 % des Körpergewichts, ~50 % des Energiebedarfs",
+     "correct": false
+    }
+   ],
+   "explanation": "1 g Gehirn verbraucht etwa so viel ATP pro Minute wie 1 g Beinmuskel beim Marathonlauf – ein unverhältnismäßig hoher Energiebedarf."
+  },
+  {
+   "id": "vl03-exam-energetics",
+   "type": "multi",
+   "topic": "Energiebedarf des Gehirns & Pumpen",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL06 · Folien 19, 22–23, 39; VL03 · Folien 21, 23–24",
+   "stem": "Welche Aussagen zur Energetik treffen zu?",
+   "options": [
+    {
+     "t": "Den prozentual höchsten Anteil am ATP-Verbrauch hat die Na⁺/K⁺-Pumpe.",
+     "correct": true
+    },
+    {
+     "t": "ATP wird generiert, indem H⁺ durch Komplex V (ATP-Synthase) in die Matrix einströmen.",
+     "correct": true
+    },
+    {
+     "t": "ATP wird generiert, indem Komplex V H⁺ aus der Matrix in den Intermembranraum pumpt.",
+     "correct": false
+    },
+    {
+     "t": "Den größten Anteil (~75 %) am Energieverbrauch des Gehirns haben Protein- und Lipidumsatz.",
+     "correct": false
+    },
+    {
+     "t": "Das Gehirn macht ~20 % des Körpergewichts aus, verbraucht aber nur ~2 % der Energie.",
+     "correct": false
+    }
+   ],
+   "note": "Im Protokoll sind nur die beiden zutreffenden Aussagen überliefert; die falschen Optionen wurden aus den Folien ergänzt.",
+   "explanation": "~75 % der Hirnenergie gehen in die Signalübertragung (Aktionspotentiale, postsynaptische Ströme, Ruhepotential) – vor allem für die Na⁺/K⁺-ATPase, die die Gradienten wiederherstellt (allgemein ~25 % des zellulären ATP). Die ATP-Synthase nutzt den H⁺-Rückstrom vom Intermembranraum in die Matrix."
+  },
+  {
+   "id": "vl03-energieverbrauch-ap",
+   "type": "single",
+   "topic": "Energiebedarf des Gehirns & Pumpen",
+   "source": "slides",
+   "ref": "VL03 · Folie 21; VL06 · Folie 19",
+   "stem": "Welcher einzelne Prozess hat laut Tabelle der Vorlesung (nach Attwell & Laughlin 2001) den größten Anteil am Energieverbrauch des Gehirns?",
+   "options": [
+    {
+     "t": "Aktionspotentiale",
+     "correct": true
+    },
+    {
+     "t": "Postsynaptische Rezeptoren",
+     "correct": false
+    },
+    {
+     "t": "Aufrechterhaltung des Ruhepotentials",
+     "correct": false
+    },
+    {
+     "t": "Glutamat-Recycling",
+     "correct": false
+    },
+    {
+     "t": "Phospholipid- und Membranumsatz",
+     "correct": false
+    }
+   ],
+   "explanation": "Signalübertragung ≈ 75 %: Aktionspotentiale 35,3 %, postsynaptische Rezeptoren 25,5 %, Ruhepotential 9,8 %, Glutamat-Recycling 2,3 %, postsynaptisches Ca²⁺ 2,3 %. Grundaktivitäten ≈ 25 % (Membranen ~5 %, Proteinumsatz ~2 %, Transport, Protonenleck). Hinweis: In neueren Bilanzen für den Kortex (Howarth et al. 2012) liegen die postsynaptischen Rezeptoren vorn – für die Klausur gelten die Folienwerte."
+  },
+  {
+   "id": "vl03-energiebedarf-open",
+   "type": "open",
+   "topic": "Energiebedarf des Gehirns & Pumpen",
+   "source": "slides",
+   "ref": "VL03 · Folien 21, 26; VL06 · Folie 19",
+   "stem": "Discussion: Nennen Sie Beispiele für den Energieverbrauch im Gehirn. Warum haben Neurone einen so hohen Energiebedarf? (3 Punkte)",
+   "points": [
+    "Signalübertragung verbraucht ~75 % der Energie",
+    "Aktionspotentiale (laut Folie größter Einzelposten, ~35 %)",
+    "Postsynaptische Rezeptoren/Ströme (~25 %)",
+    "Aufrechterhaltung des Ruhepotentials (~10 %)",
+    "Glutamat-Recycling und postsynaptisches Ca²⁺ (je ~2 %)",
+    "Na⁺/K⁺-ATPase muss die Ionengradienten ständig wiederherstellen",
+    "Grundaktivitäten (~25 %): Membran- und Proteinumsatz, axonaler Transport, Protonenleck"
+   ],
+   "need": 3,
+   "explanation": "Der Energiebedarf ist v. a. Signalisierungs-Bedarf: Jeder Ionenfluss (AP, EPSP, Ruhepotential) muss unter ATP-Verbrauch zurückgepumpt werden."
+  },
+  {
+   "id": "vl03-na-k-pumpe",
+   "type": "combo",
+   "topic": "Energiebedarf des Gehirns & Pumpen",
+   "source": "slides",
+   "ref": "VL06 · Folie 22; VL03 · Folie 23",
+   "stem": "Welche Aussagen zur Na⁺/K⁺-Pumpe treffen zu?",
+   "statements": [
+    {
+     "t": "Pro Zyklus werden 3 Na⁺ nach außen und 2 K⁺ nach innen transportiert.",
+     "correct": true
+    },
+    {
+     "t": "Der Schlüsselschritt ist die Phosphorylierung der Pumpe durch ATP.",
+     "correct": true
+    },
+    {
+     "t": "Sie verbraucht etwa 25 % des gesamten ATP einer Zelle.",
+     "correct": true
+    },
+    {
+     "t": "Sie ist eine F-Typ-Pumpe, die den Na⁺-Gradienten zur ATP-Synthese nutzt.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "AB",
+    "ABCD",
+    "AC",
+    "BCD"
+   ],
+   "explanation": "Die Na⁺/K⁺-ATPase ist ATP-getrieben (Phosphorylierung). Ihr Gradient treibt sekundär aktiven Transport anderer Moleküle, sichert osmotisches Gleichgewicht/Zellvolumen und die Weiterleitung elektrischer Signale."
+  },
+  {
+   "id": "vl03-hyperaemie",
+   "type": "single",
+   "topic": "Energiebedarf des Gehirns & Pumpen",
+   "source": "slides",
+   "ref": "VL06 · Folie 18",
+   "stem": "Was versteht man unter funktioneller Hyperämie (BOLD-Antwort)?",
+   "options": [
+    {
+     "t": "Lokale Steigerung der Durchblutung als Antwort auf erhöhte metabolische Aktivität",
+     "correct": true
+    },
+    {
+     "t": "Konstanthaltung der Hirnperfusion trotz Blutdruckschwankungen im Tagesverlauf",
+     "correct": false
+    },
+    {
+     "t": "Lokale Abnahme der Durchblutung bei Aktivität, um die ROS-Bildung zu begrenzen",
+     "correct": false
+    },
+    {
+     "t": "Umstellung der Hirnversorgung von Glucose auf Ketonkörper im Hungerzustand",
+     "correct": false
+    }
+   ],
+   "explanation": "Grundsätzlich hält der Bayliss-Effekt die Hirnperfusion konstant. Ausnahme ist die funktionelle lokale Hyperämie (neurovaskuläre Kopplung): mehr Blutfluss dort, wo Neurone aktiv sind – sichtbar im PET/fMRT."
+  },
+  {
+   "id": "vl03-exam-hauptenergiequelle",
+   "type": "single",
+   "topic": "Energiegewinnung, Redox & ATP",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL06 · Folien 29, 35; VL03 · Folien 28, 35",
+   "stem": "Was ist die Hauptenergiequelle von Neuronen bei normaler Ernährung?",
+   "options": [
+    {
+     "t": "Glucose",
+     "correct": true
+    },
+    {
+     "t": "Proteine",
+     "correct": false
+    },
+    {
+     "t": "Fette",
+     "correct": false
+    },
+    {
+     "t": "Glykogen",
+     "correct": false
+    },
+    {
+     "t": "Laktat",
+     "correct": false
+    }
+   ],
+   "explanation": "„Glucose is the main energy source in the brain“ – unter normalen Bedingungen zu 100 %. Laktat aus Astrozyten ist nur ergänzend, Ketonkörper nur im Fasten (bis 75 %), Glykogen gibt es nur in Glia und nur für Minuten."
+  },
+  {
+   "id": "vl03-exam-energie-nicht",
+   "type": "single",
+   "topic": "Energiegewinnung, Redox & ATP",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL06 · Folien 29, 52–56",
+   "stem": "Was trifft auf die Energieversorgung von Neuronen <b>nicht</b> zu?",
+   "options": [
+    {
+     "t": "Das Gehirn kann in Hungerzuständen Ketonkörper verstoffwechseln.",
+     "correct": false
+    },
+    {
+     "t": "Astrozyten liefern den Neuronen direkt ATP als Energie.",
+     "correct": true
+    },
+    {
+     "t": "Unter normalen Bedingungen ist Glucose die Hauptenergiequelle des Gehirns.",
+     "correct": false
+    },
+    {
+     "t": "Neurone nehmen Glucose über GLUT3 durch erleichterte Diffusion entlang des Gradienten auf.",
+     "correct": false
+    }
+   ],
+   "note": "Optionen C und D im Protokoll unvollständig („…“) – aus den Folien ergänzt. Lösung laut Protokoll: B.",
+   "explanation": "ATP wird weder gespeichert noch zwischen Zellen als Energiesubstrat ausgetauscht. Astrozyten liefern Substrate (Laktat, im Fasten Ketonkörper), aus denen das Neuron selbst ATP bildet."
+  },
+  {
+   "id": "vl03-atp-energiereich",
+   "type": "single",
+   "topic": "Energiegewinnung, Redox & ATP",
+   "source": "slides",
+   "ref": "VL06 · Folien 26, 32",
+   "stem": "Warum ist ATP ein „energiereiches“ Molekül?",
+   "options": [
+    {
+     "t": "Es enthält zwei Phosphoanhydridbindungen, und seine ~4 negativen Ladungen stoßen sich ab",
+     "correct": true
+    },
+    {
+     "t": "Es enthält drei Phosphoanhydridbindungen zwischen Ribose und positiv geladenen Phosphaten",
+     "correct": false
+    },
+    {
+     "t": "Die glykosidische Bindung zwischen Adenin und Ribose speichert den Großteil der Energie",
+     "correct": false
+    },
+    {
+     "t": "Seine Phosphatgruppen sind ungeladen und reagieren daher besonders leicht mit Wasser",
+     "correct": false
+    }
+   ],
+   "explanation": "Die Abstoßung der negativen Ladungen nimmt bei der Hydrolyse ab. ATP ist der wichtigste unmittelbare Donor freier Energie: Seine Hydrolyse verschiebt das Gleichgewicht gekoppelter Reaktionen um den Faktor 10⁸."
+  },
+  {
+   "id": "vl03-redox-multi",
+   "type": "multi",
+   "topic": "Energiegewinnung, Redox & ATP",
+   "source": "slides",
+   "ref": "VL06 · Folien 26, 29–31; VL03 · Folien 29–30",
+   "stem": "Welche Aussagen zu Redoxchemie und Energieüberträgern treffen zu?",
+   "options": [
+    {
+     "t": "Elektronen werden über Carrier übertragen: Pyridinnukleotide (z. B. NAD⁺) oder Flavine (z. B. FAD).",
+     "correct": true
+    },
+    {
+     "t": "Die reduzierten Carrier geben ihre Elektronen über die Elektronentransportkette an O₂ ab.",
+     "correct": true
+    },
+    {
+     "t": "Reduktionskraft wird auch für Biosynthesen und antioxidative Abwehr gebraucht (z. B. NADPH aus dem PPP).",
+     "correct": true
+    },
+    {
+     "t": "ATP-Hydrolyse verschiebt das Gleichgewicht gekoppelter Reaktionen um etwa den Faktor 10⁸.",
+     "correct": true
+    },
+    {
+     "t": "Das Gehirn speichert größere Mengen ATP als Energiereserve.",
+     "correct": false
+    },
+    {
+     "t": "Bei der Oxidation nimmt ein Molekül Elektronen auf.",
+     "correct": false
+    }
+   ],
+   "explanation": "Oxidation = Elektronenabgabe, Reduktion = Elektronenaufnahme. Reduzierte Carrier liefern ihre energiereichen Elektronen entweder an die Atmungskette oder an reduktive Biosynthesen. ATP wird nicht gespeichert, sondern ständig regeneriert."
+  },
+  {
+   "id": "vl03-glykolyse-bevorzugt",
+   "type": "open",
+   "topic": "Glykolyse, Citratzyklus & OXPHOS",
+   "source": "slides",
+   "ref": "VL03 · Folie 40; VL06 · Folie 36",
+   "stem": "Discussion: OXPHOS ist effizienter als Glykolyse. Nennen Sie 2 Gründe bzw. Beispiele, warum Glykolyse trotzdem gegenüber OXPHOS bevorzugt werden kann.",
+   "points": [
+    "Mitochondrien müssen erst in distale Neuronenenden transportiert werden – Glykolyse liefert ATP direkt im Cytosol (z. B. an Synapsen)",
+    "OXPHOS erzeugt ROS – Umschalten auf Glykolyse schützt vor Zelltod",
+    "Warburg-Effekt: Krebszellen/Tumorwachstum setzen bevorzugt auf Glykolyse",
+    "Mitochondrien/OXPHOS kompromittiert oder gehemmt (z. B. Hypoxie/O₂-Mangel, mtDNA-Schäden, Toxine) – Glykolyse liefert ATP auch ohne O₂",
+    "Glykolyse liefert ATP schneller (höhere Rate) bei plötzlich hohem Bedarf – wenn auch mit geringerer Ausbeute"
+   ],
+   "need": 2,
+   "explanation": "Ausbeute: Glykolyse 2 ATP vs. ~32 ATP bei vollständiger Oxidation – Glykolyse ist aber schnell, ortsunabhängig von Mitochondrien und ROS-arm."
+  },
+  {
+   "id": "vl03-anaplerotisch",
+   "type": "single",
+   "topic": "Glykolyse, Citratzyklus & OXPHOS",
+   "source": "slides",
+   "ref": "VL06 · Folien 37–38",
+   "stem": "Was bedeutet „anaplerotisch“ im Zusammenhang mit dem Citratzyklus?",
+   "options": [
+    {
+     "t": "Auffüllend: Reaktionen, die dem Zyklus Zwischenprodukte zuführen (z. B. Glutamat → α-Ketoglutarat)",
+     "correct": true
+    },
+    {
+     "t": "Entziehend: Reaktionen, die dem Zyklus Zwischenprodukte für Biosynthesen entnehmen",
+     "correct": false
+    },
+    {
+     "t": "Sauerstoffunabhängig: Reaktionen, die ohne Atmungskette ATP bereitstellen",
+     "correct": false
+    },
+    {
+     "t": "Entkoppelnd: Reaktionen, die den Protonengradienten ohne ATP-Synthese abbauen",
+     "correct": false
+    }
+   ],
+   "explanation": "Griech. „auffüllen“ (replenish). Aminosäuren speisen an mehreren Stellen ein (z. B. Glutamat → α-KG, Aspartat → Oxalacetat). Umgekehrt werden Zwischenprodukte entnommen: Citrat → Fettsäuren/Cholesterin, Malat → Gluconeogenese, Succinyl-CoA → Porphyrine."
+  },
+  {
+   "id": "vl03-tca-order",
+   "type": "order",
+   "topic": "Glykolyse, Citratzyklus & OXPHOS",
+   "source": "slides",
+   "ref": "VL06 · Folien 37–38",
+   "stem": "Bringen Sie die Zwischenprodukte des Citratzyklus ab Citrat in die richtige Reihenfolge.",
+   "items": [
+    "Citrat",
+    "Isocitrat",
+    "α-Ketoglutarat",
+    "Succinyl-CoA",
+    "Succinat",
+    "Fumarat",
+    "Malat"
+   ],
+   "explanation": "Oxalacetat + Acetyl-CoA → Citrat → Isocitrat → α-Ketoglutarat (CO₂, NADH) → Succinyl-CoA (CO₂, NADH) → Succinat (ATP/GTP) → Fumarat (FADH₂) → Malat → Oxalacetat (NADH)."
+  },
+  {
+   "id": "vl03-tca-substratkette",
+   "type": "single",
+   "topic": "Glykolyse, Citratzyklus & OXPHOS",
+   "source": "slides",
+   "ref": "VL06 · Folie 38",
+   "stem": "An welchem Schritt des Citratzyklus wird direkt ATP (bzw. GTP) gebildet?",
+   "options": [
+    {
+     "t": "Succinyl-CoA → Succinat (Succinyl-CoA-Synthetase)",
+     "correct": true
+    },
+    {
+     "t": "Isocitrat → α-Ketoglutarat (Isocitrat-Dehydrogenase)",
+     "correct": false
+    },
+    {
+     "t": "Succinat → Fumarat (Succinat-Dehydrogenase)",
+     "correct": false
+    },
+    {
+     "t": "Malat → Oxalacetat (Malat-Dehydrogenase)",
+     "correct": false
+    }
+   ],
+   "explanation": "Substratkettenphosphorylierung an der Succinyl-CoA-Synthetase. Die Dehydrogenasen liefern NADH (Isocitrat-, α-KG-, Malat-DH) bzw. FADH₂ (Succinat-DH). Bilanz für 2 Pyruvat: 6 CO₂, 2 GTP, 8 NADH, 2 FADH₂."
+  },
+  {
+   "id": "vl03-oxphos-multi",
+   "type": "multi",
+   "topic": "Glykolyse, Citratzyklus & OXPHOS",
+   "source": "slides",
+   "ref": "VL06 · Folien 39, 41; VL03 · Folien 37, 43",
+   "stem": "Welche Aussagen zur oxidativen Phosphorylierung (OXPHOS) treffen zu?",
+   "options": [
+    {
+     "t": "Elektronen fließen von NADH über die Komplexe I, III und IV zu O₂; dabei werden Protonen aus der Matrix gepumpt.",
+     "correct": true
+    },
+    {
+     "t": "Die protonenmotorische Kraft besteht aus einem pH-Gradienten und einem elektrischen Membranpotential.",
+     "correct": true
+    },
+    {
+     "t": "ATP wird synthetisiert, wenn Protonen durch Komplex V in die Matrix zurückfließen.",
+     "correct": true
+    },
+    {
+     "t": "O₂ ist terminaler Elektronenakzeptor und wird an Komplex IV zu Wasser reduziert.",
+     "correct": true
+    },
+    {
+     "t": "Komplex II ist die wichtigste Protonenpumpe der Atmungskette.",
+     "correct": false
+    },
+    {
+     "t": "Die elektronenmotorische Kraft wird ohne Protonengradient direkt in ATP umgewandelt.",
+     "correct": false
+    }
+   ],
+   "explanation": "Elektronenmotorische Kraft → protonenmotorische Kraft → Phosphorylierungspotential. Komplex V: ADP + Pᵢ binden, Konformationsänderung presst sie zu ATP zusammen, offener Zustand setzt ATP frei."
+  },
+  {
+   "id": "vl03-etc-order",
+   "type": "order",
+   "topic": "Glykolyse, Citratzyklus & OXPHOS",
+   "source": "slides",
+   "ref": "VL06 · Folien 39–41",
+   "stem": "Bringen Sie die Stationen des Elektronenflusses in der Atmungskette in die richtige Reihenfolge.",
+   "items": [
+    "NADH",
+    "Komplex I",
+    "Ubichinon (Q-Pool)",
+    "Komplex III",
+    "Cytochrom c",
+    "Komplex IV",
+    "O₂ → H₂O"
+   ],
+   "explanation": "NADH gibt seine Elektronen an Komplex I, über Ubichinon (hier speist auch Komplex II/FADH₂ ein) gelangen sie zu Komplex III, über Cytochrom c zu Komplex IV (Cytochrom-c-Oxidase), der O₂ zu Wasser reduziert. Komplexe I, III und IV pumpen dabei Protonen."
+  },
+  {
+   "id": "vl03-oxphos-rueckwaerts",
+   "type": "single",
+   "topic": "Glykolyse, Citratzyklus & OXPHOS",
+   "source": "slides",
+   "ref": "VL03 · Folie 41",
+   "stem": "Discussion: Kann OXPHOS rückwärts laufen? Was passiert, wenn der Protonengradient stark absinkt?",
+   "options": [
+    {
+     "t": "Die ATP-Synthase läuft als ATPase: Sie hydrolysiert ATP und pumpt H⁺ aus der Matrix",
+     "correct": true
+    },
+    {
+     "t": "Nichts – die ATP-Synthase ist irreversibel und stoppt bei fehlendem Gradienten",
+     "correct": false
+    },
+    {
+     "t": "Die Atmungskette überträgt Elektronen von H₂O zurück auf NAD⁺ und bildet NADH",
+     "correct": false
+    },
+    {
+     "t": "Die ATP-Synthase pumpt verstärkt H⁺ in die Matrix, um dort mehr ATP zu bilden",
+     "correct": false
+    }
+   ],
+   "explanation": "Die ATP-Synthase ist eine vollständig reversible Maschine; die Richtung bestimmt das thermodynamische Gleichgewicht. Bei erschöpftem Gradienten verbraucht sie ATP, um das Membranpotential zu halten und den Zelltod zu verhindern."
+  },
+  {
+   "id": "vl03-oxphos-gehemmt",
+   "type": "open",
+   "topic": "Glykolyse, Citratzyklus & OXPHOS",
+   "source": "slides",
+   "ref": "VL03 · Folien 39, 42; VL06 · Folie 43",
+   "stem": "Discussion: Nennen Sie 3 Beispiele, wodurch OXPHOS in der Natur oder im Labor gehemmt bzw. beeinträchtigt werden kann.",
+   "points": [
+    "Hypoxie",
+    "Hitzestress",
+    "mtDNA-Schäden",
+    "Defekte der Atmungskette",
+    "Pestizide (z. B. Rotenon, Komplex I → Parkinson)",
+    "Andere Chemikalien/Mitochondrientoxine (z. B. Oligomycin, Cyanid, MPP⁺, Entkoppler wie FCCP)"
+   ],
+   "need": 3,
+   "explanation": "OXPHOS ist auf O₂, intakte mtDNA und funktionierende Komplexe angewiesen; Umweltgifte, die Komplex I hemmen (Rotenon, MPP⁺), sind mit Parkinson assoziiert."
+  },
+  {
+   "id": "vl03-exam-ros-antioxidans",
+   "type": "open",
+   "topic": "ROS & Antioxidantien",
+   "source": "exam",
+   "exam": "WS24/25, WS25/26",
+   "ref": "VL06 · Folien 42, 44, 51; VL03 · Folie 53",
+   "stem": "Nennen Sie je ein Beispiel für eine reaktive Sauerstoffspezies (ROS) und für einen antioxidativen Mechanismus.",
+   "points": [
+    {
+     "t": "Superoxid (O₂•⁻) aus dem Elektronenleck der Atmungskette",
+     "g": "ROS"
+    },
+    {
+     "t": "Superoxid aus dem Citratzyklus (α-Ketoglutarat-Dehydrogenase)",
+     "g": "ROS"
+    },
+    {
+     "t": "H₂O₂, z. B. aus der Monoaminoxidase (MAO)",
+     "g": "ROS"
+    },
+    {
+     "t": "Hydroxylradikal (•OH) aus H₂O₂ + Metallionen",
+     "g": "ROS"
+    },
+    {
+     "t": "Peroxynitrit (ONOO⁻) aus NO + O₂•⁻",
+     "g": "ROS"
+    },
+    {
+     "t": "Superoxid-Dismutase (SOD): O₂•⁻ → H₂O₂",
+     "g": "Antioxidativer Mechanismus"
+    },
+    {
+     "t": "Glutathion-System (Glutathion-Peroxidase GPx, Glutathion-Reduktase, NADPH)",
+     "g": "Antioxidativer Mechanismus"
+    },
+    {
+     "t": "Thioredoxin/Thioredoxin-Reduktase, Peroxiredoxin, Glutaredoxin",
+     "g": "Antioxidativer Mechanismus"
+    },
+    {
+     "t": "(milde) Entkopplung bzw. leichte Senkung des Membranpotentials",
+     "g": "Antioxidativer Mechanismus"
+    },
+    {
+     "t": "Katalase: 2 H₂O₂ → 2 H₂O + O₂ (v. a. peroxisomal)",
+     "g": "Antioxidativer Mechanismus"
+    },
+    {
+     "t": "Nicht-enzymatische Radikalfänger, z. B. Vitamin E (α-Tocopherol), Vitamin C (Ascorbat)",
+     "g": "Antioxidativer Mechanismus"
+    }
+   ],
+   "explanation": "Folien-Lösung (Question theme 2 / Discussion VI): Quellen = Superoxid (ETC-Leck, TCA), H₂O₂ (MAO); Schutz = SOD, mitochondriale Enzyme (GPx), Glutathion-System, Entkopplung, milde Senkung des MMP. Die Folien-Lösung ist nicht abschließend – Lehrbuch-Antioxidantien wie Katalase oder Vitamin C/E zählen ebenfalls."
+  },
+  {
+   "id": "vl03-exam-radikal-ros",
+   "type": "open",
+   "topic": "ROS & Antioxidantien",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL06 · Folien 42, 44, 50",
+   "stem": "Nennen Sie ein freies Radikal und ein ROS.",
+   "points": [
+    {
+     "t": "Superoxid-Radikal (O₂•⁻)",
+     "g": "Freies Radikal"
+    },
+    {
+     "t": "Hydroxyl-Radikal (•OH)",
+     "g": "Freies Radikal"
+    },
+    {
+     "t": "Stickstoffmonoxid (NO•) – Radikal, aber reaktive Stickstoffspezies (RNS), kein ROS i. e. S.",
+     "g": "Freies Radikal"
+    },
+    {
+     "t": "Lipid-/Lipidperoxylradikal (L•, LOO•) aus der Lipidperoxidation (VL11 Folie 20)",
+     "g": "Freies Radikal"
+    },
+    {
+     "t": "Wasserstoffperoxid (H₂O₂)",
+     "g": "ROS"
+    },
+    {
+     "t": "Superoxid (O₂•⁻) oder Hydroxylradikal (•OH) – Radikale zählen ebenfalls zu den ROS",
+     "g": "ROS"
+    }
+   ],
+   "answer": "Ideal: ein Radikal (O₂•⁻ oder •OH) und H₂O₂ als ROS, das selbst kein Radikal ist (Radikale zählen aber ebenfalls zu den ROS). Auch NO• ist ein freies Radikal (RNS, kein ROS im engeren Sinn).",
+   "note": "Zweiter Teil von WS23/24 Frage 32 (der Teil zum Pentosephosphatweg ist als eigene Frage umgesetzt).",
+   "explanation": "Radikale tragen ein ungepaartes Elektron (O₂•⁻; •OH = reaktivstes, t½ ~10⁻⁹ s). H₂O₂ hat kein ungepaartes Elektron, ist relativ stabil und dient als Signalmolekül – reagiert aber mit Metallionen zu •OH."
+  },
+  {
+   "id": "vl03-sauerstoff-komplex4",
+   "type": "single",
+   "topic": "ROS & Antioxidantien",
+   "source": "slides",
+   "ref": "VL06 · Folie 41; VL03 · Folie 43",
+   "stem": "Sauerstoff ist toxisch, wird aber trotzdem benötigt. Welche Rolle spielt O₂ in der Atmungskette?",
+   "options": [
+    {
+     "t": "Terminaler Elektronenakzeptor: wird an Komplex IV (Cytochrom-c-Oxidase) zu Wasser reduziert",
+     "correct": true
+    },
+    {
+     "t": "Elektronendonor für Komplex I: oxidiert dort NADH zu NAD⁺",
+     "correct": false
+    },
+    {
+     "t": "Substrat der ATP-Synthase: wird für die Phosphorylierung von ADP verbraucht",
+     "correct": false
+    },
+    {
+     "t": "Wird an Komplex III zu H₂O₂ umgesetzt, das den Protonengradienten aufbaut",
+     "correct": false
+    }
+   ],
+   "explanation": "„Oxygen is toxic but is needed to accept electrons and is reduced to water.“ Unvollständige Reduktion (Elektronenleck) erzeugt dagegen ROS."
+  },
+  {
+   "id": "vl03-ros-signal",
+   "type": "multi",
+   "topic": "ROS & Antioxidantien",
+   "source": "slides",
+   "ref": "VL06 · Folie 44; VL03 · Folie 45",
+   "stem": "Welche Aussagen zu mitochondrialen ROS und Antioxidantien treffen zu?",
+   "options": [
+    {
+     "t": "Die Superoxid-Dismutase (SOD) wandelt Superoxid in H₂O₂ um.",
+     "correct": true
+    },
+    {
+     "t": "Aus H₂O₂ kann in Gegenwart von Metallionen das Hydroxylradikal (OH•) entstehen.",
+     "correct": true
+    },
+    {
+     "t": "H₂O₂ ist ein Signalmolekül: niedrige Spiegel fördern Proliferation, hohe führen zu Wachstumsstopp/Apoptose.",
+     "correct": true
+    },
+    {
+     "t": "H₂O₂ wird u. a. durch GPx, Peroxiredoxin und das Thioredoxin-System entgiftet.",
+     "correct": true
+    },
+    {
+     "t": "Das Hydroxylradikal hat unter den ROS die längste Halbwertszeit.",
+     "correct": false
+    },
+    {
+     "t": "Superoxid ist kein Radikal und deshalb für die Zelle harmlos.",
+     "correct": false
+    }
+   ],
+   "explanation": "O₂ → O₂•⁻ → H₂O₂ → OH• → H₂O. Halbwertszeiten ~10⁻⁶ s, 10⁻⁵ s, 10⁻⁹ s – OH• ist am kurzlebigsten und reaktivsten (Reduktionspotential 2,31 V). H₂O₂: ~10⁻⁸ M Proliferation, 10⁻⁶ M Wachstumsstopp, 10⁻⁴ M Apoptose."
+  },
+  {
+   "id": "vl03-exam-ppp",
+   "type": "open",
+   "topic": "Pentosephosphatweg & Glutathion",
+   "source": "exam",
+   "exam": "WS23/24, WS25/26",
+   "ref": "VL06 · Folien 45–50; VL03 · Folien 46–52",
+   "stem": "Nennen Sie ein Produkt des oxidativen Pentosephosphatwegs (PPP) und eine Wirkung – wofür ist der PPP für Neurone wichtig?",
+   "points": [
+    {
+     "t": "NADPH (Reduktionskraft)",
+     "g": "Produkt"
+    },
+    {
+     "t": "NADPH → Reduktion von Glutathion (GSSG → 2 GSH) = antioxidative Abwehr gegen ROS",
+     "g": "Wirkung"
+    },
+    {
+     "t": "NADPH → Vorstufen für Cholesterin, Hormone (Steroide) und Fettsäuren",
+     "g": "Wirkung"
+    },
+    {
+     "t": "Ribose-5-phosphat",
+     "g": "Produkt"
+    },
+    {
+     "t": "Ribose-5-phosphat → Nukleotide (DNA/RNA) und Nukleotid-Cofaktoren (NAD, FAD, CoA)",
+     "g": "Wirkung"
+    },
+    {
+     "t": "Recycling von Zuckern (Rückführung zu Fructose-6-phosphat/Glykolyse)",
+     "g": "Wirkung"
+    }
+   ],
+   "note": "WS25/26: „Ein Produkt des oxidativen PPP und eine Wirkung“; WS23/24 Frage 32 (1. Teil): „Nennen Sie eine Sache, wofür der PPP für Neurone wichtig ist“ – zusammengeführt. Der Teil „freies Radikal und ROS“ ist eine eigene Frage.",
+   "explanation": "Der PPP hat nicht das Ziel, ATP zu bilden: Die oxidative Phase liefert NADPH und Ribose-5-phosphat. Für Neurone besonders wichtig: NADPH für das Glutathion-System gegen die ROS aus ihrer hohen OXPHOS-Aktivität."
+  },
+  {
+   "id": "vl03-ppp-ziel",
+   "type": "single",
+   "topic": "Pentosephosphatweg & Glutathion",
+   "source": "slides",
+   "ref": "VL06 · Folien 35, 45–46",
+   "stem": "Welche Aussage zum Pentosephosphatweg (PPP) trifft zu?",
+   "options": [
+    {
+     "t": "Er zweigt von der Glykolyse ab und liefert Intermediate und Reduktionskraft – nicht ATP",
+     "correct": true
+    },
+    {
+     "t": "Er ist nach OXPHOS die zweitwichtigste ATP-Quelle des Neurons",
+     "correct": false
+    },
+    {
+     "t": "Er läuft in der Mitochondrienmatrix und speist NADH direkt in Komplex I ein",
+     "correct": false
+    },
+    {
+     "t": "Er liefert NADH für die Glutathion-Reduktase und Acetyl-CoA für den Citratzyklus",
+     "correct": false
+    }
+   ],
+   "explanation": "„PPP – an ancient metabolic pathway (and the goal is not to make ATP)“: Er beginnt am Glucose-6-phosphat (Cytosol) und liefert NADPH (nicht NADH!) sowie Ribose-5-phosphat für die Nukleotidsynthese."
+  },
+  {
+   "id": "vl03-ppp-produkte",
+   "type": "multi",
+   "topic": "Pentosephosphatweg & Glutathion",
+   "source": "slides",
+   "ref": "VL06 · Folien 47–48; VL03 · Folien 48–49, 52",
+   "stem": "Wofür werden die Produkte des Pentosephosphatwegs benötigt?",
+   "options": [
+    {
+     "t": "Ribose-5-phosphat → Nukleotide für DNA und RNA",
+     "correct": true
+    },
+    {
+     "t": "Ribose-5-phosphat → Nukleotid-Cofaktoren wie NAD, FAD und CoA",
+     "correct": true
+    },
+    {
+     "t": "NADPH → Vorstufen für Cholesterin, Hormone und Fettsäuren",
+     "correct": true
+    },
+    {
+     "t": "NADPH → Reduktion von Glutathion (antioxidative Abwehr)",
+     "correct": true
+    },
+    {
+     "t": "NADPH → direkte Einspeisung von Elektronen in Komplex I",
+     "correct": false
+    },
+    {
+     "t": "Ribose-5-phosphat → Bildung von Laktat für den Laktat-Shuttle",
+     "correct": false
+    }
+   ],
+   "explanation": "Discussion VI: Recycling von Zuckern, Ribose-5-phosphat für Nukleotide und Cofaktoren, Steroid- und Lipidbiosynthese – und vor allem NADPH für das Glutathion-System."
+  },
+  {
+   "id": "vl03-glutathion-combo",
+   "type": "combo",
+   "topic": "Pentosephosphatweg & Glutathion",
+   "source": "slides",
+   "ref": "VL06 · Folien 49–50; VL03 · Folien 50–51",
+   "stem": "Welche Aussagen zu Glutathion treffen zu?",
+   "statements": [
+    {
+     "t": "Die Glutathion-Reduktase reduziert oxidiertes Glutathion (GSSG) mit NADPH zu zwei GSH.",
+     "correct": true
+    },
+    {
+     "t": "Reduziertes Glutathion (GSH) wirkt als Sulfhydryl-Puffer und schützt vor Peroxidation und Proteinschäden.",
+     "correct": true
+    },
+    {
+     "t": "Die Glutathion-Peroxidase entgiftet H₂O₂, wobei GSH zu GSSG oxidiert wird.",
+     "correct": true
+    },
+    {
+     "t": "Glutathion ist ein Dipeptid aus Glutamat und Cystein, das Elektronen auf NADP⁺ überträgt.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "AB",
+    "ABCD",
+    "AC",
+    "BCD"
+   ],
+   "explanation": "GSH ist ein Tripeptid (γ-Glu-Cys-Gly); zwei GSH bilden über eine Disulfidbrücke GSSG. Weitere Funktion laut Folie: Aufrechterhaltung des Eisenstatus. NADPH reduziert GSSG – nicht umgekehrt."
+  },
+  {
+   "id": "vl03-glut3",
+   "type": "single",
+   "topic": "Substrat-Shuttling & Laktat-Shuttle",
+   "source": "slides",
+   "ref": "VL06 · Folie 54",
+   "stem": "Wie nehmen Neurone Glucose auf?",
+   "options": [
+    {
+     "t": "Über GLUT3 durch erleichterte Diffusion entlang des Gefälles (Blut ~5 mM, Hirn ~1–2 mM)",
+     "correct": true
+    },
+    {
+     "t": "Über SGLT1 durch sekundär aktiven Na⁺-Glucose-Cotransport gegen den Gradienten",
+     "correct": false
+    },
+    {
+     "t": "Über MCT2 im Symport mit H⁺, da GLUT-Transporter nur auf Astrozyten vorkommen",
+     "correct": false
+    },
+    {
+     "t": "Gar nicht direkt – nur als Laktat, das Astrozyten aus Glucose bilden",
+     "correct": false
+    }
+   ],
+   "explanation": "„Glucose is taken up by neurons based on gradient facilitated transport“: GLUT1 an Kapillarendothel/Astrozyten, GLUT3 an Neuronen. MCT2 transportiert Laktat, nicht Glucose."
+  },
+  {
+   "id": "vl03-laktat-shuttle-multi",
+   "type": "multi",
+   "topic": "Substrat-Shuttling & Laktat-Shuttle",
+   "source": "slides",
+   "ref": "VL06 · Folien 55–56",
+   "stem": "Welche Aussagen zum Astrozyten-Neuron-Laktat-Shuttle treffen zu?",
+   "options": [
+    {
+     "t": "Astrozyten bilden Laktat aus Glykogen → Glucose → Pyruvat mithilfe der LDH-5.",
+     "correct": true
+    },
+    {
+     "t": "Laktat verlässt Astrozyten über MCT1/4 und gelangt über MCT2 in Neurone.",
+     "correct": true
+    },
+    {
+     "t": "Vorteil von Laktat: Das Neuron umgeht die Glykolyse und speist Pyruvat direkt in die Mitochondrien ein.",
+     "correct": true
+    },
+    {
+     "t": "Er gewinnt v. a. bei vorübergehendem Glucosemangel (hohe synaptische Aktivität, Hypoperfusion) an Bedeutung.",
+     "correct": true
+    },
+    {
+     "t": "LDH-5 ist vor allem in Neuronen, LDH-1 vor allem in Astrozyten exprimiert.",
+     "correct": false
+    },
+    {
+     "t": "Seine energetische Bedeutung ist unumstritten und stöchiometrisch eindeutig belegt.",
+     "correct": false
+    }
+   ],
+   "explanation": "LDH-5 hoch in Astrozyten, LDH-1 hoch in Neuronen. Die Vorlesung betont die Kontroverse: Es gibt Hinweise, dass die Stöchiometrie gegen einen energetisch bedeutsamen Laktat-Shuttle spricht."
+  },
+  {
+   "id": "vl03-fasten-combo",
+   "type": "combo",
+   "topic": "Substrat-Shuttling & Laktat-Shuttle",
+   "source": "slides",
+   "ref": "VL06 · Folien 29, 53",
+   "stem": "Welche Aussagen zur Energieversorgung des Gehirns im Hungerzustand (Fasten) treffen zu?",
+   "statements": [
+    {
+     "t": "Ketonkörper können im Fasten bis zu ~75 % des Energiebedarfs des Gehirns decken.",
+     "correct": true
+    },
+    {
+     "t": "Neurone verwerten Fettsäuren direkt als Hauptenergiequelle.",
+     "correct": false
+    },
+    {
+     "t": "Ketonkörper werden von Neuronen aufgenommen und im Citratzyklus verwertet.",
+     "correct": true
+    },
+    {
+     "t": "Das Glykogen der Gliazellen reicht aus, um das Gehirn mehrere Tage zu versorgen.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "AC",
+    "A",
+    "ABC",
+    "ACD",
+    "CD"
+   ],
+   "explanation": "Fettsäuren sind für den Körper (35 %) wichtig, im Gehirn spielen sie direkt kaum eine Rolle; im Fasten werden aus ihnen Ketonkörper, die Neurone (über MCT) aufnehmen und in den TCA einspeisen. Glia-Glykogen reicht nur kurzfristig (Minuten)."
+  },
+  {
+   "id": "vl03-exam-glutamat-denovo",
+   "type": "single",
+   "topic": "Substrat-Shuttling & Laktat-Shuttle",
+   "source": "exam",
+   "exam": "WS23/24, WS24/25, WS25/26",
+   "ref": "VL07 · Folien 7, 9–11; VL06 · Folie 37",
+   "stem": "Die De-novo-Synthese von Glutamat kann zum Problem werden, weil …",
+   "options": [
+    {
+     "t": "α-Ketoglutarat dem Citratzyklus (TCA) entzogen wird",
+     "correct": true
+    },
+    {
+     "t": "sie einen sekundär aktiven Transport von Glucose erfordert",
+     "correct": false
+    },
+    {
+     "t": "dabei Laktat aus den Astrozyten diffundiert",
+     "correct": false
+    },
+    {
+     "t": "dafür Ketonkörper als Kohlenstoffquelle benötigt werden",
+     "correct": false
+    }
+   ],
+   "note": "WS24/25: 4. Option im Protokoll unvollständig („…“) – ergänzt. WS23/24 Frage 15 (Lösung „vergessen“) enthielt die inhaltsgleiche Option „Die Produktion von GABA und Glutamat entzieht dem Citratzyklus α-Ketoglutarat“. Die Energetik-Folien zeigen nur Glutamat → α-KG als anaplerotischen Zufluss (VL06 Folie 37); die Begründung steht in VL07.",
+   "explanation": "Glutamat entsteht aus α-Ketoglutarat (Glucose liefert das Kohlenstoffgerüst). Jedes neu synthetisierte Glutamat (und daraus GABA) entzieht dem TCA ein Zwischenprodukt, das anaplerotisch (v. a. Pyruvat-Carboxylase in Astrozyten) nachgeliefert werden muss – deshalb wird Glutamat über den Glutamin-Glutamat-Zyklus recycelt."
+  },
+  {
+   "id": "vl03-substrattransport-open",
+   "type": "open",
+   "topic": "Substrat-Shuttling & Laktat-Shuttle",
+   "source": "slides",
+   "ref": "VL06 · Folien 52–57",
+   "stem": "Question theme 3: Nennen Sie 2 Beispiele für den Transport von Substraten bzw. Stoffwechselintermediaten durch andere Gehirnzellen zu Neuronen.",
+   "points": [
+    "Laktat-Shuttle (Astrozyt → Neuron, MCT1/4 → MCT2)",
+    "Pyruvat-Shuttle",
+    "Glutamat/Glutamin (Glutamin-Glutamat-Zyklus)",
+    "Cholesterin-Transport",
+    "Ketonkörper (im Fasten)"
+   ],
+   "need": 2,
+   "explanation": "„Brain cells work together to provide metabolic support under different conditions“ – Gliazellen versorgen Neurone mit Substraten statt mit ATP."
+  }
+ ]
+}

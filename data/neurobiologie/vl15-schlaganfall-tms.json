@@ -1,0 +1,625 @@
+{
+ "id": "vl15",
+ "title": "VL15 · Schlaganfall & TMS",
+ "short": "Schlaganfall",
+ "color": "#d94848",
+ "topics": [
+  "Schlaganfall: Formen & Epidemiologie",
+  "Pathophysiologie der Ischämie",
+  "Ätiologie: Makro-, Mikroangiopathie, Kardioembolie",
+  "Penumbra & Akut-Therapie",
+  "Topische Diagnostik & Aphasien",
+  "Schlaganfall als Netzwerkstörung",
+  "Hirnstimulation"
+ ],
+ "questions": [
+  {
+   "id": "vl15-schlaganfall-anteile",
+   "type": "single",
+   "topic": "Schlaganfall: Formen & Epidemiologie",
+   "source": "slides",
+   "ref": "VL15 · Folien 4, 19",
+   "stem": "Wie verteilen sich die Schlaganfälle laut Vorlesung ungefähr auf die einzelnen Formen?",
+   "options": [
+    {
+     "t": "ca. 85 % ischämisch; ca. 15 % hämorrhagisch, davon ca. 10 % intrazerebrale Blutung und ca. 5 % Subarachnoidalblutung",
+     "correct": true
+    },
+    {
+     "t": "ca. 85 % ischämisch; ca. 15 % hämorrhagisch, davon ca. 5 % intrazerebrale Blutung und ca. 10 % Subarachnoidalblutung",
+     "correct": false
+    },
+    {
+     "t": "ca. 65 % ischämisch; ca. 35 % hämorrhagisch, davon ca. 25 % intrazerebrale Blutung und ca. 10 % Subarachnoidalblutung",
+     "correct": false
+    },
+    {
+     "t": "ca. 50 % ischämisch; ca. 50 % hämorrhagisch, davon ca. 35 % intrazerebrale Blutung und ca. 15 % Subarachnoidalblutung",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 4 und Take-home (Folie 19): Die zerebrale Ischämie ist mit ca. 85 % die häufigste Form des Schlaganfalls. Hämorrhagisch sind ca. 15 %: intrazerebrale Blutung (Blutung ins Hirngewebe) ca. 10 %, Subarachnoidalblutung (Blutung in den Subarachnoidalraum) ca. 5 %."
+  },
+  {
+   "id": "vl15-epidemiologie",
+   "type": "combo",
+   "topic": "Schlaganfall: Formen & Epidemiologie",
+   "source": "slides",
+   "ref": "VL15 · Folie 5",
+   "stem": "Welche Aussagen zur Epidemiologie des Schlaganfalls treffen laut Vorlesung zu?",
+   "statements": [
+    {
+     "t": "Gemessen in DALYs (disability-adjusted life years) ist der Schlaganfall weltweit die häufigste Ursache für Tod und Behinderung.",
+     "correct": false
+    },
+    {
+     "t": "Die Inzidenz der zerebralen Ischämie liegt bei ca. 150–250 Fällen pro 100.000 Einwohner pro Jahr.",
+     "correct": true
+    },
+    {
+     "t": "Der Schlaganfall ist die zweithäufigste Todesursache.",
+     "correct": true
+    },
+    {
+     "t": "Für die USA wird bis 2050 ein deutlicher Anstieg der Zahl der Schlaganfälle vor allem in den höheren Altersgruppen prognostiziert.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "BCD",
+    "CD",
+    "ABCD",
+    "BD",
+    "BC"
+   ],
+   "explanation": "Folie 5: Inzidenz 150–250/100.000 Einwohner pro Jahr (zerebrale Ischämie); der Schlaganfall ist die zweithäufigste Todesursache und die <b>dritt</b>häufigste Ursache für Tod und Behinderung (in DALYs) – Aussage A ist daher falsch. Im DALY-Diagramm (GBD 2016) hat der Schlaganfall etwa ab 40 Jahren den größten Anteil unter den neurologischen Erkrankungen (ab 90 Jahren überwiegen Alzheimer und andere Demenzen); die Prognose für die USA (Howard et al. 2012) zeigt für 2050 v. a. bei den ≥ 85-Jährigen deutlich mehr Schlaganfälle."
+  },
+  {
+   "id": "vl15-gehirn-energiebedarf",
+   "type": "single",
+   "topic": "Pathophysiologie der Ischämie",
+   "source": "slides",
+   "ref": "VL15 · Folie 6",
+   "stem": "Das Gehirn macht nur ca. 2 % des Körpergewichts aus. Welche Anteile am Herzminutenvolumen und am O₂-Verbrauch des Körpers entfallen laut Vorlesung auf das Gehirn?",
+   "options": [
+    {
+     "t": "ca. 2 % des Herzminutenvolumens, ca. 20 % des O₂-Verbrauchs",
+     "correct": false
+    },
+    {
+     "t": "ca. 15 % des Herzminutenvolumens, ca. 20 % des O₂-Verbrauchs",
+     "correct": true
+    },
+    {
+     "t": "ca. 50 % des Herzminutenvolumens, ca. 20 % des O₂-Verbrauchs",
+     "correct": false
+    },
+    {
+     "t": "ca. 20 % des Herzminutenvolumens, ca. 15 % des O₂-Verbrauchs",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 6: Gehirn = 2 % des Körpergewichts, aber 15 % des Herzminutenvolumens und 20 % des O₂-Verbrauchs. Wegen dieses hohen Energiebedarfs reagiert das Hirngewebe sehr empfindlich auf eine Minderdurchblutung (Energieumsatz-Schwellen im Schema rechts)."
+  },
+  {
+   "id": "vl15-ischaemische-kaskade",
+   "type": "combo",
+   "topic": "Pathophysiologie der Ischämie",
+   "source": "slides",
+   "ref": "VL15 · Folie 7",
+   "stem": "Welche Aussagen zur ischämischen Kaskade (Folie „Pathophysiologie II“) treffen zu?",
+   "statements": [
+    {
+     "t": "O₂- und Glucose-Mangel führen zu ATP-Mangel und zum Zusammenbruch der transmembranösen Ionengradienten – mit gestörter neuronaler Signalpropagation und anoxischer Depolarisation.",
+     "correct": true
+    },
+    {
+     "t": "Der Ca²⁺-Einstrom über NMDA-Rezeptoren triggert Ca²⁺-abhängige Prozesse (u. a. nNOS) und die Bildung freier Radikale; der Zelltod erfolgt u. a. durch Apoptose und Nekrose.",
+     "correct": true
+    },
+    {
+     "t": "Wegen des ATP-Mangels setzen die präsynaptischen Endigungen weniger Glutamat frei, was die Neurone zunächst vor einer Ca²⁺-Überladung schützt.",
+     "correct": false
+    },
+    {
+     "t": "Im Schema (Campbell et al. 2019) sind auch Gliazellen beteiligt: Mikroglia reagieren früh (initial responders) mit Freisetzung pro-inflammatorischer Zytokine, reaktive Astrozyten regulieren die Bildung der Glianarbe.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "ABD",
+    "AB",
+    "ABCD",
+    "BD",
+    "AD"
+   ],
+   "explanation": "Folie 7: O₂-/Glucose-Mangel → ATP-Mangel → Zusammenbruch des Ionengradienten (gestörte Signalpropagation, anoxische Depolarisation) → <b>exzessive</b> präsynaptische Glutamatfreisetzung (Aussage C ist falsch) → Ca²⁺-Einstrom über NMDA-Rezeptoren → Ca²⁺-abhängige Prozesse (u. a. nNOS) → freie Radikale → Zelltod u. a. durch Apoptose und Nekrose. Das Schema (Campbell et al. 2019) zeigt zusätzlich Störung der Blut-Hirn-Schranke, Entzündungsreaktion mit Mikroglia als frühen Respondern, reaktive Astrozyten (Glianarbe) und Oligodendrozyten-Dysfunktion (Demyelinisierung, Verlust weißer Substanz)."
+  },
+  {
+   "id": "vl15-schlaganfall-aetiologie",
+   "type": "single",
+   "topic": "Ätiologie: Makro-, Mikroangiopathie, Kardioembolie",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL15 · Folien 8–10, 19",
+   "stem": "Was ist eine der 3 Hauptätiologien des (ischämischen) Schlaganfalls?",
+   "options": [
+    {
+     "t": "Makroangiopathie",
+     "correct": true
+    },
+    {
+     "t": "Mikroembolie",
+     "correct": false
+    },
+    {
+     "t": "Ischämangiopathie",
+     "correct": false
+    },
+    {
+     "t": "Paradoxylyse",
+     "correct": false
+    },
+    {
+     "t": "Paradoxe Embolie",
+     "correct": false
+    },
+    {
+     "t": "Thrombolyse",
+     "correct": false
+    }
+   ],
+   "explanation": "Lösung laut Klausureinsicht: A. Take-home (Folie 19): Die häufigsten bekannten Ursachen der zerebralen Ischämie sind Makroangiopathie (Atherosklerose großer hirnversorgender Arterien, Folie 8), Mikroangiopathie (Arteriolen und sehr kleine Arterien → lakunäre Infarkte, Folie 9) und Kardioembolie (v. a. Vorhofflimmern, Folie 10). Thrombolyse ist eine Akut-Therapie (Folie 11); die übrigen Begriffe kommen in der Vorlesung nicht als Hauptätiologie vor."
+  },
+  {
+   "id": "vl15-schlaganfall-ursache",
+   "type": "single",
+   "topic": "Ätiologie: Makro-, Mikroangiopathie, Kardioembolie",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL15 · Folien 8–10, 19",
+   "stem": "Was ist eine der häufigsten Ursachen für einen Schlaganfall?",
+   "options": [
+    {
+     "t": "Kardioembolie durch Vorhofflimmern",
+     "correct": true
+    },
+    {
+     "t": "Mikroangiopathie, die sich vor allem auf große Hirngefäße auswirkt",
+     "correct": false
+    },
+    {
+     "t": "Makroangiopathie, die vor allem kleine (lakunäre) Infarkte hervorruft",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 10: Kardioembolie = Ischämie durch ausgeschwemmte, im/am Herzen gebildete Thromben; Hauptursache ist Vorhofflimmern. Vorsicht Falle bei den anderen Optionen: Die Mikroangiopathie betrifft Arteriolen und sehr kleine Arterien und führt zu lakunären Infarkten (Durchmesser unter 15 mm, Folie 9); die Makroangiopathie betrifft die großen hirnversorgenden Arterien (Folie 8)."
+  },
+  {
+   "id": "vl15-aetiologie-zuordnung",
+   "type": "combo",
+   "topic": "Ätiologie: Makro-, Mikroangiopathie, Kardioembolie",
+   "source": "slides",
+   "ref": "VL15 · Folien 8–9",
+   "stem": "Welche Aussagen zu Makro- und Mikroangiopathie als Ursache der zerebralen Ischämie treffen zu?",
+   "statements": [
+    {
+     "t": "Lipohyalinose betrifft vor allem die großen hirnversorgenden Arterien; die resultierenden Infarkte haben typischerweise einen Durchmesser von mehr als 15 mm.",
+     "correct": false
+    },
+    {
+     "t": "Prädilektionsstelle atherosklerotischer Plaques bei der Makroangiopathie ist der Abgang der A. carotis interna.",
+     "correct": true
+    },
+    {
+     "t": "Lakunäre Infarkte können an strategisch wichtigen Stellen auftreten, z. B. im hinteren Schenkel der Capsula interna (crus posterior).",
+     "correct": true
+    },
+    {
+     "t": "Wichtigste Risikofaktoren der Mikroangiopathie sind Vorhofflimmern und Herzklappenerkrankungen.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "BC",
+    "ABC",
+    "BCD",
+    "ABCD",
+    "CD"
+   ],
+   "explanation": "Folie 8: Makroangiopathie = atherosklerotische Plaques der großen hirnversorgenden Arterien (Prädilektionsstelle: Abgang der A. carotis interna). Folie 9: Mikroangiopathie = Mikroatherome und Lipohyalinose von Arteriolen und sehr kleinen Arterien → lakunäre Infarkte (Durchmesser <b>unter 15 mm</b>), z. T. an strategisch wichtigen Stellen (Capsula interna crus posterior) – Aussage A verwechselt Mikro- und Makroangiopathie. Wichtigste Risikofaktoren der Mikroangiopathie sind arterielle Hypertonie und Diabetes mellitus; Vorhofflimmern ist die Hauptursache der Kardioembolie (Folie 10) – Aussage D ist falsch."
+  },
+  {
+   "id": "vl15-makroangiopathie-ablauf",
+   "type": "order",
+   "topic": "Ätiologie: Makro-, Mikroangiopathie, Kardioembolie",
+   "source": "slides",
+   "ref": "VL15 · Folie 8",
+   "stem": "Bringen Sie die Entstehung einer zerebralen Ischämie durch Makroangiopathie in die richtige Reihenfolge.",
+   "items": [
+    "Atherosklerotische Plaque einer großen hirnversorgenden Arterie",
+    "Plaqueruptur",
+    "Ausbildung von Thromben",
+    "Arterio-arterielle Embolie",
+    "Ischämie im nachgeschalteten Hirngewebe"
+   ],
+   "explanation": "Folie 8: Atherosklerotische Wandveränderungen/Plaques der großen hirnversorgenden Arterien → Plaqueruptur mit Ausbildung von Thromben → arterio-arterielle Embolien und Ischämie. Bei der Kardioembolie stammt der Thrombus dagegen aus dem Herzen (Folie 10)."
+  },
+  {
+   "id": "vl15-risikofaktoren",
+   "type": "open",
+   "topic": "Ätiologie: Makro-, Mikroangiopathie, Kardioembolie",
+   "source": "slides",
+   "ref": "VL15 · Folien 8–9",
+   "stem": "Nennen Sie 4 Hauptrisikofaktoren der Atherosklerose (Makroangiopathie).",
+   "points": [
+    "Arterielle Hypertonie (Bluthochdruck)",
+    "Diabetes mellitus",
+    "Dyslipidämie (Fettstoffwechselstörung)",
+    "Adipositas",
+    "Nikotinabusus (Rauchen)",
+    "Positive Familienanamnese"
+   ],
+   "need": 4,
+   "explanation": "Folie 8 nennt diese Hauptrisikofaktoren der Atherosklerose (Liste nicht abschließend). Arterielle Hypertonie und Diabetes mellitus sind zugleich die wichtigsten Risikofaktoren der Mikroangiopathie (Folie 9)."
+  },
+  {
+   "id": "vl15-vorhofflimmern",
+   "type": "single",
+   "topic": "Ätiologie: Makro-, Mikroangiopathie, Kardioembolie",
+   "source": "slides",
+   "ref": "VL15 · Folie 10",
+   "stem": "Was zeigt die altersgestaffelte Prävalenz von Vorhofflimmern (Go et al. 2001) auf der Folie zur Kardioembolie?",
+   "options": [
+    {
+     "t": "Sie ist in allen Altersgruppen etwa gleich hoch und liegt bei rund 1 % der Bevölkerung.",
+     "correct": false
+    },
+    {
+     "t": "Sie steigt mit dem Alter an; Frauen sind in jeder Altersgruppe häufiger betroffen als Männer.",
+     "correct": false
+    },
+    {
+     "t": "Sie erreicht mit 60–64 Jahren ihr Maximum und fällt im höheren Alter wieder deutlich ab.",
+     "correct": false
+    },
+    {
+     "t": "Sie steigt mit dem Alter steil an; Männer sind in jeder Altersgruppe häufiger betroffen.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 10: Die Prävalenz steigt von unter 55 Jahren (0,1 % Frauen / 0,2 % Männer) bis ≥ 85 Jahre (9,1 % / 11,1 %). Da Vorhofflimmern die Hauptursache der Kardioembolie ist (im/am Herzen gebildete Thromben werden ausgeschwemmt), nimmt dieses Schlaganfallrisiko mit dem Alter zu."
+  },
+  {
+   "id": "vl15-penumbra",
+   "type": "single",
+   "topic": "Penumbra & Akut-Therapie",
+   "source": "slides",
+   "ref": "VL15 · Folien 6, 11",
+   "stem": "Was versteht man unter der (ischämischen) Penumbra?",
+   "options": [
+    {
+     "t": "Irreversibel abgestorbenes Gewebe im Zentrum des Infarkts (Infarktkern)",
+     "correct": false
+    },
+    {
+     "t": "Gesundes Gewebe der Gegenseite, das die ausgefallenen Funktionen übernimmt",
+     "correct": false
+    },
+    {
+     "t": "Funktionsgestörtes, aber noch nicht abgestorbenes Gewebe um den Infarktkern",
+     "correct": true
+    },
+    {
+     "t": "Einblutung in das Infarktgebiet als Komplikation einer Thrombolyse",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 11 (Penumbra-Konzept): funktionsgestörtes, nicht abgestorbenes Gewebe. Im Schema (Campbell et al. 2019, Folien 6 und 11) umgibt die Penumbra (gelb) den Infarktkern (ischaemic core, blau) und wird über leptomeningeale Kollateralen noch teilweise versorgt. Sie ist das Ziel der Akut-Therapie – „Time is brain!“"
+  },
+  {
+   "id": "vl15-thrombolyse",
+   "type": "single",
+   "topic": "Penumbra & Akut-Therapie",
+   "source": "slides",
+   "ref": "VL15 · Folien 11, 19",
+   "stem": "Welche Aussage zur Thrombolyse beim ischämischen Schlaganfall trifft laut Vorlesung zu?",
+   "options": [
+    {
+     "t": "Der Wirkstoff Alteplase bewirkt eine Fibrinolyse; einsetzbar bis ca. 24 h nach Schlaganfall-Beginn.",
+     "correct": false
+    },
+    {
+     "t": "Der Wirkstoff Alteplase bewirkt eine Fibrinolyse; einsetzbar bis ca. 4,5 h nach Schlaganfall-Beginn.",
+     "correct": true
+    },
+    {
+     "t": "Der Wirkstoff Alteplase hemmt die Thrombozytenaggregation; einsetzbar bis ca. 4,5 h nach Beginn.",
+     "correct": false
+    },
+    {
+     "t": "Der Thrombus wird mit einem Katheter mechanisch entfernt; einsetzbar bis ca. 4,5 h nach Beginn.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 11: Thrombolyse mit Alteplase (Actilyse®) → Fibrinolyse, bis ~4,5 h nach Schlaganfall-Beginn einsetzbar. Die mechanische Entfernung des Thrombus ist die zweite Option der Akut-Therapie, die mechanische Thrombektomie (Take-home, Folie 19; das Katheter-Prinzip ist Lehrbuchwissen – Folie 11 zeigt nur Angiographien vor und nach Thrombektomie). Beide sollen die Penumbra retten – „Time is brain!“"
+  },
+  {
+   "id": "vl15-akuttherapie",
+   "type": "open",
+   "topic": "Penumbra & Akut-Therapie",
+   "source": "slides",
+   "ref": "VL15 · Folien 11, 19",
+   "stem": "Nennen Sie die zwei Möglichkeiten der Akut-Therapie eines ischämischen Schlaganfalls und erläutern Sie kurz Prinzip und Ziel.",
+   "points": [
+    "Thrombolyse: Alteplase → Fibrinolyse (Auflösung des Thrombus)",
+    "Thrombolyse bis ca. 4,5 h nach Schlaganfall-Beginn einsetzbar",
+    "Mechanische Thrombektomie: Der Thrombus wird über einen Katheter aus dem verschlossenen Gefäß entfernt",
+    "Ziel: rasche Wiederherstellung der Durchblutung, Rettung der Penumbra („Time is brain“)"
+   ],
+   "explanation": "Take-home (Folie 19): Thrombolyse und mechanische Thrombektomie sind Möglichkeiten der Akut-Therapie des ischämischen Schlaganfalls. Beide zielen auf die Penumbra (Folie 11) – funktionsgestörtes, aber noch nicht abgestorbenes Gewebe, das bei rascher Reperfusion gerettet werden kann. Das Katheter-Prinzip der Thrombektomie ist Lehrbuchwissen; Folie 11 zeigt nur Angiographien vor und nach Thrombektomie."
+  },
+  {
+   "id": "vl15-broca-areal",
+   "type": "single",
+   "topic": "Topische Diagnostik & Aphasien",
+   "source": "slides",
+   "ref": "VL15 · Folien 13–14",
+   "stem": "Welche Zuordnung zum Broca-Areal ist laut Vorlesung richtig?",
+   "options": [
+    {
+     "t": "Brodmann-Areale 44 + 45 – sensorisches Sprachzentrum",
+     "correct": false
+    },
+    {
+     "t": "Brodmann-Areale 4 + 6 – motorisches Sprachzentrum",
+     "correct": false
+    },
+    {
+     "t": "Brodmann-Areale 44 + 45 – motorisches Sprachzentrum",
+     "correct": true
+    },
+    {
+     "t": "Brodmann-Areale 41 + 42 – motorisches Sprachzentrum",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 13: Neurologisch-topische Diagnostik = Zuordnung von Symptomen zu Hirnregionen. Das Broca-Areal ist das motorische Sprachzentrum (Brodmann-Areal 44 + 45). Das sensorische Sprachzentrum ist das Wernicke-Areal (Folie 14). BA 4 und 6 sind primär motorischer bzw. prämotorischer Kortex (vgl. Folie 30), BA 41/42 die primäre Hörrinde (Lehrbuchwissen)."
+  },
+  {
+   "id": "vl15-fallbeispiel",
+   "type": "single",
+   "topic": "Topische Diagnostik & Aphasien",
+   "source": "slides",
+   "ref": "VL15 · Folien 12–16, 20",
+   "stem": "Ein Patient zeigt eine gestörte Sprachproduktion mit erhöhter Sprachanstrengung, Telegramm-Stil und Wortfindungsstörungen bei erhaltenem Sprachverständnis sowie eine Lähmung und gestörte Feinmotorik im rechten Arm. Wo liegt die Läsion am wahrscheinlichsten?",
+   "options": [
+    {
+     "t": "Rechte Hemisphäre: Broca-Areal und angrenzender primär motorischer Kortex",
+     "correct": false
+    },
+    {
+     "t": "Linke Hemisphäre: Wernicke-Areal und primär somatosensibler Kortex",
+     "correct": false
+    },
+    {
+     "t": "Linke Hemisphäre: Broca-Areal und angrenzender primär motorischer Kortex",
+     "correct": true
+    },
+    {
+     "t": "Rechte Hemisphäre: Wernicke-Areal und okzipitaler visueller Kortex",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 12: Gestörte Sprachproduktion bei erhaltenem Sprachverständnis = Broca-Aphasie (Broca-Areal, motorisches Sprachzentrum, Folien 13–14). Die Armparese ist kontralateral (Take-home, Folie 20): rechter Arm → linker Gyrus precentralis (M1). Beides liegt im Versorgungsgebiet der A. cerebri media (Folie 16)."
+  },
+  {
+   "id": "vl15-aphasie",
+   "type": "single",
+   "topic": "Topische Diagnostik & Aphasien",
+   "source": "exam",
+   "exam": "WS24/25, WS25/26",
+   "ref": "VL15 · Folien 13–14, 19",
+   "stem": "Eine eingeschränkte Sprachproduktion bei relativ gut erhaltenem Sprachverständnis deutet auf welche Aphasie bzw. welches geschädigte Areal hin?",
+   "options": [
+    {
+     "t": "Wernicke-Aphasie (Wernicke-Areal)",
+     "correct": false
+    },
+    {
+     "t": "Broca-Aphasie (Broca-Areal)",
+     "correct": true
+    },
+    {
+     "t": "Globale Aphasie",
+     "correct": false
+    }
+   ],
+   "explanation": "Folien 13, 14 und 19: Eine Schädigung des Broca-Areals (motorisches Sprachzentrum, Brodmann-Areal 44 + 45) führt in der Regel zur Broca-Aphasie (motorische Aphasie): eingeschränkte/anstrengende Sprachproduktion, Agrammatismus/Telegramm-Stil, phonematische Paraphasien – das Sprachverständnis bleibt erhalten. Wernicke-Aphasie (sensorisch): Logorrhoe, gestörtes Sprachverständnis. Bei einer globalen Aphasie (nicht auf den Folien) sind Produktion und Verständnis gestört."
+  },
+  {
+   "id": "vl15-wernicke-fall",
+   "type": "single",
+   "topic": "Topische Diagnostik & Aphasien",
+   "source": "slides",
+   "ref": "VL15 · Folien 14, 19",
+   "stem": "Eine Patientin spricht flüssig und auffallend viel, verwendet Wortneuschöpfungen und verwechselt Wörter, versteht aber einfache Aufforderungen kaum. Welche Störung liegt am wahrscheinlichsten vor?",
+   "options": [
+    {
+     "t": "Broca-Aphasie bei Schädigung des Broca-Areals",
+     "correct": false
+    },
+    {
+     "t": "Wernicke-Aphasie bei Schädigung des Broca-Areals",
+     "correct": false
+    },
+    {
+     "t": "Broca-Aphasie bei Schädigung des Wernicke-Areals",
+     "correct": false
+    },
+    {
+     "t": "Wernicke-Aphasie bei Schädigung des Wernicke-Areals",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 14: Wernicke-Aphasie (sensorische Aphasie) = Logorrhoe (vermehrter Redefluss), Störung des Sprachverständnisses, semantische Paraphasien (Wortverwechslungen) und phonematische Paraphasien, Neologismen (Wortneuschöpfungen). Take-home (Folie 19): Eine Schädigung des Wernicke-Areals führt in der Regel zur Wernicke-Aphasie, eine Schädigung des Broca-Areals zur Broca-Aphasie (eingeschränkte Sprachproduktion bei erhaltenem Verständnis)."
+  },
+  {
+   "id": "vl15-aphasie-merkmale",
+   "type": "combo",
+   "topic": "Topische Diagnostik & Aphasien",
+   "source": "slides",
+   "ref": "VL15 · Folien 14, 19",
+   "stem": "Welche Aussagen zu Broca- und Wernicke-Aphasie treffen zu?",
+   "statements": [
+    {
+     "t": "Agrammatismus bzw. Telegramm-Stil (fehlerhafter Satzbau) ist typisch für die Broca-Aphasie.",
+     "correct": true
+    },
+    {
+     "t": "Neologismen (Wortneuschöpfungen) und semantische Paraphasien (Wortverwechslungen) sprechen für eine Wernicke-Aphasie.",
+     "correct": true
+    },
+    {
+     "t": "Phonematische Paraphasien (Lautverwechslungen) kommen bei Broca- und bei Wernicke-Aphasie vor.",
+     "correct": true
+    },
+    {
+     "t": "Bei der Wernicke-Aphasie ist der Redefluss typischerweise vermindert und stockend.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "AB",
+    "ABCD",
+    "BC",
+    "AD"
+   ],
+   "explanation": "Folie 14: Broca-Aphasie (motorisch): eingeschränkte/anstrengende/fehlende Sprachproduktion, Agrammatismus/Telegramm-Stil, phonematische Paraphasien. Wernicke-Aphasie (sensorisch): Logorrhoe (<b>vermehrter</b> Redefluss), Störung des Sprachverständnisses, semantische <b>und</b> phonematische Paraphasien, Neologismen."
+  },
+  {
+   "id": "vl15-primaere-rindenfelder",
+   "type": "combo",
+   "topic": "Topische Diagnostik & Aphasien",
+   "source": "slides",
+   "ref": "VL15 · Folien 15, 20",
+   "stem": "Welche Aussagen zu den primären Rindenfeldern treffen zu?",
+   "statements": [
+    {
+     "t": "Der primär motorische Kortex (M1) liegt im Gyrus precentralis; eine Läsion führt zu einer Parese (Lähmung).",
+     "correct": true
+    },
+    {
+     "t": "Eine Läsion des primär somatosensiblen Kortex (S1, Gyrus postcentralis) führt zu einer Hypästhesie der ipsilateralen Körperhälfte.",
+     "correct": false
+    },
+    {
+     "t": "M1 und S1 sind somatotopisch organisiert (motorischer bzw. somatosensibler Homunculus).",
+     "correct": true
+    },
+    {
+     "t": "Neben den primären Rindenfeldern unterscheidet man unimodale und multimodale Assoziationsareale.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "ACD",
+    "AC",
+    "ABCD",
+    "CD",
+    "ABC"
+   ],
+   "explanation": "Folien 15 und 20: M1 (Gyrus precentralis, motorischer Homunculus) → Parese; S1 (Gyrus postcentralis, somatosensibler Homunculus) → Hypästhesie (Gefühlsausfall) – jeweils der <b>kontralateralen</b> Körperhälfte. Kortikale Organisationsprinzipien: primäre Rindenfelder, unimodale und multimodale Assoziationsareale."
+  },
+  {
+   "id": "vl15-diaschisis",
+   "type": "single",
+   "topic": "Schlaganfall als Netzwerkstörung",
+   "source": "slides",
+   "ref": "VL15 · Folien 18, 20",
+   "stem": "Was versteht man unter Diaschisis?",
+   "options": [
+    {
+     "t": "Fokale Hirnläsionen führen zu neurophysiologischen Veränderungen in entfernten Hirnarealen.",
+     "correct": true
+    },
+    {
+     "t": "Ein Infarktkern wächst ohne Therapie allmählich in die umgebende Penumbra hinein.",
+     "correct": false
+    },
+    {
+     "t": "Ein Thrombus aus dem Herzen verschließt gleichzeitig mehrere hirnversorgende Arterien.",
+     "correct": false
+    },
+    {
+     "t": "Ein ausgefallenes Rindenfeld wird von der gesunden Gegenseite übernommen.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folien 18 und 20: Diaschisis – fokale Hirnläsionen führen zu neurophysiologischen Veränderungen in entfernten Hirnarealen (Schlaganfall als Netzwerkstörung). Im Schema (Carrera et al. 2014) ist die Konnektivität nach der Läsion teils vermindert (rot), teils erhöht (grün) – mit Implikationen für die Therapie (z. B. rTMS, Folien 37–38)."
+  },
+  {
+   "id": "vl15-netzwerk",
+   "type": "multi",
+   "topic": "Schlaganfall als Netzwerkstörung",
+   "source": "slides",
+   "ref": "VL15 · Folien 17–18",
+   "stem": "Welche Aussagen zur Netzwerkkonzeption des Gehirns treffen laut Vorlesung zu?",
+   "options": [
+    {
+     "t": "Für einzelne Regionen wie die primären Rindenfelder lässt sich die anatomische Lokalisierbarkeit von Hirnfunktionen weiterhin anwenden.",
+     "correct": true
+    },
+    {
+     "t": "Höhere kortikale Funktionen wie Sprache und Kognition lassen sich jeweils einer einzelnen, klar umschriebenen Hirnregion zuordnen.",
+     "correct": false
+    },
+    {
+     "t": "Höhere kortikale Funktionen wie Sprache und Kognition sind einer Vielzahl zu einem Netzwerk verbundener Strukturen zuzuordnen.",
+     "correct": true
+    },
+    {
+     "t": "Die Netzwerkkonzeption gilt für das gesunde Gehirn, lässt sich aber nicht auf pathologische Zustände wie den Schlaganfall übertragen.",
+     "correct": false
+    },
+    {
+     "t": "Nach einer fokalen Läsion kann die Konnektivität zwischen nicht direkt geschädigten Regionen vermindert, aber auch erhöht sein.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 17: Die anatomische Lokalisierbarkeit gilt noch für einzelne Regionen (z. B. primäre Rindenfelder); höhere kortikale Funktionen (Sprache, Kognition, Verhaltenssteuerung) sind nicht streng einer Lokalisation, sondern einem Netzwerk zuzuordnen. Folie 18: Die Netzwerkkonzeption gilt auch für den Schlaganfall – im geschädigten Gehirn finden sich verminderte und erhöhte Konnektivität (Diaschisis)."
+  },
+  {
+   "id": "vl15-stimulation-nichtinvasiv",
+   "type": "multi",
+   "topic": "Hirnstimulation",
+   "source": "slides",
+   "ref": "VL15 · Folien 22, 40",
+   "stem": "Welche dieser Verfahren der Hirnstimulation sind nicht-invasiv? (4 richtig)",
+   "options": [
+    {
+     "t": "Transkranielle Magnetstimulation (TMS)",
+     "correct": true
+    },
+    {
+     "t": "Transkranielle Gleichstromstimulation (tDCS)",
+     "correct": true
+    },
+    {
+     "t": "Transkranielle Wechselstromstimulation (tACS)",
+     "correct": true
+    },
+    {
+     "t": "Transkranieller fokussierter Ultraschall (tFUS)",
+     "correct": true
+    },
+    {
+     "t": "Tiefe Hirnstimulation (DBS)",
+     "correct": false
+    }
+   ],
+   "explanation": "Folien 22 und 40: TMS, tDCS, tACS und tFUS sind nicht-invasive Verfahren der Hirnstimulation; invasiv ist die tiefe Hirnstimulation (DBS, deep brain stimulation)."
+  }
+ ]
+}

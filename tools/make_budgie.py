@@ -75,7 +75,7 @@ import dove_rig as rig
 
 NAME = 'Budgie'                                   # sheet file name
 OUT = os.path.join(rig.REPO, 'assets/birds/budgie')
-SIZE = 0.64                                       # garden-data.js `size`: 64 * 0.64 / 22 = 1.86 screen px per art px
+SIZE = 0.64                                       # garden/data.js `size`: 64 * 0.64 / 22 = 1.86 screen px per art px
 
 # ---------------------------------------------------------------- palette ---
 # 'K' = the #000000 outline (like the dove pack).  Every hex is distinct except
@@ -96,7 +96,7 @@ PAL = {
     'F': '#8a94ab', 'f': '#6b7590',      # feet: front leg / back leg
 }
 
-# Rare colour variants (ids as in js/garden-variants.js): full palettes, same keys.
+# Rare colour variants (ids as in js/garden/variants.js): full palettes, same keys.
 VARIANTS = {
     # Himmelblau (blue series, recessive): no yellow psittacofulvin - the green
     # turns sky blue and every yellow white; the black waves and throat spots,

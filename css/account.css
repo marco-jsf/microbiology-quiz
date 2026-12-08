@@ -1,77 +1,99 @@
-/* Account button (header) and dialog — js/cloud/account-ui.js */
+/* Konto dialog — js/cloud/account-ui.js. The frame is the sheet of base.css
+   (bottom sheet when compact, centred box when wide); the buttons that open it
+   and their status dot are styled in shell.css and the screens. */
 
-.acct-btn{
-  position:relative;display:inline-flex;align-items:center;gap:6px;align-self:center;
-  height:34px;padding:0 12px;border-radius:17px;cursor:pointer;
-  background:var(--panel);border:1px solid var(--line);color:var(--mut);
-  font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;
-  -webkit-tap-highlight-color:transparent;transition:.15s;
+.acct-dialog{width:min(460px,calc(100vw - 48px))}
+.acct-body{display:flex;flex-direction:column}
+.acct-body > *{flex:none}
+
+.acct-hero{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.acct-hero > svg{flex:none}
+.acct-lead{margin:0;color:var(--c-muted);font:700 15px/1.45 var(--font-body)}
+.acct-lead b{color:var(--c-ink)}
+.acct-lead + .acct-choices{margin-top:0}
+.acct-body > .acct-lead{margin-bottom:16px}
+/* signed in: the avatar and the name, centred */
+.acct-hero-user{flex-direction:column;gap:10px;text-align:center}
+.acct-hero-user .acct-lead b{display:block;margin-top:2px;font:700 24px/1.25 var(--font-head);overflow-wrap:anywhere}
+
+.acct-note{margin:12px 0 0;color:var(--c-muted);font:700 13.5px/1.5 var(--font-body)}
+.acct-note b{color:var(--c-ink)}
+.acct-warn{margin:0;padding:11px 14px;border-radius:16px;background:var(--c-part-tint);color:var(--c-part-ink);font:700 13.5px/1.5 var(--font-body)}
+.acct-warn b{font-weight:900}
+.acct-err{margin:12px 0 0;color:var(--c-bad-ink);font:800 14.5px/1.4 var(--font-body)}
+.acct-err:not(:empty){padding:10px 14px;border-radius:14px;background:var(--c-bad-tint)}
+.acct-err:empty{margin:0}
+
+/* sync state: badge + text (the badge's shape repeats what the text says) */
+.acct-state{
+  display:flex;align-items:center;gap:12px;margin:0;padding:12px 14px;border-radius:18px;
+  background:var(--c-surface);border:2px solid var(--c-line);color:var(--c-ink);font:800 14.5px/1.4 var(--font-body);
 }
-.acct-btn:hover{background:var(--panel2);color:var(--txt)}
-.acct-btn.is-in{color:var(--txt)}
-.acct-ico{width:19px;height:19px;flex:none;color:var(--accent)}
-.acct-txt{max-width:9em;overflow:hidden;text-overflow:ellipsis}
-
-/* sync state: a small dot on the button and next to the status line */
-.acct-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:var(--mut)}
-.acct-btn .acct-dot{position:absolute;top:3px;left:23px;border:2px solid var(--panel);width:10px;height:10px}
-[data-dot="ok"] .acct-dot{background:var(--good)}
-[data-dot="busy"] .acct-dot{background:var(--warn);animation:acctPulse 1.2s ease-in-out infinite}
-[data-dot="off"] .acct-dot{background:var(--mut)}
-[data-dot="bad"] .acct-dot{background:var(--bad)}
-@keyframes acctPulse{50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){[data-dot="busy"] .acct-dot{animation:none}}
-
-/* ---------- dialog ---------- */
-.acct-dialog{
-  width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;
-  padding:0;border:1px solid var(--line);border-radius:14px;
-  background:var(--panel);color:var(--txt);box-shadow:0 18px 50px rgba(0,0,0,.5);
+.acct-dialog .acct-dot{
+  display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:50%;
+  background:var(--c-faint);color:#fff;
 }
-.acct-dialog::backdrop{background:rgba(6,12,18,.62)}
-.acct-body{padding:20px 22px 18px}
-.acct-dialog h2{margin:0 0 6px;font-size:19px}
-.acct-lead{margin:0 0 14px;color:var(--mut);font-size:14px}
-.acct-lead b{color:var(--txt)}
-.acct-note{margin:10px 0 0;color:var(--mut);font-size:12.5px;line-height:1.5}
-.acct-note b{color:var(--txt)}
-.acct-small{font-size:12px;margin-top:14px}
-.acct-err{margin:10px 0 0;min-height:1.2em;color:var(--bad);font-size:13px;font-weight:600}
-.acct-err:empty{min-height:0;margin:0}
-.acct-state{display:flex;align-items:center;gap:8px;margin:0;padding:10px 12px;border-radius:9px;background:var(--panel2);font-size:13.5px}
+.acct-dialog .acct-dot svg{width:19px;height:19px}
+.acct-dialog [data-dot="ok"] .acct-dot{background:var(--c-good)}
+.acct-dialog [data-dot="busy"] .acct-dot{background:var(--c-primary)}
+.acct-dialog [data-dot="busy"] .acct-dot svg{animation:acctSpin 1.4s linear infinite}
+.acct-dialog [data-dot="bad"] .acct-dot{background:var(--c-bad)}
+@keyframes acctSpin{to{transform:rotate(360deg)}}
 
-.acct-seg{display:flex;gap:4px;padding:3px;margin-bottom:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
-.acct-seg button{flex:1;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:var(--mut);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
-.acct-seg button[aria-selected="true"]{background:var(--panel2);color:var(--txt)}
+.acct-seg{margin-bottom:16px}
 
 .acct-form{display:flex;flex-direction:column;gap:12px}
-.acct-form label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.acct-form label{display:flex;flex-direction:column;gap:6px;color:var(--c-muted);font:800 13px/1.3 var(--font-body)}
 .acct-form input{
-  padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--txt);
-  font:inherit;font-size:16px;   /* 16px: iOS doesn't zoom into the field */
+  height:50px;padding:0 14px;border-radius:15px;border:2px solid var(--c-line-strong);
+  background:var(--c-surface-2);color:var(--c-ink);font:800 16px var(--font-body);   /* 16px: iOS does not zoom */
 }
-.acct-form input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
-.acct-form input[readonly]{color:var(--mut)}
+.acct-form input:focus{outline:none;border-color:var(--c-primary);background:var(--c-surface);box-shadow:0 0 0 3px var(--c-primary-tint)}
+.acct-form input[readonly]{background:var(--c-seg);color:var(--c-muted)}
 .acct-form .acct-note{margin-top:0}
+.acct-form .acct-err{margin-top:0}
+.acct-form .acct-err:empty{display:none}
+.acct-form .acct-actions{margin-top:8px}
 
-.acct-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px}
-.acct-actions .btn{padding:10px 16px}
-.acct-actions .btn.ghost:first-child{margin-right:auto}
+.acct-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;padding-bottom:5px}
+.acct-actions .btn{flex:1 1 auto}
+.acct-actions .btn.ghost{flex:0 1 auto}
+.acct-actions .btn.primary{text-transform:uppercase;letter-spacing:.06em}
 
-.acct-choices{display:flex;flex-direction:column;gap:8px}
-.acct-choice{
-  display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px;border-radius:10px;cursor:pointer;
-  background:var(--panel2);border:1px solid var(--line);color:var(--txt);font:inherit;
+.acct-more{margin-top:10px;border-top:2px solid var(--c-line);padding-top:6px}
+.acct-more summary{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer;list-style:none;
+  color:var(--c-primary-edge);font:600 15px var(--font-head);border-radius:12px;
 }
-.acct-choice:hover{border-color:var(--accent)}
-.acct-choice b{font-size:14.5px}
-.acct-choice span{color:var(--mut);font-size:12.5px}
-.acct-choice[disabled]{opacity:.5;cursor:wait}
+.acct-more summary::-webkit-details-marker{display:none}
+.acct-more summary svg{transition:transform .15s ease}
+.acct-more[open] summary svg{transform:rotate(180deg)}
+.acct-more .acct-note{margin-top:2px}
 
-/* phones (same query as css/mobile.css): the button is just the cloud */
-@media (max-width:700px), (max-height:500px) and (pointer:coarse){
-  .acct-btn{flex:none;width:36px;height:36px;padding:0;justify-content:center;border-radius:18px}
-  .acct-txt{display:none}
-  .acct-btn .acct-dot{top:2px;left:auto;right:1px}
-  .acct-body{padding:18px 18px 16px}
+/* which save counts: two big cards */
+.acct-choices{display:flex;flex-direction:column;gap:14px}
+.acct-choice{
+  display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;align-content:center;
+  min-height:84px;padding:14px 16px;border-radius:20px;cursor:pointer;text-align:left;
+  background:var(--c-surface);border:2px solid var(--c-line-strong);box-shadow:0 4px 0 var(--c-line-strong);color:var(--c-ink);
+  touch-action:manipulation;transition:transform .08s ease,box-shadow .08s ease,border-color .15s ease;
+}
+.acct-choice > svg{grid-row:1 / span 2;width:44px;height:44px}
+.acct-choice:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--c-line-strong);background:var(--c-primary-tint)}
+.acct-choice b{align-self:end;font:600 17px/1.25 var(--font-head);color:var(--c-primary-edge)}
+.acct-choice span{align-self:start;margin-top:3px;color:var(--c-muted);font:700 13.5px/1.4 var(--font-body)}
+.acct-choice:disabled{opacity:.6;cursor:wait}
+.acct-choices + .acct-note{margin-top:18px}
+.acct-choices + .acct-note + .acct-state{margin-top:14px}
+
+body.is-compact .acct-dialog{width:100%}
+body.is-compact .acct-actions{flex-direction:column-reverse}
+body.is-compact .acct-actions .btn{flex:none;width:100%}
+
+@media (hover:hover){
+  .acct-choice:not(:disabled):hover{border-color:var(--c-primary)}
+}
+@media (prefers-reduced-motion:reduce){
+  .acct-dialog [data-dot="busy"] .acct-dot svg{animation:none}
+  .acct-choice,.acct-more summary svg{transition:none}
 }

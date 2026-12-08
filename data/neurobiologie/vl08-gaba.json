@@ -1,0 +1,871 @@
+{
+ "id": "vl08",
+ "title": "VL08 · GABA-Neurotransmission",
+ "short": "GABA",
+ "color": "#3ecf8e",
+ "topics": [
+  "Grundlagen: NT-Rezeptoren",
+  "GABA-A: Aufbau & Bindestellen",
+  "GABA-A: Modulation & Benzodiazepine",
+  "GABA-Switch in der Entwicklung",
+  "GABA-B: Struktur & Heterodimer",
+  "GABA-B: Signalwege prä/post",
+  "GABA-A vs. GABA-B: Physiologie & Pharmakologie"
+ ],
+ "questions": [
+  {
+   "id": "vl08-rezeptor-bestimmt-effekt",
+   "type": "single",
+   "topic": "Grundlagen: NT-Rezeptoren",
+   "source": "slides",
+   "ref": "VL08 · Folie 3",
+   "stem": "Ein Neurotransmitter kann an verschiedenen Zellen ganz unterschiedliche Effekte auslösen. Was bestimmt laut Vorlesung den ausgelösten Effekt?",
+   "options": [
+    {
+     "t": "Der Rezeptor (Klasse und Subtyp) und seine zelluläre/subzelluläre Lokalisation",
+     "correct": true
+    },
+    {
+     "t": "Allein die chemische Struktur des freigesetzten Neurotransmitters",
+     "correct": false
+    },
+    {
+     "t": "Die Konzentration des Neurotransmitters im synaptischen Spalt",
+     "correct": false
+    },
+    {
+     "t": "Der Vesikeltyp, in dem der Neurotransmitter gespeichert wird",
+     "correct": false
+    }
+   ],
+   "explanation": "Take-home message: Nicht der NT selbst, sondern die NT-Rezeptoren (Klasse und Subtyp) und ihre Lokalisation (prä-, post-, extrasynaptisch, glial) bestimmen den ausgelösten Effekt."
+  },
+  {
+   "id": "vl08-ionotrop-metabotrop",
+   "type": "combo",
+   "topic": "Grundlagen: NT-Rezeptoren",
+   "source": "slides",
+   "ref": "VL08 · Folien 2, 6",
+   "stem": "Welche Aussagen zu ionotropen und metabotropen Neurotransmitter-Rezeptoren treffen zu?",
+   "statements": [
+    {
+     "t": "Bei ionotropen Rezeptoren öffnet der Neurotransmitter direkt einen Ionenkanal – schnelle, kurz anhaltende Effekte.",
+     "correct": true
+    },
+    {
+     "t": "Metabotrope Rezeptoren modulieren intrazelluläre Botenstoffe – langsame, lang anhaltende Effekte.",
+     "correct": true
+    },
+    {
+     "t": "Rezeptor-Tyrosinkinasen (trk-Rezeptoren) zählen zu den klassischen Neurotransmitter-Rezeptoren.",
+     "correct": false
+    },
+    {
+     "t": "Für GABA gibt es sowohl ionotrope (GABA-A) als auch metabotrope (GABA-B) Rezeptoren.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "AB",
+    "ABD",
+    "ABCD",
+    "BD",
+    "AC"
+   ],
+   "explanation": "Ionotrop: NT „gates an ion channel“ (schnell, kurz); metabotrop: NT moduliert intrazelluläre Metabolite (langsam, lang). Die Folie betont ausdrücklich „no trk-receptors!“."
+  },
+  {
+   "id": "vl08-gaba-rezeptor-gene",
+   "type": "single",
+   "topic": "Grundlagen: NT-Rezeptoren",
+   "source": "slides",
+   "ref": "VL08 · Folien 6, 8",
+   "stem": "Welche Aussage zur Vielfalt der GABA-Rezeptoren trifft zu?",
+   "options": [
+    {
+     "t": "Ionotrope GABA-Rezeptoren (GABA-A, GABA-Aρ) werden von 19 Genen codiert, GABA-B-Rezeptoren von 2 Genen.",
+     "correct": true
+    },
+    {
+     "t": "Ionotrope GABA-Rezeptoren werden von 2 Genen codiert, GABA-B-Rezeptoren von 19 Genen.",
+     "correct": false
+    },
+    {
+     "t": "GABA-Aρ-Rezeptoren sind metabotrope Rezeptoren mit 7 Transmembrandomänen.",
+     "correct": false
+    },
+    {
+     "t": "Alle GABA-A-Untereinheiten stammen von einem Gen und entstehen durch Spleißen.",
+     "correct": false
+    }
+   ],
+   "explanation": "19 Gene für die ionotropen Untereinheiten (α1–6, β1–3, γ1–3, δ, ε, θ, π, ρ1–3), 2 Gene (GABA-B1, GABA-B2) für die metabotropen. GABA-Aρ ist ebenfalls ein Cl⁻-Kanal."
+  },
+  {
+   "id": "vl08-gabaa-gaba-bindung",
+   "type": "single",
+   "topic": "GABA-A: Aufbau & Bindestellen",
+   "source": "slides",
+   "ref": "VL08 · Folien 9, 12",
+   "stem": "Welche Untereinheit des GABA-A-Rezeptors bindet laut Vorlesung als „principal subunit“ den Liganden GABA?",
+   "options": [
+    {
+     "t": "die β-Untereinheit",
+     "correct": true
+    },
+    {
+     "t": "die α-Untereinheit",
+     "correct": false
+    },
+    {
+     "t": "die γ-Untereinheit",
+     "correct": false
+    },
+    {
+     "t": "die ρ-Untereinheit",
+     "correct": false
+    }
+   ],
+   "explanation": "β = principal SU der GABA-Bindetasche (β⁺/α⁻-Grenzfläche), α trägt als „complementary SU“ bei. Zur Kanalöffnung sind 2 GABA-Moleküle nötig. Benzodiazepine binden dagegen an der α-UE (α⁺/γ⁻-Grenzfläche)."
+  },
+  {
+   "id": "vl08-gabaa-kanal-combo",
+   "type": "combo",
+   "topic": "GABA-A: Aufbau & Bindestellen",
+   "source": "slides",
+   "ref": "VL08 · Folien 9–10",
+   "stem": "Welche Aussagen zum GABA-A-Rezeptor treffen zu?",
+   "statements": [
+    {
+     "t": "Er ist ein Anionenkanal mit Leitfähigkeit für Cl⁻ (Einstrom).",
+     "correct": true
+    },
+    {
+     "t": "Das Segment M2 bildet die Pore (Selektivitätsfilter) und trägt Ringe positiver Ladung (Lys⁺, Arg⁺).",
+     "correct": true
+    },
+    {
+     "t": "Ein einzelnes GABA-Molekül reicht aus, um die Kanalpore zu öffnen.",
+     "correct": false
+    },
+    {
+     "t": "Die intrazelluläre Schleife i2 (zwischen M3 und M4) kann phosphoryliert werden.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "AB",
+    "ABD",
+    "ABCD",
+    "AD",
+    "BCD"
+   ],
+   "explanation": "Für das Gating sind 2 GABA-Moleküle nötig (2 Bindestellen im Pentamer). Die Phosphorylierung an i2 reduziert in der Regel den GABA-induzierten Strom."
+  },
+  {
+   "id": "vl08-gabaa-struktur",
+   "type": "multi",
+   "topic": "GABA-A: Aufbau & Bindestellen",
+   "source": "slides",
+   "ref": "VL08 · Folie 8",
+   "stem": "Welche Aussagen zur Struktur des GABA-A-Rezeptors treffen zu? (mehrere richtig)",
+   "options": [
+    {
+     "t": "Er ist ein Pentamer, typischerweise aus 2 α-, 2 β- und 1 γ-Untereinheit.",
+     "correct": true
+    },
+    {
+     "t": "Jede Untereinheit besitzt 4 Transmembrandomänen (M1–M4).",
+     "correct": true
+    },
+    {
+     "t": "Für die α-Untereinheit gibt es 6 Isoformen (α1–α6).",
+     "correct": true
+    },
+    {
+     "t": "Die M2-Segmente aller Untereinheiten kleiden die zentrale Pore aus.",
+     "correct": true
+    },
+    {
+     "t": "Er ist ein Tetramer aus 4 identischen Untereinheiten.",
+     "correct": false
+    },
+    {
+     "t": "Jede Untereinheit hat 3 Transmembrandomänen und ein Porenelement.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 8: Pentamer (γ-α-β-α-β), 4 TM pro Untereinheit, M2 zur Pore gerichtet. Tetramer und „3 TM + Porenschleife“ kennzeichnen die ionotropen Glutamatrezeptoren (VL09)."
+  },
+  {
+   "id": "vl08-bzd-alpha-isoform",
+   "type": "single",
+   "topic": "GABA-A: Modulation & Benzodiazepine",
+   "source": "exam",
+   "exam": "WS23/24, WS25/26",
+   "ref": "VL08 · Folie 12",
+   "stem": "Welche Aussage ist korrekt? GABA-A-Rezeptoren …",
+   "options": [
+    {
+     "t": "… binden immer Benzodiazepine.",
+     "correct": false
+    },
+    {
+     "t": "… binden nur einige Benzodiazepine.",
+     "correct": false
+    },
+    {
+     "t": "… binden Benzodiazepine in unterschiedlicher Affinität in Abhängigkeit der exprimierten Isoform der α-Untereinheit.",
+     "correct": true
+    },
+    {
+     "t": "… binden Benzodiazepine immer dann, wenn eine der 6 Isoformen der α-Untereinheit exprimiert ist.",
+     "correct": false
+    }
+   ],
+   "explanation": "α1 → BZD-Typ I (hohe Affinität), α2/α3/α5 → BZD-Typ II (niedrige Affinität), α4/α6 → BZD-insensitiv (Arg statt His in der Bindestelle). Zusätzlich muss eine γ-Untereinheit koexprimiert sein – daher ist auch D falsch.",
+   "note": "WS23/24 Frage 21; in WS25/26 als „GABA und Benzodiazepine – Altklausurfrage“ erneut gestellt. Lösung im Protokoll „vergessen“ – aus Folie 12 abgeleitet."
+  },
+  {
+   "id": "vl08-bzd-gamma",
+   "type": "single",
+   "topic": "GABA-A: Modulation & Benzodiazepine",
+   "source": "slides",
+   "ref": "VL08 · Folien 10, 12",
+   "stem": "Ein rekombinanter GABA-A-Rezeptor nur aus α1- und β2-Untereinheiten (ohne γ) wird exprimiert. Was erwarten Sie bei Gabe von Diazepam?",
+   "options": [
+    {
+     "t": "Keine BZD-Wirkung, da für die BZD-Bindung eine γ-Untereinheit koexprimiert sein muss",
+     "correct": true
+    },
+    {
+     "t": "Hochaffine BZD-Bindung, da α1 die Typ-I-Isoform ist",
+     "correct": false
+    },
+    {
+     "t": "Niedrigaffine BZD-Bindung, da β2 die BZD-Bindestelle allein bildet",
+     "correct": false
+    },
+    {
+     "t": "Vollständige Kanalöffnung durch Diazepam auch ohne GABA",
+     "correct": false
+    }
+   ],
+   "explanation": "„The α-subunit binds benzodiazepines, a γ-subunit has to be co-expressed.“ Benzodiazepine potenzieren außerdem nur den GABA-induzierten Strom; GABA-mimetische Wirkung in hohen Dosen haben Barbiturate, Anästhetika und Neurosteroide."
+  },
+  {
+   "id": "vl08-diazepam-pentobarbital",
+   "type": "single",
+   "topic": "GABA-A: Modulation & Benzodiazepine",
+   "source": "slides",
+   "ref": "VL08 · Folie 13",
+   "stem": "Diazepam (DZP) und Pentobarbital (PB) potenzieren beide das GABA-A-vermittelte IPSP. Wie unterscheiden sie sich laut Vorlesung im Mechanismus?",
+   "options": [
+    {
+     "t": "DZP erhöht die Öffnungshäufigkeit, PB die Öffnungsdauer des Kanals",
+     "correct": true
+    },
+    {
+     "t": "DZP erhöht die Öffnungsdauer, PB die Öffnungshäufigkeit des Kanals",
+     "correct": false
+    },
+    {
+     "t": "Beide erhöhen die Einzelkanal-Leitfähigkeit des Cl⁻-Kanals",
+     "correct": false
+    },
+    {
+     "t": "Beide binden kompetitiv an der GABA-Bindestelle der β-UE",
+     "correct": false
+    }
+   ],
+   "explanation": "Merksatz: Benzodiazepine → Frequenz, Barbiturate → Dauer. Gezeigt im Hippocampus-Schnitt (Reizung GABAerger Interneurone, Ableitung an Pyramidenzellen). Beide binden allosterisch an getrennten Stellen."
+  },
+  {
+   "id": "vl08-gabaa-modulatoren",
+   "type": "multi",
+   "topic": "GABA-A: Modulation & Benzodiazepine",
+   "source": "slides",
+   "ref": "VL08 · Folien 10, 38",
+   "stem": "Welche Substanzen binden allosterisch an den GABA-A-Rezeptor und verstärken den GABA-induzierten Strom? (mehrere richtig)",
+   "options": [
+    {
+     "t": "Benzodiazepine (z. B. Diazepam/Valium)",
+     "correct": true
+    },
+    {
+     "t": "Barbiturate (z. B. Pentobarbital)",
+     "correct": true
+    },
+    {
+     "t": "Anästhetika (z. B. Enfluran, Propofol)",
+     "correct": true
+    },
+    {
+     "t": "Neurosteroide (endogen)",
+     "correct": true
+    },
+    {
+     "t": "Bicucullin",
+     "correct": false
+    },
+    {
+     "t": "Baclofen",
+     "correct": false
+    }
+   ],
+   "explanation": "Diese Substanzen (sowie Alkohol an γ2L-/α6-haltigen Rezeptoren im Kleinhirn) binden an räumlich getrennten Stellen und potenzieren den Strom → stärkere Hyperpolarisation. Bicucullin ist kompetitiver GABA-A-Antagonist, Baclofen ein GABA-B-Agonist."
+  },
+  {
+   "id": "vl08-bzd-endogener-ligand",
+   "type": "single",
+   "topic": "GABA-A: Modulation & Benzodiazepine",
+   "source": "slides",
+   "ref": "VL08 · Folie 10",
+   "stem": "Welche Aussage zur Modulation von GABA-A-Rezeptoren trifft <b>nicht</b> zu?",
+   "options": [
+    {
+     "t": "Für die Benzodiazepin-Bindestelle ist ein endogener Ligand eindeutig nachgewiesen.",
+     "correct": true
+    },
+    {
+     "t": "Barbiturate, Anästhetika und Neurosteroide wirken in hohen Konzentrationen GABA-mimetisch (überdosiert toxisch).",
+     "correct": false
+    },
+    {
+     "t": "Die Phosphorylierung an i2 (M3/M4) verringert in der Regel den GABA-induzierten Strom.",
+     "correct": false
+    },
+    {
+     "t": "Alkohol wirkt an GABA-A-Rezeptoren mit γ2L- und α6-Untereinheit im Kleinhirn.",
+     "correct": false
+    }
+   ],
+   "explanation": "„Binding sites for drugs do not necessarily have an endogenous ligand“ – für die BZD-Stelle gibt es keinen Beleg für einen endogenen Liganden. Die übrigen Aussagen stehen so auf Folie 10."
+  },
+  {
+   "id": "vl08-bzd-mechanismus-open",
+   "type": "open",
+   "topic": "GABA-A: Modulation & Benzodiazepine",
+   "source": "slides",
+   "ref": "VL08 · Folien 10–13",
+   "stem": "Beschreiben Sie in Stichworten den Wirkmechanismus von Benzodiazepinen am GABA-A-Rezeptor.",
+   "points": [
+    "Allosterische Bindung an eigene Stelle (nicht die GABA-Bindestelle)",
+    "Bindestelle an der α-Untereinheit (α⁺/γ⁻); γ-Untereinheit muss koexprimiert sein",
+    "Nur BZD-sensitive α-Isoformen: α1 hochaffin, α2/3/5 niedrigaffin, α4/α6 insensitiv",
+    "Potenzierung des GABA-induzierten Cl⁻-Stroms",
+    "Erhöhte Öffnungshäufigkeit des Kanals",
+    "Stärkere Hyperpolarisation → verstärkte Inhibition (anxiolytisch, muskelrelaxierend)"
+   ],
+   "explanation": "Benzodiazepine sind positive allosterische Modulatoren: Sie verstärken die Wirkung von GABA (Frequenz ↑), öffnen den Kanal aber nicht selbst wie Barbiturate in hoher Dosis."
+  },
+  {
+   "id": "vl08-gaba-switch-combo",
+   "type": "combo",
+   "topic": "GABA-Switch in der Entwicklung",
+   "source": "slides",
+   "ref": "VL08 · Folie 15",
+   "stem": "Welche Aussagen zum „GABA-Switch“ treffen zu?",
+   "statements": [
+    {
+     "t": "In unreifen Neuronen sorgt eine hohe NKCC1-Expression für eine hohe intrazelluläre Cl⁻-Konzentration.",
+     "correct": true
+    },
+    {
+     "t": "In unreifen Neuronen führt die Öffnung von GABA-A-Rezeptoren zu Cl⁻-Ausstrom und Depolarisation.",
+     "correct": true
+    },
+    {
+     "t": "Im adulten Neuron wird KCC2 herunterreguliert, während NKCC1 hochreguliert wird.",
+     "correct": false
+    },
+    {
+     "t": "Laut Folie erfolgt die Umstellung postnatal (ab ca. P4/P5); danach wirkt GABA hyperpolarisierend.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "AB",
+    "ABD",
+    "ABCD",
+    "BCD",
+    "AD"
+   ],
+   "explanation": "C vertauscht die Transporter: adult wird NKCC1 herunter- und KCC2 hochreguliert. Die frühe Erregung durch GABA wird für Migration, neuronales Wachstum und Synapsenbildung gebraucht."
+  },
+  {
+   "id": "vl08-gaba-switch-open",
+   "type": "open",
+   "topic": "GABA-Switch in der Entwicklung",
+   "source": "slides",
+   "ref": "VL08 · Folien 14–15",
+   "stem": "Erklären Sie, warum GABA im unreifen Nervensystem erregend wirkt, wozu das gut ist und wie es zum „GABA-Switch“ kommt.",
+   "points": [
+    "Unreife Neurone exprimieren viel NKCC1 (Na-K-2Cl-Cotransporter, Cl⁻-Importer)",
+    "→ hohe intrazelluläre Cl⁻-Konzentration",
+    "GABA-A-Öffnung → Cl⁻-Ausstrom → Depolarisation (Erregung, APs)",
+    "Erregung nötig für Zellmigration, neuronales Wachstum und Synapsenbildung",
+    "Später NKCC1 herunter-, KCC2 (K-Cl-Symporter, Cl⁻-Exporter) hochreguliert",
+    "→ niedrige [Cl⁻]ᵢ → Cl⁻-Einstrom → Hyperpolarisation (Inhibition)",
+    "Inhibition verhindert unkontrollierte Übererregung im fertig verschalteten Gehirn"
+   ],
+   "explanation": "Entscheidend ist nicht der Rezeptor, sondern der Cl⁻-Gradient, der durch das Verhältnis von NKCC1 zu KCC2 festgelegt wird."
+  },
+  {
+   "id": "vl08-kcc2-knockout",
+   "type": "single",
+   "topic": "GABA-Switch in der Entwicklung",
+   "source": "slides",
+   "ref": "VL08 · Folie 15",
+   "stem": "In einem Neuron wird KCC2 experimentell ausgeschaltet, NKCC1 bleibt hoch exprimiert. Welche Wirkung hat GABA an GABA-A-Rezeptoren am ehesten?",
+   "options": [
+    {
+     "t": "Depolarisierend, weil Cl⁻ wegen der hohen intrazellulären Konzentration ausströmt",
+     "correct": true
+    },
+    {
+     "t": "Hyperpolarisierend, weil Cl⁻ entlang seines Gradienten in die Zelle einströmt",
+     "correct": false
+    },
+    {
+     "t": "Keine, weil GABA-A-Rezeptoren ohne KCC2 nicht in die Membran gelangen",
+     "correct": false
+    },
+    {
+     "t": "Hyperpolarisierend, weil K⁺ über den GABA-A-Rezeptor ausströmt",
+     "correct": false
+    }
+   ],
+   "explanation": "Ohne den Cl⁻-Exporter KCC2 und mit aktivem Importer NKCC1 bleibt [Cl⁻]ᵢ hoch – wie im unreifen Neuron. Die Öffnung des Cl⁻-Kanals führt dann zu Cl⁻-Ausstrom und Depolarisation."
+  },
+  {
+   "id": "vl08-gabab-ws2526",
+   "type": "multi",
+   "topic": "GABA-B: Struktur & Heterodimer",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL08 · Folien 17, 20–21",
+   "stem": "Welche Aussagen zu GABA-B-Rezeptoren treffen zu? (mehrere richtig)",
+   "options": [
+    {
+     "t": "Sie sind im Cortex geringer exprimiert als GABA-A-Rezeptoren.",
+     "correct": true
+    },
+    {
+     "t": "Sie funktionieren nur als Heterodimere.",
+     "correct": true
+    },
+    {
+     "t": "Sie können auch funktionelle Homodimere bilden.",
+     "correct": false
+    },
+    {
+     "t": "B1 vermittelt G-Protein-Kopplung und Ligandbindung, B2 bindet allosterische Modulatoren.",
+     "correct": false
+    },
+    {
+     "t": "B1 bindet den Liganden, B2 koppelt an das G-Protein.",
+     "correct": true
+    },
+    {
+     "t": "Intrazelluläre Modulatoren verändern die Antwort.",
+     "correct": true
+    },
+    {
+     "t": "B1 und B2 werden in denselben Zellen koexprimiert.",
+     "correct": true
+    }
+   ],
+   "explanation": "Nur B1/B2-Heterodimere zeigen die Eigenschaften nativer GABA-B-Rezeptoren („obligatorische“ Heterodimere), Homodimere sind nicht funktionell. GABA bindet an B1; B2 koppelt an das G-Protein und bindet allosterische Modulatoren. Intrazellulär lagern sich KCTD-Proteine an und verändern Potenz und Kinetik. Expression (Folie 17): im Gehirn insgesamt GABA-A : GABA-B ≈ 50 : 50, in Hirnstamm, Thalamuskernen, Kleinhirn und Rückenmark aber 90 % GABA-B – im Cortex überwiegen also GABA-A-Rezeptoren.",
+   "note": "WS25/26, Block „GABA-B Rezeptoren“; Anzahl richtiger Antworten im Protokoll nicht angegeben. Aussage 1 (Cortex) steht so nicht auf den Folien – aus Folie 17 erschlossen (Gesamtverhältnis 50:50, subkortikal 90 % GABA-B → Cortex GABA-A-dominiert)."
+  },
+  {
+   "id": "vl08-gabab-familie-c",
+   "type": "single",
+   "topic": "GABA-B: Struktur & Heterodimer",
+   "source": "slides",
+   "ref": "VL08 · Folie 19",
+   "stem": "GABA-B-Rezeptoren gehören zur Gruppe (c) der metabotropen Rezeptoren mit großer extrazellulärer „Venus-Fliegenfallen“-Domäne (VFTM). Welcher Rezeptor gehört <b>nicht</b> zu dieser Gruppe?",
+   "options": [
+    {
+     "t": "Rhodopsin",
+     "correct": true
+    },
+    {
+     "t": "metabotrope Glutamatrezeptoren",
+     "correct": false
+    },
+    {
+     "t": "Geschmacksrezeptoren (süß, umami)",
+     "correct": false
+    },
+    {
+     "t": "Ca²⁺-sensing-Rezeptor",
+     "correct": false
+    },
+    {
+     "t": "Pheromonrezeptoren",
+     "correct": false
+    }
+   ],
+   "explanation": "Gruppe (c): Glutamat-, GABA-B-, Geschmacks- (süß/umami), Pheromon- und Ca²⁺-sensing-Rezeptoren – große VFTM, bilden Dimere. Rhodopsin (Retinal + Opsin) gehört zur Gruppe (a); dort liegt der Ligand innerhalb der 7TM-Domäne."
+  },
+  {
+   "id": "vl08-gabab-domaenen",
+   "type": "combo",
+   "topic": "GABA-B: Struktur & Heterodimer",
+   "source": "slides",
+   "ref": "VL08 · Folie 20",
+   "stem": "Welche Aussagen zu den Domänen und Isoformen des GABA-B-Rezeptors treffen zu?",
+   "statements": [
+    {
+     "t": "Die Sushi-Domänen von B1a lenken den Rezeptor in die Axonterminale (präsynaptisch).",
+     "correct": true
+    },
+    {
+     "t": "Ein maskiertes ER-Retentionssignal sorgt dafür, dass nur dimerisierte Rezeptoren in die Membran gelangen.",
+     "correct": true
+    },
+    {
+     "t": "Die Dimerisierung erfolgt über eine Coiled-coil-Domäne der C-Termini.",
+     "correct": true
+    },
+    {
+     "t": "B1a findet sich nur postsynaptisch, B1b nur präsynaptisch.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "AB",
+    "ABCD",
+    "BC",
+    "ACD"
+   ],
+   "explanation": "B1a: präsynaptisch (Sushi-Domänen → Axonterminale); B1b: prä- und postsynaptisch. Die Coiled-coil-Interaktion von B1 und B2 maskiert das ER-Retentionssignal – eine Qualitätskontrolle für funktionelle Heterodimere."
+  },
+  {
+   "id": "vl08-kctd",
+   "type": "multi",
+   "topic": "GABA-B: Struktur & Heterodimer",
+   "source": "slides",
+   "ref": "VL08 · Folie 21",
+   "stem": "Welche Aussagen zu den KCTD-Proteinen treffen zu? (mehrere richtig)",
+   "options": [
+    {
+     "t": "Sie lagern sich als Tetramere an den C-Terminus von GABA-B2 bzw. das G-Protein an.",
+     "correct": true
+    },
+    {
+     "t": "Sie erhöhen die Agonisten-Potenz (allosterische Interaktion).",
+     "correct": true
+    },
+    {
+     "t": "Sie beschleunigen den Beginn der Antwort und fördern je nach Subtyp eine schnelle Desensitisierung.",
+     "correct": true
+    },
+    {
+     "t": "Ihre Expression variiert zwischen Neuronenpopulationen und im Lauf der Entwicklung.",
+     "correct": true
+    },
+    {
+     "t": "Sie binden extrazellulär an die Venus-Fliegenfallen-Domäne von GABA-B1.",
+     "correct": false
+    },
+    {
+     "t": "Sie bilden selbst die Pore des GIRK-K⁺-Kanals.",
+     "correct": false
+    }
+   ],
+   "explanation": "KCTD = „potassium channel tetramerization domain-containing proteins“ (KCTD8, 12, 12b, 16) – trotz des Namens keine Kanäle, sondern Hilfsuntereinheiten. Take-home: Sie bestimmen Pharmakologie und Kinetik der GABA-B-Antwort und erhöhen deren funktionelle Diversität."
+  },
+  {
+   "id": "vl08-gabab-aktivierung-order",
+   "type": "order",
+   "topic": "GABA-B: Struktur & Heterodimer",
+   "source": "slides",
+   "ref": "VL08 · Folie 22",
+   "stem": "Bringen Sie die Schritte der GABA-B-Rezeptor-Aktivierung in die richtige Reihenfolge.",
+   "items": [
+    "GABA bindet in die offene Bindetasche von GABA-B1 (Konformationsänderung, durch Ca²⁺ stabilisiert)",
+    "GABA-B1 interagiert über Coiled-coil-Domäne und TMs mit GABA-B2 (Ruhe → aktiver Zustand)",
+    "Konformationsänderung aktiviert das G-Protein (Gi/o)",
+    "Dissoziation von Gα und Gβγ",
+    "Gα und Gβγ beeinflussen ihre jeweiligen Effektoren"
+   ],
+   "explanation": "Ligandbindung an B1, Signalweitergabe an B2, das das G-Protein aktiviert. Danach wirken Gα (Adenylylcyclase ↓) und Gβγ (GIRK ↑, Ca²⁺-Kanäle ↓) getrennt."
+  },
+  {
+   "id": "vl08-gabab-heterodimer-open",
+   "type": "open",
+   "topic": "GABA-B: Struktur & Heterodimer",
+   "source": "slides",
+   "ref": "VL08 · Folien 17, 20",
+   "stem": "Warum bezeichnet man GABA-B-Rezeptoren als „obligatorische Heterodimere“? Beschreiben Sie die Aufgaben von B1 und B2.",
+   "points": [
+    "Nur B1/B2-Heterodimere zeigen die Eigenschaften nativer GABA-B-Rezeptoren (GABA-Affinität, Physiologie, Second-Messenger-Kopplung)",
+    "B1 (B1a/B1b) bindet GABA in seiner Venus-Fliegenfallen-Domäne",
+    "B2 koppelt an das G-Protein (Gi/o)",
+    "B2 bindet allosterische Modulatoren",
+    "Dimerisierung über die Coiled-coil-Domäne maskiert das ER-Retentionssignal → nur Dimere gelangen in die Membran",
+    "B1a trägt Sushi-Domänen → Targeting in Axonterminale (präsynaptisch)"
+   ],
+   "explanation": "B1 und B2 sind funktionell verschieden (nur 35 % Sequenzhomologie) und werden in denselben Zellen koexprimiert."
+  },
+  {
+   "id": "vl08-gabab-postsynaptisch",
+   "type": "multi",
+   "topic": "GABA-B: Signalwege prä/post",
+   "source": "slides",
+   "ref": "VL08 · Folien 28–30",
+   "stem": "Welche Effekte hat die Aktivierung <i>postsynaptischer</i> GABA-B-Rezeptoren? (mehrere richtig)",
+   "options": [
+    {
+     "t": "Gαi/o hemmt die Adenylylcyclase → cAMP ↓",
+     "correct": true
+    },
+    {
+     "t": "Weniger PKA → weniger Phosphorylierung (z. B. NMDA-R an Spines)",
+     "correct": true
+    },
+    {
+     "t": "Gβγ öffnet GIRK-Kanäle → K⁺-Ausstrom → Hyperpolarisation",
+     "correct": true
+    },
+    {
+     "t": "Gα öffnet direkt Cl⁻-Kanäle → Cl⁻-Einstrom",
+     "correct": false
+    },
+    {
+     "t": "Gαq aktiviert die PLC → IP3 → Ca²⁺-Freisetzung",
+     "correct": false
+    },
+    {
+     "t": "Gβγ öffnet spannungsabhängige Ca²⁺-Kanäle → Ca²⁺-Einstrom",
+     "correct": false
+    }
+   ],
+   "explanation": "Postsynaptisch: Effektorsystem I (Gα → AC ↓ → cAMP ↓ → PKA ↓) und II (Gβγ → GIRK, „G-protein-activated inwardly rectifying K⁺ channel“ → langsames IPSP). Cl⁻-Ströme gehören zu GABA-A; Ca²⁺-Kanäle werden durch Gβγ gehemmt, nicht geöffnet."
+  },
+  {
+   "id": "vl08-gabab-praesynaptisch-open",
+   "type": "open",
+   "topic": "GABA-B: Signalwege prä/post",
+   "source": "slides",
+   "ref": "VL08 · Folien 31–33",
+   "stem": "Beschreiben Sie in Stichworten die präsynaptische Wirkung von GABA-B-Rezeptoren. Wie unterscheidet sich die postsynaptische Folge bei Auto- bzw. Heterorezeptoren?",
+   "points": [
+    "GABA bindet an präsynaptische GABA-B-Rezeptoren",
+    "Aktivierung von Gi/Go, Trennung in Gα und Gβγ",
+    "Gβγ bindet an spannungsgesteuerte Ca²⁺-Kanäle und verändert deren Spannungsabhängigkeit",
+    "Geringeres Gating → weniger Ca²⁺-Einstrom in die Präsynapse",
+    "→ verminderte Transmitterfreisetzung",
+    "Autorezeptor (GABAerge Endigung): postsynaptisch weniger Inhibition",
+    "Heterorezeptor (z. B. glutamaterge Endigung): postsynaptisch weniger Exzitation"
+   ],
+   "explanation": "Präsynaptisch zählt vor allem der Gβγ-Effekt auf Cav2-Kanäle. Derselbe Mechanismus gilt für präsynaptische mGluR der Gruppen II/III (VL09)."
+  },
+  {
+   "id": "vl08-auto-hetero-combo",
+   "type": "combo",
+   "topic": "GABA-B: Signalwege prä/post",
+   "source": "slides",
+   "ref": "VL08 · Folien 26, 31–33",
+   "stem": "Welche Aussagen zu GABA-B-Rezeptoren treffen zu?",
+   "statements": [
+    {
+     "t": "Präsynaptische GABA-B-Autorezeptoren an GABAergen Endigungen führen postsynaptisch zu weniger Inhibition.",
+     "correct": true
+    },
+    {
+     "t": "GABA-B-Heterorezeptoren an glutamatergen Endigungen führen postsynaptisch zu weniger Exzitation.",
+     "correct": true
+    },
+    {
+     "t": "Die präsynaptische Hemmung beruht hauptsächlich auf der Gα-vermittelten Öffnung präsynaptischer K⁺-Kanäle.",
+     "correct": false
+    },
+    {
+     "t": "Pertussistoxin unterbricht die Signalübertragung zwischen GABA-B-Rezeptor und G-Protein.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "AB",
+    "ABD",
+    "ABCD",
+    "AD",
+    "BCD"
+   ],
+   "explanation": "Präsynaptisch bindet Gβγ an spannungsgesteuerte Ca²⁺-Kanäle → weniger Ca²⁺-Einstrom → weniger Freisetzung. Pertussistoxin entkoppelt Gi/o-gekoppelte Rezeptoren vom G-Protein."
+  },
+  {
+   "id": "vl08-ipsp-ionen",
+   "type": "single",
+   "topic": "GABA-A vs. GABA-B: Physiologie & Pharmakologie",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL08 · Folien 29, 36, 38",
+   "stem": "Was stimmt über (postsynaptische) GABA-A- (A) und GABA-B-Rezeptoren (B)?",
+   "options": [
+    {
+     "t": "Bei B gibt es nur Chlorid-Strom.",
+     "correct": false
+    },
+    {
+     "t": "Bei A gibt es K⁺-Strom.",
+     "correct": false
+    },
+    {
+     "t": "A vermittelt das IPSP über Cl⁻-Strom und B über K⁺-Strom.",
+     "correct": true
+    },
+    {
+     "t": "Beide vermitteln das IPSP über Cl⁻-Strom.",
+     "correct": false
+    },
+    {
+     "t": "B vermittelt das IPSP über Ca²⁺.",
+     "correct": false
+    }
+   ],
+   "explanation": "GABA-A ist ein ligandengesteuerter Cl⁻-Kanal (schnelles IPSP, Cl⁻-Einstrom). GABA-B ist Gi/o-gekoppelt; Gβγ öffnet GIRK-K⁺-Kanäle (langsames IPSP, K⁺-Auswärtsstrom). Ca²⁺-Ströme werden durch GABA-B gehemmt.",
+   "note": "WS23/24 Frage 22; Lösung im Protokoll „vergessen“ – aus den Folien abgeleitet."
+  },
+  {
+   "id": "vl08-ipsp-kinetik",
+   "type": "single",
+   "topic": "GABA-A vs. GABA-B: Physiologie & Pharmakologie",
+   "source": "slides",
+   "ref": "VL08 · Folie 36",
+   "stem": "Welche Aussage zum Zeitverlauf der GABA-vermittelten Hyperpolarisation trifft zu?",
+   "options": [
+    {
+     "t": "GABA-A: Latenz ca. 3 ms, nach 50–75 ms abgeklungen; GABA-B: Maximum erst nach 150–200 ms, zurück auf Baseline nach ca. 1000 ms.",
+     "correct": true
+    },
+    {
+     "t": "GABA-B: Latenz ca. 3 ms, nach 50–75 ms abgeklungen; GABA-A: Maximum erst nach 150–200 ms, zurück auf Baseline nach ca. 1000 ms.",
+     "correct": false
+    },
+    {
+     "t": "Beide Antworten haben eine Latenz von 15–35 ms und kehren nach ca. 1000 ms zur Baseline zurück.",
+     "correct": false
+    },
+    {
+     "t": "Beide Antworten haben eine Latenz von ca. 3 ms; nur ihre Amplitude unterscheidet sich.",
+     "correct": false
+    }
+   ],
+   "explanation": "GABA-A (ionotrop): Latenz 3 ms, Peak 15–25 ms, Baseline 50–75 ms – „fast kinetics“. GABA-B (G-Protein-Kaskade): Latenz 15–35 ms, Peak 150–200 ms, Baseline ~1000 ms – „slow kinetics“."
+  },
+  {
+   "id": "vl08-picrotoxin-experiment",
+   "type": "single",
+   "topic": "GABA-A vs. GABA-B: Physiologie & Pharmakologie",
+   "source": "slides",
+   "ref": "VL08 · Folie 37",
+   "stem": "Im Gyrus dentatus löst die Reizung inhibitorischer Fasern in Körnerzellen ein IPSP mit früher (A) und später (B) Komponente aus (Glutamatrezeptoren mit DNQX + D-APV blockiert). Was bleibt nach zusätzlicher Gabe von Picrotoxin übrig?",
+   "options": [
+    {
+     "t": "Nur die späte, langsame Komponente B (GABA-B-vermittelt)",
+     "correct": true
+    },
+    {
+     "t": "Nur die frühe, schnelle Komponente A (GABA-A-vermittelt)",
+     "correct": false
+    },
+    {
+     "t": "Kein IPSP mehr, da Picrotoxin GABA-A und GABA-B blockiert",
+     "correct": false
+    },
+    {
+     "t": "Beide Komponenten unverändert, da Picrotoxin nur an GABA-Aρ wirkt",
+     "correct": false
+    }
+   ],
+   "explanation": "Picrotoxin blockiert den GABA-A-Kanal (M2-Segment) → die schnelle Komponente A fällt weg. Erst 2-OH-Saclofen (GABA-B-Antagonist) hebt auch B auf. Umgekehrt bleibt nach Saclofen allein nur die GABA-A-Komponente A."
+  },
+  {
+   "id": "vl08-pharmaka-zuordnung",
+   "type": "multi",
+   "topic": "GABA-A vs. GABA-B: Physiologie & Pharmakologie",
+   "source": "slides",
+   "ref": "VL08 · Folie 38",
+   "stem": "Welche Zuordnungen von Substanz und Wirkung sind korrekt? (mehrere richtig)",
+   "options": [
+    {
+     "t": "Baclofen – spezifischer GABA-B-Agonist",
+     "correct": true
+    },
+    {
+     "t": "Bicucullin – kompetitiver GABA-A-Antagonist",
+     "correct": true
+    },
+    {
+     "t": "Picrotoxin – Kanalblocker (M2-Segment) von GABA-A/GABA-Aρ",
+     "correct": true
+    },
+    {
+     "t": "Muscimol – spezifischer GABA-A-Agonist",
+     "correct": true
+    },
+    {
+     "t": "Phaclofen – Kanalblocker des GABA-A-Rezeptors",
+     "correct": false
+    },
+    {
+     "t": "Benzodiazepine – kompetitive GABA-B-Antagonisten",
+     "correct": false
+    }
+   ],
+   "explanation": "Tabelle Folie 38: GABA-A – Agonist Muscimol, Antagonist Bicucullin, Kanalblocker Picrotoxin, Modulatoren BZD/Barbiturate. GABA-B – Agonist Baclofen, Antagonisten Phaclofen/CGP64213, allosterische Modulatoren an B2."
+  },
+  {
+   "id": "vl08-gabaa-rho",
+   "type": "single",
+   "topic": "GABA-A vs. GABA-B: Physiologie & Pharmakologie",
+   "source": "slides",
+   "ref": "VL08 · Folie 38",
+   "stem": "Welche Aussage zum Vergleich von GABA-A- und GABA-Aρ-Rezeptoren trifft <b>nicht</b> zu?",
+   "options": [
+    {
+     "t": "GABA-Aρ-Rezeptoren werden durch Benzodiazepine stark potenziert.",
+     "correct": true
+    },
+    {
+     "t": "GABA-Aρ-Rezeptoren haben eine höhere GABA-Affinität (EC50 1–4 µM statt 10–100 µM).",
+     "correct": false
+    },
+    {
+     "t": "GABA-Aρ-Kanäle haben eine kleinere Leitfähigkeit (7 statt 30 pS) und bleiben länger offen.",
+     "correct": false
+    },
+    {
+     "t": "Beide sind Cl⁻-Kanäle, die von Picrotoxin blockiert werden.",
+     "correct": false
+    }
+   ],
+   "explanation": "Für GABA-Aρ (ρ1–3) sind keine Modulatoren wie Benzodiazepine aufgeführt. Es ist ein hochaffiner, langsam aktivierender Cl⁻-Kanal (150 ms offen) mit eigenen Antagonisten (3-APA, 3-APMPA)."
+  },
+  {
+   "id": "vl08-gabaa-gabab-vergleich-open",
+   "type": "open",
+   "topic": "GABA-A vs. GABA-B: Physiologie & Pharmakologie",
+   "source": "slides",
+   "ref": "VL08 · Folien 36–38",
+   "stem": "Nennen Sie 4 Unterschiede zwischen GABA-A- und GABA-B-Rezeptoren.",
+   "points": [
+    "Typ: GABA-A ionotrop (ligandengesteuerter Kanal) – GABA-B metabotrop (7TM, G-Protein-gekoppelt)",
+    "Aufbau: GABA-A Pentamer (α1–6, β1–3, γ1–3 …) – GABA-B obligates Heterodimer B1/B2",
+    "Ionen: GABA-A Cl⁻-Einstrom – GABA-B K⁺-Ausstrom (GIRK) und Ca²⁺-Strom ↓",
+    "Kinetik: GABA-A schnell (Latenz 3 ms, Ende nach 50–75 ms) – GABA-B langsam (Latenz 15–35 ms, ca. 1 s)",
+    "Second Messenger: GABA-B über Gi/Go → AC ↓, cAMP ↓ – GABA-A keiner",
+    "Pharmakologie: GABA-A Muscimol/Bicucullin/Picrotoxin/BZD – GABA-B Baclofen/Phaclofen",
+    "GABA-B wirkt auch präsynaptisch als Auto-/Heterorezeptor (Freisetzung ↓)"
+   ],
+   "need": 4,
+   "explanation": "Beide vermitteln Hemmung, aber GABA-A schnell und kurz über Cl⁻, GABA-B langsam und lang über G-Proteine (K⁺ ↑, Ca²⁺ ↓, cAMP ↓)."
+  }
+ ]
+}

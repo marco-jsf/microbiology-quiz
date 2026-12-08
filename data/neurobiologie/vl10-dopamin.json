@@ -1,0 +1,858 @@
+{
+ "id": "vl10",
+ "title": "VL10 · Dopamin-Neurotransmission",
+ "short": "Dopamin",
+ "color": "#4cb0ff",
+ "topics": [
+  "Katecholamin-Synthese & Abbau",
+  "Dopamin & Erkrankungen",
+  "Dopaminrezeptoren: Typen & Lokalisation",
+  "Signaltransduktion (Gs/Gi, DARPP-32)",
+  "Biased Signaling & Rezeptor-Heteromere",
+  "Dopamintransporter & Sucht"
+ ],
+ "questions": [
+  {
+   "id": "vl10-dbh-defekt",
+   "type": "single",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL07 · Folien 23–27; VL10 · Folie 3",
+   "stem": "Bei einer Patientin wird im Blut sehr viel Dopamin festgestellt, Noradrenalin und Adrenalin liegen nicht vor. Welches Enzym ist wohl defekt?",
+   "options": [
+    {
+     "t": "β-Glutamat-Hydroxylase",
+     "correct": false
+    },
+    {
+     "t": "Tyrosinhydroxylase",
+     "correct": false
+    },
+    {
+     "t": "Dopamin-β-Hydroxylase",
+     "correct": true
+    },
+    {
+     "t": "Serin-Hydroxymethyltransferase",
+     "correct": false
+    }
+   ],
+   "explanation": "Die Dopamin-β-Hydroxylase (DBH) hydroxyliert Dopamin zu Noradrenalin, aus dem die PNMT Adrenalin bildet. Fällt die DBH aus, staut sich Dopamin an und beide nachgeschalteten Katecholamine fehlen. Ein TH-Defekt würde auch Dopamin senken; die Serin-Hydroxymethyltransferase gehört zur Glycin-Synthese.",
+   "note": "Protokoll: „Beta-Dopamin-Hydroxylase“ = Dopamin-β-Hydroxylase (DBH). Lösung C laut Klausureinsicht, durch die Folien bestätigt."
+  },
+  {
+   "id": "vl10-th-geschwindigkeitsbestimmend",
+   "type": "single",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL07 · Folien 23–25",
+   "stem": "Was ist der geschwindigkeitsbestimmende Schritt der Katecholaminsynthese?",
+   "options": [
+    {
+     "t": "Die Hydroxylierung von Tyrosin zu L-DOPA durch die Tyrosinhydroxylase",
+     "correct": true
+    },
+    {
+     "t": "Die Umwandlung von Dopamin zu Noradrenalin durch die Dopamin-β-Hydroxylase",
+     "correct": false
+    },
+    {
+     "t": "Die Decarboxylierung von L-DOPA zu Dopamin durch die DOPA-Decarboxylase",
+     "correct": false
+    },
+    {
+     "t": "Die Methylierung von Noradrenalin zu Adrenalin durch die PNMT",
+     "correct": false
+    }
+   ],
+   "explanation": "Die Tyrosinhydroxylase (TH; Cofaktoren Tetrahydrobiopterin und O₂) ist das geschwindigkeitsbestimmende (rate-limiting) Enzym. Die DOPA-Decarboxylase ist dagegen wenig spezifisch – sie decarboxyliert auch 5-HTP zu Serotonin.",
+   "note": "Protokoll-Optionen unvollständig bzw. verschrieben („Umwandlung von Sopranen zu Noradrenalin“ als Dopamin → Noradrenalin gedeutet); vierte Option ergänzt."
+  },
+  {
+   "id": "vl10-abbauprodukte",
+   "type": "multi",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL07 · Folien 28, 30, 36",
+   "stem": "Welche Abbauprodukte haben die Katecholamine (am Beispiel Dopamin)? (3 richtig)",
+   "options": [
+    {
+     "t": "Homovanillinsäure (HVA)",
+     "correct": true
+    },
+    {
+     "t": "DOPAC (3,4-Dihydroxyphenylessigsäure)",
+     "correct": true
+    },
+    {
+     "t": "3-Methoxytyramin (3-MT)",
+     "correct": true
+    },
+    {
+     "t": "DMT (Dimethyltryptamin)",
+     "correct": false
+    },
+    {
+     "t": "EAAT (exzitatorischer Aminosäure-Transporter)",
+     "correct": false
+    },
+    {
+     "t": "5-Hydroxyindolessigsäure (5-HIAA)",
+     "correct": false
+    }
+   ],
+   "explanation": "Dopamin wird durch MAO (+ Aldehyd-Dehydrogenase) zu DOPAC und durch COMT zu 3-Methoxytyramin abgebaut; beide Wege enden in Homovanillinsäure (HVA). 5-HIAA ist das Abbauprodukt von Serotonin, DMT ein Tryptamin-Derivat, EAAT ein Glutamat-Transporter.",
+   "note": "Protokoll-Optionen: HVA, „EAT“, DOPAC, DMT. „EAT“ als EAAT gedeutet; 3-MT und 5-HIAA ergänzt."
+  },
+  {
+   "id": "vl10-synthese-reihenfolge",
+   "type": "order",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "slides",
+   "ref": "VL07 · Folien 23–27",
+   "stem": "Bringen Sie die Zwischenprodukte der Katecholamin-Biosynthese in die richtige Reihenfolge.",
+   "items": [
+    "L-Tyrosin",
+    "L-DOPA",
+    "Dopamin",
+    "Noradrenalin",
+    "Adrenalin"
+   ],
+   "explanation": "Tyrosin →(Tyrosinhydroxylase) L-DOPA →(DOPA-Decarboxylase) Dopamin →(Dopamin-β-Hydroxylase) Noradrenalin →(PNMT) Adrenalin."
+  },
+  {
+   "id": "vl10-cofaktoren",
+   "type": "multi",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "slides",
+   "ref": "VL07 · Folien 23–27",
+   "stem": "Welche Zuordnungen von Enzym und Cofaktor/Cosubstrat der Katecholamin-Synthese sind korrekt? (4 richtig)",
+   "options": [
+    {
+     "t": "Tyrosinhydroxylase – Tetrahydrobiopterin (BH₄) und O₂",
+     "correct": true
+    },
+    {
+     "t": "DOPA-Decarboxylase – Pyridoxalphosphat (Vitamin B6)",
+     "correct": true
+    },
+    {
+     "t": "Dopamin-β-Hydroxylase – Ascorbat und O₂",
+     "correct": true
+    },
+    {
+     "t": "PNMT – S-Adenosylmethionin als Methyldonor",
+     "correct": true
+    },
+    {
+     "t": "Tyrosinhydroxylase – Pyridoxalphosphat",
+     "correct": false
+    },
+    {
+     "t": "Dopamin-β-Hydroxylase – S-Adenosylmethionin",
+     "correct": false
+    }
+   ],
+   "explanation": "Hydroxylasen (TH, DBH) brauchen O₂ – die TH zusätzlich BH₄, die DBH Ascorbat. Decarboxylasen arbeiten mit Pyridoxalphosphat, Methyltransferasen mit SAM."
+  },
+  {
+   "id": "vl10-ldopa-parkinson",
+   "type": "single",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "slides",
+   "ref": "VL07 · Folien 25, 29",
+   "stem": "Warum wird bei Morbus Parkinson L-DOPA und nicht Dopamin selbst als Medikament gegeben?",
+   "options": [
+    {
+     "t": "L-DOPA überwindet die Blut-Hirn-Schranke, Dopamin nicht",
+     "correct": true
+    },
+    {
+     "t": "L-DOPA wirkt selbst direkt agonistisch an D2-Rezeptoren im Striatum",
+     "correct": false
+    },
+    {
+     "t": "L-DOPA hemmt die Monoaminoxidase und verlängert so die Dopaminwirkung",
+     "correct": false
+    },
+    {
+     "t": "L-DOPA ist das Substrat der geschwindigkeitsbestimmenden Tyrosinhydroxylase",
+     "correct": false
+    }
+   ],
+   "explanation": "Dopamin ist BHS-impermeabel; L-DOPA gelangt ins Gehirn und wird dort von der DOPA-Decarboxylase zu Dopamin umgesetzt – es ist das Produkt (nicht das Substrat) der TH und umgeht deren limitierenden Schritt. Peripher hemmen Benserazid/Carbidopa die Decarboxylierung."
+  },
+  {
+   "id": "vl10-dbh-vesikel",
+   "type": "single",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "slides",
+   "ref": "VL07 · Folie 31",
+   "stem": "Wo wird in noradrenergen Neuronen Noradrenalin aus Dopamin gebildet?",
+   "options": [
+    {
+     "t": "Im Zytosol der Präsynapse, bevor es von VMAT in die Vesikel gepumpt wird",
+     "correct": false
+    },
+    {
+     "t": "In den sekretorischen Vesikeln, da die Dopamin-β-Hydroxylase vesikulär liegt",
+     "correct": true
+    },
+    {
+     "t": "An der äußeren Mitochondrienmembran, wo auch die MAO lokalisiert ist",
+     "correct": false
+    },
+    {
+     "t": "Im synaptischen Spalt, nachdem Dopamin exozytotisch freigesetzt wurde",
+     "correct": false
+    }
+   ],
+   "explanation": "Dopamin wird über den vesikulären Monoamintransporter (VMAT) in Vesikel gepumpt; die DBH sitzt in den Vesikeln, sodass Noradrenalin direkt in den sekretorischen Vesikeln entsteht."
+  },
+  {
+   "id": "vl10-dopal-komplex1",
+   "type": "single",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "slides",
+   "ref": "VL07 · Folie 30",
+   "stem": "Warum sind dopaminerge Neurone laut Vorlesung selektiv empfindlich gegenüber einer Hemmung von Komplex I der Atmungskette?",
+   "options": [
+    {
+     "t": "Die Aldehyd-Dehydrogenase, die das toxische DOPAL zu DOPAC abbaut, benötigt NAD⁺ aus Komplex I",
+     "correct": true
+    },
+    {
+     "t": "Komplex I regeneriert das Tetrahydrobiopterin für die Tyrosinhydroxylase",
+     "correct": false
+    },
+    {
+     "t": "Die Monoaminoxidase ist eine Untereinheit von Komplex I",
+     "correct": false
+    },
+    {
+     "t": "VMAT nutzt direkt den mitochondrialen Protonengradienten zur Vesikelbeladung",
+     "correct": false
+    }
+   ],
+   "explanation": "Die MAO bildet aus zytosolischem Dopamin das reaktive Aldehyd DOPAL (fördert u. a. α-Synuclein-Oligomere). Die ALDH entgiftet DOPAL zu DOPAC und braucht dafür NAD⁺, das von der NADH-Dehydrogenase (Komplex I) regeneriert wird."
+  },
+  {
+   "id": "vl10-struktur-noradrenalin",
+   "type": "open",
+   "topic": "Katecholamin-Synthese & Abbau",
+   "source": "slides",
+   "ref": "VL07 · Folien 21, 23–26",
+   "stem": "Wie heißt die dargestellte Struktur? Aus welcher proteinogenen Aminosäure entsteht sie, und welche Enzyme katalysieren die Umwandlung zur dargestellten Substanz?",
+   "stemSrc": {
+    "pdf": "VL07Neurotransmitters.pdf",
+    "page": 21,
+    "crop": [
+     112,
+     236,
+     380,
+     346
+    ]
+   },
+   "points": [
+    "Noradrenalin (Norepinephrin)",
+    "Katecholamin: Catechol-Ring + Ethylamin-Seitenkette mit β-OH-Gruppe",
+    "Vorläufer: L-Tyrosin",
+    "Tyrosinhydroxylase: Tyrosin → L-DOPA (geschwindigkeitsbestimmend)",
+    "DOPA-Decarboxylase (AADC): L-DOPA → Dopamin",
+    "Dopamin-β-Hydroxylase: Dopamin → Noradrenalin (in den Vesikeln)"
+   ],
+   "explanation": "Die β-Hydroxygruppe an der Seitenkette unterscheidet Noradrenalin von Dopamin; eine zusätzliche N-Methylgruppe (durch PNMT) kennzeichnet Adrenalin.",
+   "note": "Variante zu WS24/25 Frage 16 („Wie heißt die dargestellte Struktur …“); die dort gezeigte Struktur ist im Protokoll nicht überliefert.",
+   "stemImage": "assets/figures/vl10-struktur-noradrenalin-stem.webp"
+  },
+  {
+   "id": "vl10-erkrankungen",
+   "type": "multi",
+   "topic": "Dopamin & Erkrankungen",
+   "source": "slides",
+   "ref": "VL10 · Folie 7",
+   "stem": "Welche Aussagen zur Beteiligung des dopaminergen Systems an Erkrankungen treffen zu? (4 richtig)",
+   "options": [
+    {
+     "t": "Parkinson: Untergang dopaminerger Neurone der Substantia nigra, verminderte D1-/D2-Stimulation im Striatum",
+     "correct": true
+    },
+    {
+     "t": "Schizophrenie: dopaminerge Überaktivität mit Überstimulation von D2-Rezeptoren; Therapie durch Blockade von D2-Rezeptoren",
+     "correct": true
+    },
+    {
+     "t": "Sucht: drogeninduzierte Blockade der DA-Wiederaufnahme im mesolimbischen Belohnungssystem",
+     "correct": true
+    },
+    {
+     "t": "ADHS: Dysregulation im präfrontalen Cortex, u. a. überaktiver DA-Transporter",
+     "correct": true
+    },
+    {
+     "t": "Parkinson: Überaktivität der VTA mit gesteigerter D2-Stimulation im Ncl. accumbens",
+     "correct": false
+    },
+    {
+     "t": "Schizophrenie: Therapie mit D2-Agonisten",
+     "correct": false
+    }
+   ],
+   "explanation": "Parkinson = Verlust nigrostriataler DA-Neurone (Motorik), Schizophrenie = D2-Überstimulation (Antipsychotika blockieren D2; die Folie verortet die Überaktivität mesokortikal, lehrbuchüblich ist mesolimbische Über- und mesokortikale Unteraktivität), Sucht = mesolimbisches System, ADHS = präfrontaler Cortex (DAT, D4-Rezeptor)."
+  },
+  {
+   "id": "vl10-d1-familie",
+   "type": "single",
+   "topic": "Dopaminrezeptoren: Typen & Lokalisation",
+   "source": "slides",
+   "ref": "VL10 · Folien 18–19",
+   "stem": "Welche Dopaminrezeptor-Subtypen bilden die D1-ähnliche (D1-like) Familie?",
+   "options": [
+    {
+     "t": "D1 und D5",
+     "correct": true
+    },
+    {
+     "t": "D1 und D2",
+     "correct": false
+    },
+    {
+     "t": "D1, D3 und D4",
+     "correct": false
+    },
+    {
+     "t": "D2, D3 und D4",
+     "correct": false
+    }
+   ],
+   "explanation": "Fünf Gene, alle metabotrop: D1-like = D1, D5 (Gs, AC ↑); D2-like = D2, D3, D4 (Gi, AC ↓). D1-like teilen untereinander 80 % Aminosäure-Homologie, mit D2-like nur 35 %."
+  },
+  {
+   "id": "vl10-rezeptor-eigenschaften",
+   "type": "combo",
+   "topic": "Dopaminrezeptoren: Typen & Lokalisation",
+   "source": "slides",
+   "ref": "VL10 · Folien 19–20",
+   "stem": "Welche Aussagen zu Dopaminrezeptoren treffen zu?",
+   "statements": [
+    {
+     "t": "D1- und D2-Rezeptoren werden 10- bis 100-mal stärker exprimiert als D3, D4 und D5.",
+     "correct": true
+    },
+    {
+     "t": "D1-ähnliche Rezeptoren haben eine 10- bis 100-fach höhere Affinität für Dopamin als D2-ähnliche.",
+     "correct": false
+    },
+    {
+     "t": "Der D2-Rezeptor existiert als D2S und D2L; D2L hat 29 zusätzliche Aminosäuren in der 3. intrazellulären Schleife (G-Protein-Bindung).",
+     "correct": true
+    },
+    {
+     "t": "Die Expression verschiedener DA-Rezeptoren in derselben Hirnregion ist im Allgemeinen nicht überlappend.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "ACD",
+    "AC",
+    "ABCD",
+    "CD",
+    "ABD"
+   ],
+   "explanation": "Es ist umgekehrt: D2-ähnliche Rezeptoren haben die 10- bis 100-fach höhere DA-Affinität. Merksatz der Folie: „D2-like receptors: highest expression levels – highest DA affinities“."
+  },
+  {
+   "id": "vl10-niedrige-da-konzentration",
+   "type": "single",
+   "topic": "Dopaminrezeptoren: Typen & Lokalisation",
+   "source": "slides",
+   "ref": "VL10 · Folie 19",
+   "stem": "Welche Rezeptoren werden bei <b>niedriger</b> extrazellulärer Dopamin-Konzentration bevorzugt aktiviert?",
+   "options": [
+    {
+     "t": "D2-ähnliche Rezeptoren, wegen ihrer 10- bis 100-fach höheren DA-Affinität",
+     "correct": true
+    },
+    {
+     "t": "D1-ähnliche Rezeptoren, wegen ihrer höheren Sequenzhomologie",
+     "correct": false
+    },
+    {
+     "t": "D1- und D2-ähnliche Rezeptoren gleichermaßen",
+     "correct": false
+    },
+    {
+     "t": "Ausschließlich D5-Rezeptoren",
+     "correct": false
+    }
+   ],
+   "explanation": "Bei niedriger [DA] binden bevorzugt D2-like; erst bei hoher [DA] werden D1-like und D2-like stimuliert. Das Gleichgewicht von D1- und D2-Signalen hängt also von der extrazellulären DA-Konzentration ab."
+  },
+  {
+   "id": "vl10-autorezeptoren",
+   "type": "multi",
+   "topic": "Dopaminrezeptoren: Typen & Lokalisation",
+   "source": "slides",
+   "ref": "VL10 · Folien 21–22",
+   "stem": "Welche Wirkungen hat die Stimulation dopaminerger <b>Autorezeptoren</b> (typischerweise D2S)? (4 richtig)",
+   "options": [
+    {
+     "t": "Somatodendritisch: Hemmung der Feuerrate der DA-Zelle",
+     "correct": true
+    },
+    {
+     "t": "Aktivierung der DA-Wiederaufnahme über den DAT",
+     "correct": true
+    },
+    {
+     "t": "Hemmung der DA-Synthese",
+     "correct": true
+    },
+    {
+     "t": "Präsynaptisch: Hemmung der DA-Freisetzung (negatives Feedback)",
+     "correct": true
+    },
+    {
+     "t": "Hemmung der ACh-Freisetzung striataler cholinerger Neurone",
+     "correct": false
+    },
+    {
+     "t": "Hemmung der Prolaktinfreisetzung in der Hypophyse",
+     "correct": false
+    }
+   ],
+   "explanation": "Autorezeptoren sitzen auf den DA-Neuronen selbst und vermitteln negatives Feedback. Die Hemmung der ACh- bzw. Prolaktin-Freisetzung sind Heterorezeptor-Funktionen (D2L auf Nicht-DA-Zellen)."
+  },
+  {
+   "id": "vl10-auto-hetero-offen",
+   "type": "open",
+   "topic": "Dopaminrezeptoren: Typen & Lokalisation",
+   "source": "slides",
+   "ref": "VL10 · Folien 21–22",
+   "stem": "Erklären Sie den Unterschied zwischen dopaminergen Auto- und Heterorezeptoren (Lokalisation, typischer Subtyp, Funktion, Beispiel).",
+   "points": [
+    "Autorezeptor: auf DA-Neuronen selbst (Soma, Dendriten, Varikositäten), empfindlich für den eigenen Transmitter",
+    "Autorezeptor: typischerweise D2S",
+    "Autorezeptor-Funktion: hemmt Feuern, DA-Synthese und -Freisetzung, aktiviert den DAT (negatives Feedback)",
+    "Heterorezeptor: auf Nicht-DA-Neuronen („postsynaptisch“ zu den DA-Zellen); moduliert die Erregbarkeit dieses Zielneurons",
+    "Heterorezeptor: typischerweise D2L",
+    "Beispiele: D2L auf cholinergen Striatum-Neuronen (hemmt ACh-Freisetzung), D2L in der Hypophyse (hemmt Prolaktin/α-MSH)"
+   ],
+   "explanation": "Achtung Begriff: In der Klausurfrage zu „dopaminergen Heterorezeptoren“ und Heteromerisierung sind Rezeptor-Heteromere gemeint (siehe eigene Fragen); auf Folie 22 bezeichnet „Heterorezeptor“ dagegen DA-Rezeptoren auf Nicht-DA-Zellen."
+  },
+  {
+   "id": "vl10-gpcr-interaktionspartner",
+   "type": "single",
+   "topic": "Signaltransduktion (Gs/Gi, DARPP-32)",
+   "source": "slides",
+   "ref": "VL10 · Folie 24",
+   "stem": "Nur drei Proteinfamilien interagieren direkt mit metabotropen Rezeptoren (GPCRs). Welche?",
+   "options": [
+    {
+     "t": "Trimere G-Proteine, G-Protein-gekoppelte Rezeptorkinasen (GRKs) und Arrestine",
+     "correct": true
+    },
+    {
+     "t": "Trimere G-Proteine, Adenylylcyclasen und Proteinkinase A",
+     "correct": false
+    },
+    {
+     "t": "G-Proteine, Phospholipase C und Arrestine",
+     "correct": false
+    },
+    {
+     "t": "GRKs, Proteinphosphatase-1 und DARPP-32",
+     "correct": false
+    }
+   ],
+   "explanation": "GRK-/Arrestin-Aktivitäten: Silencing (Desensitisierung), Trafficking (Internalisierung) und Signaling (Aktivierung eigener intrazellulärer Wege als Transducer). AC, PLC und PKA sind nachgeschaltete Effektoren."
+  },
+  {
+   "id": "vl10-d1-d2-signal",
+   "type": "combo",
+   "topic": "Signaltransduktion (Gs/Gi, DARPP-32)",
+   "source": "slides",
+   "ref": "VL10 · Folien 26–29",
+   "stem": "Welche Aussagen zur Signaltransduktion der Dopaminrezeptoren treffen zu?",
+   "statements": [
+    {
+     "t": "D1-ähnliche Rezeptoren koppeln an Gs, stimulieren die Adenylylcyclase und erhöhen die Ca²⁺-Leitfähigkeit.",
+     "correct": true
+    },
+    {
+     "t": "D2-ähnliche Rezeptoren koppeln an Gi, hemmen die Adenylylcyclase und erhöhen die K⁺-Leitfähigkeit.",
+     "correct": true
+    },
+    {
+     "t": "D2-Stimulation führt zur Phosphorylierung von DARPP-32 und damit zur Hemmung der Proteinphosphatase-1.",
+     "correct": false
+    },
+    {
+     "t": "Der D2R aktiviert über die βγ-Untereinheit von Gi GIRK-Kanäle (I<sub>K</sub>).",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "ABD",
+    "AB",
+    "ABCD",
+    "BD",
+    "ACD"
+   ],
+   "explanation": "Nur der D1-Weg (Gs → cAMP ↑ → PKA) phosphoryliert DARPP-32, das dann PP-1 hemmt. D2 senkt cAMP/PKA → DARPP-32 bleibt unphosphoryliert → PP-1 ist aktiv. Gz-α vermittelt beim D2R zusätzlich die AC-Hemmung."
+  },
+  {
+   "id": "vl10-d1-kaskade",
+   "type": "order",
+   "topic": "Signaltransduktion (Gs/Gi, DARPP-32)",
+   "source": "slides",
+   "ref": "VL10 · Folien 26–27",
+   "stem": "Bringen Sie die Schritte der D1-Rezeptor-Signalkaskade in die richtige Reihenfolge.",
+   "items": [
+    "Dopamin bindet an den D1-Rezeptor",
+    "Aktivierung von Gs",
+    "Stimulation der Adenylylcyclase",
+    "Anstieg von cAMP",
+    "Aktivierung der Proteinkinase A (PKA)",
+    "Phosphorylierung von DARPP-32",
+    "Hemmung der Proteinphosphatase-1 (PP-1)"
+   ],
+   "explanation": "Ergebnis: Zuvor phosphorylierte Zielproteine (z. B. NMDA-Rezeptoren, Pumpen, Transkriptionsfaktoren) bleiben aktiv → die Erregbarkeit des Neurons steigt."
+  },
+  {
+   "id": "vl10-darpp32",
+   "type": "single",
+   "topic": "Signaltransduktion (Gs/Gi, DARPP-32)",
+   "source": "slides",
+   "ref": "VL10 · Folie 27",
+   "stem": "Welche Folge hat die D1-vermittelte Phosphorylierung von DARPP-32 im dopaminozeptiven Neuron?",
+   "options": [
+    {
+     "t": "DARPP-32 hemmt PP-1; phosphorylierte Zielproteine (z. B. NMDA-Rezeptoren) bleiben aktiv → Erregbarkeit steigt",
+     "correct": true
+    },
+    {
+     "t": "DARPP-32 aktiviert PP-1; Zielproteine werden dephosphoryliert → das Neuron wird gedämpft",
+     "correct": false
+    },
+    {
+     "t": "DARPP-32 hemmt die Adenylylcyclase → negatives Feedback auf die cAMP-Bildung",
+     "correct": false
+    },
+    {
+     "t": "DARPP-32 öffnet GIRK-Kanäle → Hyperpolarisation",
+     "correct": false
+    }
+   ],
+   "explanation": "DARPP-32 (dopamine- and cAMP-regulated phosphoprotein-32) ist phosphoryliert ein potenter Hemmer von PP-1 – „Hemmung des Hemmers“. Die zweite Option beschreibt den D2-Weg (DARPP-32 inaktiv → Disinhibition von PP-1 → Dämpfung)."
+  },
+  {
+   "id": "vl10-nichtkanonisch",
+   "type": "single",
+   "topic": "Signaltransduktion (Gs/Gi, DARPP-32)",
+   "source": "slides",
+   "ref": "VL10 · Folien 29, 31",
+   "stem": "Welche nachgeschalteten Effektoren nutzt die nicht-kanonische (β-Arrestin-abhängige) Signalgebung der Dopaminrezeptoren laut Übersicht?",
+   "options": [
+    {
+     "t": "D1R: β-Arrestin → ERK; D2R: β-Arrestin → Akt/GSK",
+     "correct": true
+    },
+    {
+     "t": "D1R: β-Arrestin → PKA; D2R: β-Arrestin → PP-1",
+     "correct": false
+    },
+    {
+     "t": "D1R und D2R: β-Arrestin → Gq → PLC",
+     "correct": false
+    },
+    {
+     "t": "D1R: β-Arrestin → Adenylylcyclase; D2R: β-Arrestin → GIRK",
+     "correct": false
+    }
+   ],
+   "explanation": "Kanonisch = G-Protein-Signalgebung (Gs, Gi, Gz, Gq); nicht-kanonisch = β-Arrestin-Signalgebung (Folie 29): D1R → β-Arrestin → ERK-Aktivierung; D2R → β-Arrestin → Akt/GSK. Beim D2R bildet β-Arrestin 2 mit PP2A einen Komplex, der Akt hemmt – dadurch wird GSK-3β enthemmt. Laut Folie 31 vermitteln GRK5/6 (anders als GRK2/3) die β-Arrestin-Signalgebung."
+  },
+  {
+   "id": "vl10-biased-unbiased",
+   "type": "open",
+   "topic": "Biased Signaling & Rezeptor-Heteromere",
+   "source": "exam",
+   "exam": "WS23/24, WS25/26",
+   "ref": "VL10 · Folien 24, 30–31",
+   "stem": "Was sind unbiased ligands und was sind biased ligands?",
+   "points": [
+    "Unbiased ligand: Bindung bewirkt eine Konformationsänderung, die Bindungsstellen für beide Transducer (A + B) schafft",
+    "Unbiased ligand aktiviert daher beide Signalwege (G-Protein und β-Arrestin) – Beispiel: Morphin am µ-Opioidrezeptor",
+    "Biased ligand: bindet an dieselbe bzw. nahezu dieselbe Stelle, induziert aber eine andere Konformation",
+    "Biased ligand aktiviert bevorzugt nur einen Signalweg (Transducer A oder B) = ligand-directed signaling",
+    "Unterscheidung: G-Protein-biased vs. Arrestin-biased Agonist",
+    "Folge: unterschiedliche funktionelle Effekte am selben Rezeptor (z. B. Analgesie vs. Atemdepression)"
+   ],
+   "need": 4,
+   "explanation": "Definition (Folie 30): Biased signaling ist die Fähigkeit von Pharmaka, an identische oder nahezu identische Stellen eines Rezeptors zu binden und unterschiedliche Sets nachgeschalteter Signalkaskaden mit unterschiedlichen funktionellen Ergebnissen zu aktivieren.",
+   "note": "Offene Frage in WS23/24 (Nr. 34) und WS25/26 („Definitionen: biased/unbiased ligand“); Lösung nicht überliefert – Musterlösung nach Folie 30."
+  },
+  {
+   "id": "vl10-morphin-unbiased",
+   "type": "single",
+   "topic": "Biased Signaling & Rezeptor-Heteromere",
+   "source": "slides",
+   "ref": "VL10 · Folie 30",
+   "stem": "Morphin am µ-Opioidrezeptor dient in der Vorlesung als Beispiel für einen …",
+   "options": [
+    {
+     "t": "unbiased ligand – aktiviert beide Signalwege (G-Protein und Arrestin)",
+     "correct": true
+    },
+    {
+     "t": "G-Protein-biased Agonisten – aktiviert nur den G-Protein-Weg",
+     "correct": false
+    },
+    {
+     "t": "Arrestin-biased Agonisten – aktiviert nur den Arrestin-Weg",
+     "correct": false
+    },
+    {
+     "t": "negativen allosterischen Modulator – blockiert beide Signalwege",
+     "correct": false
+    }
+   ],
+   "explanation": "Morphin aktiviert postsynaptisch beide Wege (laut Schema: Atemdepression und Analgesie); biased Agonisten aktivieren gezielt nur einen Weg und könnten so erwünschte und unerwünschte Wirkungen trennen."
+  },
+  {
+   "id": "vl10-grk-arrestin",
+   "type": "multi",
+   "topic": "Biased Signaling & Rezeptor-Heteromere",
+   "source": "slides",
+   "ref": "VL10 · Folien 24, 31",
+   "stem": "Welche Aussagen zu GRKs und β-Arrestinen treffen zu? (3 richtig)",
+   "options": [
+    {
+     "t": "GRK2/3 phosphorylieren den Rezeptor → β-Arrestin-Rekrutierung → Desensitisierung → Internalisierung",
+     "correct": true
+    },
+    {
+     "t": "GRK5/6 vermitteln β-Arrestin-abhängige Signalgebung und ERK-Aktivierung",
+     "correct": true
+    },
+    {
+     "t": "β-Arrestine können selbst als Transducer eigene intrazelluläre Signalwege aktivieren",
+     "correct": true
+    },
+    {
+     "t": "Arrestine sind Second-Messenger-generierende Enzyme wie die Adenylylcyclase",
+     "correct": false
+    },
+    {
+     "t": "GRKs phosphorylieren ausschließlich ionotrope Rezeptoren",
+     "correct": false
+    }
+   ],
+   "explanation": "GRK/Arrestin: Silencing (Desensitisierung), Trafficking (Internalisierung, Clathrin/AP2) und Signaling (β-Arrestin-Gerüst mit Raf–MEK–ERK). Second-Messenger-generierende Enzyme (E) sind z. B. AC oder PLC."
+  },
+  {
+   "id": "vl10-heteromere-beispiele",
+   "type": "open",
+   "topic": "Biased Signaling & Rezeptor-Heteromere",
+   "source": "exam",
+   "exam": "WS23/24, WS25/26",
+   "ref": "VL10 · Folien 33–36",
+   "stem": "Nennen Sie 3 Beispiele für dopaminerge Rezeptor-Heteromere („dopaminerge Heterorezeptoren“).",
+   "points": [
+    "D1/D2 (Iso-Rezeptor-Heteromer, im Striatum nachgewiesen)",
+    "D1/D3",
+    "D1/H3 (mit Histaminrezeptor)",
+    "D2-D2/A2A-A2A (mit Adenosinrezeptor → Hetero-Tetramer)",
+    "D4/β1 (mit adrenergem Rezeptor)",
+    "D2/5-HT1A (mit Serotoninrezeptor)",
+    "D2/mGluR5 (mit metabotropem Glutamatrezeptor)",
+    "D1/NMDA bzw. D2/NR2B (mit ionotropem Glutamatrezeptor)"
+   ],
+   "need": 3,
+   "explanation": "Iso-Rezeptoren = DA-Rezeptor + DA-Rezeptor; Nicht-Iso-Rezeptoren = DA-Rezeptor + Rezeptor eines anderen Transmitters (metabotrop, ionotrop oder Tyrosinkinase-Rezeptor). Die Dimerisierung erfolgt über die TM-Domänen 5 und 6 und wird durch Agonisten stabilisiert.",
+   "note": "Teil 1 der Klausurfrage WS23/24 Nr. 39 (in WS25/26 zweimal gestellt); Teil 2 siehe „Veränderungen durch Heteromerisierung“. Mit „Heterorezeptoren“ sind hier Heteromere gemeint."
+  },
+  {
+   "id": "vl10-heteromere-veraenderungen",
+   "type": "open",
+   "topic": "Biased Signaling & Rezeptor-Heteromere",
+   "source": "exam",
+   "exam": "WS23/24, WS25/26",
+   "ref": "VL10 · Folien 32–36, 42",
+   "stem": "Zu welchen Veränderungen (mind. 3) führt die Heteromerisierung von Dopaminrezeptoren? Wie funktionieren die Heteromere im Gegensatz zu den Einzelrezeptoren (z. B. D1/D2-Heterodimer)?",
+   "points": [
+    "Veränderte Ligandenbindungsaffinität (gegenseitige allosterische Modulation der Partner)",
+    "Dadurch veränderte Wirksamkeit (efficacy) der nachgeschalteten Signalkaskaden",
+    "Wechsel der G-Protein-Präferenz: D1/D2 koppelt an Gq (statt Gs bzw. Gi) → PLC → IP₃ → Ca²⁺-Freisetzung",
+    "Signalgebung über G-Protein-unabhängige Wege (β-Arrestin)",
+    "Antwort auf neue Liganden; teilweiser Verlust der ursprünglichen Eigenschaften → funktionell neue Rezeptorkomplexe",
+    "Beispiel D2R/A2AR: A2A-Agonisten senken Affinität/Wirksamkeit von D2-Liganden; D2-Agonisten hemmen die A2A-vermittelte AC-Aktivierung; Wechsel vom cAMP- zum PLC-Weg",
+    "Beispiel D1/NMDA: D1 verstärkt NMDA-Antworten und LTP; D2/NR2B hemmt NMDA-Ströme"
+   ],
+   "need": 3,
+   "explanation": "Kernaussage (Folie 35): Die neuen Rezeptorkomplexe haben physiologische Eigenschaften, die sich von denen der Einzelrezeptoren unterscheiden – die klassische Einteilung nach cAMP-Stimulation oder -Hemmung reicht daher nicht mehr aus.",
+   "note": "Teil 2 der Klausurfrage WS23/24 Nr. 39 / WS25/26 („3 Auswirkungen“, „Wie sind sie anders als die Einzelrezeptoren?“). Lösung nicht überliefert – Musterlösung nach Folien 33–35."
+  },
+  {
+   "id": "vl10-d1d2-gq",
+   "type": "single",
+   "topic": "Biased Signaling & Rezeptor-Heteromere",
+   "source": "slides",
+   "ref": "VL10 · Folien 29, 35",
+   "stem": "An welches G-Protein koppelt das D1R/D2R-Heteromer, und mit welcher Folge?",
+   "options": [
+    {
+     "t": "An Gq → PLC-Aktivierung → IP₃ → intrazelluläre Ca²⁺-Freisetzung",
+     "correct": true
+    },
+    {
+     "t": "An Gs → Adenylylcyclase ↑ → cAMP ↑",
+     "correct": false
+    },
+    {
+     "t": "An Gi/o → Adenylylcyclase ↓ → cAMP ↓",
+     "correct": false
+    },
+    {
+     "t": "An Gs und Gi gleichzeitig → keine Nettoänderung von cAMP",
+     "correct": false
+    }
+   ],
+   "explanation": "D1R/D2R-Heteromere binden atypisch weder Gs noch Gi/o, sondern rekrutieren über allosterische Interaktionen Gq. Die meisten Befunde zu Rezeptor-Oligomeren stammen allerdings aus heterologen Expressionssystemen."
+  },
+  {
+   "id": "vl10-a2a-d2-tetramer",
+   "type": "combo",
+   "topic": "Biased Signaling & Rezeptor-Heteromere",
+   "source": "slides",
+   "ref": "VL10 · Folien 34–35, 42",
+   "stem": "Welche Aussagen zum D2R–A2AR-Hetero-Tetramer im Striatum treffen zu?",
+   "statements": [
+    {
+     "t": "A2A-Agonisten (Adenosin) senken über eine allosterische Interaktion Affinität und Wirksamkeit von D2R-Liganden.",
+     "correct": true
+    },
+    {
+     "t": "D2R-Agonisten hemmen die A2AR-vermittelte Aktivierung der Adenylylcyclase (antagonistische Gs-Gi-Interaktion).",
+     "correct": true
+    },
+    {
+     "t": "Die antagonistische Interaktion bewirkt einen Wechsel vom cAMP- zum PLC-abhängigen Signalweg.",
+     "correct": true
+    },
+    {
+     "t": "Der Komplex besteht aus je zwei D1- und zwei A1-Rezeptoren.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "AB",
+    "ABCD",
+    "AC",
+    "BC"
+   ],
+   "explanation": "Das Tetramer besteht aus D2R-D2R und A2AR-A2AR (Nicht-Iso-Rezeptor-Heteromer mit Adenosinrezeptor). Es steuert die Erregbarkeit striataler MSNs und ist ein Ziel der Parkinson-Pharmakotherapie."
+  },
+  {
+   "id": "vl10-d-nmda",
+   "type": "multi",
+   "topic": "Biased Signaling & Rezeptor-Heteromere",
+   "source": "slides",
+   "ref": "VL10 · Folie 36",
+   "stem": "Welche Aussagen zur direkten Interaktion von Dopamin- und NMDA-Rezeptoren treffen zu? (4 richtig)",
+   "options": [
+    {
+     "t": "Der C-Terminus des D1-Rezeptors bindet selektiv an die NMDA-Untereinheiten NR1 und NR2A",
+     "correct": true
+    },
+    {
+     "t": "D1 verstärkt NMDA-Antworten und NMDA-vermittelte LTP; D1-Blockade verhindert LTP",
+     "correct": true
+    },
+    {
+     "t": "Die i3-Schleife des D2-Rezeptors bindet an NR2B und hemmt NMDA-Ströme",
+     "correct": true
+    },
+    {
+     "t": "D1 erhöht die Expression von NR2A und beeinflusst die subzelluläre Lokalisation von NMDA-Rezeptoren",
+     "correct": true
+    },
+    {
+     "t": "D2-Stimulation verstärkt den NMDA-vermittelten Ca²⁺-Strom",
+     "correct": false
+    },
+    {
+     "t": "Der D2-Rezeptor bindet über seinen C-Terminus an NR1",
+     "correct": false
+    }
+   ],
+   "explanation": "D1/NMDA: Verstärkung der Erregung (Ca²⁺ → PKC, PKA, DARPP-32; LTP). D2/NR2B: Hemmung der NMDA-Ströme und -Phosphorylierung („depression of excitation“)."
+  },
+  {
+   "id": "vl10-kokain-amphetamin",
+   "type": "single",
+   "topic": "Dopamintransporter & Sucht",
+   "source": "slides",
+   "ref": "VL10 · Folie 39",
+   "stem": "Wie unterscheiden sich Kokain und Amphetamin in ihrer Wirkung am Dopamintransporter (DAT)?",
+   "options": [
+    {
+     "t": "Kokain blockiert kompetitiv die DA-Bindungsstelle (Wiederaufnahme gehemmt); Amphetamin kehrt den DAT-Transport um (DA-Freisetzung)",
+     "correct": true
+    },
+    {
+     "t": "Kokain kehrt den DAT-Transport um; Amphetamin blockiert die Wiederaufnahme allosterisch",
+     "correct": false
+    },
+    {
+     "t": "Beide hemmen die Tyrosinhydroxylase und senken so die DA-Synthese",
+     "correct": false
+    },
+    {
+     "t": "Kokain bindet allosterisch, sodass seine Wirkung gezielt durch Blockade dieser Bindungsstelle antagonisiert werden kann",
+     "correct": false
+    }
+   ],
+   "explanation": "Beide erhöhen die DA-Konzentration an Synapsen des Belohnungssystems (Ncl. accumbens, PFC). Die Kokain-Bindungsstelle überlappt mit der Substrat-Bindungsstelle (nicht allosterisch) – Kokain lässt sich daher nicht einfach selektiv antagonisieren. Amphetamin steigert zusätzlich die DA-Synthese und senkt den Abbau."
+  },
+  {
+   "id": "vl10-sucht-belohnung",
+   "type": "combo",
+   "topic": "Dopamintransporter & Sucht",
+   "source": "slides",
+   "ref": "VL10 · Folien 38–39",
+   "stem": "Welche Aussagen zu Suchtmitteln und dem Belohnungssystem treffen zu?",
+   "statements": [
+    {
+     "t": "Laut Folie ist der gemeinsame Effekt aller Suchtmittel eine gesteigerte Aktivität des dopaminergen VTA-Systems (A10).",
+     "correct": true
+    },
+    {
+     "t": "Gemeinsame Folge ist eine erhöhte DA-Konzentration im Ncl. accumbens und im präfrontalen Cortex.",
+     "correct": true
+    },
+    {
+     "t": "Opioide, Benzodiazepine und Cannabinoide wirken laut Schema über eine Hemmung GABAerger Neurone in der VTA.",
+     "correct": true
+    },
+    {
+     "t": "Kokain senkt die extrazelluläre DA-Konzentration, weil es die vesikuläre Freisetzung blockiert.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "AB",
+    "ABCD",
+    "AC",
+    "BCD"
+   ],
+   "explanation": "Opioide/Benzodiazepine/Cannabinoide hemmen GABAerge Neurone in der VTA (Disinhibition der DA-Neurone), Nikotin aktiviert die DA-Neurone direkt, Kokain/Amphetamin/MDMA wirken an den DA-Terminalen (sie erhöhen DA dort, ohne die Feuerrate der VTA-Neurone zu steigern). Kokain blockiert die Wiederaufnahme und erhöht so extrazelluläres DA."
+  }
+ ]
+}

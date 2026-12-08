@@ -1,0 +1,37 @@
+<!-- The app icon: Tori with a mortarboard. Same shapes as js/ui/mascot.js.
+     Edit here, then run: python3 tools/make_icons.py -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="31 -13 178 178">
+  <rect id="bg" x="-200" y="-200" width="640" height="640" fill="#0D79C9"/>
+
+  <!-- wings behind the body, a shade darker than the mascot's so they stand out on this blue -->
+  <path id="wing" fill="#095A96" d="M170 121C186 124 198 144 202 163C205 177 210 187 218 194C220 196 219 199 216 199C210 200 204 198 199 195C200 200 202 203 204 205C206 208 204 210 201 209C194 209 188 205 185 201C185 204 184 207 183 209C182 212 179 212 177 209C167 200 159 182 157 163C155 143 159 123 170 121Z"/>
+  <use href="#wing" transform="matrix(-1 0 0 1 240 0)"/>
+
+  <!-- mortarboard, tucked behind the head -->
+  <path fill="#1F2A37" d="M86 38H154V58C140 49 100 49 86 58Z"/>
+  <path fill="#2E3D52" stroke="#2E3D52" stroke-width="5" stroke-linejoin="round" d="M120 8L184 32L120 56L56 32Z"/>
+
+  <path fill="#27A7F0" d="M120 36C160 36 184 68 184 112C184 122 184.5 130 184.5 140C184.5 178 159 204 120 204C81 204 55.5 178 55.5 140C55.5 130 56 122 56 112C56 68 80 36 120 36Z"/>
+  <path fill="#BDE7FF" d="M120 137C145 137 162 151 162 169C162 188 144 198 120 198C96 198 78 188 78 169C78 151 95 137 120 137Z"/>
+
+  <!-- face -->
+  <path fill="#BDE7FF" d="M95 60C106 60 114 64 120 71C126 64 134 60 145 60C162 60 174 74 174 91C174 109 161 120 145 120C134 120 126 116 120 110C114 116 106 120 95 120C79 120 66 109 66 91C66 74 78 60 95 60Z"/>
+  <ellipse cx="95" cy="89" rx="20" ry="23" fill="#fff"/>
+  <ellipse cx="145" cy="89" rx="20" ry="23" fill="#fff"/>
+  <ellipse cx="98" cy="91" rx="12" ry="14.5" fill="#1F2A37"/>
+  <ellipse cx="142" cy="91" rx="12" ry="14.5" fill="#1F2A37"/>
+  <circle cx="102" cy="84.5" r="4.8" fill="#fff"/>
+  <circle cx="146" cy="84.5" r="4.8" fill="#fff"/>
+  <circle cx="94.5" cy="98" r="2.1" fill="#fff"/>
+  <circle cx="138.5" cy="98" r="2.1" fill="#fff"/>
+
+  <!-- beak -->
+  <path fill="#EE8A00" d="M107 124C110 139 121 146 132 142C137 138 136 133 130 130Z"/>
+  <path fill="#FFB21E" d="M99 116C100 104 112 97 125 98C141 99 152 109 151 123C150.5 132 146 139 139 142C136 143 134 141 134 138C134 133 130 130 123 130C112 130 101 126 99 116Z"/>
+  <path fill="#FFD25E" d="M108 110C112 103.5 122 101.5 131 104C135 106 134 110 130 110C123 109.5 116 110.5 111 114C107.5 116 105.5 113.5 108 110Z"/>
+
+  <!-- tassel -->
+  <path fill="none" stroke="#FFB21E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M120 32L166 40V66"/>
+  <circle cx="120" cy="32" r="6" fill="#FFB21E"/>
+  <path fill="#FFB21E" d="M161 62H171L175 80H157Z"/>
+</svg>

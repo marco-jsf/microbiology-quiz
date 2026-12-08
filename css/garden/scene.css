@@ -1,0 +1,239 @@
+/* Garden overlays (js/garden/ui.js): the bird / egg inspector card and the
+   hatch banner. Everything lives in .gs-ui, an inert layer over the garden
+   canvas — only the card itself takes pointer input, so taps on empty space
+   still reach the birds. */
+
+.gs-ui{
+  /* the free part of the garden (the screen's chrome around it is left out) */
+  position:absolute;inset:var(--hud-t,0px) var(--hud-r,0px) var(--hud-b,0px) var(--hud-l,0px);z-index:3;pointer-events:none;
+  container-type:inline-size;container-name:gs-ui;
+  font:700 13px/1.45 var(--font-body);color:var(--c-ink);
+}
+.gs-ui [hidden]{display:none!important}
+.gs-sr{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+}
+
+/* ---------- card ---------- */
+.gs-card{
+  --rar:#A98042;--rar-ink:#566170;--rar-tint:#F6F1E6;
+  position:absolute;top:8px;left:10px;z-index:1;
+  width:324px;max-width:calc(100% - 20px);max-height:calc(100% - 18px);
+  display:flex;flex-direction:column;
+  pointer-events:auto;-webkit-tap-highlight-color:transparent;
+  background:var(--c-surface);border-radius:22px;box-shadow:0 6px 0 rgba(31,42,55,.22);
+  animation:gsCardIn .22s cubic-bezier(.2,.9,.3,1.2);
+}
+/* card on the right (bird stands on the left) */
+.gs-card.is-right{left:auto;right:10px}
+.gs-card.rarity-rare{--rar:#2F6FB5;--rar-ink:#1C5C99;--rar-tint:#EAF4FF}
+.gs-card.rarity-epic{--rar:#7C45C8;--rar-ink:#6B35B8;--rar-tint:#F3ECFF}
+.gs-card.is-swap{animation:gsFadeIn .14s ease-out}
+.gs-card.is-leaving{animation:gsCardOut .14s ease-in forwards;pointer-events:none}
+@keyframes gsCardIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes gsCardOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-3px)}}
+@keyframes gsFadeIn{from{opacity:.4}to{opacity:1}}
+
+.gs-body{
+  min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:22px;
+  display:flex;flex-direction:column;gap:10px;padding:14px;
+  scrollbar-width:thin;scrollbar-color:var(--c-line-strong) transparent;
+}
+.gs-body > *{flex:none}
+
+.gs-x{
+  position:absolute;top:2px;right:2px;z-index:1;
+  width:44px;height:44px;padding:0;display:grid;place-items:center;
+  background:transparent;border:0;border-radius:15px;color:var(--c-faint);cursor:pointer;touch-action:manipulation;
+}
+.gs-x svg{display:block}
+.gs-x:active{background:var(--c-seg)}
+@media (hover:hover){.gs-x:hover{background:var(--c-surface-2);color:var(--c-ink)}}
+.gs-x:focus-visible{outline:3px solid var(--c-primary);outline-offset:0}
+
+.gs-head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.gs-headtext{min-width:0;display:flex;flex-direction:column}
+
+/* portrait / egg window */
+.gs-frame{
+  position:relative;align-self:start;width:72px;height:64px;border-radius:16px;overflow:hidden;
+  display:grid;place-items:center;
+}
+.gs-frame::after{                       /* ring, drawn above the canvas */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 2px rgba(31,42,55,.08);
+}
+.gs-frame--bird{
+  /* a tiny slice of the garden: sky, then the grass the bird stands on */
+  background:linear-gradient(180deg,#CBE8FA 0,#E6F5FD 52px,#A8D586 52px,#93C76F 100%);
+}
+.gs-ui canvas.gs-portrait{display:block;width:64px;height:56px;image-rendering:pixelated;grid-area:1/1}
+.gs-ui canvas.gs-eggicon{display:block;width:40px;height:40px;image-rendering:pixelated;grid-area:1/1;position:relative}
+.gs-fallback{display:none;grid-area:1/1;font-size:26px;line-height:1;opacity:.6}
+.gs-frame.is-empty .gs-fallback{display:block}
+.gs-frame.is-empty canvas{visibility:hidden}
+
+/* variants: a gold ring and one slow twinkle in the corner */
+.gs-card.is-variant .gs-frame::after{box-shadow:inset 0 0 0 3px var(--c-coin)}
+.gs-twinkle{display:none}
+.gs-card.is-variant .gs-twinkle{
+  display:block;position:absolute;top:5px;right:6px;width:11px;height:11px;z-index:1;
+  background:var(--c-coin);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation:gsTwinkle 3.4s ease-in-out infinite;
+}
+@keyframes gsTwinkle{0%,100%{opacity:.5;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+
+/* ---------- bird: name, species, chips ---------- */
+/* the right margin keeps the field clear of the close button */
+.gs-name{position:relative;display:block;margin:0 30px 0 -8px}
+.gs-name-input{
+  display:block;width:100%;height:44px;margin:0;
+  font:600 19px/1.25 var(--font-head);color:var(--c-ink);
+  background:transparent;border:2px solid transparent;border-radius:12px;
+  padding:0 24px 0 6px;text-overflow:ellipsis;
+  -webkit-appearance:none;appearance:none;
+  transition:background-color .15s,border-color .15s,box-shadow .15s;
+}
+.gs-name-input.is-long{font-size:16px}
+.gs-name-input::placeholder{font:700 16px var(--font-body);color:var(--c-faint);opacity:1}
+.gs-name-input:placeholder-shown{background:var(--c-surface-2);border-color:var(--c-line-strong)}
+@media (hover:hover){
+  .gs-name:hover .gs-name-input:not(:focus):not([readonly]){background:var(--c-surface-2);border-color:var(--c-line-strong)}
+}
+.gs-name-input:focus{outline:none;background:var(--c-surface);border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-tint)}
+.gs-name-input[readonly]{cursor:default}
+
+.gs-name-ico{
+  position:absolute;right:8px;top:50%;width:14px;height:14px;margin-top:-7px;
+  color:var(--c-faint);pointer-events:none;transition:opacity .15s,color .15s;
+}
+.gs-name-ico svg{display:block;width:14px;height:14px}
+.gs-name-ico .ok{display:none}
+.gs-name:focus-within .gs-name-ico,.gs-name.is-readonly .gs-name-ico{opacity:0}
+.gs-name.is-saved .gs-name-ico{opacity:1;color:var(--c-good)}
+.gs-name.is-saved .gs-name-ico .pen{display:none}
+.gs-name.is-saved .gs-name-ico .ok{display:block}
+
+/* touch screens after a hatch: the field glows instead of grabbing focus */
+.gs-name.is-invite .gs-name-input{
+  border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-tint);
+  animation:gsInvite 1.8s ease-in-out 2;
+}
+@keyframes gsInvite{50%{box-shadow:0 0 0 6px var(--c-primary-light)}}
+
+.gs-species{margin-top:2px;font:800 14px/19px var(--font-body);overflow-wrap:anywhere}
+.gs-latin{font:italic 700 13px/18px var(--font-body);color:var(--c-muted);overflow-wrap:anywhere}
+
+.gs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.gs-chip{
+  display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px 11px;
+  border-radius:13px;font:800 12px/1.25 var(--font-body);
+}
+.gs-chip--rar{color:var(--rar-ink);background:var(--rar-tint)}
+.gs-chip--var{color:var(--c-coin-ink);background:var(--c-coin-tint)}
+.gs-swatch{flex:none;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(31,42,55,.3)}
+
+.gs-origin{font-size:13px;color:var(--c-muted)}
+.gs-origin-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.gs-origin-row .gs-origin{flex:1 1 170px;min-width:0}
+/* sell a bird: small button with its value, then a confirm in place of the fact */
+.gs-sell,.gs-confirm-yes,.gs-confirm-no{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:2px 14px;
+  border:2px solid var(--c-line-strong);border-radius:14px;background:var(--c-surface);box-shadow:0 3px 0 var(--c-line-strong);
+  color:var(--c-primary-edge);font:600 14px/1.2 var(--font-head);cursor:pointer;touch-action:manipulation;
+}
+.gs-sell{flex:none;margin:0 0 3px auto}
+.gs-sell:active,.gs-confirm-no:active{transform:translateY(2px);box-shadow:0 1px 0 var(--c-line-strong)}
+.gs-sell .coin-ico{width:15px;height:15px;vertical-align:0}
+.gs-confirm{display:flex;flex-direction:column;gap:10px;padding:12px 12px 15px;border-radius:16px;background:var(--c-bad-tint)}
+.gs-confirm-q{margin:0;font-size:13px;line-height:1.45;color:var(--c-bad-ink)}
+.gs-confirm-q b{font-weight:900}
+.gs-confirm-actions{display:flex;flex-wrap:wrap;gap:10px 8px}
+.gs-confirm-actions > button{flex:1 1 auto}
+.gs-confirm-yes{border-color:transparent;background:var(--c-bad);box-shadow:0 3px 0 var(--c-bad-edge);color:#fff}
+.gs-confirm-yes:active{transform:translateY(2px);box-shadow:0 1px 0 var(--c-bad-edge)}
+.gs-sell:focus-visible,.gs-confirm-yes:focus-visible,.gs-confirm-no:focus-visible{outline:3px solid var(--c-primary);outline-offset:2px}
+.gs-fact{margin:0;padding-top:10px;border-top:2px solid var(--c-line);font-size:13px;line-height:1.5;color:var(--c-muted)}
+
+/* ---------- egg card ---------- */
+.gs-frame--egg{background:var(--rar-tint)}
+.gs-frame--egg::before{                 /* ready: a warm glow that breathes */
+  content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side at 50% 55%,#fff 20%,rgba(255,198,41,.55) 70%,transparent);
+}
+.gs-card.is-ready .gs-frame--egg::before{opacity:1;animation:gsGlow 2.6s ease-in-out infinite}
+@keyframes gsGlow{0%,100%{opacity:.5}50%{opacity:1}}
+
+.gs-title{margin-right:30px;font:600 18px/1.25 var(--font-head);color:var(--rar-ink);overflow-wrap:anywhere}
+.gs-card.rarity-normal .gs-title{color:var(--c-ink)}
+.gs-meter-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  margin-top:6px;font-size:12px;color:var(--c-muted);
+}
+.gs-meter-pct{font-weight:900;color:var(--c-ink);font-variant-numeric:tabular-nums}
+.gs-meter{height:12px;margin-top:3px;border-radius:6px;overflow:hidden;background:var(--c-track)}
+.gs-meter-fill{
+  height:100%;min-width:6px;border-radius:inherit;background:var(--c-streak);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.28);transition:width .45s ease;
+}
+.gs-card.is-ready .gs-meter-fill{background:var(--c-coin)}
+.gs-eta{font:800 14px/1.4 var(--font-body)}
+.gs-card.is-ready .gs-eta{padding:8px 12px;border-radius:14px;background:var(--c-part-tint);color:var(--c-part-ink)}
+.gs-note{margin:0;font-size:13px;color:var(--c-muted)}
+.gs-line{font-size:13px;color:var(--c-ink)}
+.gs-k{color:var(--c-muted)}
+.gs-num{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- banner ---------- */
+.gs-banner{
+  position:absolute;top:10px;left:50%;z-index:2;
+  width:max-content;max-width:calc(100% - 28px);
+  padding:10px 20px 11px;border-radius:20px;text-align:center;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  background:var(--c-surface);box-shadow:0 5px 0 rgba(31,42,55,.22);
+  transform:translateX(-50%);
+  animation:gsBannerIn .4s cubic-bezier(.2,.9,.3,1.25) both;
+  transition:left .3s ease;
+}
+.gs-banner > div{position:relative;z-index:1}   /* above the sheen */
+.gs-banner-title{font:600 18px/1.3 var(--font-head);color:var(--c-ink);overflow-wrap:anywhere}
+.gs-banner-sub{margin-top:1px;font-size:13px;line-height:1.4;color:var(--c-muted);text-wrap:balance}
+.gs-banner.is-rare{background:var(--c-coin-tint);box-shadow:0 0 0 3px var(--c-coin) inset,0 5px 0 var(--c-coin-edge)}
+.gs-banner.is-rare .gs-banner-title,.gs-banner.is-rare .gs-banner-sub{color:var(--c-coin-ink)}
+.gs-banner.is-rare::after{              /* one slow sheen across the gold banner */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%) no-repeat;
+  background-size:250% 100%;background-position:100% 0;
+  animation:gsSheen 1.6s .35s ease-out both;
+}
+.gs-banner.is-low{top:auto;bottom:14px}
+.gs-banner.is-leaving{animation:gsBannerOut .45s ease-in forwards}
+@keyframes gsBannerIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes gsBannerOut{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-4px)}}
+@keyframes gsSheen{from{background-position:100% 0}to{background-position:0 0}}
+
+/* ---------- narrow gardens: the card spans the width ---------- */
+@container gs-ui (max-width:520px){
+  .gs-card,.gs-card.is-right{top:6px;left:8px;right:8px;width:auto;max-width:none;max-height:calc(100% - 16px)}
+}
+@media (max-width:520px){              /* fallback for browsers without container queries */
+  .gs-card,.gs-card.is-right{top:6px;left:8px;right:8px;width:auto;max-width:none;max-height:calc(100% - 16px)}
+}
+
+/* little height (small phones, phones held sideways): a denser card */
+@media (max-height:700px){
+  .gs-body{gap:7px;padding:10px 12px 12px}
+  .gs-frame{height:60px}
+  .gs-species{margin-top:0;line-height:17px}
+  .gs-latin{line-height:16px}
+  .gs-chip{min-height:24px}
+  .gs-fact{padding-top:8px}
+  /* selling: the question and both answers fit without scrolling */
+  .gs-card:has(.gs-confirm:not([hidden])) :is(.gs-chips,.gs-origin-row){display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gs-ui *,.gs-ui *::before,.gs-ui *::after{animation:none!important;transition:none!important}
+}

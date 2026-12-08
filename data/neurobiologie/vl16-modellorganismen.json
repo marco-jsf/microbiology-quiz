@@ -1,0 +1,1603 @@
+{
+ "id": "vl16",
+ "title": "VL16 · Einfache Nervensysteme",
+ "short": "Modellorganismen",
+ "color": "#7cc142",
+ "topics": [
+  "Warum einfache Modellorganismen?",
+  "Forward- & Reverse-Genetik",
+  "C. elegans: Lebenszyklus & Zelllinie",
+  "C. elegans: Nervensystem & Genom",
+  "C. elegans: Krankheitsmodelle & RNAi",
+  "Drosophila: Lebenszyklus & Gehirn",
+  "Drosophila: Krankheitsmodelle & Überblick",
+  "Zebrafisch: Lebenszyklus & Gehirn",
+  "Zebrafisch: Methoden & Vergleich"
+ ],
+ "questions": [
+  {
+   "id": "vl16-warum-modellorganismen",
+   "type": "multi",
+   "topic": "Warum einfache Modellorganismen?",
+   "source": "slides",
+   "ref": "VL16 · Folien 3, 6",
+   "stem": "Welche Gründe nennt die Vorlesung für den Einsatz einfacher Modellorganismen (<i>simple model organisms</i>) in der Neurobiologie?",
+   "options": [
+    {
+     "t": "Grundlegende neuronale Schaltkreise, die mit Säugern geteilt werden.",
+     "correct": true
+    },
+    {
+     "t": "Leichter Zugang zu allen Entwicklungsstadien – die Entwicklung läuft außerhalb des Muttertiers ab und ist schnell.",
+     "correct": true
+    },
+    {
+     "t": "Ihr Nervensystem ist dem menschlichen anatomisch sehr ähnlich aufgebaut.",
+     "correct": false
+    },
+    {
+     "t": "Chemische Substanzen lassen sich einfach applizieren; Screens (Wirkstoffe, Gene, Verhalten) sind möglich.",
+     "correct": true
+    },
+    {
+     "t": "Weniger Neurone bedeuten geringere Komplexität.",
+     "correct": true
+    },
+    {
+     "t": "Ihre Haltung ist aufwendiger und teurer als die von Mäusen und Ratten.",
+     "correct": false
+    },
+    {
+     "t": "Geringere Kosten.",
+     "correct": true
+    },
+    {
+     "t": "Genfunktion lässt sich leicht mit Phänotypen verknüpfen.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 3 listet: weniger Neurone = geringere Komplexität, einfacher Zugang zu Entwicklungsstadien, grundlegende (mit Säugern geteilte) Schaltkreise, einfache Verknüpfung von Genfunktion und Phänotyp, einfache Applikation chemischer Substanzen, Screens, geringere Kosten, schnelle Entwicklung. Folie 6 ergänzt: Entwicklung außerhalb des Muttertiers (vgl. trächtige Maus)."
+  },
+  {
+   "id": "vl16-saeugermodelle-grenzen",
+   "type": "single",
+   "topic": "Warum einfache Modellorganismen?",
+   "source": "slides",
+   "ref": "VL16 · Folie 4",
+   "stem": "Welche Aussage zu den Grenzen von Säugermodellen trifft laut Vorlesung <b>nicht</b> zu?",
+   "options": [
+    {
+     "t": "Mäuse und Ratten liefern sehr viele Nachkommen.",
+     "correct": true
+    },
+    {
+     "t": "In Säuger-Zellkultur fehlen Netzwerk-Konnektivität und die Interaktion mit Stützzellen wie Astrozyten und Mikroglia.",
+     "correct": false
+    },
+    {
+     "t": "Bei Primaten kommen hohe Kosten, methodische Grenzen und ethische Bedenken zusammen.",
+     "correct": false
+    },
+    {
+     "t": "In Zellkultur gibt es kein Verhalten und keine systemischen Interaktionen.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 4 nennt bei Mäusen/Ratten gerade die <i>geringe</i> Nachkommenzahl (low number of progeny) sowie Kosten, lange Fortpflanzungs- und Reifungszeiten, technisch anspruchsvolle genetische Manipulationen und die Komplexität des Gehirns als Limitationen."
+  },
+  {
+   "id": "vl16-grenzen-open",
+   "type": "open",
+   "topic": "Warum einfache Modellorganismen?",
+   "source": "slides",
+   "ref": "VL16 · Folie 4",
+   "stem": "Nennen Sie 4 Limitationen von Säugermodellen (Zellkultur, Nager, Primaten).",
+   "points": [
+    "Zellkultur: keine Netzwerk-Konnektivität",
+    "Zellkultur: keine Interaktion mit Stützzellen (Astrozyten, Mikroglia)",
+    "Zellkultur: kein Verhalten, keine systemischen Interaktionen",
+    "Mäuse/Ratten: hohe Kosten",
+    "Mäuse/Ratten: wenige Nachkommen (low number of progeny)",
+    "Mäuse/Ratten: lange Fortpflanzungs- und Reifungszeiten",
+    "Mäuse/Ratten: genetische Manipulation technisch anspruchsvoll",
+    "Mäuse/Ratten: Komplexität des Gehirns",
+    "Primaten: teuer, methodische Grenzen, ethische Bedenken"
+   ],
+   "need": 4,
+   "explanation": "Folie 4: Säuger-Zellkultur fehlen Netzwerk-Konnektivität, Stützzellen und Verhalten; Mäuse/Ratten sind teuer, haben wenige Nachkommen, lange Fortpflanzungs- und Reifungszeiten, sind genetisch aufwendig zu manipulieren und haben ein komplexes Gehirn; bei Primaten kommen Kosten, methodische Grenzen und ethische Bedenken zusammen."
+  },
+  {
+   "id": "vl16-versuchstiere-deutschland",
+   "type": "single",
+   "topic": "Warum einfache Modellorganismen?",
+   "source": "slides",
+   "ref": "VL16 · Folie 48",
+   "stem": "Welche Tiergruppe stellt laut Vorlesung in Deutschland den mit Abstand größten Anteil der Versuchstiere?",
+   "options": [
+    {
+     "t": "Fische (ca. 8,1 %)",
+     "correct": false
+    },
+    {
+     "t": "Mäuse (ca. 74,5 %)",
+     "correct": true
+    },
+    {
+     "t": "Primaten (ca. 0,12 %)",
+     "correct": false
+    },
+    {
+     "t": "Ratten (ca. 10,4 %)",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 48 (Versuchstierzahlen 2018, BMEL/Tierschutzbund): 74,5 % Mäuse, 10,4 % Ratten, 8,1 % Fische, 3,0 % Kaninchen; Primaten machen nur 0,12 % aus."
+  },
+  {
+   "id": "vl16-reverse-genetik",
+   "type": "single",
+   "topic": "Forward- & Reverse-Genetik",
+   "source": "slides",
+   "ref": "VL16 · Folien 9, 13",
+   "stem": "Was kennzeichnet die Reverse-Genetik (<i>reverse genetics</i>)?",
+   "options": [
+    {
+     "t": "Sie bezeichnet das Rückkreuzen von Mutanten in den Wildtyp-Hintergrund.",
+     "correct": false
+    },
+    {
+     "t": "Sie startet bei einem auffälligen Phänotyp aus einem Mutagenese-Screen und sucht das betroffene Gen.",
+     "correct": false
+    },
+    {
+     "t": "Sie startet bei der Gen- bzw. Proteinsequenz und sucht den zugehörigen Phänotyp.",
+     "correct": true
+    },
+    {
+     "t": "Sie untersucht Gene, die im Lauf der Evolution wieder verloren gegangen sind.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 13: Ausgangspunkt der Reverse-Genetik ist die Gen-/Proteinsequenz, Endpunkt ist der Phänotyp (die biologische Funktion). Die Forward-Genetik läuft umgekehrt: zufällige Mutagenese und Screens führen vom Phänotyp zum Gen (Folie 9)."
+  },
+  {
+   "id": "vl16-reverse-methoden",
+   "type": "multi",
+   "topic": "Forward- & Reverse-Genetik",
+   "source": "slides",
+   "ref": "VL16 · Folie 13",
+   "stem": "Welche Methoden zählt die Vorlesung zur Reverse-Genetik?",
+   "options": [
+    {
+     "t": "Gezielter Knock-out über ES-Zellkultur und homologe Rekombination",
+     "correct": true
+    },
+    {
+     "t": "Zufällige Mutagenese mit anschließendem Phänotyp-Screen",
+     "correct": false
+    },
+    {
+     "t": "Gezielter Knock-down, z. B. über RNA-Interferenz (RNAi)",
+     "correct": true
+    },
+    {
+     "t": "Gezielter Knock-out über CRISPR/Cas9",
+     "correct": true
+    },
+    {
+     "t": "Kartierung einer unbekannten Mutation über Geschwisterkreuzungen",
+     "correct": false
+    },
+    {
+     "t": "Überexpression im transgenen Tier (Gal4/UAS, Virus, Transfektion, Knock-in)",
+     "correct": true
+    },
+    {
+     "t": "Gezielter Knock-down über Antisense-Morpholinos",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 13: Knock-down (RNAi, Morpholinos), Knock-out (ES-Zellen + homologe Rekombination, CRISPR/Cas-9) und Überexpression (Gal4/UAS, Virus, Transfektion, Knock-in). Zufallsmutagenese mit Screen und anschließender Kartierung gehört zur Forward-Genetik (Folien 9–10)."
+  },
+  {
+   "id": "vl16-forward-grenzen",
+   "type": "multi",
+   "topic": "Forward- & Reverse-Genetik",
+   "source": "slides",
+   "ref": "VL16 · Folie 12",
+   "stem": "Welche Limitationen von Forward-Genetic-Screens nennt die Vorlesung?",
+   "options": [
+    {
+     "t": "Es lassen sich ausschließlich Defekte der Pigmentierung finden.",
+     "correct": false
+    },
+    {
+     "t": "Die Mutagenese ist zufällig.",
+     "correct": true
+    },
+    {
+     "t": "Sensorische und motorische Phänotypen sind leichter zu erkennen als Schaltkreis-Störungen im Zentralhirn.",
+     "correct": true
+    },
+    {
+     "t": "Die Sequenz des Kandidatengens muss vorher bekannt sein.",
+     "correct": false
+    },
+    {
+     "t": "Mutanten zu finden und die Mutation zu kartieren ist zeitaufwendig.",
+     "correct": true
+    },
+    {
+     "t": "Manche Genfunktionen sind so nicht untersuchbar, z. B. wenn die Mutante früh in der Entwicklung nicht lebensfähig ist.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 12 nennt genau diese vier Punkte. Dass die Gensequenz vorab bekannt sein muss, gilt umgekehrt für die Reverse-Genetik (Folie 13); der Zebrafisch-Screen von Folie 10 fand Defekte in Morphologie, früher Entwicklung, Körperachsen, Organen, Axon-Wegfindung und Verhalten."
+  },
+  {
+   "id": "vl16-forward-screen-order",
+   "type": "order",
+   "topic": "Forward- & Reverse-Genetik",
+   "source": "slides",
+   "ref": "VL16 · Folie 10",
+   "stem": "Bringen Sie die Schritte eines Forward-Genetic-Screens beim Zebrafisch in die richtige Reihenfolge.",
+   "items": [
+    "Männchen mit dem Mutagen ENU behandeln",
+    "Kreuzung mit Wildtyp-Weibchen → F1-Generation (+/m)",
+    "F1 verpaaren und F2-Familien aufziehen (50 % +/m)",
+    "Zufällige Geschwisterkreuzungen innerhalb der F2-Familien",
+    "Nachkommen auf Phänotypen untersuchen (homozygote m/m-Embryonen)"
+   ],
+   "explanation": "Folie 10: ENU-behandeltes Männchen × Wildtyp-Weibchen → F1 → F2-Familien (50 % +/+, 50 % +/m) → zufällige Geschwisterkreuzungen (× 1.358) → Screening der Embryonen auf Defekte in Morphologie, Entwicklung, Körperachsen, Axon-Wegfindung und Verhalten."
+  },
+  {
+   "id": "vl16-retinotektale-mutanten",
+   "type": "multi",
+   "topic": "Forward- & Reverse-Genetik",
+   "source": "slides",
+   "ref": "VL16 · Folien 10–11",
+   "stem": "Der Zebrafisch-Screen lieferte Mutanten der retinotektalen Projektion. Welche Zuordnungen von Mutante und Phänotyp stimmen? (3 richtig)",
+   "options": [
+    {
+     "t": "<i>boxer</i> – die Augen bleiben unpigmentiert",
+     "correct": false
+    },
+    {
+     "t": "<i>boxer</i> – dorsale Axone projizieren fehlerhaft",
+     "correct": true
+    },
+    {
+     "t": "<i>astray</i> – die Axone verlassen die Retina gar nicht erst",
+     "correct": false
+    },
+    {
+     "t": "<i>who-cares</i> – dorsale Axone wachsen über das dorsale Tectum (grow over the dorsal tectum)",
+     "correct": true
+    },
+    {
+     "t": "<i>astray</i> – Fehlleitung der Axone an der Mittellinie (confusion at midline)",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 11: <i>astray</i> – Verwirrung an der Mittellinie, <i>boxer</i> – dorsale Axone projizieren fehlerhaft, <i>who-cares</i> – dorsale Axone wachsen über das dorsale Tectum (grow over the dorsal tectum). Alle drei stammen aus dem ungerichteten ENU-Screen von Folie 10, bei dem u. a. nach Defekten der Axon-Wegfindung gesucht wurde (Forward-Genetik: vom Phänotyp zum Gen)."
+  },
+  {
+   "id": "vl16-forward-reverse-combo",
+   "type": "combo",
+   "topic": "Forward- & Reverse-Genetik",
+   "source": "slides",
+   "ref": "VL16 · Folien 9, 12–14",
+   "stem": "Welche Aussagen zu Forward- und Reverse-Genetik treffen zu?",
+   "statements": [
+    {
+     "t": "Forward-Genetik arbeitet mit Mutagenen und Screens.",
+     "correct": true
+    },
+    {
+     "t": "Reverse-Genetik nutzt gezielten Knock-down, Knock-out oder Überexpression eines bekannten Gens.",
+     "correct": true
+    },
+    {
+     "t": "Bei der Forward-Genetik wird die Mutagenese gezielt auf ein Kandidatengen gerichtet.",
+     "correct": false
+    },
+    {
+     "t": "Schaltkreis-Störungen im Zentralhirn sind in Forward-Screens schwerer zu finden als sensorische oder motorische Phänotypen.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "ABD",
+    "ABCD",
+    "AB",
+    "BD",
+    "ACD"
+   ],
+   "explanation": "Folien 9 und 13: Forward = Mutagene + Screens (zufällig, vom Phänotyp zum Gen), Reverse = Knock-down/Knock-out/Überexpression (vom Gen zum Phänotyp). Die Zufälligkeit der Mutagenese und die schwer erkennbaren zentralen Schaltkreis-Phänotypen sind laut Folie 12 Limitationen des Forward-Ansatzes."
+  },
+  {
+   "id": "vl16-elegans-lebenszyklus",
+   "type": "single",
+   "topic": "C. elegans: Lebenszyklus & Zelllinie",
+   "source": "slides",
+   "ref": "VL16 · Folien 16, 29",
+   "stem": "Wie lange dauert bei <i>C. elegans</i> der Zyklus von Ei zu Ei, und wie lang ist die Lebensspanne?",
+   "options": [
+    {
+     "t": "12 Tage von Ei zu Ei; Lebensspanne 4–6 Wochen",
+     "correct": false
+    },
+    {
+     "t": "3 Wochen von Ei zu Ei; Lebensspanne ca. 3,5 Jahre",
+     "correct": false
+    },
+    {
+     "t": "4 Monate von Ei zu Ei; Lebensspanne 2–3 Jahre",
+     "correct": false
+    },
+    {
+     "t": "3 Tage von Ei zu Ei; Lebensspanne 2–3 Wochen",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 16 (und Zusammenfassung Folie 29): 3 Tage von Ei zu Ei, Lebensspanne 2–3 Wochen. Die Ablenker: 12 Tage Zyklus und 4–6 Wochen Lebensspanne sind die Werte von <i>Drosophila</i> (Folie 32), ca. 3,5 Jahre ist die Lebensspanne des Zebrafischs (Folie 46); 4 Monate ist die auf Folie 16 genannte Dauer des Dauerstadiums von <i>C. elegans</i>, kein Generationszyklus. Die übrigen Zahlen (3 Wochen, 2–3 Jahre) stehen auf keiner Folie."
+  },
+  {
+   "id": "vl16-dauerstadium",
+   "type": "single",
+   "topic": "C. elegans: Lebenszyklus & Zelllinie",
+   "source": "slides",
+   "ref": "VL16 · Folie 16",
+   "stem": "Was ist das Dauerstadium (<i>Dauer stage</i>) von <i>C. elegans</i>?",
+   "options": [
+    {
+     "t": "Ein alternatives Larvenstadium, in dem die Tiere bis zu 4 Monate überdauern können.",
+     "correct": true
+    },
+    {
+     "t": "Das normale Larvenstadium, das die Tiere innerhalb von 3 Tagen zur Geschlechtsreife führt.",
+     "correct": false
+    },
+    {
+     "t": "Das Stadium, in dem die Eier im Uterus des Hermaphroditen heranreifen.",
+     "correct": false
+    },
+    {
+     "t": "Die 2–3 Wochen lange Lebensspanne der adulten Tiere.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 16: Aus dem Prädauer-Stadium (L2d) entsteht bei Überfüllung, Hunger oder hoher Temperatur die Dauerlarve (400 µm), die bis zu 4 Monate persistiert; der reguläre Zyklus L1→L4→Adult dauert dagegen nur 3 Tage."
+  },
+  {
+   "id": "vl16-zelllinie-invariant",
+   "type": "single",
+   "topic": "C. elegans: Lebenszyklus & Zelllinie",
+   "source": "slides",
+   "ref": "VL16 · Folie 18",
+   "stem": "Was bedeutet es, dass der Zellstammbaum (<i>cell lineage</i>) von <i>C. elegans</i> invariant ist?",
+   "options": [
+    {
+     "t": "Jede Zelle kann ihr Schicksal zeitlebens an den jeweiligen Bedarf des Gewebes anpassen.",
+     "correct": false
+    },
+    {
+     "t": "Die Teilungen laufen bei jedem Tier gleich ab; die Herkunft bestimmt das Zellschicksal.",
+     "correct": true
+    },
+    {
+     "t": "Die Gesamtzellzahl schwankt je nach Ernährungs- und Umweltbedingungen des einzelnen Tieres.",
+     "correct": false
+    },
+    {
+     "t": "Das Zellschicksal wird erst am Zielort durch die benachbarten Zellen und deren Signale festgelegt.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 18: „Origin determines fate rather than anatomical location“ – der Stammbaum vom befruchteten Ei über AB, EMS, P<sub>1</sub>–P<sub>4</sub> ist festgelegt, inklusive der programmierten Zelltode. Deshalb ist auch die Gesamtzellzahl konstant."
+  },
+  {
+   "id": "vl16-zellzahlen",
+   "type": "multi",
+   "topic": "C. elegans: Lebenszyklus & Zelllinie",
+   "source": "slides",
+   "ref": "VL16 · Folie 18",
+   "stem": "Welche Zellzahlen nennt die Folie zum Zellstammbaum von <i>C. elegans</i>?",
+   "options": [
+    {
+     "t": "302 Neurone im Hermaphroditen",
+     "correct": true
+    },
+    {
+     "t": "959 Neurone im Hermaphroditen",
+     "correct": false
+    },
+    {
+     "t": "1033 Zellen im adulten Männchen",
+     "correct": true
+    },
+    {
+     "t": "302 Neurone im Männchen",
+     "correct": false
+    },
+    {
+     "t": "959 Zellen im adulten Hermaphroditen",
+     "correct": true
+    },
+    {
+     "t": "385 Neurone im Männchen",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 18: 959 Zellen im adulten Hermaphroditen, 1033 im Männchen; Neurone: ♂ 385, ⚥ 302. Das Männchen hat also mehr Zellen und mehr Neurone als der Hermaphrodit."
+  },
+  {
+   "id": "vl16-nervensystem-kennzahlen",
+   "type": "open",
+   "topic": "C. elegans: Nervensystem & Genom",
+   "source": "slides",
+   "ref": "VL16 · Folie 19",
+   "stem": "Nennen Sie 4 Kennzahlen des Nervensystems des <i>C.-elegans</i>-Hermaphroditen.",
+   "points": [
+    "302 Neurone",
+    "118 Neuronenklassen",
+    "verteilt auf 11 Ganglien",
+    "6400 chemische Synapsen",
+    "1500 neuromuskuläre Endplatten (NMJs)",
+    "900 Gap Junctions (elektrische Synapsen)"
+   ],
+   "need": 4,
+   "explanation": "Folie 19: 302 Neurone, 118 Klassen in 11 Ganglien, 6400 chemische Synapsen, 1500 neuromuskuläre Endplatten, 900 Gap Junctions. Zum Vergleich nennt dieselbe Folie 100.000 Neurone bei <i>Drosophila</i>."
+  },
+  {
+   "id": "vl16-zwei-nervensysteme",
+   "type": "single",
+   "topic": "C. elegans: Nervensystem & Genom",
+   "source": "slides",
+   "ref": "VL16 · Folie 20",
+   "stem": "Wie verteilen sich die 302 Neurone des Hermaphroditen auf die beiden Nervensysteme von <i>C. elegans</i>?",
+   "options": [
+    {
+     "t": "282 Neurone im pharyngealen Nervensystem, 20 Neurone im somatischen Nervensystem",
+     "correct": false
+    },
+    {
+     "t": "Je 151 Neurone im somatischen und im pharyngealen Nervensystem",
+     "correct": false
+    },
+    {
+     "t": "Alle 302 Neurone liegen im Nervenring des Kopfes.",
+     "correct": false
+    },
+    {
+     "t": "282 Neurone im somatischen Nervensystem, 20 Neurone im pharyngealen Nervensystem",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 20: 282 Neurone im großen somatischen Nervensystem (zwischen Hypodermis und Körperwandmuskulatur), 20 Neurone im pharyngealen Nervensystem (zwischen den Pharynxmuskeln)."
+  },
+  {
+   "id": "vl16-neuronen-nomenklatur",
+   "type": "single",
+   "topic": "C. elegans: Nervensystem & Genom",
+   "source": "slides",
+   "ref": "VL16 · Folie 20",
+   "stem": "Wie sind die Neurone von <i>C. elegans</i> benannt (z. B. ALML)?",
+   "options": [
+    {
+     "t": "Der Name besteht aus 2–3 Großbuchstaben und manchmal einer Zahl; bei radiärsymmetrischen Neuronen kommen L, R, D oder V hinzu.",
+     "correct": true
+    },
+    {
+     "t": "Die Neurone sind fortlaufend von 1 bis 302 durchnummeriert.",
+     "correct": false
+    },
+    {
+     "t": "Der Name richtet sich danach, aus welcher Gründerzelle das Neuron hervorgegangen ist.",
+     "correct": false
+    },
+    {
+     "t": "Der Name gibt den Neurotransmitter an, den das Neuron verwendet.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 20: Jeder Neuronenname besteht aus 2–3 Großbuchstaben und (manchmal) einer Zahl für die Neuronennummer; bei radiärsymmetrischen Neuronen kommen L, R, D oder V für links, rechts, dorsal und ventral dazu. Die 118 Neuronenklassen werden nach Topologie und Verschaltungsmuster unterschieden."
+  },
+  {
+   "id": "vl16-konnektom",
+   "type": "single",
+   "topic": "C. elegans: Nervensystem & Genom",
+   "source": "slides",
+   "ref": "VL16 · Folien 23, 29",
+   "stem": "Wodurch ist die Konnektivität <b>aller</b> Neurone von <i>C. elegans</i> bekannt?",
+   "options": [
+    {
+     "t": "Durch einen genomweiten RNAi-Screen nach Verschaltungsdefekten",
+     "correct": false
+    },
+    {
+     "t": "Durch Elektronenmikroskopie – das Konnektom ist vollständig rekonstruiert.",
+     "correct": true
+    },
+    {
+     "t": "Durch Patch-Clamp-Ableitungen von Neuronenpaaren bei allen 302 Neuronen",
+     "correct": false
+    },
+    {
+     "t": "Durch Calcium-Imaging des gesamten Tieres mit zellulärer Auflösung im Lichtblattmikroskop",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 23: Elektronenmikroskopie hat die Verschaltung aller Neurone aufgelöst; Folie 29 nennt das vollständige Konnektom als Kernpunkt. Auch bei <i>Drosophila</i> wurde das Konnektom 2024 per Elektronenmikroskopie erstellt (Folie 35)."
+  },
+  {
+   "id": "vl16-elegans-transmitter",
+   "type": "multi",
+   "topic": "C. elegans: Nervensystem & Genom",
+   "source": "slides",
+   "ref": "VL16 · Folien 24, 55",
+   "stem": "Was gilt für die Neurotransmitter von <i>C. elegans</i>?",
+   "options": [
+    {
+     "t": "GABA wirkt exzitatorisch und inhibitorisch.",
+     "correct": true
+    },
+    {
+     "t": "Glutamat wirkt exzitatorisch und inhibitorisch.",
+     "correct": true
+    },
+    {
+     "t": "Acetylcholin wirkt bei <i>C. elegans</i> ausschließlich inhibitorisch.",
+     "correct": false
+    },
+    {
+     "t": "Acetylcholin ist der wichtigste exzitatorische Transmitter und steuert die Motorik.",
+     "correct": true
+    },
+    {
+     "t": "Serotonin und Dopamin kommen nicht vor.",
+     "correct": false
+    },
+    {
+     "t": "Histamin ist vorhanden, eine Wirkung als Transmitter ist aber nicht belegt.",
+     "correct": true
+    },
+    {
+     "t": "Tyramin und Octopamin entsprechen Adrenalin und Noradrenalin.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 24: Acetylcholin (wichtigster exzitatorischer Transmitter, Motorik), Glutamat und GABA (je exzitatorisch und inhibitorisch), biogene Amine (Serotonin, Dopamin, Tyramin/Octopamin als Äquivalente von Adrenalin/Noradrenalin). Histamin ist vorhanden, aber nicht als Transmitter belegt; für Glycin gibt es keinen klaren Beleg als Transmitter."
+  },
+  {
+   "id": "vl16-elegans-genom",
+   "type": "multi",
+   "topic": "C. elegans: Nervensystem & Genom",
+   "source": "slides",
+   "ref": "VL16 · Folie 25",
+   "stem": "Was zeigt die Genomtabelle für <i>C. elegans</i>?",
+   "options": [
+    {
+     "t": "Haploide Genomgröße ca. 100 Mb",
+     "correct": true
+    },
+    {
+     "t": "<i>C. elegans</i> besitzt nur etwa ein Zehntel so viele Gene wie der Mensch.",
+     "correct": false
+    },
+    {
+     "t": "Ca. 30 % der Gene sind zwischen Wurm und Mensch konserviert.",
+     "correct": true
+    },
+    {
+     "t": "57.834 Gentranskripte",
+     "correct": true
+    },
+    {
+     "t": "Das Genom ist mit 2.500 Mb etwa so groß wie das der Maus.",
+     "correct": false
+    },
+    {
+     "t": "Ca. 20.447 proteinkodierende Gene – ähnlich viele wie beim Menschen (20.313)",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 25: 100 Mb, 20.447 kodierende Gene, 57.834 Transkripte; etwa 30 % der Gene sind zwischen Wurm und Mensch konserviert. Beim Menschen stehen 3.000 Mb nur 20.313 kodierenden Genen gegenüber – die Genzahl sagt also wenig über die Genomgröße aus."
+  },
+  {
+   "id": "vl16-genomgroessen-order",
+   "type": "order",
+   "topic": "C. elegans: Nervensystem & Genom",
+   "source": "slides",
+   "ref": "VL16 · Folien 25, 31, 44",
+   "stem": "Ordnen Sie die Organismen nach ihrer haploiden Genomgröße (aufsteigend), wie in den Tabellen der Vorlesung.",
+   "items": [
+    "S. cerevisiae",
+    "C. elegans",
+    "Drosophila",
+    "Danio rerio",
+    "M. musculus",
+    "Homo sapiens"
+   ],
+   "explanation": "Die Tabelle wird über die Folien 25, 31 und 44 hinweg ergänzt: Hefe 12 Mb, Wurm 100 Mb, Fliege 180 Mb, Zebrafisch 1.500 Mb, Maus 2.500 Mb, Mensch 3.000 Mb."
+  },
+  {
+   "id": "vl16-elegans-krankheitsmodelle",
+   "type": "single",
+   "topic": "C. elegans: Krankheitsmodelle & RNAi",
+   "source": "slides",
+   "ref": "VL16 · Folie 26",
+   "stem": "Welche neurodegenerativen Erkrankungen werden laut Folie in transgenen <i>C.-elegans</i>-Stämmen über Proteinaggregation modelliert?",
+   "options": [
+    {
+     "t": "Schizophrenie, Depression und Autismus",
+     "correct": false
+    },
+    {
+     "t": "Multiple Sklerose, Epilepsie und Migräne",
+     "correct": false
+    },
+    {
+     "t": "Alzheimer, Parkinson und Chorea Huntington",
+     "correct": true
+    },
+    {
+     "t": "Schlaganfall, Hirntumoren und Meningitis",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 26: „Transgenic strains to model Alzheimer’s, Parkinson’s and Huntington disease protein aggregation“. Als zweites Beispiel wird die spinale Muskelatrophie (smn-1-Mutanten) gezeigt."
+  },
+  {
+   "id": "vl16-sma",
+   "type": "multi",
+   "topic": "C. elegans: Krankheitsmodelle & RNAi",
+   "source": "slides",
+   "ref": "VL16 · Folie 26",
+   "stem": "Was gilt laut Folie für die spinale Muskelatrophie (SMA) und ihr <i>C.-elegans</i>-Modell?",
+   "options": [
+    {
+     "t": "Sie wird autosomal-rezessiv vererbt.",
+     "correct": true
+    },
+    {
+     "t": "Betroffen sind gezielt die unteren Motoneurone; Folge sind Muskelschwund und Lähmung.",
+     "correct": true
+    },
+    {
+     "t": "Sie wird X-chromosomal-dominant vererbt.",
+     "correct": false
+    },
+    {
+     "t": "Im Wurm wird sie an <i>smn-1</i>-Mutanten untersucht.",
+     "correct": true
+    },
+    {
+     "t": "Ursache ist eine Loss-of-Function-Mutation im SMN-Protein (<i>survival motor neuron</i>).",
+     "correct": true
+    },
+    {
+     "t": "Betroffen sind ausschließlich die oberen Motoneurone im Kortex.",
+     "correct": false
+    },
+    {
+     "t": "Sie ist die häufigste genetische Ursache der Säuglingssterblichkeit.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 26: autosomal-rezessive neuromuskuläre Erkrankung durch Funktionsverlust des SMN-Proteins, häufigste genetische Ursache der Säuglingssterblichkeit, gezielter Verlust unterer Motoneurone mit Muskelschwund und Lähmung; Modell: <i>smn-1</i>(ok355)-Mutanten (Briese et al. 2009)."
+  },
+  {
+   "id": "vl16-compound-screen",
+   "type": "single",
+   "topic": "C. elegans: Krankheitsmodelle & RNAi",
+   "source": "slides",
+   "ref": "VL16 · Folie 27",
+   "stem": "Welches Ergebnis brachte der Substanz-Screen (<i>chemical compound screen</i>) im SMA-Modell von <i>C. elegans</i>?",
+   "options": [
+    {
+     "t": "Von 64 Substanzen retteten 2 den Motilitätsdefekt; alle gingen in die klinische Prüfung.",
+     "correct": false
+    },
+    {
+     "t": "Von 1040 Substanzen retteten 2 den Motilitätsdefekt; 64 wurden für Wirbeltiermodelle weiterverfolgt.",
+     "correct": false
+    },
+    {
+     "t": "Keine der 1040 Substanzen konnte den Motilitätsdefekt bessern.",
+     "correct": false
+    },
+    {
+     "t": "Von 1040 Substanzen retteten 64 den Motilitätsdefekt; 2 wurden für Wirbeltiermodelle weiterverfolgt.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 27 (Sleigh et al. 2011): 1040 Chemikalien wurden an <i>smn-1</i>-Mutanten getestet, 64 retteten die Motilitätsdefekte, 2 Substanzen hatten Potenzial für weitere Untersuchungen in Wirbeltiermodellen der SMA. Das illustriert den Vorteil „Screens + einfache Substanzapplikation“ von Folie 3."
+  },
+  {
+   "id": "vl16-rnai-elegans",
+   "type": "multi",
+   "topic": "C. elegans: Krankheitsmodelle & RNAi",
+   "source": "slides",
+   "ref": "VL16 · Folien 28–29",
+   "stem": "Was gilt für den Knock-down per RNAi bei <i>C. elegans</i>?",
+   "options": [
+    {
+     "t": "dsRNA kann per Mikroinjektion appliziert werden.",
+     "correct": true
+    },
+    {
+     "t": "dsRNA kann über das Füttern von Bakterien, die dsRNA exprimieren, appliziert werden (RNAi by feeding).",
+     "correct": true
+    },
+    {
+     "t": "RNAi erzeugt eine dauerhafte Deletion im Genom des Wurms.",
+     "correct": false
+    },
+    {
+     "t": "RNAi funktioniert bei <i>C. elegans</i> nur über virale Vektoren.",
+     "correct": false
+    },
+    {
+     "t": "Die Importproteine SID-1 und SID-2 nehmen dsRNA aus der Umgebung auf (environmental RNAi).",
+     "correct": true
+    },
+    {
+     "t": "dsRNA kann durch Baden in dsRNA-Lösung (soaking) appliziert werden.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 28: RNAi ist <b>das</b> Werkzeug der <i>C.-elegans</i>-Forschung; dsRNA gelangt per Mikroinjektion, Fütterung oder Soaking ins Tier, weil SID-1/SID-2 dsRNA aus der Umgebung importieren. RNAi ist ein Knock-down auf mRNA-Ebene, kein Knock-out (Folie 13)."
+  },
+  {
+   "id": "vl16-elegans-summary",
+   "type": "open",
+   "topic": "C. elegans: Krankheitsmodelle & RNAi",
+   "source": "slides",
+   "ref": "VL16 · Folie 29",
+   "stem": "Fassen Sie <i>C. elegans</i> als Modellorganismus zusammen: Nennen Sie 4 Kernaussagen zu Entwicklung, Nervensystem und Methoden.",
+   "points": [
+    "Entwicklung: 3 Tage von Ei zu Ei, Lebensspanne 2–3 Wochen",
+    "Definierte (invariante) Zelllinie und feste Gesamtzellzahl (959 Zellen im Hermaphroditen)",
+    "302 Neurone im Hermaphroditen",
+    "Die meisten Neurotransmitter sind konserviert (für Glycin und Histamin keine klare Evidenz als Transmitter)",
+    "Vollständiges Konnektom verfügbar (Elektronenmikroskopie)",
+    "RNAi durch Füttern (RNAi by feeding) als genetisches Standardwerkzeug",
+    "Modellierung neurologischer Erkrankungen (Alzheimer, Parkinson, Huntington, SMA)"
+   ],
+   "need": 4,
+   "explanation": "Zusammenfassung auf Folie 29 (Entwicklung, Nervensystem, genetische Techniken, Krankheitsmodelle)."
+  },
+  {
+   "id": "vl16-drosophila-lebenszyklus",
+   "type": "multi",
+   "topic": "Drosophila: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folien 32, 42",
+   "stem": "Welche Angaben zum Lebenszyklus von <i>Drosophila melanogaster</i> treffen zu?",
+   "options": [
+    {
+     "t": "Der Lebenszyklus dauert 12 Tage bei 25 °C.",
+     "correct": true
+    },
+    {
+     "t": "Ein Weibchen legt ca. 200 Eier pro Woche.",
+     "correct": false
+    },
+    {
+     "t": "Die Lebensspanne beträgt 4–6 Wochen.",
+     "correct": true
+    },
+    {
+     "t": "Das erste Larvenstadium wird 24 h nach der Befruchtung erreicht.",
+     "correct": true
+    },
+    {
+     "t": "Der Lebenszyklus dauert 3 Tage bei 25 °C.",
+     "correct": false
+    },
+    {
+     "t": "Ein Weibchen legt 750–1500 Eier.",
+     "correct": true
+    },
+    {
+     "t": "Die adulte Fliege ist ca. 3 mm lang.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 32: 3 mm lange Adulte, 750–1500 Eier pro Weibchen, Lebenszyklus 12 Tage bei 25 °C, Lebensspanne 4–6 Wochen; Stadien: Ei → 1. Larvenstadium (24 h nach Befruchtung) → 2. und 3. Larvenstadium → ruhendes Puppenstadium → Adulte. 3 Tage von Ei zu Ei gilt für <i>C. elegans</i>, ~200 Eier pro Woche für den Zebrafisch."
+  },
+  {
+   "id": "vl16-drosophila-genom",
+   "type": "single",
+   "topic": "Drosophila: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folie 31",
+   "stem": "Was gilt für das Genom von <i>Drosophila</i>?",
+   "options": [
+    {
+     "t": "180 Mb, ca. 13.918 kodierende Gene; 60 % der proteinkodierenden Gene haben Säuger-Homologe.",
+     "correct": true
+    },
+    {
+     "t": "180 Mb, ca. 13.918 kodierende Gene; nur 6 % der proteinkodierenden Gene haben Säuger-Homologe.",
+     "correct": false
+    },
+    {
+     "t": "100 Mb, ca. 20.447 kodierende Gene; 30 % der Gene sind konserviert.",
+     "correct": false
+    },
+    {
+     "t": "1.500 Mb, ca. 25.592 kodierende Gene; 70 % der menschlichen Gene haben Orthologe.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 31: Drosophila 180 Mb und 13.918 kodierende Gene, 60 % davon mit Säuger-Homologen. 100 Mb/20.447/30 % sind die Werte von <i>C. elegans</i> (Folie 25), 1.500 Mb/25.592/70 % die des Zebrafischs (Folie 44)."
+  },
+  {
+   "id": "vl16-drosophila-nervensystem",
+   "type": "single",
+   "topic": "Drosophila: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folien 33, 42",
+   "stem": "Wie ist das Nervensystem von <i>Drosophila</i> gegliedert?",
+   "options": [
+    {
+     "t": "Ein diffuses Nervennetz ohne Ganglien",
+     "correct": false
+    },
+    {
+     "t": "ZNS aus Cerebralganglion und Thorakalganglion, dazu PNS und stomatogastrisches Nervensystem",
+     "correct": true
+    },
+    {
+     "t": "Nur ein Cerebralganglion; ein peripheres Nervensystem fehlt",
+     "correct": false
+    },
+    {
+     "t": "ZNS aus Gehirn und Rückenmark, dazu PNS und enterisches Nervensystem",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 33: ZNS mit Cerebralganglion (Gehirn) und Thorakalganglion, peripheres Nervensystem (PNS) und stomatogastrisches Nervensystem. Die Grundorganisation in Ganglien ist auch Kernpunkt der Zusammenfassung (Folie 42); ein Rückenmark besitzt die Fliege nicht."
+  },
+  {
+   "id": "vl16-drosophila-konnektom",
+   "type": "single",
+   "topic": "Drosophila: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folie 35",
+   "stem": "Welche Aussage zum Konnektom des Gehirns von <i>Drosophila</i> trifft zu?",
+   "options": [
+    {
+     "t": "Es ist vollständig bekannt (ca. 140.000 Neurone) und wurde per Elektronenmikroskopie rekonstruiert",
+     "correct": true
+    },
+    {
+     "t": "Es ist nur für die Pilzkörper bekannt",
+     "correct": false
+    },
+    {
+     "t": "Es wurde durch Patch-Clamp-Ableitungen von Neuronenpaaren bestimmt",
+     "correct": false
+    },
+    {
+     "t": "Es ist noch nicht bekannt – nur das von <i>C. elegans</i> liegt vollständig vor",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 35: komplettes Gehirn-Konnektom der Fliege mit ca. 140.000 Neuronen, rekonstruiert aus Elektronenmikroskopie – das Pendant zum <i>C.-elegans</i>-Konnektom (Folie 23)."
+  },
+  {
+   "id": "vl16-drosophila-transmitter",
+   "type": "multi",
+   "topic": "Drosophila: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folien 36, 55",
+   "stem": "Was gilt für die Neurotransmitter von <i>Drosophila</i>?",
+   "options": [
+    {
+     "t": "An der neuromuskulären Endplatte wird Glutamat statt Acetylcholin verwendet.",
+     "correct": true
+    },
+    {
+     "t": "Glycin kommt als Transmitter vor.",
+     "correct": true
+    },
+    {
+     "t": "Glutamat wirkt nur an zentralen Synapsen, nicht an der Muskulatur.",
+     "correct": false
+    },
+    {
+     "t": "Serotonin und Dopamin zählen ebenfalls zu den biogenen Aminen der Fliege.",
+     "correct": true
+    },
+    {
+     "t": "Acetylcholin ist der wichtigste exzitatorische Transmitter.",
+     "correct": true
+    },
+    {
+     "t": "Statt Tyramin und Octopamin nutzt die Fliege Adrenalin und Noradrenalin.",
+     "correct": false
+    },
+    {
+     "t": "Histamin zählt zu den biogenen Aminen der Fliege.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folien 36 und 55: Acetylcholin (wichtigster exzitatorischer Transmitter), Glutamat (u. a. an der neuromuskulären Endplatte, exzitatorisch und inhibitorisch), Glycin, GABA sowie die biogenen Amine Serotonin, Histamin, Dopamin und Tyramin/Octopamin. Adrenalin und Noradrenalin selbst spielen bei Invertebraten keine Rolle – Tyramin/Octopamin sind ihre Äquivalente."
+  },
+  {
+   "id": "vl16-pilzkoerper",
+   "type": "multi",
+   "topic": "Drosophila: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folien 34, 37",
+   "stem": "Was gilt für die Pilzkörper (<i>mushroom bodies</i>) von <i>Drosophila</i>?",
+   "options": [
+    {
+     "t": "Sie erhalten Eingänge von den Antennalloben.",
+     "correct": true
+    },
+    {
+     "t": "Ihre Rolle beim assoziativen Gedächtnis wird z. B. im T-Labyrinth (T-maze) geprüft.",
+     "correct": true
+    },
+    {
+     "t": "Sie steuern als motorisches Zentrum direkt die Beinmuskulatur.",
+     "correct": false
+    },
+    {
+     "t": "Sie sind an Gedächtnis und Lernen beteiligt.",
+     "correct": true
+    },
+    {
+     "t": "Sie sind das primäre Eingangszentrum für visuelle Information.",
+     "correct": false
+    },
+    {
+     "t": "Sie spielen eine Rolle bei der Olfaktion.",
+     "correct": true
+    },
+    {
+     "t": "Sie sind an der Schlafregulation beteiligt.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 37: Pilzkörper erhalten ihren Input über die Antennalloben (ORN → AL → Projektionsneurone → MB/Calyx, lateraler Horn), sind an Olfaktion, Lernen/Gedächtnis und Schlafregulation beteiligt; getestet wird assoziatives Gedächtnis im T-maze. Sehen ist Aufgabe der optischen Loben (Folie 34)."
+  },
+  {
+   "id": "vl16-insektenneuron-combo",
+   "type": "combo",
+   "topic": "Drosophila: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folien 38, 42",
+   "stem": "Welche Aussagen zur Organisation von <i>Drosophila</i>-Neuronen treffen zu?",
+   "statements": [
+    {
+     "t": "Vom Soma geht ein einziger Fortsatz (Neurit) ab, der sowohl dendritische als auch axonale Abschnitte trägt.",
+     "correct": true
+    },
+    {
+     "t": "Die Zellkörper liegen außen in einer Rinde (cortical rind), die Synapsen im zentralen Neuropil.",
+     "correct": true
+    },
+    {
+     "t": "Die Anordnung von Neuropil und Somata ist im Vergleich zum Säugergehirn besonders raumeffizient.",
+     "correct": true
+    },
+    {
+     "t": "Wie beim Säugerneuron entspringen Dendriten und Axon getrennt voneinander dem Soma.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "ABCD",
+    "AB",
+    "AC",
+    "BCD"
+   ],
+   "explanation": "Folie 38 („In flies, a single process emanates from the soma and gives rise to both dendrites and axons“, efficient use of space) und Folie 42 („Compact architecture of neuropil and somata“). Genau dieser Punkt kam als Altklausur-Aussage vor."
+  },
+  {
+   "id": "vl16-fliegenauge",
+   "type": "multi",
+   "topic": "Drosophila: Krankheitsmodelle & Überblick",
+   "source": "slides",
+   "ref": "VL16 · Folie 39",
+   "stem": "Was gilt für das <i>Drosophila</i>-Auge als Modell für Neurodegeneration?",
+   "options": [
+    {
+     "t": "Amyloid-Plaques bestehen aus Amyloid-β42 (Aβ42) aus fehlerhafter Spaltung des Vorläuferproteins.",
+     "correct": true
+    },
+    {
+     "t": "In Aβ42-exprimierenden Tieren degenerieren die Photorezeptoren.",
+     "correct": true
+    },
+    {
+     "t": "Das Fliegenauge besitzt wie das Wirbeltierauge eine einzige Linse und eine Netzhaut.",
+     "correct": false
+    },
+    {
+     "t": "Pro Ommatidium gibt es 8 Photorezeptorneurone (7 davon im Schnitt sichtbar).",
+     "correct": true
+    },
+    {
+     "t": "Pro Ommatidium gibt es genau einen Photorezeptor.",
+     "correct": false
+    },
+    {
+     "t": "Ein Auge besitzt ca. 800 Ommatidien.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 39: 800 Ommatidien pro Auge, 8 Photorezeptoren pro Ommatidium (7 im Querschnitt sichtbar); Aβ42 entsteht aus fehlerhafter Spaltung des Vorläuferproteins und wird per Gal4/UAS (GMR>Aβ42) exprimiert – die Folge ist eine Degeneration der Photorezeptoren und ein sichtbar verändertes Auge."
+  },
+  {
+   "id": "vl16-drosophila-summary",
+   "type": "open",
+   "topic": "Drosophila: Krankheitsmodelle & Überblick",
+   "source": "slides",
+   "ref": "VL16 · Folie 42",
+   "stem": "Fassen Sie <i>Drosophila</i> als Modellorganismus zusammen: Nennen Sie 4 Kernaussagen zu Lebenszyklus, Nervensystem, Methoden und Forschungsbeispielen.",
+   "points": [
+    "Lebenszyklus: 12 Tage bei 25 °C, Lebensspanne 4–6 Wochen",
+    "Nervensystem: Grundorganisation in Ganglien (Cerebral- und Thorakalganglion, PNS, stomatogastrisches NS)",
+    "Die meisten Neurotransmitter sind konserviert (NMJ: Glutamat statt Acetylcholin)",
+    "Kompakte Architektur von Neuropil und Somata (unipolare Neurone, Somata in der Rinde)",
+    "Genetische Technik: Gal4/UAS-System und split-Gal4",
+    "Forschungsbeispiel: Speicherung olfaktorischer Erinnerungen in den Pilzkörpern",
+    "Forschungsbeispiel: transgene Linien (Aβ42) zur Neurodegeneration bei Alzheimer"
+   ],
+   "need": 4,
+   "explanation": "Zusammenfassung Folie 42."
+  },
+  {
+   "id": "vl16-zebrafisch-genom",
+   "type": "multi",
+   "topic": "Zebrafisch: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folien 44–45",
+   "stem": "Was gilt für das Genom des Zebrafischs?",
+   "options": [
+    {
+     "t": "10.660 Gen-Orthologe teilen sich Mensch, Maus, Huhn und Zebrafisch.",
+     "correct": true
+    },
+    {
+     "t": "Es werden ca. 25.592 proteinkodierende Gene geschätzt – mehr als beim Menschen.",
+     "correct": true
+    },
+    {
+     "t": "Nur etwa 7 % der menschlichen Gene haben ein Ortholog im Zebrafisch.",
+     "correct": false
+    },
+    {
+     "t": "Die haploide Genomgröße beträgt ca. 1.500 Mb.",
+     "correct": true
+    },
+    {
+     "t": "Das Zebrafisch-Genom ist größer als das der Maus.",
+     "correct": false
+    },
+    {
+     "t": "70 % der menschlichen Gene haben ein Zebrafisch-Ortholog.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 44: 1.500 Mb und 25.592 kodierende Gene (Mensch: 3.000 Mb, 20.313 Gene; Maus 2.500 Mb), 70 % der menschlichen Gene haben Zebrafisch-Orthologe. Das Venn-Diagramm auf Folie 45 (Howe et al. 2013) zeigt 10.660 Orthologe, die Mensch, Maus, Huhn und Zebrafisch teilen."
+  },
+  {
+   "id": "vl16-zebrafisch-vorteile",
+   "type": "open",
+   "topic": "Zebrafisch: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folie 49",
+   "stem": "Nennen Sie 4 Vorteile des Zebrafischs als Modellsystem.",
+   "points": [
+    "Transparentes Wirbeltier (Larve durchsichtig)",
+    "Gut zugängliche Genetik (Screens, transgene Linien)",
+    "Verhalten bereits in jungem Alter untersuchbar",
+    "Kleines Gehirn (ca. 100.000 Neurone in der Larve)",
+    "Einfache Applikation von Wirkstoffen (ins Wasser)",
+    "Langzeit-Bildgebung im lebenden Tier möglich",
+    "Entwicklung und Regeneration untersuchbar",
+    "Ableitung neuronaler Aktivität (Calcium-Imaging) in einem großen Teil des Gehirns mit zellulärer Auflösung"
+   ],
+   "need": 4,
+   "explanation": "Folie 49 listet genau diese Punkte; das Beispielbild zeigt dopaminerge Neurone (grün) im lebenden Fisch."
+  },
+  {
+   "id": "vl16-whole-brain-imaging",
+   "type": "multi",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "slides",
+   "ref": "VL16 · Folien 49, 59–60, 72",
+   "stem": "Was macht die Ganzhirn-Bildgebung (<i>whole brain imaging</i>) beim Zebrafisch möglich? (4 richtig)",
+   "options": [
+    {
+     "t": "Die Messung erfolgt im lebenden Tier und erlaubt Langzeit-Bildgebung.",
+     "correct": true
+    },
+    {
+     "t": "Sie beruht auf Calcium-Imaging in der transparenten Larve.",
+     "correct": true
+    },
+    {
+     "t": "Sie ist nur am adulten Fisch möglich, weil die Larve zu klein ist.",
+     "correct": false
+    },
+    {
+     "t": "Sie misst das Membranpotential direkt über intrazelluläre Elektroden in allen Neuronen.",
+     "correct": false
+    },
+    {
+     "t": "Aufgenommene Volumina lassen sich in einem Referenz-Hirnatlas (Z-Brain) anatomisch annotieren.",
+     "correct": true
+    },
+    {
+     "t": "Die Aktivität eines großen Teils des Gehirns lässt sich mit zellulärer Auflösung messen.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 49 und Folie 59 (Ahrens et al. 2013): Calcium-Imaging im transparenten Larvenhirn liefert die Aktivität eines großen Hirnanteils bei zellulärer Auflösung, dazu kommt Langzeit-Bildgebung im lebenden Tier. Folie 60: Der Z-Brain-Atlas annotiert Expressions- und Aktivitätsvolumina. Laut Folie 72 ist Ganzhirn-Bildgebung gerade im <b>Larven</b>stadium machbar."
+  },
+  {
+   "id": "vl16-primat-zebrafisch",
+   "type": "combo",
+   "topic": "Zebrafisch: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folien 52–53",
+   "stem": "Welche Aussagen zum Vergleich von Primaten- und Zebrafischgehirn treffen zu?",
+   "statements": [
+    {
+     "t": "Für subkortikale Hirnregionen gibt es im Zebrafisch homologe Areale.",
+     "correct": true
+    },
+    {
+     "t": "Das Tectum opticum des Fisches entspricht dem Colliculus superior der Säuger.",
+     "correct": true
+    },
+    {
+     "t": "Der Zebrafisch besitzt kein Telencephalon.",
+     "correct": false
+    },
+    {
+     "t": "Dem Zebrafisch fehlt ein geschichteter Cortex (Großhirnrinde).",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "ABD",
+    "ABCD",
+    "AB",
+    "BD",
+    "ACD"
+   ],
+   "explanation": "Folie 53: Subkortikale Regionen sind homolog, Tectum opticum ≙ Colliculus superior; ein Telencephalon ist vorhanden, ein geschichteter Cortex fehlt. Der Vergleich neuronaler Verarbeitung ist deshalb oft, aber nicht immer direkt möglich."
+  },
+  {
+   "id": "vl16-telencephalon-anteil",
+   "type": "single",
+   "topic": "Zebrafisch: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folien 52–53",
+   "stem": "Die Abbildung vergleicht Gehirne verschiedener Tiergruppen (Farbcode links). Welche Aussage trifft zu?",
+   "stemSrc": {
+    "pdf": "VL16EinfacheNervensysteme.pdf",
+    "page": 52,
+    "crop": [
+     40,
+     100,
+     700,
+     534
+    ],
+    "hide": [
+     [
+      16,
+      516,
+      134,
+      530
+     ],
+     [
+      210,
+      335,
+      330,
+      354
+     ],
+     [
+      450,
+      335,
+      570,
+      354
+     ],
+     [
+      158,
+      509,
+      348,
+      542
+     ],
+     [
+      448,
+      525,
+      578,
+      542
+     ]
+    ]
+   },
+   "options": [
+    {
+     "t": "Beim Zebrafisch nimmt das Telencephalon einen ähnlich großen Anteil ein wie beim Menschen.",
+     "correct": false
+    },
+    {
+     "t": "Beim Zebrafisch nimmt das Telencephalon einen deutlich kleineren Anteil des Gehirns ein als beim Menschen.",
+     "correct": true
+    },
+    {
+     "t": "Dem Zebrafisch fehlt das Mesencephalon.",
+     "correct": false
+    },
+    {
+     "t": "Dem Zebrafisch fehlt das Cerebellum.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folien 52–53: Beim Menschen dominiert das Telencephalon (grün) das Gehirn; beim Zebrafisch ist es relativ klein, während Di-, Mesencephalon und Hinterhirn großen Raum einnehmen. „Das Telencephalon nimmt beim Zebrafisch einen kleineren Anteil ein als bei Säugern“ steht wörtlich auf Folie 53 – genau diese Aussage kam als Altklausurfrage vor.",
+   "stemImage": "assets/figures/vl16-telencephalon-anteil-stem.webp"
+  },
+  {
+   "id": "vl16-parkinson-zebrafisch",
+   "type": "single",
+   "topic": "Zebrafisch: Lebenszyklus & Gehirn",
+   "source": "slides",
+   "ref": "VL16 · Folien 56–57, 72",
+   "stem": "Warum ist der Zebrafisch als Modell für die Parkinson-Krankheit nur eingeschränkt geeignet?",
+   "options": [
+    {
+     "t": "Seine dopaminergen Neurone liegen ausschließlich im Kleinhirn und im Rückenmark.",
+     "correct": false
+    },
+    {
+     "t": "Dopamin kommt im Gehirn des Fisches gar nicht als Neurotransmitter vor.",
+     "correct": false
+    },
+    {
+     "t": "Ihm fehlen dopaminerge Neurone im Mittelhirn (keine Substantia nigra pars compacta).",
+     "correct": true
+    },
+    {
+     "t": "Er besitzt in seinem gesamten Gehirn überhaupt keine dopaminergen Neurone.",
+     "correct": false
+    }
+   ],
+   "explanation": "Folien 56–57: Bei Parkinson gehen die dopaminergen Neurone der Substantia nigra pars compacta (A9, Mittelhirn) verloren, die das Striatum innervieren. Im Zebrafisch gibt es zwar ähnliche Zelltypen – dopaminerge Neurone liegen aber u. a. im ventralen Diencephalon, <b>keine</b> im Mittelhirn, und die Schaltkreise (direkter/indirekter Weg) unterscheiden sich."
+  },
+  {
+   "id": "vl16-zebrafisch-verhalten",
+   "type": "multi",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "slides",
+   "ref": "VL16 · Folien 58, 61, 72",
+   "stem": "Welche Verhaltensweisen bzw. Verhaltensmodelle nennt die Vorlesung für den Zebrafisch?",
+   "options": [
+    {
+     "t": "Optomotorische Reaktion (optomotor response)",
+     "correct": true
+    },
+    {
+     "t": "Verhaltenstests beschränken sich beim Zebrafisch auf motorische Reflexe.",
+     "correct": false
+    },
+    {
+     "t": "Beutefang (prey capture) der Larve",
+     "correct": true
+    },
+    {
+     "t": "Fluchtreaktion (escape)",
+     "correct": true
+    },
+    {
+     "t": "Larven zeigen in den ersten Lebenstagen noch kein messbares Verhalten.",
+     "correct": false
+    },
+    {
+     "t": "Lernverhalten ab einem Alter von ca. 3 Wochen",
+     "correct": true
+    },
+    {
+     "t": "Modelle für Angst, Schlaf sowie Sozial- und Sexualverhalten",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 58: Beutefang, Fluchtreaktion und optomotorische Reaktion schon bei Larven, Lernverhalten ab ca. 3 Wochen. Folie 61 ergänzt Modelle für Angst, Lernen/Gedächtnis, Sozial- und Sexualverhalten, Schlaf und Tagaktivität; laut Folie 72 sind komplexe Funktionen „wie bei der Maus“ testbar."
+  },
+  {
+   "id": "vl16-regeneration",
+   "type": "multi",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "slides",
+   "ref": "VL16 · Folie 62",
+   "stem": "Was gilt für Regeneration und adulte Stammzellen beim Zebrafisch?",
+   "options": [
+    {
+     "t": "Beim Säuger sind vor allem die SVZ (subventrikuläre Zone) und der Gyrus dentatus neurogen.",
+     "correct": true
+    },
+    {
+     "t": "Der adulte Zebrafisch besitzt keine neurogenen Nischen mehr.",
+     "correct": false
+    },
+    {
+     "t": "Im Zebrafischgehirn sind 16 Stammzellnischen beschrieben.",
+     "correct": true
+    },
+    {
+     "t": "Der Mensch kann Rückenmark und Herzmuskel vollständig regenerieren.",
+     "correct": false
+    },
+    {
+     "t": "Der Zebrafisch regeneriert Gehirn, Herz, Rückenmark und die komplette Flosse.",
+     "correct": true
+    },
+    {
+     "t": "Der Mensch regeneriert Haut, Leber und Blut.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 62 (Kizil et al. 2012): Regenerationskapazität Mensch = Haut, Leber, Blut; Zebrafisch = Gehirn, Herz, Rückenmark, komplette Flosse. Während die Maus im Wesentlichen zwei neurogene Zonen hat (SVZ, Gyrus dentatus), sind im Fischgehirn 16 Stammzellnischen eingezeichnet."
+  },
+  {
+   "id": "vl16-es-zellen",
+   "type": "single",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "slides",
+   "ref": "VL16 · Folien 13, 70–71",
+   "stem": "Was gilt für Knock-outs über embryonale Stammzellen (ES-Zellkultur mit homologer Rekombination)?",
+   "options": [
+    {
+     "t": "Sie wurde beim Zebrafisch erst durch die Kombination mit CRISPR/Cas9 etabliert.",
+     "correct": false
+    },
+    {
+     "t": "Sie wird vor allem bei <i>C. elegans</i> und <i>Drosophila</i> eingesetzt.",
+     "correct": false
+    },
+    {
+     "t": "Sie ist beim Zebrafisch die Standardmethode, um gezielte Knock-outs zu erzeugen.",
+     "correct": false
+    },
+    {
+     "t": "Beim Zebrafisch gibt es sie nicht – ES-Zellkulturen existieren nur bei Nagern und Menschen.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 70: „Embryonic stem cell culture for knock-outs NOT available in zebrafish (only in rodents and humans)“ – ES-Zellen werden aus der Blastozyste isoliert, elektroporiert, selektiert und wieder in Blastozysten gesetzt (Chimären). Genau deshalb ist CRISPR/Cas9, das keine ES-Zellen braucht, für den Fisch so wichtig (Folie 71)."
+  },
+  {
+   "id": "vl16-zebrafisch-methoden-open",
+   "type": "open",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "slides",
+   "ref": "VL16 · Folie 72",
+   "stem": "Nennen Sie 4 genetische Techniken, die beim Zebrafisch eingesetzt werden.",
+   "points": [
+    "Gal4/UAS-System",
+    "Morpholinos",
+    "CRISPR/Cas9",
+    "Tol2-Transposon-System",
+    "Forward-Genetic-Screens (ENU-Mutagenese)"
+   ],
+   "need": 4,
+   "explanation": "Zusammenfassung Folie 72 (Gal4/UAS, Morpholinos, CRISPR/Cas-9, Tol2-Transposon) sowie Folien 10 und 43 zu den Forward-Screens."
+  },
+  {
+   "id": "vl16-transmitter-vergleich",
+   "type": "combo",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "slides",
+   "ref": "VL16 · Folien 24, 36, 54–55",
+   "stem": "Die Folie stellt die Neurotransmitter von <i>C. elegans</i>, <i>Drosophila</i> und <i>Danio rerio</i> nebeneinander. Welche Aussagen treffen zu?",
+   "statements": [
+    {
+     "t": "Bei <i>C. elegans</i> gibt es keinen klaren Beleg für Glycin als Neurotransmitter.",
+     "correct": true
+    },
+    {
+     "t": "Acetylcholin ist bei beiden Invertebraten der wichtigste exzitatorische Transmitter.",
+     "correct": true
+    },
+    {
+     "t": "Histamin ist bei <i>C. elegans</i> zwar vorhanden, aber nicht als Transmitter belegt, während es bei <i>Drosophila</i> zu den biogenen Aminen zählt.",
+     "correct": true
+    },
+    {
+     "t": "Beim Zebrafisch fehlen mehrere der gängigen Säugetier-Transmitter.",
+     "correct": false
+    }
+   ],
+   "combos": [
+    "ABC",
+    "ABCD",
+    "AB",
+    "BC",
+    "ACD"
+   ],
+   "explanation": "Folie 55 stellt die Transmitter nebeneinander: Beide Invertebraten haben Acetylcholin, Glutamat, GABA und biogene Amine inkl. Tyramin/Octopamin; Glycin ist nur bei <i>Drosophila</i> gelistet, bei <i>C. elegans</i> nicht klar belegt; Histamin ist bei <i>C. elegans</i> vorhanden, aber nicht als Transmitter belegt. Dass Acetylcholin jeweils der wichtigste exzitatorische Transmitter ist, steht auf Folie 24 (<i>C. elegans</i>: main exc. nt.) und Folie 36 (<i>Drosophila</i>: major exc. nt.). Der Zebrafisch besitzt alle gängigen Säugertransmitter; Unterschiede zum Menschen nennt die Folie nur in der Zahl der Gene für das Transmittersystem (z. B. Transporter, Rezeptoren, Stoffwechselwege; Folien 54–55)."
+  },
+  {
+   "id": "vl16-modellorganismen-entwicklung",
+   "type": "combo",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL16 · Folien 18, 32, 38, 53",
+   "stem": "Welche der folgenden Aussagen bezüglich der Nervensysteme und der Entwicklung einfacher Modellorganismen sind richtig?",
+   "statements": [
+    {
+     "t": "Der entwicklungsbiologische Zellstammbaum ist bei <i>C. elegans</i> variabel und hängt unter anderem von den Ernährungsbedingungen ab.",
+     "correct": false
+    },
+    {
+     "t": "Die Generationszeit von <i>Drosophila</i> beträgt etwa 12 Tage bei 25 °C.",
+     "correct": true
+    },
+    {
+     "t": "Bei <i>Drosophila</i> ist die Anatomie von Neuropil und Somata sehr raumeffizient organisiert; Dendriten und Axone teilen sich häufig den gleichen Neuriten.",
+     "correct": true
+    },
+    {
+     "t": "Es gibt keine Großhirnrinde im Telencephalon des Zebrabärblings.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "BCD",
+    "ACD",
+    "AC",
+    "CD",
+    "BC"
+   ],
+   "explanation": "Lösung laut Klausureinsicht: nur B, C und D – durch die Folien bestätigt. Folie 18: Der Zellstammbaum von <i>C. elegans</i> ist <b>invariant</b> („origin determines fate“). Folie 32: Lebenszyklus 12 Tage bei 25 °C. Folie 38/42: Vom Soma geht ein einziger Neurit mit dendritischen und axonalen Abschnitten ab – kompakte Architektur von Neuropil und Somata. Folie 53: Der Zebrafisch hat ein Telencephalon, aber keinen geschichteten Cortex.",
+   "note": "Altklausur WS23/24; Antwort mit VL16 abgeglichen (Folien 18, 32, 38, 53) – unverändert richtig."
+  },
+  {
+   "id": "vl16-modellorganismen-transmitter",
+   "type": "combo",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "exam",
+   "exam": "WS23/24",
+   "ref": "VL16 · Folien 24, 36, 54–55",
+   "stem": "Welche der folgenden Aussagen bezüglich der Neurotransmitter bei einfachen Modellorganismen sind richtig?",
+   "statements": [
+    {
+     "t": "<i>Drosophila</i> nutzt Glutamat anstelle von Acetylcholin an der neuromuskulären Endplatte.",
+     "correct": true
+    },
+    {
+     "t": "In <i>C. elegans</i> wird Inhibition durch Glycin vermittelt.",
+     "correct": false
+    },
+    {
+     "t": "Dem Zebrabärbling fehlt der Neurotransmitter Glycin, ansonsten sind alle wesentlichen Transmitter der Säugetiere vorhanden.",
+     "correct": false
+    },
+    {
+     "t": "Tyramin und Octopamin sind die Äquivalente für Noradrenalin und Adrenalin in Invertebraten.",
+     "correct": true
+    }
+   ],
+   "combos": [
+    "A",
+    "BC",
+    "AD",
+    "ACD"
+   ],
+   "explanation": "Lösung laut Klausureinsicht: nur A und D – durch die Folien bestätigt. Folie 36/55: Bei <i>Drosophila</i> wirkt an der NMJ Glutamat statt Acetylcholin. Folie 24: Bei <i>C. elegans</i> gibt es für Glycin keinen klaren Beleg als Transmitter; Inhibition läuft über GABA (und Glutamat). Folie 54/55: Der Zebrafisch besitzt alle gängigen Säugertransmitter, Glycin eingeschlossen. Tyramin/Octopamin sind laut Folien 24 und 36 die Invertebraten-Äquivalente von Adrenalin/Noradrenalin.",
+   "note": "Altklausur WS23/24; Antwort mit VL16 abgeglichen (Folien 24, 36, 54–55) – unverändert richtig."
+  },
+  {
+   "id": "vl16-modellorganismen-fakten",
+   "type": "multi",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL16 · Folien 18–19, 34, 46, 53, 72",
+   "stem": "Welche Aussagen zu Modellorganismen treffen zu? (2 richtig)",
+   "options": [
+    {
+     "t": "Zebrafische entwickeln sich in 3 Wochen zum geschlechtsreifen Tier.",
+     "correct": false
+    },
+    {
+     "t": "Das <i>Drosophila</i>-Gehirn besitzt u. a. Pilzkörper (mushroom body), Zentralkomplex, Antennallobus und optischen Lobus.",
+     "correct": true
+    },
+    {
+     "t": "Zebrafische haben ein im Verhältnis gleich großes Telencephalon wie der Mensch.",
+     "correct": false
+    },
+    {
+     "t": "Der Hermaphrodit von <i>C. elegans</i> besitzt 302 Neurone.",
+     "correct": true
+    }
+   ],
+   "explanation": "Folie 46/72: Der Zebrafisch ist erst nach ca. 3 Monaten (Lebenszyklus 3–5 Monate) geschlechtsreif, nicht nach 3 Wochen – nach 3 Wochen beginnt lediglich das Lernverhalten (Folie 58). Folie 34: Pilzkörper, Zentralkomplex, Antennalloben, optische Loben und Subösophagealganglion. Folie 53: Das Telencephalon nimmt beim Zebrafisch einen kleineren Anteil ein als bei Säugern. Folien 18–19: 302 Neurone im Hermaphroditen (Männchen: 385).",
+   "note": "Altklausur WS25/26; das Protokoll nannte nur drei Aussagen, die vierte ist ergänzt (deshalb steht die Anzahl im Stem). Alle Bewertungen sind durch die Folien gedeckt."
+  },
+  {
+   "id": "vl16-modellorganismen-eignung",
+   "type": "multi",
+   "topic": "Zebrafisch: Methoden & Vergleich",
+   "source": "exam",
+   "exam": "WS25/26",
+   "ref": "VL16 · Folien 26, 33–34, 39, 56–57",
+   "stem": "Für welche Fragestellung ist der genannte Modellorganismus laut Vorlesung geeignet? (2 richtig)",
+   "options": [
+    {
+     "t": "<i>Drosophila</i>, um bei Epilepsie Auswirkungen auf den Hirnstamm im Vergleich zu anderen Arealen zu untersuchen",
+     "correct": false
+    },
+    {
+     "t": "<i>Drosophila</i>, um zelluläre Auswirkungen von Amyloid-β (Alzheimer) zu untersuchen",
+     "correct": true
+    },
+    {
+     "t": "<i>C. elegans</i>, um das SMN1-Ortholog (spinale Muskelatrophie) zu untersuchen",
+     "correct": true
+    },
+    {
+     "t": "Zebrafisch, um bei Parkinson das Mittelhirn / die Substantia nigra pars compacta zu untersuchen",
+     "correct": false
+    }
+   ],
+   "explanation": "Folie 39: Aβ42 wird per Gal4/UAS im Fliegenauge exprimiert, die Photorezeptoren degenerieren – zelluläre Alzheimer-Effekte sind also untersuchbar. Folie 26: <i>C. elegans</i> besitzt mit <i>smn-1</i> ein SMN-Ortholog. Folien 56–57: Dem Zebrafisch fehlen dopaminerge Mittelhirn-Neurone (keine Substantia nigra pars compacta), die Schaltkreise sind anders verschaltet. Einen Hirnstamm hat <i>Drosophila</i> nicht: Das Insektenhirn ist in Ganglien gegliedert (Folien 33–34), „Hindbrain“ taucht im Artvergleich nur bei Wirbeltieren auf (Folie 52).",
+   "note": "Altklausur WS25/26; die Lösung stand nicht im Protokoll. Die Aussagen zu <i>Drosophila</i>/Amyloid-β und <i>C. elegans</i>/SMN sind direkt durch die Folien 39 und 26 belegt, die Parkinson-Aussage durch die Folien 56–57. Dass <i>Drosophila</i> keinen Hirnstamm besitzt, steht nicht wörtlich auf einer Folie, folgt aber aus der Ganglien-Gliederung des Insektenhirns (Folien 33–34) – „Hindbrain“ taucht im Artvergleich nur bei Wirbeltieren auf (Folie 52)."
+  },
+  {
+   "id": "vl16-methoden-organismen",
+   "type": "multi",
+   "topic": "Forward- & Reverse-Genetik",
+   "source": "slides",
+   "ref": "VL16 · Folien 29, 42, 70, 72",
+   "stem": "Welche Zuordnungen von Methode und Modellorganismus treffen laut Vorlesung zu? (5 richtig)",
+   "options": [
+    {
+     "t": "Gal4/UAS-System und split-Gal4 – <i>Drosophila</i>",
+     "correct": true
+    },
+    {
+     "t": "RNAi durch Füttern – <i>C. elegans</i>",
+     "correct": true
+    },
+    {
+     "t": "Morpholinos – Zebrafisch",
+     "correct": true
+    },
+    {
+     "t": "CRISPR/Cas9 – Zebrafisch",
+     "correct": true
+    },
+    {
+     "t": "Tol2-Transposon-System – Zebrafisch",
+     "correct": true
+    },
+    {
+     "t": "Morpholinos – <i>C. elegans</i>",
+     "correct": false
+    },
+    {
+     "t": "RNAi durch Füttern – Zebrafisch",
+     "correct": false
+    },
+    {
+     "t": "Knock-out über ES-Zellkultur – Zebrafisch",
+     "correct": false
+    }
+   ],
+   "explanation": "Zusammenfassungen auf Folie 29 (<i>C. elegans</i>: RNAi durch Füttern), Folie 42 (<i>Drosophila</i>: Gal4/UAS, split-Gal4) und Folie 72 (Zebrafisch: Gal4/UAS, Morpholinos, CRISPR/Cas9, Tol2-Transposon). ES-Zellkulturen für Knock-outs gibt es nur bei Nagern und Menschen, nicht beim Zebrafisch (Folie 70)."
+  }
+ ]
+}

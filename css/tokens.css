@@ -1,0 +1,60 @@
+/* Design tokens (light theme only). Names are fixed by ARCHITECTURE.md "Design". */
+:root{
+  color-scheme:light;
+
+  /* surfaces and lines */
+  --c-bg:#FFFFFF;
+  --c-surface:#FFFFFF;
+  --c-surface-2:#F7F9FB;
+  --c-track:#EBEFF3;
+  --c-seg:#F0F3F6;
+  --c-line:#E4E9EF;
+  --c-line-strong:#DDE3EA;
+
+  /* text and icons (ink 14:1, muted 6.4:1, faint 5:1 on white) */
+  --c-ink:#1F2A37;
+  --c-muted:#566170;
+  --c-faint:#657080;
+  --c-icon-off:#8792A0;
+
+  /* primary */
+  --c-primary:#0D79C9;
+  --c-primary-edge:#095A96;
+  --c-primary-tint:#E3F3FD;
+  --c-primary-light:#9AD0F5;
+  --c-primary-shine:#4BB4F2;
+
+  /* meaning (never by colour alone: always with icon or text) */
+  --c-good:#17803D;  --c-good-edge:#0F5C2B;  --c-good-tint:#E3F7E9;  --c-good-ink:#12612F;
+  --c-bad:#B4302F;   --c-bad-edge:#861F1F;   --c-bad-tint:#FDE8E6;   --c-bad-ink:#8F2423;
+  --c-part:#F2A100;  --c-part-tint:#FFF3D6;  --c-part-ink:#7A5200;
+  --c-coin:#FFC629;  --c-coin-edge:#C98F00;  --c-coin-ink:#7A5200;  --c-coin-tint:#FFF3D6;
+  --c-streak:#FF7A1A; --c-streak-ink:#A84300; --c-streak-tint:#FFF0E3;
+
+  /* type: no web requests for fonts, the named faces are used when installed */
+  --font-head:"Fredoka","Fredoka One",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Nunito","Nunito Sans",ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+
+  /* frame */
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  /* the compact tab bar is exactly this tall (plus --safe-b); shell.css sets its height from it */
+  --tabbar-h:74px;
+  --rail-w:228px;
+
+  /* legacy names, light, for garden/account CSS */
+  --bg:var(--c-bg);
+  --panel:var(--c-surface);
+  --panel2:var(--c-surface-2);
+  --line:var(--c-line);
+  --txt:var(--c-ink);
+  --mut:var(--c-muted);
+  --accent:var(--c-primary);
+  --good:var(--c-good);
+  --bad:var(--c-bad);
+  --warn:var(--c-part);
+  --appbar-h:0px;
+  --nav-h:var(--tabbar-h);
+}
