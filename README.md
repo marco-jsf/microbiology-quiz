@@ -46,7 +46,7 @@ js/
                        Pixel-Grafik, Shop + Vogelbuch, Schlüpfen, 2D-Szene (Rückfall ohne WebGL2) und
                        scene3d/ – der 2.5D-Garten (Three.js, wird erst beim Öffnen des Garten-Tabs geladen)
   cloud/               Konto (Pflicht, Willkommen → Registrieren/Anmelden) und Abgleich des Spielstands (Firebase)
-  pwa.js               registriert den Service Worker, fragt bei neuer Version „Jetzt aktualisieren?“
+  pwa.js               registriert den Service Worker, bietet bei neuer Version im Vollbild das Update an
 css/                   tokens.css, base.css, shell.css, screens/*.css, garden/*.css, account.css, onboarding.css
 sw.js                  Service Worker: alle App-Dateien offline, neue Version erst nach Bestätigung
 manifest.webmanifest   macht die App installierbar (Name, Farben, icons/)
@@ -75,7 +75,8 @@ tools/
 Die Seite ist eine installierbare App (Android/Chrome: „App installieren“, iPhone: Teilen → „Zum Home-Bildschirm“)
 und läuft danach auch offline. Der Service Worker (`sw.js`) hält alle App-Dateien vor, jeweils unter ihrem Git-Hash.
 Eine neue Version erkennt der Browser daran, dass sich `sw.js` ändert; er lädt nur geänderte Dateien nach,
-und `js/pwa.js` fragt dann „Jetzt aktualisieren?“. Bis dahin läuft die alte Version weiter.
+und `js/pwa.js` zeigt dann einen Vollbild-Hinweis mit „Jetzt aktualisieren“ und „Später“ (nicht mitten in einer
+Runde, sondern danach). Bis dahin läuft die alte Version weiter.
 
 Darum muss die Dateiliste in `sw.js` zu jedem Commit passen:
 

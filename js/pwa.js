@@ -1,5 +1,6 @@
 // Installable app + updates: registers the service worker (sw.js) and, once a
-// new version has been downloaded, asks whether to switch to it now.
+// new version has been downloaded, shows a full screen that offers to switch to
+// it now.
 // Loaded on its own (not through app.js), so even a broken deploy can still
 // be replaced by the next one.
 // Not on localhost: dev servers should always show the files as they are.
@@ -10,7 +11,7 @@ const CHECK_EVERY = 30 * 60e3;      // while open — installed apps stay open f
 const CHECK_ON_RETURN = 5 * 60e3;   // back in the app after this long → look for updates
 const ASK_AGAIN_AFTER = 30 * 60e3;  // "Später", then away for this long → ask again
 
-let dlg = null, waiting = null, laterUntilReturn = false, queued = false;
+let dlg = null, waiting = null, laterUntilReturn = false, queued = false, updating = false;
 
 const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 let devOn = false;
@@ -21,7 +22,7 @@ if ('serviceWorker' in navigator && (!isLocal || devOn)) start();
 async function start() {
   const sw = navigator.serviceWorker;
 
-  // A new worker took over (after "Aktualisieren", here or in another tab):
+  // A new worker took over (after "Jetzt aktualisieren", here or in another tab):
   // load the page again so it runs the new version. The first takeover after
   // the very first install has nothing to switch from.
   let controlled = !!sw.controller, reloading = false;
@@ -38,10 +39,9 @@ async function start() {
 
   const offer = w => { if (w && sw.controller) ask(w); };
   offer(reg.waiting);                                  // downloaded during an earlier visit
-  reg.addEventListener('updatefound', () => {
-    const w = reg.installing;
-    if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') offer(w); });
-  });
+  const watch = w => w?.addEventListener('statechange', () => { if (w.state === 'installed') offer(w); });
+  watch(reg.installing);                               // its download began before we could listen
+  reg.addEventListener('updatefound', () => watch(reg.installing));
 
   let lastCheck = Date.now(), hiddenAt = 0;
   const check = () => { lastCheck = Date.now(); reg.update().catch(() => { }); };
@@ -54,7 +54,7 @@ async function start() {
   });
 }
 
-/* ---------- "Neue Version verfügbar" ---------- */
+/* ---------- "Neue Version verfügbar", full screen ---------- */
 function ask(worker) {
   waiting = worker;
   if (laterUntilReturn || (dlg && dlg.open) || queued) return;
@@ -62,47 +62,57 @@ function ask(worker) {
   whenFree(() => { queued = false; if (!laterUntilReturn && waiting) open(); });
 }
 
-// not on top of the hatching show or another dialog — wait until they're closed
+// not over a running round, the hatching show or another dialog — wait until they're closed
 function busy() {
   const app = document.querySelector('.wrap');
-  return (app && app.inert) || !!document.querySelector('dialog[open]');
+  return (app && app.inert) || document.body.classList.contains('has-overlay')
+    || !!document.querySelector('dialog[open]');
 }
 function whenFree(fn) { if (busy()) setTimeout(() => whenFree(fn), 1500); else fn(); }
 
+// a <dialog>, so it also lies over the onboarding and keys don't reach the app.
+// Focus starts on the column: no ring on a button, no update by a stray Enter.
 function open() {
   if (!dlg) {
     dlg = document.createElement('dialog');
-    dlg.className = 'exit-dlg upd-dlg';
+    dlg.className = 'upd-dlg';
     dlg.setAttribute('aria-labelledby', 'updTtl');
+    dlg.setAttribute('aria-describedby', 'updTxt');
     dlg.innerHTML = `
-      <div class="exit-ttl" id="updTtl">Neue Version verfügbar</div>
-      <p class="exit-txt">Jetzt aktualisieren? Die App startet dafür kurz neu, dein Lernstand bleibt erhalten.</p>
-      <div class="exit-btns">
-        <button class="btn" type="button" data-act="later">Später</button>
-        <button class="btn primary" type="button" data-act="update" autofocus>Aktualisieren</button>
+      <div class="upd-col" tabindex="-1" autofocus>
+        <div class="upd-stage"></div>
+        <h2 class="upd-ttl" id="updTtl">Neue Version verfügbar</h2>
+        <p class="upd-txt" id="updTxt">Die App startet kurz neu, dein Lernstand bleibt erhalten.</p>
+        <button class="btn primary block upd-go" type="button" data-act="update">Jetzt aktualisieren</button>
+        <button class="btn ghost block upd-later" type="button" data-act="later">Später</button>
       </div>`;
     dlg.addEventListener('click', e => {
       const act = e.target.closest('[data-act]')?.dataset.act;
       if (act === 'later') later();
-      if (act === 'update') update(e.target.closest('button'));
+      if (act === 'update') update();
     });
     dlg.addEventListener('cancel', e => { e.preventDefault(); later(); });   // Esc
     document.body.appendChild(dlg);
+    // Tori is only decoration: imported late and on its own, so this screen
+    // still works when the app's code doesn't
+    import('./ui/mascot.js')
+      .then(m => { dlg.querySelector('.upd-stage').innerHTML = m.mascot({ anim: 'wave', className: 'upd-mascot' }); })
+      .catch(() => { });
   }
-  const btn = dlg.querySelector('[data-act="update"]');
-  btn.disabled = false;
-  btn.textContent = 'Aktualisieren';
   dlg.showModal();
 }
 
 function later() {
+  if (updating) return;
   laterUntilReturn = true;
   dlg.close();
 }
 
-function update(btn) {
-  btn.disabled = true;
-  btn.textContent = 'Wird aktualisiert …';
+function update() {
+  updating = true;
+  const go = dlg.querySelector('[data-act="update"]');
+  go.textContent = 'Wird aktualisiert …';
+  for (const b of dlg.querySelectorAll('button')) b.disabled = true;
   if (waiting) waiting.postMessage({ type: 'SKIP_WAITING' });
   // the worker's takeover reloads the page (controllerchange); if it doesn't
   // come, reload anyway — the waiting worker is then offered again

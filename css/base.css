@@ -1,6 +1,6 @@
 /* Reset, type and the shared components (buttons, cards, chips, segmented
    control, switch, bar, coin pill, toast, dialogs and sheets). Also styles
-   the dialogs of js/pwa.js (.exit-dlg .upd-dlg .exit-ttl .exit-txt .exit-btns). */
+   the update screen of js/pwa.js (.upd-*). */
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -150,7 +150,7 @@ body.is-wide .toast-host,body.has-overlay .toast-host{bottom:calc(var(--safe-b) 
 dialog{color:var(--c-ink)}
 dialog::backdrop{background:rgba(31,42,55,.45)}
 
-/* confirm + "Runde beenden?" + update prompt (js/pwa.js: class names fixed) */
+/* confirm + "Runde beenden?" */
 .exit-dlg{
   width:calc(100% - 32px);max-width:420px;padding:24px 22px 20px;
   border:0;border-radius:24px;background:var(--c-surface);box-shadow:0 6px 0 rgba(31,42,55,.18);
@@ -159,8 +159,6 @@ dialog::backdrop{background:rgba(31,42,55,.45)}
 .exit-txt{margin:8px 0 0;color:var(--c-muted);font:700 15px/1.5 var(--font-body)}
 .exit-btns{display:flex;gap:10px;margin-top:20px}
 .exit-btns .btn{flex:1}
-/* pwa.js: "Später" is plain, not a warning */
-.upd-dlg .exit-btns .btn:not(.primary){border-color:transparent;background:transparent;box-shadow:none;color:var(--c-muted)}
 body.is-compact .exit-dlg{
   margin:auto auto 0;width:100%;max-width:520px;border-radius:26px 26px 0 0;
   padding:24px calc(20px + var(--safe-r)) calc(18px + var(--safe-b)) calc(20px + var(--safe-l));
@@ -168,6 +166,37 @@ body.is-compact .exit-dlg{
 body.is-compact .exit-dlg[open]{animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
 body.is-compact .exit-btns{flex-direction:column-reverse}
 @keyframes sheetUp{from{transform:translateY(100%)}}
+
+/* update screen (js/pwa.js): covers everything, in the look of the onboarding */
+.upd-dlg{
+  position:fixed;inset:0;margin:0;padding:0;border:0;
+  width:100%;max-width:none;height:100%;height:100dvh;max-height:none;
+  overflow:auto;overscroll-behavior:contain;
+  background:linear-gradient(180deg,#ADE3FD 0,#D8F1FE 210px,var(--c-bg) 440px) no-repeat local,var(--c-bg);
+}
+.upd-dlg[open]{animation:updIn .22s ease-out}
+@keyframes updIn{from{opacity:0}}
+.upd-col{
+  display:flex;flex-direction:column;align-items:center;
+  width:100%;max-width:420px;min-height:100%;margin:0 auto;text-align:center;
+  padding:calc(var(--safe-t) + 20px) calc(28px + var(--safe-r)) calc(26px + var(--safe-b)) calc(28px + var(--safe-l));
+}
+.upd-col:focus{outline:none}
+.upd-stage{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:12px 0}
+.upd-mascot{--mascot-size:min(260px,70vw,32dvh)}
+.upd-ttl{font:600 28px/34px var(--font-head);text-wrap:balance}
+.upd-txt{margin:10px 0 clamp(20px,4.3dvh,36px);color:var(--c-muted);font:700 16px/24px var(--font-body);text-wrap:balance}
+.upd-col .btn{flex:none;min-height:54px;letter-spacing:.07em;text-transform:uppercase}
+.upd-col .upd-later{margin-top:12px;color:var(--c-muted)}
+.upd-col .upd-later:disabled{visibility:hidden}
+/* phones held sideways */
+@media (max-height:480px){
+  .upd-col{padding-top:calc(var(--safe-t) + 8px);padding-bottom:calc(12px + var(--safe-b))}
+  .upd-stage{padding:0 0 8px}
+  .upd-mascot{--mascot-size:min(260px,24dvh)}
+  .upd-txt{margin:4px 0 14px}
+  .upd-col .upd-later{margin-top:6px}
+}
 
 /* sheet: bottom sheet when compact, centred box when wide (openSheet in ui/components.js) */
 .sheet{
@@ -189,6 +218,6 @@ body.is-compact .sheet[open]{animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
 
 @media (prefers-reduced-motion:reduce){
   .btn,button.chip,.bar > span,.switch-track,.switch-track::after{transition:none}
-  .coin-pill.bump,.toast,.exit-dlg[open],.sheet[open]{animation:none!important}
+  .coin-pill.bump,.toast,.exit-dlg[open],.upd-dlg[open],.sheet[open]{animation:none!important}
   .toast.is-leaving{transition:none}
 }

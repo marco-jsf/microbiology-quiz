@@ -78,7 +78,7 @@ function onBackdrop(dialog, fn) {
 
 // → Promise<boolean>. Esc and the backdrop cancel. With `danger`, the safe
 // choice (cancel) is the highlighted default. The highlighted button comes
-// last in the markup, like the update prompt of js/pwa.js (phones stack it on top).
+// last in the markup (phones stack it on top).
 export function confirmDialog({ title, text = '', ok = 'OK', cancel = 'Abbrechen', danger = false } = {}) {
   return new Promise(resolve => {
     const id = `cfm${++dlgSeq}`;

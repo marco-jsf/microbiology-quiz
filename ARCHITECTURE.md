@@ -404,8 +404,8 @@ Tokens (css/tokens.css; use these names):
 Legacy names `--bg --panel --panel2 --line --txt --mut --accent --good --bad --warn --appbar-h --nav-h` stay as
 light aliases for garden/account CSS.
 base.css owns: reset, `[hidden]{display:none!important}`, `.btn` (`.primary .ghost .good .bad .block`),
-`.coin-ico`, `.card .chip .seg .switch .bar .toast .sr-only`, sheets/dialogs and the pwa.js classes
-`.exit-dlg .upd-dlg .exit-ttl .exit-txt .exit-btns`.
+`.coin-ico`, `.card .chip .seg .switch .bar .toast .sr-only`, sheets/dialogs and the pwa.js update screen
+`.upd-*` (a full-screen `<dialog>`; it waits while a round, the hatch show or another dialog is open).
 Light theme only. Chunky controls: solid 4–5px bottom edge (never blurred), radius 14–18, cards 20–26, touch
 targets ≥ 44px, inputs ≥ 16px font. Fonts `Fredoka` (headings, buttons, numbers) and `Nunito` (text) with
 `ui-rounded`/system fallbacks; no web requests for fonts. Text contrast ≥ 4.5:1. Correct/wrong never by colour
@@ -415,7 +415,8 @@ Birds never talk: no speech bubbles, no mascot next to feedback or questions.
 path, waves once and leaves (`greetOnce`, never blocks a tap; not under the onboarding), cheers on the done
 screen (`mascot({anim:'cheer'})`), and in the onboarding: waves on the welcome screen, sits idle above the
 forms (eyes closed, `data-pose="shy"` from css/onboarding.css, while a hidden password field has focus) and
-cheers on "Konto erstellt"; a tap on Tori replays wave/cheer.
+cheers on "Konto erstellt"; a tap on Tori replays wave/cheer. Tori also waves on the update screen
+(js/pwa.js imports the mascot dynamically, so the screen works without it).
 
 ## index.html
 Keeps: the `three` import map (three@0.170.0) before module scripts, manifest and icon links,

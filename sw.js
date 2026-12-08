@@ -7,13 +7,13 @@
      of), and rejects any download that doesn't match its hash.
    · The new worker then waits; the old one keeps answering from the old files,
      so the page always sees one consistent version (also offline). js/pwa.js
-     asks the player; on "Aktualisieren" it sends SKIP_WAITING, the new worker
+     asks the player; on "Jetzt aktualisieren" it sends SKIP_WAITING, the new worker
      takes over and the page reloads.
    · three.js and the Firebase SDK (pinned versions on CDNs) are cached on first
      use. Requests to Firebase's servers are never touched. */
 
 // <precache> written by tools/build-sw.mjs from the committed files – do not edit by hand
-const VERSION = '4ecdfe2a0020';
+const VERSION = '561b2b7dc332';
 const ASSETS = [
 ["assets/birds/blue_macaw/Blue Macaw-Chew.json","3b3b3cdb93f17e92db183fb50a79f1712b9a3f7d"],
 ["assets/birds/blue_macaw/Blue Macaw-Chew.png","db73bc89120f0108c7c08ad0df9a951c4cf0de74"],
@@ -122,7 +122,7 @@ const ASSETS = [
 ["assets/garden-background.png","316390941bd746414a7530f19ad8468c97e828de"],
 ["assets/garden-preview.jpg","8635b18655614c484990d1fbaee9972d2322937e"],
 ["css/account.css","81809bf7a6ce838320c94e517fa794805717b66c"],
-["css/base.css","5ffb321e5ee106cbf62e271e1d401a1737695cee"],
+["css/base.css","5577eadc2972cab320a4ae7639a4219ef8fed561"],
 ["css/fonts.css","77ac3a7dc8013a9914cf3746f860965c3ef62541"],
 ["css/garden/garden.css","54547266fab035c71d0892034ef86e9e2027e4b6"],
 ["css/garden/hatch.css","a4e0a6081a1962187681d614429920fa66dfc9a5"],
@@ -204,7 +204,7 @@ const ASSETS = [
 ["js/garden/ui.js","0319dd62d325f70660e4310e1037a8718d3909dc"],
 ["js/garden/variants.js","ab878dcad739b7053cbc524255ace0c4e13467ec"],
 ["js/main.js","2139ae78d954c4093d72837ce608af412426fe76"],
-["js/pwa.js","a73e0a2559bd083618c0204fa0add3e8bae6f8de"],
+["js/pwa.js","c4f3d944c197a064f7ed004bf7aefb9f263d344b"],
 ["js/quiz/session.js","d6e450aee89995be73f11d7c93128334a215cc36"],
 ["js/quiz/types/choice.js","829ac5b2056ef06575515b98b83c4810f32f1bee"],
 ["js/quiz/types/index.js","f6c5b4cbe53fad03aa34ea19a3c0f41b0c405def"],
@@ -218,7 +218,7 @@ const ASSETS = [
 ["js/screens/path.js","a9a20ccd790114748dbb5de786b492e69a67e502"],
 ["js/screens/practice.js","6569beb35d79346e0e611bb50130926dceaeab68"],
 ["js/screens/progress.js","5c7f1cfca076a3474c91a49ba01a134ea04bd7bf"],
-["js/ui/components.js","2e97f70573beaa5ef553b34f9598c08a316e0710"],
+["js/ui/components.js","5e131ae4ee3df1f212f19122f8774977e5a2a4c7"],
 ["js/ui/dom.js","9f05b5ffc2909b6abdb6f515c034ac1ddb13315a"],
 ["js/ui/icons.js","977cca6d550c9ed3958356c2ff2cf656cf8e3103"],
 ["js/ui/mascot.js","d953395cb19231c49be9d67d61162d5fb8c86eb0"],
