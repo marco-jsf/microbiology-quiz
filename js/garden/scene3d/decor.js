@@ -1,16 +1,17 @@
 // Player decor in the 2.5D garden: every placed shop object (bird bath,
-// feeder, lantern, flowers, mushrooms, stones) as an upright sprite at its
-// saved position, with the perches, footprints and pecking spots it gives the
-// birds, a static contact shadow around its foot, real light for lanterns at
-// night, and the edit-mode helpers (rings
-// on the ground, picking, a ghost object while placing).
+// feeder, lantern, flowers, mushrooms, stones) and every tree and bush as an
+// upright sprite at its saved position, with the perches, footprints and
+// pecking spots it gives the birds (trees also shade them; flowering trees
+// drop the petals), real light for lanterns at night, and the edit-mode
+// helpers (rings on the ground, picking, a ghost object while placing).
 //
 // The store owns the positions; this module only shows them. The scene calls
 // sync() with the store's items and, while the player drags something,
 // preview() with the unsaved position.
 
 import * as THREE from 'three';
-import { decorById } from '../data.js';
+import { decorById, isPlant } from '../data.js';
+import { plantArt } from '../plants.js';
 import { SPRITE_DATA } from '../art.js';
 import { spriteFromData, paintGlow } from './pixelart.js';
 import { makeProp, pixelTexture, setQuadColor } from './sprites.js';
@@ -30,6 +31,7 @@ const PERCHES = {
   feeder: [[9.6, 1, { roost: true }], [1.6, 8.6, { roost: true }], [18.4, 8.6, { roost: true }],
     [2.4, 15, { visit: 'feed' }], [17.4, 15, { visit: 'feed' }]],
   lantern: [[4.5, 1, {}]],
+  lightpole: [[5, 0.5, {}]],
   stones: [[6, 3, {}]],
 };
 // Fallback footprints (the catalog's `r` wins).
@@ -37,6 +39,8 @@ const RADIUS = { flowers: 0.7, mushrooms: 0.35, birdbath: 0.55, lantern: 0.25, f
 // Where birds like to peck on the ground near an object (radius around it).
 const PECK = { feeder: 1.3, birdbath: 1.1, flowers: 0.9 };
 export const radiusOf = id => decorById(id)?.r ?? RADIUS[id] ?? 0.5;
+// Radius of flat ground an object needs under it (world.canPlace's `base`).
+export const baseOf = id => decorById(id)?.base ?? radiusOf(id);
 
 /* ---------- art (painted once) ---------- */
 const art = {};
@@ -64,6 +68,46 @@ function artFor(id) {
   }
   return (art[id] = a);
 }
+// A tree or bush is painted per piece (its own look, plants.js) and never
+// animated, so it is kept apart from `art`. Its perches are where birds roost.
+const plantArts = new Map();            // painted canvas → art
+function artForPiece(it) {
+  if (!isPlant(it.id)) return artFor(it.id);
+  const p = plantArt(it.id, it);
+  if (!p) return null;
+  let a = plantArts.get(p.canvas);
+  if (!a) {
+    a = { frames: [p.canvas], tex: texFor(p.canvas), sway: p.sway, tree: p.tree, plant: true,
+      perches: p.perches.map(q => [q.x, q.y, { roost: true }]) };
+    plantArts.set(p.canvas, a);
+  }
+  return a;
+}
+
+// Which pixels of a sprite are painted (for picking), read once per canvas.
+const alphaMaps = new WeakMap();
+function alphaMap(canvas) {
+  let m = alphaMaps.get(canvas);
+  if (m) return m;
+  m = new Uint8Array(canvas.width * canvas.height).fill(1);
+  try {
+    const d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+    for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > 0 ? 1 : 0;
+  } catch (e) { /* unreadable: the whole rectangle counts */ }
+  alphaMaps.set(canvas, m);
+  return m;
+}
+// What a piece looks like, as a string (plants: their own look; objects: just the id).
+const lookKey = it => (isPlant(it.id) ? `${it.id}|${it.seed}|${it.w ?? ''}|${it.h ?? ''}` : it.id);
+
+// Is there a painted pixel within n sprite pixels of (px, py)?
+function paintedNear(canvas, px, py, n) {
+  const m = alphaMap(canvas), w = canvas.width, h = canvas.height;
+  for (let y = Math.max(0, py - n); y <= Math.min(h - 1, py + n); y++) {
+    for (let x = Math.max(0, px - n); x <= Math.min(w - 1, px + n); x++) if (m[y * w + x]) return true;
+  }
+  return false;
+}
 
 // A soft ring lying on the ground (edit mode: where things stand).
 let ringTex = null;
@@ -90,11 +134,12 @@ export function createDecor(scene, world, sky) {
   let editing = false, selected = null, ghostUid = null, hovered = null, draggingUid = null;
   let animT = 0;
 
-  function makeView(uid, id) {
-    const a = artFor(id);
+  function makeView(it) {
+    const { uid, id } = it;
+    const a = artForPiece(it);
     if (!a) return null;
     const pr = makeProp(a.frames[0], { x: 0, y: 0, z: 0, texel: DECOR_TEXEL, tex: a.tex, emissiveMap: a.emissive || null,
-      sway: id === 'flowers' ? 0.03 : 0 });
+      sway: a.sway ?? (id === 'flowers' ? 0.03 : 0) });
     pr.mesh.userData.decor = uid;
     scene.add(pr.mesh);
     const shadow = makeContactShadow(a.frames[0], DECOR_TEXEL);       // static patch around its foot
@@ -106,7 +151,7 @@ export function createDecor(scene, world, sky) {
     ring.visible = false;
     scene.add(ring);
     // NaN: the first sync() always positions it (perches, lamp), even at exactly (0, 0)
-    const v = { uid, id, r, prop: pr, shadow, ring, ringMat, x: NaN, z: NaN, y: NaN, valid: true, glow: null, perches: [] };
+    const v = { uid, id, art: a, look: lookKey(it), r, prop: pr, shadow, ring, ringMat, x: NaN, z: NaN, y: NaN, valid: true, glow: null, perches: [] };
     if (a.lamp) {
       const gm = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
       gm.color.setRGB(1.2, 0.95, 0.42);
@@ -126,34 +171,39 @@ export function createDecor(scene, world, sky) {
   }
   // world position of a sprite pixel of a view (makeProp's toWorld is fixed at creation)
   const at = (v, px, py, dz = 0.06) => {
-    const a = artFor(v.id).frames[0];
+    const a = v.art.frames[0];
     return new THREE.Vector3(v.x + (px - a.width / 2) * DECOR_TEXEL, v.y + (a.height - py) * (v.prop.h / a.height), v.z + dz);
   };
   // Perch objects are recreated only when the object moves, so birds sitting
-  // on it keep their perch through unrelated decor changes.
+  // on it keep their perch through unrelated decor changes. Trees and bushes
+  // give 'tree' / 'bush' perches (only trees take the big birds at night).
   function moveView(v, x, z) {
     v.x = x; v.z = z; v.y = world.heightAt(x, z);
     v.prop.mesh.position.set(x, v.y, z);
     v.shadow.place(x, v.y, z);
     v.ring.position.set(x, v.y + 0.02, z);
-    if (v.glow) { const l = at(v, ...artFor(v.id).lamp, 0.12); v.lamp = l; v.glow.position.copy(l); }
-    v.perches = (PERCHES[v.id] || []).map(([px, py, extra]) => {
+    if (v.glow) { const l = at(v, ...v.art.lamp, 0.12); v.lamp = l; v.glow.position.copy(l); }
+    const kind = v.art.plant ? (v.art.tree ? 'tree' : 'bush') : v.id;
+    v.perches = (v.art.perches || PERCHES[v.id] || []).map(([px, py, extra]) => {
       const p = at(v, px, py);
-      return { x: p.x, y: p.y, z: p.z, kind: v.id, owner: v.uid, taken: null, ...extra };
+      return { x: p.x, y: p.y, z: p.z, kind, owner: v.uid, taken: null, ...extra };
     });
   }
 
-  // What the birds get from the placed decor (the nest adds its own).
+  // What the birds get from the placed decor (the nest adds its own): also the
+  // canopies that shade them and the flowering trees the petals fall from.
   function contributions() {
-    const perches = [], obstacles = [], flowers = [], visits = [];
+    const perches = [], obstacles = [], flowers = [], visits = [], trees = [], blossoms = [];
     for (const v of items.values()) {
       if (v.uid === ghostUid || v.uid === draggingUid) continue;     // not placed yet / being moved
-      obstacles.push({ x: v.x, z: v.z, r: v.r, owner: v.uid });
+      obstacles.push({ x: v.x, z: v.z, r: v.r, owner: v.uid, plant: !!v.art.plant });
       perches.push(...(v.perches || []));
       if (v.id === 'flowers') flowers.push({ x: v.x, y: v.y, z: v.z });
       if (PECK[v.id]) visits.push({ x: v.x, z: v.z, r: PECK[v.id], kind: v.id });
+      if (v.art.tree) trees.push({ x: v.x, z: v.z, y: v.y, h: v.prop.h, r: v.prop.w * 0.42 });
+      if (v.id === 'cherry') blossoms.push({ x: v.x, y: v.y, z: v.z, h: v.prop.h, w: v.prop.w });
     }
-    return { perches, obstacles, flowers, visits };
+    return { perches, obstacles, flowers, visits, trees, blossoms };
   }
 
   function assignLights() {
@@ -176,8 +226,9 @@ export function createDecor(scene, world, sky) {
   }
 
   return {
-    // list: the store's items that should be visible: [{uid, id, pos:{x,z}}]
-    // (+ the ghost being placed). Returns true if anything the birds use changed.
+    // list: the store's items that should be visible: [{uid, id, pos:{x,z}}, +
+    // seed/w/h for plants] (+ the ghost being placed). Returns true if
+    // anything the birds use changed.
     sync(list) {
       const seen = new Set();
       let changed = false;
@@ -185,7 +236,8 @@ export function createDecor(scene, world, sky) {
         if (!it.pos) continue;
         seen.add(it.uid);
         let v = items.get(it.uid);
-        if (!v) { v = makeView(it.uid, it.id); if (!v) continue; items.set(it.uid, v); changed = true; }
+        if (v && v.look !== lookKey(it)) { dropView(v); items.delete(it.uid); v = null; }   // (a look never changes; defensive)
+        if (!v) { v = makeView(it); if (!v) continue; items.set(it.uid, v); changed = true; }
         if (v.x !== it.pos.x || v.z !== it.pos.z || v.y !== world.heightAt(it.pos.x, it.pos.z)) { moveView(v, it.pos.x, it.pos.z); changed = true; }
         v.valid = true;
         paintRing(v);
@@ -215,7 +267,9 @@ export function createDecor(scene, world, sky) {
     view: uid => items.get(uid),
     radius: uid => items.get(uid)?.r ?? 0.5,
     position(uid) { const v = items.get(uid); return v ? { x: v.x, y: v.y, z: v.z, h: v.prop.h } : null; },
-    // Screen-space pick (sprite rectangle + its ring), nearest to the camera first.
+    // Screen-space pick, nearest to the camera first: a painted pixel of the
+    // sprite (give or take `pad` screen px) or the ring around its foot — so a
+    // big tree crown doesn't hide what stands behind it.
     pick(sx, sy, camera, W, H, pad = 6) {
       let best = null, bestD = Infinity;
       const p = new THREE.Vector3();
@@ -226,8 +280,18 @@ export function createDecor(scene, world, sky) {
         const x1 = (p.x + 1) / 2 * W, y1 = (1 - p.y) / 2 * H;
         p.set(v.x, v.y, v.z + v.r).project(camera);
         const yb = (1 - p.y) / 2 * H;                       // the ring's front edge counts too
-        if (sx < Math.min(x0, x1) - pad || sx > Math.max(x0, x1) + pad) continue;
-        if (sy < Math.min(y1, y0) - pad || sy > Math.max(y0, yb) + pad) continue;
+        const left = Math.min(x0, x1), right = Math.max(x0, x1), top = Math.min(y0, y1), bottom = Math.max(y0, y1);
+        if (sx < left - pad || sx > right + pad) continue;
+        if (sy < top - pad || sy > Math.max(bottom, yb) + pad) continue;
+        const pxPerUnit = (right - left) / v.prop.w;
+        const ringX = v.r * 1.2 * pxPerUnit, ringY = Math.max(4, yb - bottom);
+        let hit = Math.abs(sx - (left + right) / 2) <= ringX + pad && sy >= bottom - ringY - pad;
+        if (!hit) {
+          const c = v.art.frames[0], spx = (right - left) / c.width;      // screen px per sprite px
+          const px = Math.floor((sx - left) / spx), py = Math.floor((sy - top) / ((bottom - top) / c.height));
+          hit = paintedNear(c, px, py, clamp(Math.ceil(pad / Math.max(0.5, spx)), 1, 6));
+        }
+        if (!hit) continue;
         const d = camera.position.distanceToSquared(new THREE.Vector3(v.x, v.y, v.z));
         if (d < bestD) { bestD = d; best = v.uid; }
       }

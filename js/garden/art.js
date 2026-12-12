@@ -10,12 +10,15 @@
 // desaturated colours, light from the top-left, soft darker edges on the
 // shadow side (never pure black). `ground` = how many of the bottom rows sit
 // BELOW the ground line (contact shadows, the front half of the pond).
+// Trees and bushes are painted procedurally (plants.js); only their icons are here.
 
+import { isPlant } from './data.js';
+import { plantArt, iconLook } from './plants.js';
 
 // ---- Sprite data ----------------------------------------------------------
 // name → { pal: {char: colour}, ground: rows below the ground line, frames: [rows[]] }.
 // Every row of a sprite has the same length; one char = one pixel.
-// Sprites: flowers mushrooms stones birdbath(3 frames) lantern feeder
+// Sprites: flowers mushrooms stones birdbath(3 frames) lantern feeder lightpole
 // pond(4 frames) nest nestFront egg_<tier>(crack 0..3) butterfly_<colour>
 // (open / wings up) petal(3 rotations) marker feather(2).
 // <sprites>
@@ -221,6 +224,74 @@ export const SPRITE_DATA = {
         '.....gGLLlmMgG......',
         '....GggdddddgGg.....',
         '.....zzzzzzzzzz.....',
+      ],
+    ],
+  },
+  // Light pole (Lichtermast): string lights are tied to the iron band (lights.js POLE_HOOK).
+  lightpole: {
+    pal: { L: '#c0a172', l: '#9e8053', m: '#795e3b', M: '#523e29', i: '#8a918b', I: '#4f5852', o: '#353c37', g: '#5f8344', G: '#83a458', e: '#45633a', z: '#14241a59' },
+    ground: 1,
+    frames: [
+      [
+        '....MM....',
+        '...MLlM...',
+        '..MLLlmM..',
+        '..MMMMMM..',
+        '...LlmM...',
+        '...LlmM...',
+        '...iiIo...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LmmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LmmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...llmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LmmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LmmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...llmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '...LlmM...',
+        '..GLlmMg..',
+        '.gGLlmMgG.',
+        '.GgLlmMgg.',
+        '.gGeeeeGg.',
+        '.zzzzzzzz.',
       ],
     ],
   },
@@ -751,11 +822,28 @@ function fitScale(ctx, sw, sh, w, h, pad, maxPx = 99) {
   return Math.min(dev / k, maxPx);
 }
 
-/** Shop preview for any DECOR id (objects + the 4 effects), centred in w×h. */
+/** Shop preview for any DECOR id (objects, trees and bushes, the 4 effects), centred in w×h. */
 export function drawDecorIcon(ctx, id, w, h) {
   ctx.save();
   ctx.imageSmoothingEnabled = false;
-  if (OBJECTS.has(id)) {
+  if (isPlant(id)) {
+    // the tree or bush on a grass patch: whole device pixels where it fits,
+    // else (big trees in small icons) scaled down smoothly
+    const a = plantArt(id, iconLook(id));
+    if (a) {
+      const k = ctxScale(ctx), below = 2;
+      const fit = Math.min(((w - 4) * k) / (a.w + 6), ((h - 4) * k) / (a.h + below));
+      const dev = fit >= 1 ? Math.floor(fit) : fit;
+      const s = Math.min(dev / k, 4);
+      ctx.imageSmoothingEnabled = dev < 1;
+      const x = Math.round((w - a.w * s) / 2);
+      const gy = Math.round((h - (a.h + below) * s) / 2 + a.h * s);
+      iconGround(ctx, w / 2, gy, ((a.tree ? Math.min(a.w, 34) : a.w) / 2 + 3) * s, Math.max(s, 1.5 / k));
+      ctx.drawImage(a.canvas, x, gy - a.h * s, a.w * s, a.h * s);
+    }
+  } else if (id === 'lightpole') {
+    drawLightsIcon(ctx, w, h);
+  } else if (OBJECTS.has(id)) {
     const d = spriteDims(id);
     if (d) {
       // sprite + a little grass patch (3 px wider each side, 2 rows below the ground line)
@@ -797,6 +885,28 @@ export function drawDecorIcon(ctx, id, w, h) {
     ctx.restore();
   }
   ctx.restore();
+}
+
+// Light pole icon: two little poles with a lit string of bulbs sagging between
+// them, on a 24 × 20 pixel grid snapped to whole device pixels.
+function drawLightsIcon(ctx, w, h) {
+  const GW = 24, GH = 20, k = ctxScale(ctx);
+  const s = Math.max(1, Math.floor(Math.min(w / GW, h / GH) * k)) / k;
+  const ox = Math.round((w - GW * s) / 2), oy = Math.round((h - GH * s) / 2);
+  const px = (x, y, c) => { ctx.fillStyle = c; ctx.fillRect(ox + x * s, oy + y * s, s, s); };
+  iconGround(ctx, w / 2, oy + 18 * s, 11.5 * s, s);
+  for (const x of [3, 19]) {
+    px(x, 3, '#523e29'); px(x + 1, 3, '#523e29');
+    for (let y = 4; y < 18; y++) { px(x, y, '#c0a172'); px(x + 1, y, '#795e3b'); }
+    px(x, 5, '#8a918b'); px(x + 1, 5, '#4f5852');
+  }
+  const wireY = x => 5.5 + 4 * 4.2 * ((x - 4.5) / 15) * (1 - (x - 4.5) / 15);
+  for (let x = 5; x <= 19; x++) px(x, Math.round(wireY(x) - 0.5), '#2f2a26');
+  for (const x of [7, 10, 13, 16]) {
+    const y = Math.round(wireY(x) - 0.5) + 1;
+    px(x, y, '#ffe7a8');
+    drawGlow(ctx, '#ffd88f', ox + (x + 0.5) * s, oy + (y + 0.5) * s, 3.2 * s, 3.2 * s, 0.75);
+  }
 }
 
 // Flat pixel grass patch centred on (cx, gy) for object icons: a lit top edge,

@@ -22,6 +22,7 @@ import {
 import { variantFor } from './variants.js';
 import { BIRD_NAME_MAX } from './store.js';
 import { drawEggIcon } from './art.js';
+import { dirtSeed, dirtyCanvas } from './dirt.js';
 import { icon } from '../ui/icons.js';
 
 /* ---------- tunables ---------- */
@@ -217,9 +218,11 @@ function frame(kind, fallback) {
 // from the selected bird so it doesn't hide it (ignored on narrow gardens).
 // onSell: lets the player sell the bird (after a confirm step) for sellCoins
 // coins, shown on the button; the button only shows when canSell.
+// dirt: how dirty the bird is (0..1, dirt.js) — the portrait shows it, and
+// while it is dirty a "Waschen" button calls onWash.
 export function showBirdCard(bird, {
   portrait = null, onRename = null, onClose = null, focusName = false, side = 'left',
-  onSell = null, sellCoins = 0, canSell = false,
+  onSell = null, sellCoins = 0, canSell = false, dirt = 0, onWash = null,
 } = {}) {
   if (!root || !bird || !bird.uid) return;
   if (card && card.type === 'bird' && card.uid === bird.uid) {   // same bird → update in place
@@ -229,15 +232,15 @@ export function showBirdCard(bird, {
     c.name = bird.name || '';
     c.onRename = onRename;
     c.onClose = onClose;
-    Object.assign(c, { onSell, sellCoins, canSell });
+    Object.assign(c, { onSell, sellCoins, canSell, onWash });
     if (focusName) c.focusName = true;
-    if (portrait !== c.portrait) { c.portrait = portrait; if (c.el) paintBirdPortrait(c); }
+    if (portrait !== c.portrait || dirt !== c.dirt) { c.portrait = portrait; c.dirt = dirt; if (c.el) paintBirdPortrait(c); }
     if (c.el) { fillBird(c); if (c.focusName) inviteName(c); }
     return;
   }
   openCard({
     type: 'bird', uid: bird.uid, bird: { ...bird }, name: bird.name || '', portrait, onRename, onClose, focusName, side,
-    onSell, sellCoins, canSell, confirming: false,
+    onSell, sellCoins, canSell, confirming: false, dirt, onWash,
   });
 }
 
@@ -299,7 +302,17 @@ function buildBirdCard(c) {
   actions.append(yes, no);
   confirm.append(confirmQ, actions);
   const fact = h('p', 'gs-fact');
-  body.append(head, chips, originRow, confirm, fact);
+  const wash = h('button', 'gs-wash');
+  wash.type = 'button';
+  wash.innerHTML = icon('wash', 22);              // static markup only
+  wash.append(h('span', null, 'Waschen'));
+  body.append(head, chips, originRow, wash, confirm, fact);
+
+  wash.addEventListener('click', () => {
+    if (typeof c.onWash === 'function') {
+      try { c.onWash(); } catch (e) { console.error(e); }
+    }
+  });
 
   sell.addEventListener('click', () => {
     c.confirming = true; fillBird(c);
@@ -318,7 +331,7 @@ function buildBirdCard(c) {
 
   Object.assign(c, {
     frame: fr, canvas: cv, input, nameWrap, species, latin, rar, vchip, vtext, swatch, origin, fact,
-    sell, confirm, confirmQ, yes,
+    sell, confirm, confirmQ, yes, wash,
   });
   wireName(c);
   return el;
@@ -367,6 +380,7 @@ function fillBird(c) {
     c.yes.textContent = `Ja, verkaufen · +${coins}`;
   }
   c.fact.hidden = !fact || c.confirming;
+  c.wash.hidden = typeof c.onWash !== 'function' || !(c.dirt > 0) || c.confirming;
 
   const editable = typeof c.onRename === 'function';
   c.input.readOnly = !editable;
@@ -480,8 +494,8 @@ function paintBirdPortrait(c) {
 
 // Idle frame 0, cropped to the clip's content box, integer-scaled in device
 // pixels where that doesn't waste much room, standing on the frame's grass
-// strip. Sprites are authored facing left; mirrored here so the bird looks
-// into the card, towards its name.
+// strip, with its dirt (if any). Sprites are authored facing left; mirrored
+// here so the bird looks into the card, towards its name.
 function drawPortrait(c, clip, pending = false) {
   const cv = c.canvas, dpr = pixelRatio();
   const W = Math.round(PORTRAIT_W * dpr), H = Math.round(PORTRAIT_H * dpr);
@@ -508,7 +522,9 @@ function drawPortrait(c, clip, pending = false) {
       g.imageSmoothingEnabled = s < 1;            // crisp when enlarging, smooth if it must shrink
       g.save();
       g.translate(W, 0); g.scale(-1, 1);
-      g.drawImage(clip.img, f.x + u.lx, f.y + u.ty, u.w, u.h, W - dx - dw, dy, dw, dh);
+      const dirty = c.dirt > 0 ? dirtyCanvas(clip.img, f.x + u.lx, f.y + u.ty, u.w, u.h, c.dirt, dirtSeed(c.bird)) : null;
+      if (dirty) g.drawImage(dirty, 0, 0, u.w, u.h, W - dx - dw, dy, dw, dh);
+      else g.drawImage(clip.img, f.x + u.lx, f.y + u.ty, u.w, u.h, W - dx - dw, dy, dw, dh);
       g.restore();
       ok = true;
     } catch (e) {

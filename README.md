@@ -43,7 +43,7 @@ js/
   quiz/                eine Runde (session.js) und die Fragetypen in types/ (Darstellung, Interaktion, Auflösung)
   screens/             Pfad, Themenwahl, Üben, Runde, Ergebnis, Lernstand, Garten
   garden/              Garten-Katalog (data.js), Farbvarianten (variants.js), Spielstand (store.js),
-                       Pixel-Grafik, Shop + Vogelbuch, Schlüpfen und
+                       Pixel-Grafik, Shop + Vogelbuch, Schlüpfen, Schmutz + Waschen und
                        scene3d/ – der 2.5D-Garten (Three.js, wird erst beim Öffnen des Garten-Tabs geladen)
   cloud/               Konto (Pflicht, Willkommen → Registrieren/Anmelden) und Abgleich des Spielstands (Firebase)
   pwa.js               registriert den Service Worker, bietet bei neuer Version im Vollbild das Update an
@@ -103,6 +103,12 @@ Münzen gibt es für (teilweise) richtige Antworten; im Garten-Tab werden sie au
 - **Verkaufen** (auf der Vogelkarte, der Knopf zeigt den Wert; mit Rückfrage): der Vogel fliegt davon, dafür
   gibt es 25 % seines Werts (`cost`) als Münzen, bei seltenen Farbvarianten das Doppelte. Der letzte Vogel
   bleibt; Art und Variante bleiben im Vogelbuch (`discovered` im Spielstand).
+- **Waschen**: Ab und zu wird zufällig ein Vogel schmutzig – im ganzen Garten etwa einer alle 8 Stunden,
+  höchstens ein Viertel der Vögel gleichzeitig (1 bis 3), nie kurz nach dem Schlüpfen oder Waschen; Teich-Liebhaber
+  erwischt es etwas öfter. Die Vogelkarte eines schmutzigen Vogels zeigt „Waschen“: im Vollbild sitzt er in einer
+  Badeschale und man sprüht ihn mit der Sprühflasche sauber (gedrückt halten und bewegen; mit der Tastatur
+  Leertaste halten). Ist er sauber, freut er sich (keine Münzen). Regeln und Werte in `js/garden/dirt.js` und
+  `js/garden/data.js`.
 - **Seltene Farbvarianten** gibt es nur aus Eiern: je Art drei echte Farbformen (Mutationen wie Lutino
   oder Leuzismus, Jugendkleider, bei Gattungen auch nahe Verwandte), definiert in `js/garden/variants.js`
   als Farbtausch der Sprite-Palette. Spätestens jedes 8. Ei bringt eine Variante. Das

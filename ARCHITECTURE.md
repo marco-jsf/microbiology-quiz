@@ -28,7 +28,7 @@ js/app/                 app.js (the `app` object) router.js shell.js layout.js
 js/ui/                  dom.js icons.js components.js mascot.js
 js/quiz/                session.js types/{index,choice,open,label,order}.js
 js/screens/             path courses-sheet practice lesson done progress garden
-js/garden/              store data variants art ui shop hatch sprites  scene3d/*
+js/garden/              store data variants art ui shop hatch sprites dirt wash lights  scene3d/*
 js/cloud/               config saves sync account-ui onboarding
 js/pwa.js               import-free, own script tag (it is how a broken deploy gets replaced)
 css/tokens.css base.css shell.css mascot.css screens/*.css garden/*.css account.css onboarding.css
@@ -53,6 +53,15 @@ get everything cross-screen through `app`. `quiz` may import `garden/store.js` (
 | `neuroLabelMode` | `bank` or `text` | quiz/types/label |
 | `neuroCloudV1`, `neuroCloudBackupV1` | sync bookkeeping | cloud |
 | `microbioQuizV1` | old microbiology progress. **Never read, written or deleted.** | nobody |
+
+Dirt (garden/dirt.js), all optional: a garden bird may carry `dirtyAt` (ms) + `dirt` (0..1) and `washedAt` (ms); it
+is dirty while `dirtyAt` is later than `washedAt`. The garden's `dirtRollAt` (ms) is when dirt last changed. Loading
+writes none of them.
+
+String lights (garden/lights.js): the garden's `poles` (`[{uid:'l<N>', id:'lightpole', at, pos}]`, pos null = Lager)
+and `strands` (`[{uid:'s<N>', a, b, at}]`, a/b = uids of two placed poles) are top-level lists of their own, never in
+`items`/`decor` (an older build cleans up `items` but keeps unknown fields). A save without them gets no write on
+load; load, placing and storing drop strands without two placed poles 1.2–8.5 units apart.
 
 SRS entry `{level,due,seen,correct,wrong,scoreSum,last?,aced?}`, format unchanged. "Last answered" is derived:
 `due - INTERVALS[level]*day` (both builds set `due` on every answer).
@@ -397,6 +406,22 @@ Wide: the nest is only a small card with the three slots, top right (owner's wis
 Shop and Vogelbuch are scene buttons there too, not part of the nest.
 Shop stays `dialog.shop-dialog` (tabs Eier/Deko, every existing state), Vogelbuch and hatch show are dark like the
 rest. On entering fullscreen before a hatch, leave fullscreen first.
+**Washing:** now and then, at random, a bird gets dirty (garden/dirt.js; data.js: about one bird per
+`DIRT_MEAN_HOURS` in the whole garden, at most `dirtCap(n)` = a quarter of the flock, 1–3, at once, none within
+`DIRT_GRACE_HOURS` of coming or of its last wash). Hours are rolled with a generator seeded per hour, so re-checking
+gives the same result; `store.rollDirt` (on every garden visit and every 2 minutes while it runs) saves only when a
+bird got dirty. The 3D sprite shader draws the mud (scene3d/sprites.js, same pattern as dirt.js), the bird card's
+portrait too. A dirty bird's card shows "Waschen" → the washing show (garden/wash.js, css/garden/wash.css loaded by
+it): full screen like the hatch show (`.wrap` inert, garden loop stopped), the bird in a bath bowl, a spray bottle
+that follows finger or mouse while pressed (Space/Enter on the stage sprays the dirtiest spot). At 96 % of the mud
+gone, `store.washBird` saves `washedAt`; the bird shakes, hops, hearts rise, "In den Garten". No coins. Closing
+earlier changes nothing.
+**String lights:** the shop's "Lichtermast" (70 coins) is placeable decor; the strands between poles are free. A
+pole put down from the Lager links up by itself with the nearest pole holding fewer than 2 strands (store.placeDecor
+→ 'decor' `{hung, dropped}`). Gestalten: a selected pole's "💡 Verbinden", then a tap on another pole hangs or takes
+down a strand (at most 3 per pole); a tapped strand offers "Abnehmen". A strand of a dragged pole turns red when too
+long or short and comes down on release. scene3d/lights.js draws them (wire, glass bulbs; from dusk the bulbs light
+up one after another, glow and light the ground; small birds perch on the wire).
 
 ## Design
 Tokens (css/tokens.css; use these names):
@@ -429,7 +454,8 @@ cheers on "Konto erstellt"; a tap on Tori replays wave/cheer. Tori also waves on
 Keeps: the `three` import map (three@0.170.0) before module scripts, manifest and icon links,
 `viewport-fit=cover`, and the small inline script in `<head>` that sets `html.ob-gate` on an unlinked device. Dark: `theme-color #111A24` (= `--c-bg`, also both colours in manifest.webmanifest), apple status bar `black`, `color-scheme dark`.
 Stylesheets in this order: fonts, tokens, base, shell, mascot, screens/{path,courses,practice,lesson,label,done,progress,garden},
-garden/{garden,scene,world}, account, onboarding. (`css/garden/hatch.css` is loaded by garden/hatch.js.)
+garden/{garden,scene,world}, account, onboarding. (`css/garden/hatch.css` is loaded by garden/hatch.js,
+`css/garden/wash.css` by garden/wash.js.)
 
 ## Adding things
 - **Course:** folder `data/<id>/`, entry in `data/courses.json`, `python3 tools/validate.py`.

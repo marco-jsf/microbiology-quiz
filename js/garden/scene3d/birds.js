@@ -10,7 +10,8 @@ import { birdById, speciesInfo } from '../data.js';
 import { variantFor } from '../variants.js';
 import { recolor } from '../art.js';
 import { VSTRETCH, BIRD_UNIT, PITCH } from './config.js';
-import { makeQuad, setQuadSize, setQuadUV, setQuadColor, spriteMaterials, pixelTexture } from './sprites.js';
+import { makeQuad, setQuadSize, setQuadUV, setQuadColor, spriteMaterials, pixelTexture, addQuadDirt, setQuadDirt } from './sprites.js';
+import { dirtLevel, dirtSeed } from '../dirt.js';
 import { rnd, pick, clamp, ease } from './util.js';
 import { paintBlob, paintSeed } from './pixelart.js';
 import { KIND } from './world.js';
@@ -174,7 +175,7 @@ export function loadKit(species, variantId = null) {
     const info = speciesInfo(species);
     const p0 = items.find(it => it.a === 'idle' && it.i === 0);
     return {
-      def, info, variant: v, clips: kc, tex, mats: spriteMaterials(tex),
+      def, info, variant: v, clips: kc, tex, mats: spriteMaterials(tex, { dirt: true }),
       texel: BIRD_UNIT * (def.size || 1) / clips.idle.u.h,
       specials: Object.keys(kc).filter(k => k.startsWith('special')),
       canFly: !!kc.fly, canWalk: !!kc.walk,
@@ -197,7 +198,9 @@ function pickW(opts) {
 class Bird {
   constructor(flock, kit, rec) {
     this.flock = flock; this.kit = kit; this.rec = rec;
-    this.geo = makeQuad(1, 1);
+    this.geo = addQuadDirt(makeQuad(1, 1));
+    // dirt (dirt.js), from the record (updateRec brings changes)
+    this.dirt = 0; this.seed = 0;
     this.mesh = new THREE.Mesh(this.geo, kit.mats.mat);
     this.mesh.customDepthMaterial = kit.mats.depth;
     this.mesh.castShadow = true;
@@ -219,6 +222,7 @@ class Bird {
     this.claim = null;                                   // the seed this bird is heading for
     this.w = 1; this.h = 1;
     this.setAct('idle');
+    this.refreshDirt();
   }
   get world() { return this.flock.world; }
   get name() { return this.rec.name || this.kit.info.de; }
@@ -236,8 +240,14 @@ class Bird {
     this.applyFrame();
   }
   applyFrame() {
-    const f = this.kit.clips[this.act].frames[this.fi];
+    const c = this.kit.clips[this.act], f = c.frames[this.fi];
     setQuadUV(this.geo, f.uv[0], f.uv[1], f.uv[2], f.uv[3], this.facing > 0);
+    setQuadDirt(this.geo, this.dirt, this.seed, c.u.w, c.u.h, this.facing > 0);
+  }
+  refreshDirt() {
+    this.dirt = Math.round(dirtLevel(this.rec) * 256) / 256;
+    this.seed = dirtSeed(this.rec);
+    this.applyFrame();
   }
   animate(dtMs) {
     if (this.freeze) return;
@@ -682,7 +692,7 @@ export class Flock {
     this.seeds = this.seeds.filter(s => this.world.walkable(s.x, s.z));
     for (const s of this.seeds) { s.gy = this.world.heightAt(s.x, s.z); s.y = Math.max(s.y, s.gy + 0.012); if (s.rest) s.y = s.gy + 0.012; }
   }
-  updateRec(rec) { const b = this.get(rec.uid); if (b) b.rec = rec; }
+  updateRec(rec) { const b = this.get(rec.uid); if (b) { b.rec = rec; b.refreshDirt(); } }
   // A sold bird leaves: flying up and away, or (flightless) running off the
   // nearest edge of the plateau; it is removed once it is out of the garden.
   sendAway(uid) {
@@ -878,14 +888,18 @@ export class Flock {
 }
 
 // Frames of a bird's clips as pixel rectangles on its (recoloured) atlas, for
-// drawing it outside the 3D scene (the hatching show).
+// drawing it outside the 3D scene (the hatching and washing shows). Every
+// frame of a clip has the size of the clip's content box.
 export function spriteSheet(kit) {
   const img = kit.portrait.canvas, AW = img.width, AH = img.height;
   const conv = c => c && c.frames.map(f => ({
     x: Math.round(f.uv[0] * AW), y: Math.round((1 - f.uv[3]) * AH),
     w: Math.round((f.uv[2] - f.uv[0]) * AW), h: Math.round((f.uv[3] - f.uv[1]) * AH), d: f.d || 100,
   }));
-  return { img, idle: conv(kit.clips.idle), jump: conv(kit.clips.jump) || null };
+  return {
+    img, idle: conv(kit.clips.idle), jump: conv(kit.clips.jump) || null,
+    special: kit.specials.length ? conv(kit.clips[kit.specials[0]]) : null,
+  };
 }
 
 // The bird's idle frame from its (recoloured) atlas, in the clip shape the

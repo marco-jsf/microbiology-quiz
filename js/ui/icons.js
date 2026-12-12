@@ -31,6 +31,7 @@ const LINE = {
   'feed': '<g fill="currentColor"><ellipse cx="8" cy="9" rx="2.6" ry="4" transform="rotate(-30 8 9)"/><ellipse cx="16" cy="8" rx="2.6" ry="4" transform="rotate(35 16 8)"/><ellipse cx="12.5" cy="17" rx="2.6" ry="4" transform="rotate(8 12.5 17)"/></g>',
   'design': `<path d="M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM14 6.5l3.5 3.5" ${S} stroke-width="2.3"/>`,
   'brain': `<path d="M11 5.5a3 3 0 0 0-5.5 1.2A3.2 3.2 0 0 0 3.8 12a3.2 3.2 0 0 0 1.7 5.2A3 3 0 0 0 11 18.5zM13 5.5a3 3 0 0 1 5.5 1.2 3.2 3.2 0 0 1 1.7 5.3 3.2 3.2 0 0 1-1.7 5.2 3 3 0 0 1-5.5 1.3zM11 5.5v13M13 5.5v13M7.5 10.5c1.2 0 2 .6 2.3 1.6M16.5 10.5c-1.2 0-2 .6-2.3 1.6" ${S} stroke-width="2"/>`,
+  'wash': `<path d="M9.5 3.5h8v4.5h-8zM9.5 5.8H5.5M11.5 8l-1.5 3.5M13 8v3M10.5 11h6l1.5 2.5v7.5h-9v-7.5z" ${S} stroke-width="2.1"/><path d="M2.5 3.5h.01M2 6h.01M3 8.5h.01" ${S} stroke-width="2.4"/>`,
   'zoom': `<circle cx="10.5" cy="10.5" r="6.5" ${S} stroke-width="2.4"/><path d="M15.5 15.5L20.5 20.5M10.5 7.8v5.4M7.8 10.5h5.4" ${S} stroke-width="2.4"/>`,
 };
 

@@ -134,33 +134,61 @@ export function speciesForTier(tier) { return BIRDS.filter(b => b.rarity === tie
  *                 `x` was its spot as a fraction of the width of the old 2D
  *                 garden strip (no longer drawn).
  *   Placeable objects (every object without `terrain`) are bought one piece at
- *   a time and the player puts each piece where she likes in the 3D garden, or
- *   keeps it in storage ("Lager"); see the `items` in store.js.
- *     max   how many of it one garden may own (placed + stored)
+ *   a time, as many as the player likes, and she puts each piece where she
+ *   likes in the 3D garden, or keeps it in storage ("Lager"); see the `items`,
+ *   `plants` and `poles` in store.js.
  *     spot  [x, z] its default position in 3D world units (x east, z south)
  *     r     its footprint radius in world units (keeps pieces from overlapping)
+ *     base  (optional) radius of flat ground it needs under it (default r)
+ *   `plant: 'tree' | 'bush'` — trees and bushes: placeable like the objects,
+ *                 but painted per piece (each has its own `seed`, and maybe
+ *                 `w`/`h` in sprite px; see newPlantLook and js/garden/plants.js)
+ *                 and birds roost in them. Every garden starts with START_PLANTS.
+ *                 `look` gives the size range of a newly bought piece.
  *   `terrain: true` — a landscape feature (the pond): bought once and switched
  *                 on/off like an effect, never moved; the 3D world shapes the
  *                 ground around it.
  * kind 'effect' — ambient animation layer (no position), bought once and
  *                 switched on/off. Nothing decays. */
 export const DECOR = [
-  { id: 'flowers', kind: 'object', name: 'Blumenbeet', cost: 60, x: 0.08, max: 10, spot: [-10.8, 5.6], r: 0.7,
+  { id: 'flowers', kind: 'object', name: 'Blumenbeet', cost: 60, x: 0.08, spot: [-10.8, 5.6], r: 0.7,
     desc: 'Ein kleines Beet mit Wildblumen. Schmetterlinge landen gern darauf.' },
-  { id: 'mushrooms', kind: 'object', name: 'Pilzgrüppchen', cost: 40, x: 0.17, max: 8, spot: [-10.3, -0.9], r: 0.35,
+  { id: 'mushrooms', kind: 'object', name: 'Pilzgrüppchen', cost: 40, x: 0.17, spot: [-10.3, -0.9], r: 0.35,
     desc: 'Ein paar rote Pilze im Gras.' },
   { id: 'birdbath', kind: 'object', name: 'Vogeltränke', cost: 120, x: 0.28, interact: 'drink',
-    max: 3, spot: [-0.4, 2.2], r: 0.55,
+    spot: [-0.4, 2.2], r: 0.55,
     desc: 'Eine steinerne Schale mit Wasser – deine Vögel kommen zum Trinken.' },
   { id: 'pond', kind: 'object', name: 'Teich', cost: 300, x: 0.60, interact: 'wade', terrain: true,
     desc: 'Ein kleiner Teich. Flamingo und Schuhschnabel lieben ihn.' },
-  { id: 'lantern', kind: 'object', name: 'Gartenlaterne', cost: 90, x: 0.74, max: 8, spot: [0.7, 6.3], r: 0.25,
+  { id: 'lantern', kind: 'object', name: 'Gartenlaterne', cost: 90, x: 0.74, spot: [0.7, 6.3], r: 0.25,
     desc: 'Eine Laterne mit sanft flackerndem Licht.' },
+  // Light pole: kept in store.js's `poles`; the string lights between poles follow lights.js.
+  { id: 'lightpole', kind: 'object', name: 'Lichtermast', cost: 70, spot: [3.0, 2.6], r: 0.22,
+    desc: 'Ein Holzmast für Lichterketten. Ab zwei Masten hängt dazwischen eine Kette warmer Lämpchen.' },
   { id: 'feeder', kind: 'object', name: 'Futterhaus', cost: 150, x: 0.84, interact: 'feed',
-    max: 3, spot: [-7.4, -1.4], r: 0.35,
+    spot: [-7.4, -1.4], r: 0.35,
     desc: 'Ein Futterhaus auf einem Pfahl – darunter wird fleißig gepickt.' },
-  { id: 'stones', kind: 'object', name: 'Findlinge', cost: 50, x: 0.95, max: 6, spot: [14.0, 4.1], r: 0.6,
+  { id: 'stones', kind: 'object', name: 'Findlinge', cost: 50, x: 0.95, spot: [14.0, 4.1], r: 0.6,
     desc: 'Zwei moosige Steine am Rand.' },
+
+  { id: 'oak', kind: 'object', plant: 'tree', name: 'Eiche', cost: 140, spot: [-11.4, -2.3], r: 0.6, base: 0.45,
+    look: { w: [80, 92], hk: 1.2 },
+    desc: 'Ein großer Laubbaum. In seiner Krone schlafen deine Vögel nachts.' },
+  { id: 'cherry', kind: 'object', plant: 'tree', name: 'Kirschbaum', cost: 180, spot: [12.9, -1.6], r: 0.55, base: 0.45,
+    look: { w: [66, 80], hk: 1.18 },
+    desc: 'Blüht das ganze Jahr in Rosa – mit Blütenblättern noch schöner.' },
+  { id: 'pine', kind: 'object', plant: 'tree', name: 'Tanne', cost: 120, spot: [10.7, -11.8], r: 0.5, base: 0.4,
+    look: { w: [46, 54], h: [92, 104] },
+    desc: 'Ein schlanker Nadelbaum, immergrün.' },
+  { id: 'bush', kind: 'object', plant: 'bush', name: 'Busch', cost: 45, spot: [-1.4, -3.95], r: 0.8, base: 0.4,
+    look: { w: [40, 48] },
+    desc: 'Ein runder Busch. Kleine Vögel verstecken sich gern darin.' },
+  { id: 'flowerbush', kind: 'object', plant: 'bush', name: 'Blütenbusch', cost: 60, spot: [-8.2, 7.19], r: 0.8, base: 0.4,
+    look: { w: [40, 48] },
+    desc: 'Ein Busch mit weißen Blüten.' },
+  { id: 'rosebush', kind: 'object', plant: 'bush', name: 'Rosenbusch', cost: 75, spot: [-3.0, 7.6], r: 0.8, base: 0.4,
+    look: { w: [40, 48] },
+    desc: 'Ein Busch voller rosa Blüten.' },
 
   { id: 'butterflies', kind: 'effect', name: 'Schmetterlinge', cost: 150,
     desc: 'Ein paar Schmetterlinge flattern durch den Garten.' },
@@ -182,3 +210,66 @@ export function isPlaceable(id) {
   const d = decorById(id);
   return !!d && d.kind === 'object' && !d.terrain;
 }
+// True for the trees and bushes (placeable, kept in store.js's `plants`).
+export function isPlant(id) { return !!decorById(id)?.plant; }
+
+// The trees and bushes every garden starts with (and gets back on a reset):
+// where the garden's fixed trees and bushes stood before they became decor,
+// with the same look. `seed`, `w`, `h` are the piece's look (plants.js).
+export const START_PLANTS = [
+  { id: 'oak', x: -11.4, z: -2.3, seed: 11, w: 92, h: 110 },
+  { id: 'oak', x: -14.0, z: 7.0, seed: 23, w: 80, h: 96 },
+  { id: 'cherry', x: 12.9, z: -1.6, seed: 5, w: 80, h: 94 },
+  { id: 'oak', x: -13.2, z: -8.4, seed: 31, w: 88, h: 106 },
+  { id: 'oak', x: -8.0, z: -10.9, seed: 37, w: 84, h: 100 },
+  { id: 'cherry', x: -4.4, z: -8.2, seed: 7, w: 74, h: 88 },
+  { id: 'oak', x: 7.8, z: -10.2, seed: 41, w: 90, h: 108 },
+  { id: 'oak', x: 13.4, z: -7.9, seed: 43, w: 84, h: 100 },
+  { id: 'pine', x: 10.7, z: -12.3, seed: 2 },
+  { id: 'pine', x: -0.9, z: -12.4, seed: 3 },
+  { id: 'pine', x: 4.4, z: -12.5, seed: 4 },
+  { id: 'pine', x: -11.2, z: -12.5, seed: 6 },
+  { id: 'cherry', x: 13.3, z: 7.3, seed: 19, w: 66, h: 78 },
+  // in front of the terrace wall
+  { id: 'bush', x: -12.6, z: -4.37, seed: -26, w: 32 },
+  { id: 'bush', x: -9.2, z: -4.5, seed: 8, w: 48 },
+  { id: 'bush', x: -6.3, z: -4.86, seed: 37, w: 44 },
+  { id: 'bush', x: -1.4, z: -3.95, seed: 86, w: 48 },
+  { id: 'bush', x: 6.6, z: -3.56, seed: 166, w: 44 },
+  { id: 'bush', x: 9.7, z: -4.69, seed: 197, w: 48 },
+  { id: 'bush', x: 12.6, z: -4.91, seed: 226, w: 44 },
+  // along the front edge, on the terrace and at the side
+  { id: 'bush', x: 8.6, z: 7.82, seed: 151, w: 44 },
+  { id: 'flowerbush', x: -8.2, z: 7.19, seed: 152, w: 48 },
+  { id: 'bush', x: 1.9, z: 9.02, seed: 153, w: 40 },
+  { id: 'flowerbush', x: -11.0, z: -6.5, seed: 154, w: 44 },
+  { id: 'bush', x: 0.6, z: -7.4, seed: 155, w: 48 },
+  { id: 'bush', x: 6.9, z: -7.3, seed: 156, w: 40 },
+  { id: 'flowerbush', x: 11.0, z: -6.4, seed: 157, w: 44 },
+  { id: 'bush', x: 14.0, z: 1.2, seed: 158, w: 48 },
+];
+
+// The look of a newly bought tree or bush: a random seed and a size from the
+// catalog's `look` ({ w: [min, max], h: [min, max] or hk: h = w × hk }), in even
+// sprite px. rand: () => 0..1.
+export function newPlantLook(id, rand = Math.random) {
+  const L = decorById(id)?.look || {};
+  const inRange = ([a, b]) => a + 2 * Math.floor(rand() * (Math.floor((b - a) / 2) + 1));
+  const look = { seed: 1 + Math.floor(rand() * 99999) };
+  if (L.w) look.w = inRange(L.w);
+  if (L.h) look.h = inRange(L.h);
+  else if (L.hk && look.w) look.h = Math.round(look.w * L.hk);
+  return look;
+}
+
+/* ---------- Care: dirt and washing ----------
+ * Now and then, at random, a bird gets dirty (js/garden/dirt.js): in the
+ * whole garden about one bird every DIRT_MEAN_HOURS hours, never more than
+ * DIRT_MAX_SHARE of the flock at once (at least 1, at most DIRT_MAX), and not
+ * within DIRT_GRACE_HOURS of coming into the garden or of its last wash. A
+ * dirty bird stays dirty until the player washes it (bird card → "Waschen",
+ * the washing show wash.js). There is no reward but a happy bird. */
+export const DIRT_MEAN_HOURS = 8;
+export const DIRT_GRACE_HOURS = 12;
+export const DIRT_MAX_SHARE = 0.25;
+export const DIRT_MAX = 3;

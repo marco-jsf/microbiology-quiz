@@ -193,14 +193,8 @@
 .shop-decor{flex-direction:column;gap:10px;padding:10px 10px 12px;border-radius:20px}
 .shop-decor .shop-sprite-wrap{align-items:center;height:82px;border-radius:14px}
 .shop-decor .shop-name{font-size:16px}
-/* garden objects: "Im Garten: 2 · Im Lager: 1", a small max chip, price + Aufstellen */
+/* garden objects, trees and bushes: "Im Garten: 2 · Im Lager: 1", price + Aufstellen */
 .shop-decor .shop-sub{flex-wrap:wrap;gap:4px 8px;font-size:12px}
-.shop-max{
-  position:absolute;top:16px;right:16px;padding:1px 7px;border-radius:9px;
-  background:var(--c-surface);color:var(--c-muted);font:800 11px/1.5 var(--font-body);
-  font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-.shop-tile.is-max .shop-max{background:var(--c-coin-tint);color:var(--c-coin-ink)}
 .shop-decor .shop-desc{flex:1}
 .shop-actions{display:flex;flex-direction:column;gap:10px;margin-top:2px}
 .shop-actions .shop-buy{margin-top:0}

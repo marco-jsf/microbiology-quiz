@@ -1,9 +1,9 @@
 // Garden shop and Vogelbuch — one modal dialog with two views:
 //   Shop (openShop)  — two tabs: Eier for the nest (the only way to discover a
 //                      species or one of its rare colour variants) and Deko:
-//                      garden objects are bought
-//                      piece by piece (up to their max) and put down in the
-//                      garden by the player; the pond (landscape) and the
+//                      garden objects, trees and bushes are bought piece by
+//                      piece (as many as the player likes) and put down in
+//                      the garden by the player; the pond (landscape) and the
 //                      ambient effects are bought once, then switched on/off.
 //   Vogelbuch (openBook) — not part of the shop (nothing is sold there): every
 //                      species, grouped by rarity, a pale silhouette until it
@@ -19,13 +19,13 @@
 // scene (like this dialog) listens via onGardenChange.
 
 import {
-  BIRDS, birdById, RARITY_LABEL, speciesInfo, EGG_TIERS, speciesForTier, DECOR, NEW_SPECIES_WEIGHT, isPlaceable,
+  BIRDS, birdById, RARITY_LABEL, speciesInfo, EGG_TIERS, speciesForTier, DECOR, NEW_SPECIES_WEIGHT, isPlaceable, isPlant,
 } from './data.js';
 import { variantsOf, variantCount } from './variants.js';
 import {
   ownedCount, isDiscovered, listEggs, nestCapacity, nestFull, isEggReady, readyEggCount, buyEgg,
   hasSeenVariant, ownsDecor, isDecorOn, buyDecor, setDecorOn, onGardenChange, resetGarden,
-  decorCount, placedCount, storedCount, canBuyDecor, listDecorItems, requestPlacement,
+  decorCount, placedCount, storedCount, listDecorItems, requestPlacement,
 } from './store.js';
 import { getCoins } from '../core/wallet.js';
 import { getIdleClip, drawClip } from './sprites.js';
@@ -93,8 +93,8 @@ function setBuy(btn, text, cost, coins) {
   const miss = cost - coins;
   btn.title = short ? `Dir fehlen noch ${miss} ${miss === 1 ? 'Münze' : 'Münzen'}.` : '';
 }
-// A buy button that can't be used for a reason other than coins (nest full,
-// maximum reached): really disabled, with the reason as its tooltip.
+// A buy button that can't be used for a reason other than coins (the nest is
+// full): really disabled, with the reason as its tooltip.
 function setBlocked(btn, text, why) {
   setPlainLabel(btn, text);
   btn.disabled = true;
@@ -544,14 +544,16 @@ function buildEggPanel(el) {
 }
 
 /* ---------- tab: Deko ----------
- * Gartenobjekte (isPlaceable) are owned piece by piece, up to d.max. A new
- * piece goes to storage („Lager“) and the store asks the garden scene to let
- * the player put it down — the scene waits until the shop has closed.
- * „Aufstellen“ does the same for a piece that is still in storage. Moving or
- * storing pieces that already stand happens in the garden (✏️ Gestalten).
+ * Gartenobjekte and Bäume & Büsche (isPlaceable) are owned piece by piece, as
+ * many as the player likes. A new piece goes to storage („Lager“) and the
+ * store asks the garden scene to let the player put it down — the scene waits
+ * until the shop has closed. „Aufstellen“ does the same for a piece that is
+ * still in storage. Moving or storing pieces that already stand happens in
+ * the garden (✏️ Gestalten).
  * Landschaft (the pond) and Effekte are bought once, then switched on/off. */
 const DECOR_SECTIONS = [
-  { title: 'Gartenobjekte', pick: d => isPlaceable(d.id), pieces: true },
+  { title: 'Gartenobjekte', pick: d => isPlaceable(d.id) && !isPlant(d.id), pieces: true },
+  { title: 'Bäume & Büsche', pick: d => isPlant(d.id), pieces: true },
   { title: 'Landschaft', pick: d => d.kind === 'object' && !!d.terrain },
   { title: 'Effekte', pick: d => d.kind === 'effect' },
 ];
@@ -584,16 +586,13 @@ function decorShell(d) {
 }
 const decorReveal = (d, sub) => ({ kind: 'decor', id: d.id, rar: `deco-${d.kind}`, title: `${d.name} gekauft!`, sub });
 
-// A garden object: buyable again and again up to d.max. Shows how many stand
-// in the garden and wait in storage, and „Aufstellen“ while some are stored.
+// A garden object, tree or bush: buyable again and again. Shows how many
+// stand in the garden and wait in storage, and „Aufstellen“ while some are stored.
 function pieceTile(d) {
   const { tile, info, p } = decorShell(d);
-  const max = d.max || 1;
   const sub = h('div', 'shop-sub');
   const count = h('span', 'shop-owned');
-  const cap = h('span', 'shop-max', `max. ${max}`);
-  cap.title = `Bis zu ${max} Stück pro Garten`;
-  sub.append(count, cap);
+  sub.append(count);
   const btn = buyButton();
   const place = button('shop-place', 'Aufstellen');
   const actions = h('div', 'shop-actions');
@@ -601,12 +600,8 @@ function pieceTile(d) {
 
   // purchase() ignores clicks while the celebration runs and right after a
   // purchase, so a quick double click buys one piece, not two.
-  btn.onclick = () => {
-    const hadFocus = document.activeElement === btn;
-    purchase(btn, tile, () => buyDecor(d.id),
-      decorReveal(d, 'Gleich darfst du dir einen Platz dafür in deinem Garten aussuchen.'));
-    if (hadFocus && btn.disabled && !place.hidden) place.focus({ preventScroll: true });   // max reached
-  };
+  btn.onclick = () => purchase(btn, tile, () => buyDecor(d.id),
+    decorReveal(d, 'Gleich darfst du dir einen Platz dafür in deinem Garten aussuchen.'));
   // The piece that has waited longest goes first; the scene starts placing it
   // once the shop is closed.
   place.onclick = () => {
@@ -623,14 +618,12 @@ function pieceTile(d) {
       const n = decorCount(d.id), placed = placedCount(d.id), stored = storedCount(d.id);
       tile.classList.toggle('is-owned', n > 0);
       tile.classList.toggle('is-off', n > 0 && !placed);        // all of them in storage
-      tile.classList.toggle('is-max', !canBuyDecor(d.id));
       count.textContent = !n ? 'Noch nicht im Garten'
         : stored ? `Im Garten: ${placed} · Im Lager: ${stored}` : `Im Garten: ${placed}`;
       place.hidden = !stored;
       place.title = stored === 1 ? 'Das Stück aus dem Lager in deinen Garten stellen'
         : `Eins der ${stored} Stücke aus dem Lager in deinen Garten stellen`;
-      if (canBuyDecor(d.id)) setBuy(btn, 'Kaufen', d.cost, coins);
-      else setBlocked(btn, 'Maximum erreicht', `Du hast schon ${max}× ${d.name} – mehr passen nicht in deinen Garten.`);
+      setBuy(btn, 'Kaufen', d.cost, coins);
     },
   };
 }

@@ -156,6 +156,16 @@
 .gs-confirm-yes:active{transform:translateY(2px);box-shadow:0 1px 0 var(--c-bad-edge)}
 .gs-sell:focus-visible,.gs-confirm-yes:focus-visible,.gs-confirm-no:focus-visible{outline:3px solid var(--c-primary);outline-offset:2px}
 .gs-fact{margin:0;padding-top:10px;border-top:2px solid var(--c-line);font-size:13px;line-height:1.5;color:var(--c-muted)}
+/* wash a dirty bird: the card's main button */
+.gs-wash{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 4px;padding:4px 16px;
+  border:0;border-radius:15px;background:var(--c-primary);box-shadow:0 4px 0 var(--c-primary-edge);
+  color:#fff;font:600 16px/1.2 var(--font-head);letter-spacing:.02em;cursor:pointer;touch-action:manipulation;
+}
+.gs-wash svg{flex:none;display:block}
+.gs-wash:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-primary-edge)}
+.gs-wash:focus-visible{outline:3px solid var(--c-primary-ink);outline-offset:2px}
+@media (hover:hover){.gs-wash:hover{filter:brightness(1.08)}}
 
 /* ---------- egg card ---------- */
 .gs-frame--egg{background:var(--rar-tint)}

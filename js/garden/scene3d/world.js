@@ -1,7 +1,9 @@
 // The garden as a small 3D diorama: a plateau with a lawn, a raised terrace
-// behind a stone wall (with stairs), a sunken pond, paths, trees, bushes and
-// the shop decor — everything pixel art. Also the walking / perching data the
-// birds use (heights, obstacles, perches) and the far land below the plateau.
+// behind a stone wall (with stairs), a sunken pond, paths and a hedge along the
+// back — everything pixel art. Trees, bushes and the shop decor are the
+// player's (scene3d/decor.js) and report in via world.setDecor(). Also the
+// walking / perching data the birds use (heights, obstacles, perches) and the
+// far land below the plateau.
 //
 // The terrain is a stepped height field on a grid of SUB cells per unit. Top
 // faces share one big painted ground texture (TEX texels per unit); every
@@ -14,7 +16,7 @@ import {
 } from './config.js';
 import { clamp, lerp, smoothstep, fbm, vnoise, hash2, bayer, Pix, mulberry32 } from './util.js';
 import {
-  PAL, paintWall, paintStep, paintBank, paintEarth, paintMeadow, paintTree, paintPine, paintBush,
+  PAL, paintWall, paintStep, paintBank, paintEarth, paintMeadow, paintBush,
   paintFarTree, paintTuft, paintReeds, paintLily, spriteFromData, stack,
 } from './pixelart.js';
 import { pixelTexture, patchLit, makeProp, makeQuad, spriteMaterials } from './sprites.js';
@@ -465,29 +467,9 @@ const reedArt = once(() => [1, 2, 3].map(s => paintReeds(s)));
 const lilyArt = once(() => Array.from({ length: 9 }, (_, i) => paintLily(i + 3)));
 const tuftArt = once(() => [1, 2, 3, 4].map(s => paintTuft(s)).concat([5, 6].map(s => paintTuft(s, { flower: true }))));
 
-const TREES = [
-  { kind: 'oak', x: -11.4, z: -2.3, seed: 11, w: 92, h: 110 },
-  { kind: 'oak', x: -14.0, z: 7.0, seed: 23, w: 80, h: 96 },
-  { kind: 'blossom', x: 12.9, z: -1.6, seed: 5, w: 80, h: 94 },
-  { kind: 'oak', x: -13.2, z: -8.4, seed: 31, w: 88, h: 106 },
-  { kind: 'oak', x: -8.0, z: -10.9, seed: 37, w: 84, h: 100 },
-  { kind: 'blossom', x: -4.4, z: -8.2, seed: 7, w: 74, h: 88 },
-  { kind: 'oak', x: 7.8, z: -10.2, seed: 41, w: 90, h: 108 },
-  { kind: 'oak', x: 13.4, z: -7.9, seed: 43, w: 84, h: 100 },
-  { kind: 'pine', x: 10.7, z: -12.3, seed: 2 },
-  { kind: 'pine', x: -0.9, z: -12.4, seed: 3 },
-  { kind: 'pine', x: 4.4, z: -12.5, seed: 4 },
-  { kind: 'pine', x: -11.2, z: -12.5, seed: 6 },
-  { kind: 'blossom', x: 13.3, z: 7.3, seed: 19, w: 66, h: 78 },
-];
-function bushList() {
-  const out = [];
-  for (const x of [-12.6, -9.2, -6.3, -1.4, 6.6, 9.7, 12.6]) out.push({ x, z: terraceZ(x) + 0.75, seed: 100 + Math.round(x * 10) });
-  out.push({ x: 8.6, z: frontZ(8.6) - 0.9, seed: 151 }, { x: -8.2, z: frontZ(-8.2) - 0.9, seed: 152, kind: 'flower' },
-    { x: 1.9, z: frontZ(1.9) - 0.85, seed: 153 }, { x: -11.0, z: -6.5, seed: 154, kind: 'flower' }, { x: 0.6, z: -7.4, seed: 155 },
-    { x: 6.9, z: -7.3, seed: 156 }, { x: 11.0, z: -6.4, seed: 157, kind: 'flower' }, { x: 14.0, z: 1.2, seed: 158 });
-  return out;
-}
+// (The garden's trees and bushes used to be fixed here; since they are decor
+// the player can move and buy, they start out at the same spots — START_PLANTS
+// in data.js.)
 
 function disposeTree(root) {
   root.traverse(o => {
@@ -560,13 +542,15 @@ function buildTerrainGroup(world) {
     const k = kindAt(x, z);
     if (k !== K.LAWN && k !== K.TERRACE) continue;
     if (pathField(x, z) < 0.15 || pondDist(x, z) < 0.35) continue;
-    if (world.staticObstacles.some(o => (o.x - x) ** 2 + (o.z - z) ** 2 < (o.r + 0.25) ** 2)) continue;
     const dens = fbm(x * 0.35, z * 0.35, 2, 501);
     if (rng() > dens * dens * 1.6) continue;
     const v = rng() < 0.14 ? 4 + (rng() < 0.5 ? 0 : 1) : Math.floor(rng() * 4);
     spots[v].push([x, heightAt(x, z), z]);
     total++;
   }
+  // Tufts under a tree or bush are hidden (world.setDecor → hideTufts), so they
+  // move along when the player moves the plants.
+  const tuftSets = [];
   tufts.forEach((c, v) => {
     if (!spots[v].length) return;
     const w = c.width * 0.05, h = c.height * 0.05 * 1.35;
@@ -575,8 +559,28 @@ function buildTerrainGroup(world) {
     spots[v].forEach(([x, y, z], i) => { m4.makeTranslation(x, y, z); im.setMatrixAt(i, m4); });
     im.computeBoundingSphere();
     group.add(im);
+    tuftSets.push({ im, spots: spots[v], hidden: new Uint8Array(spots[v].length) });
   });
-  return { group, ground: top, groundTex, water, animated };
+  return { group, ground: top, groundTex, water, animated, tuftSets };
+}
+
+// Hide the grass tufts that stand under a tree or bush (obstacles with
+// `plant`), show the others. Only changed instances are rewritten.
+const _tm = new THREE.Matrix4();
+function hideTufts(tuftSets, obstacles) {
+  const plants = obstacles.filter(o => o.plant);
+  for (const set of tuftSets) {
+    let dirty = false;
+    set.spots.forEach(([x, y, z], i) => {
+      const hide = plants.some(o => (o.x - x) ** 2 + (o.z - z) ** 2 < (o.r + 0.25) ** 2) ? 1 : 0;
+      if (hide === set.hidden[i]) return;
+      set.hidden[i] = hide;
+      if (hide) _tm.makeScale(0, 0, 0).setPosition(x, y, z); else _tm.makeTranslation(x, y, z);
+      set.im.setMatrixAt(i, _tm);
+      dirty = true;
+    });
+    if (dirty) set.im.instanceMatrix.needsUpdate = true;
+  }
 }
 
 // The garden's landscape. Player decor, the nest and the birds are added by
@@ -616,28 +620,13 @@ export function buildWorld(scene, { pond = false } = {}) {
   fi.computeBoundingSphere();
   scene.add(fi);
 
-  /* ---- trees, bushes, hedge ---- */
-  const addPerch = (p, kind, extra = {}) => world.staticPerches.push({ x: p.x, y: p.y, z: p.z, kind, taken: null, ...extra });
+  /* ---- the hedge along the back (trees and bushes are the player's decor) ---- */
   const place = (canvas, x, z, opts = {}) => {
     const pr = makeProp(canvas, { x, y: heightAt(x, z), z, texel: DECOR_TEXEL, tex: texFor(canvas), ...opts });
     scene.add(pr.mesh);
     world.props.push(pr);
     return pr;
   };
-  for (const t of TREES) {
-    const art = t.kind === 'pine' ? paintPine({ seed: t.seed }) : paintTree(t);
-    const pr = place(art.canvas, t.x, t.z, { sway: t.kind === 'pine' ? 0.05 : 0.09 });
-    for (const p of art.perches) addPerch(pr.toWorld(p.x, p.y), 'tree', { roost: true });
-    world.staticObstacles.push({ x: t.x, z: t.z, r: 0.45 });
-    world.trees.push({ x: t.x, z: t.z, y: pr.mesh.position.y, h: pr.h, r: art.w * DECOR_TEXEL * 0.42 });
-    if (t.kind === 'blossom') world.blossoms.push({ x: t.x, y: pr.mesh.position.y, z: t.z, h: pr.h, w: pr.w });
-  }
-  for (const b of bushList()) {
-    const art = paintBush({ seed: b.seed, kind: b.kind || 'leaf', w: 40 + (b.seed % 3) * 4 });
-    const pr = place(art.canvas, b.x, b.z, { sway: 0.03 });
-    for (const p of art.perches) addPerch(pr.toWorld(p.x, p.y), 'bush', { roost: true });
-    world.staticObstacles.push({ x: b.x, z: b.z, r: 0.85, cover: true });
-  }
   for (let x = -14.6; x <= 14.8; x += 1.85) {
     const art = paintBush({ seed: 300 + Math.round(x * 7), kind: 'hedge', w: 52, h: 30 });
     place(art.canvas, x + (rng() - 0.5) * 0.4, -12.75 + (rng() - 0.5) * 0.3, { sway: 0.025 });
@@ -664,17 +653,23 @@ export function buildWorld(scene, { pond = false } = {}) {
     world.ground = terrain.ground;
     world.water = terrain.water;
     world.animated = terrain.animated;
+    hideTufts(terrain.tuftSets, world.dynObstacles);
     return true;
   };
   world.setPond(pond);
 
-  /* ---- player decor & the nest report their perches / footprints here ---- */
-  world.setDecor = ({ perches = [], obstacles = [], flowers = [], visits = [] } = {}) => {
+  /* ---- player decor (trees and bushes too) & the nest report in here ----
+   * trees: [{x, z, y, h, r}] canopies that shade the birds; blossoms:
+   * [{x, y, z, h, w}] flowering trees the petals fall from. */
+  world.setDecor = ({ perches = [], obstacles = [], flowers = [], visits = [], trees = [], blossoms = [] } = {}) => {
     world.perches = [...world.staticPerches, ...perches];
     world.dynObstacles = obstacles;
     world.obstacles = [...world.staticObstacles, ...obstacles];
     world.flowers = flowers;
     world.visits = visits;
+    world.trees = trees;
+    world.blossoms = blossoms;
+    if (terrain) hideTufts(terrain.tuftSets, obstacles);
   };
 
   /* ---- walking helpers for the birds ---- */
@@ -720,12 +715,13 @@ export function buildWorld(scene, { pond = false } = {}) {
   };
   world.inPond = (x, z) => { const k = kindAt(x, z); return k === K.SHELF || k === K.DEEP; };
   // Can a decor object with footprint radius r stand at (x, z)? On lawn or
-  // terrace (not the stairs, the pond or over an edge), clear of trees,
-  // bushes and the other decor (except `ignore`, the one being moved).
-  world.canPlace = (x, z, r, ignore = null) => {
+  // terrace (not the stairs, the pond or over an edge) — flat for `base`
+  // around it (default r) —, clear of the other decor, trees and bushes
+  // (except `ignore`, the one being moved).
+  world.canPlace = (x, z, r, ignore = null, base = r) => {
     const k = kindAt(x, z), h = heightAt(x, z);
     if (k !== K.LAWN && k !== K.TERRACE) return false;
-    const rr = Math.max(0.3, r);
+    const rr = Math.max(0.3, base);
     for (let a = 0; a < 8; a++) {
       const px = x + Math.cos(a * Math.PI / 4) * rr, pz = z + Math.sin(a * Math.PI / 4) * rr;
       const kk = kindAt(px, pz);

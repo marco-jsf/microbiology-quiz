@@ -27,15 +27,36 @@
 //     off → in storage. Pond (terrain) and effects stay in `decor` only.
 //     Invariant: for placeable ids, decor[id] exists ⇔ the garden has a piece
 //     of it — anything that ever removes the last piece must delete decor[id].
+//   • trees and bushes (isPlant in data.js) are placeable decor too, but live
+//     in their own list `plants`: [{uid: 'p<N>', id, at, pos, seed, w?, h?}]
+//     (seed/w/h: the piece's look, see plants.js). They are never written to
+//     `items` or `decor`: an older build drops `items` entries it doesn't know
+//     and would lose them, while it keeps an unknown top-level field as it is.
+//     A save without `plants` (from before trees could be moved, or reset by an
+//     older build) gets START_PLANTS on load — the trees and bushes that used
+//     to be fixed, at the same spots.
 //   • `nestPos` ({x, z}, optional) is where the player moved the nest in the
 //     3D garden; absent = NEST_SPOT.
+//   • dirt (dirt.js), all optional: a bird's `dirtyAt` (ms) and `dirt` (0..1)
+//     say when it got dirty and how much, `washedAt` (ms) when it was last
+//     washed — it is dirty while dirtyAt is later than washedAt. The garden's
+//     `dirtRollAt` (ms) is when rollDirt/washBird/sellBird last changed
+//     anything about dirt. load() writes none of them.
+//   • light poles (isPole in lights.js) are placeable decor too, in their own
+//     list `poles`: [{uid: 'l<N>', id, at, pos}] — like the plants, never in
+//     `items` or `decor`, which an older build would clean up. The string
+//     lights between them are `strands`: [{uid: 's<N>', a, b, at}], a and b
+//     the uids of two placed poles. A strand whose poles are gone, stored, or
+//     too close / too far apart is dropped (load, placing, storing).
 
+import { isPole, linkProblem, autoPartner, brokenStrands, strandsOf } from './lights.js';
 import {
   birdById, STARTER, eggTierById, speciesForTier, VARIANT_PITY,
   NEST_CAPACITY, decorById, NEW_SPECIES_WEIGHT, SELL_SHARE, SELL_VARIANT_FACTOR,
-  isPlaceable, NEST_SPOT,
+  isPlaceable, isPlant, NEST_SPOT, START_PLANTS, newPlantLook,
 } from './data.js';
 import { variantsOf, variantFor, resolveVariantId } from './variants.js';
+import { dirtLevel, isDirty, dirtEvents } from './dirt.js';
 import { spendCoins, addSaleCoins } from '../core/wallet.js';
 import { backupUnreadable } from '../core/storage.js';
 
@@ -50,7 +71,7 @@ const NAME_MAX = 18;
 let state = load();
 
 function fresh() {
-  return { owned: {}, birds: [], nextUid: 1, eggs: [], decor: {}, items: [], variantsSeen: {}, discovered: {}, hatched: 0, sinceVariant: 0 };
+  return { owned: {}, birds: [], nextUid: 1, eggs: [], decor: {}, items: [], plants: [], poles: [], strands: [], variantsSeen: {}, discovered: {}, hatched: 0, sinceVariant: 0 };
 }
 
 function load() {
@@ -61,16 +82,22 @@ function load() {
   // A save from before decor pieces had positions gets `items` written now,
   // even if it owns no placeable decor yet.
   const itemsMissing = !firstRun && !Array.isArray(s.items);
+  // A save without trees and bushes of its own gets the starting ones.
+  const plantsMissing = firstRun || !Array.isArray(s.plants);
   if (!Array.isArray(st.birds)) st.birds = [];
   if (!Array.isArray(st.eggs)) st.eggs = [];
   if (!st.decor || typeof st.decor !== 'object') st.decor = {};
   if (!Array.isArray(st.items)) st.items = [];
+  if (!Array.isArray(st.plants)) st.plants = [];
+  if (!Array.isArray(st.poles)) st.poles = [];
+  if (!Array.isArray(st.strands)) st.strands = [];
   if (!st.variantsSeen || typeof st.variantsSeen !== 'object') st.variantsSeen = {};
   if (!st.discovered || typeof st.discovered !== 'object') st.discovered = {};
   if (!Number.isFinite(st.nextUid) || st.nextUid < 1) st.nextUid = 1;
   // Never hand out a uid that already exists (defensive against hand-edited
-  // saves). Birds 'b<N>', eggs 'e<N>' and decor pieces 'd<N>' share the counter.
-  for (const x of [...st.birds, ...st.eggs, ...st.items]) {
+  // saves). Birds 'b<N>', eggs 'e<N>', decor pieces 'd<N>', plants 'p<N>',
+  // light poles 'l<N>' and strands 's<N>' share the counter.
+  for (const x of [...st.birds, ...st.eggs, ...st.items, ...st.plants, ...st.poles, ...st.strands]) {
     const n = parseInt(String((x && x.uid) || '').slice(1), 10);
     if (Number.isFinite(n) && n >= st.nextUid) st.nextUid = n + 1;
   }
@@ -92,9 +119,11 @@ function load() {
   const migrated = migrateVariants(st);
   const found = noteDiscovered(st);
   const placed = migrateDecorItems(st);
+  const planted = migratePlants(st, plantsMissing);
+  const lit = migrateLights(st);
   // A first run over a stored string that holds something (unparsable, or no
   // `owned`) copies it to BACKUP_KEY first; if that fails, nothing is written.
-  if ((firstRun || itemsMissing || added || migrated || found || placed) &&
+  if ((firstRun || itemsMissing || added || migrated || found || placed || planted || lit) &&
     (!firstRun || backupUnreadable(KEY, emptyGarden))) persist(st);
   return st;
 }
@@ -108,6 +137,8 @@ function spotPos(id) {
   const spot = decorById(id).spot;
   return { x: spot[0], z: spot[1] };
 }
+// Placeable decor that is kept in `items` (everything placeable but the plants and the light poles).
+function isItemId(id) { return isPlaceable(id) && !isPlant(id) && !isPole(id); }
 
 // Bring `items` (one entry per placeable decor piece) in line with the catalog
 // and with `decor`, then `decor`'s legacy flags in line with `items`, and drop a
@@ -116,7 +147,7 @@ function spotPos(id) {
 function migrateDecorItems(st) {
   let changed = false;
   // Pieces the catalog can't place (any more) are dropped; broken fields repaired.
-  const kept = st.items.filter(it => it && typeof it === 'object' && isPlaceable(it.id));
+  const kept = st.items.filter(it => it && typeof it === 'object' && isItemId(it.id));
   if (kept.length !== st.items.length) { st.items = kept; changed = true; }
   const uids = new Set();
   for (const it of st.items) {
@@ -138,7 +169,7 @@ function migrateDecorItems(st) {
   const have = new Set(st.items.map(it => it.id));
   for (const id of Object.keys(st.decor)) {
     const rec = st.decor[id];
-    if (!rec || !isPlaceable(id) || have.has(id)) continue;
+    if (!rec || !isItemId(id) || have.has(id)) continue;
     st.items.push({
       uid: 'd' + st.nextUid++, id,
       at: Number.isFinite(rec.at) && rec.at > 0 ? rec.at : Date.now(),
@@ -149,6 +180,72 @@ function migrateDecorItems(st) {
   if (syncDecorFlags(st)) changed = true;
   if ('nestPos' in st && !validPos(st.nestPos)) { delete st.nestPos; changed = true; }
   return changed;
+}
+
+// The trees and bushes a garden starts with, as new pieces of st (uids from its counter).
+function startPlants(st) {
+  const at = Date.now();
+  return START_PLANTS.map(p => {
+    const piece = { uid: 'p' + st.nextUid++, id: p.id, at, pos: { x: p.x, z: p.z }, seed: p.seed };
+    if (p.w) piece.w = p.w;
+    if (p.h) piece.h = p.h;
+    return piece;
+  });
+}
+// Seed `plants` when the save has none (missing), else repair it: pieces of
+// unknown kinds are dropped, broken uids / positions / times / looks fixed.
+// Idempotent; true if anything changed. Runs after the uid scan in load().
+function migratePlants(st, missing) {
+  if (missing) { st.plants = startPlants(st); return true; }
+  let changed = false;
+  const kept = st.plants.filter(p => p && typeof p === 'object' && isPlant(p.id));
+  if (kept.length !== st.plants.length) { st.plants = kept; changed = true; }
+  const uids = new Set();
+  for (const p of st.plants) {
+    if (typeof p.uid !== 'string' || !/^p\d+$/.test(p.uid) || uids.has(p.uid)) {
+      p.uid = 'p' + st.nextUid++;
+      changed = true;
+    }
+    uids.add(p.uid);
+    if (p.pos !== null && !validPos(p.pos)) { p.pos = null; changed = true; }
+    if (!Number.isFinite(p.at)) { p.at = Date.now(); changed = true; }
+    if (!Number.isFinite(p.seed)) { p.seed = parseInt(p.uid.slice(1), 10) || 1; changed = true; }
+    for (const k of ['w', 'h']) if (k in p && !Number.isFinite(p[k])) { delete p[k]; changed = true; }
+  }
+  return changed;
+}
+
+// Repair the light poles and the strands between them: unknown pieces dropped,
+// broken uids / positions / times fixed, then every strand that has no two
+// placed poles at the right distance is dropped. Idempotent; true if anything
+// changed. Runs after the uid scan in load().
+function migrateLights(st) {
+  let changed = false;
+  const kept = st.poles.filter(p => p && typeof p === 'object' && isPole(p.id));
+  if (kept.length !== st.poles.length) { st.poles = kept; changed = true; }
+  const uids = new Set();
+  for (const p of st.poles) {
+    if (typeof p.uid !== 'string' || !/^l\d+$/.test(p.uid) || uids.has(p.uid)) { p.uid = 'l' + st.nextUid++; changed = true; }
+    uids.add(p.uid);
+    if (p.pos !== null && !validPos(p.pos)) { p.pos = null; changed = true; }
+    if (!Number.isFinite(p.at)) { p.at = Date.now(); changed = true; }
+  }
+  const ks = st.strands.filter(s => s && typeof s === 'object' && typeof s.a === 'string' && typeof s.b === 'string');
+  if (ks.length !== st.strands.length) { st.strands = ks; changed = true; }
+  const suids = new Set();
+  for (const s of st.strands) {
+    if (typeof s.uid !== 'string' || !/^s\d+$/.test(s.uid) || suids.has(s.uid)) { s.uid = 's' + st.nextUid++; changed = true; }
+    suids.add(s.uid);
+    if (!Number.isFinite(s.at)) { s.at = Date.now(); changed = true; }
+  }
+  if (dropBrokenStrands(st)) changed = true;
+  return changed;
+}
+// Drop the strands of st that can't hang as they are (lights.js brokenStrands). → how many.
+function dropBrokenStrands(st) {
+  const bad = brokenStrands(st.poles, st.strands);
+  if (bad.length) st.strands = st.strands.filter(s => !bad.includes(s));
+  return bad.length;
 }
 
 // Keep `decor` meaningful for older builds: every placeable id the garden has
@@ -228,6 +325,7 @@ function refresh() { state = load(); }
 /* ---------- change notifications ----------
  * Events: 'bird-added' {bird} (bought in the shop) · 'bird-renamed' {bird}
  *         'bird-sold' {bird, coins} (it is no longer in the store)
+ *         'bird-dirty' {bird} (it just got dirty) · 'bird-washed' {bird} (clean again)
  *         'eggs' {eggs} (bought / warmed / hatched) · 'decor' {} (any decor change:
  *         bought, placed, stored, switched on/off)
  *         'place-request' {uid} (the UI wants the scene to start placing that
@@ -304,6 +402,7 @@ export function sellBird(uid) {
   const i = state.birds.findIndex(b => b.uid === uid);
   const [bird] = state.birds.splice(i, 1);
   const coins = sellValue(bird);
+  state.dirtRollAt = Date.now();  // the flock changed: no dirt for the hours before (see dirt.js)
   save();                       // the bird is gone before any coins are paid out
   addSaleCoins(coins);
   emit('bird-sold', { bird: copy(bird), coins });
@@ -322,6 +421,42 @@ export function renameBird(uid, name) {
   return b.name;
 }
 export const BIRD_NAME_MAX = NAME_MAX;
+
+/* ---------- care: dirt and washing (dirt.js) ---------- */
+// How dirty bird `uid` is: 0 (clean) … 1; 0 if there is no such bird.
+export function dirtOf(uid) { return dirtLevel(state.birds.find(b => b.uid === uid)); }
+export function canWash(uid) { return isDirty(state.birds.find(b => b.uid === uid)); }
+
+// Let birds get dirty for the time since the last roll (the garden calls this
+// on every visit and now and then while it is open). Saves only when a bird
+// got dirty. Returns the birds that did.
+export function rollDirt(now = Date.now()) {
+  refresh();
+  const events = dirtEvents(state.birds, state.dirtRollAt, now);
+  if (!events.length) return [];
+  for (const e of events) {
+    const b = state.birds.find(x => x.uid === e.uid);
+    b.dirtyAt = e.at; b.dirt = e.dirt;
+  }
+  state.dirtRollAt = now;
+  save();
+  const got = events.map(e => copy(state.birds.find(x => x.uid === e.uid)));
+  for (const bird of got) emit('bird-dirty', { bird });
+  return got;
+}
+
+// The bird is clean from now on. Returns { bird }, or null if there is no such
+// bird or it isn't dirty.
+export function washBird(uid, now = Date.now()) {
+  refresh();
+  const b = state.birds.find(x => x.uid === uid);
+  if (!isDirty(b)) return null;
+  b.washedAt = Math.max(now, b.dirtyAt);
+  state.dirtRollAt = now;
+  save();
+  emit('bird-washed', { bird: copy(b) });
+  return { bird: copy(b) };
+}
 
 /* ---------- eggs ---------- */
 export function listEggs() { return state.eggs.map(copy); }
@@ -416,15 +551,22 @@ export function variantsSeenCount() {
 export function hatchedCount() { return state.hatched; }
 
 /* ---------- decor ----------
- * Placeable objects (isPlaceable) are owned piece by piece: `items`, each
- * either placed at {x, z} in the 3D garden or in storage (pos null). The pond
+ * Placeable objects (isPlaceable) are owned piece by piece — `items`, the
+ * trees and bushes in `plants` and the light poles in `poles` —, each either
+ * placed at {x, z} in the 3D garden or in storage (pos null). The pond
  * (terrain) and the effects are bought once and switched on/off in `decor`. */
 const copyItem = it => (it ? { ...it, pos: it.pos ? { ...it.pos } : null } : it);
-const piecesOf = id => state.items.filter(it => it.id === id);
+// The list that holds pieces of `id`, and the uid letter of its pieces.
+const homeOf = id => (isPlant(id) ? [state.plants, 'p'] : isPole(id) ? [state.poles, 'l'] : [state.items, 'd']);
+const piecesOf = id => homeOf(id)[0].filter(it => it.id === id);
+const findPiece = uid => state.items.find(it => it.uid === uid) || state.plants.find(it => it.uid === uid)
+  || state.poles.find(it => it.uid === uid);
 
-// Every decor piece in the order it came into the garden: [{uid, id, at, pos: {x, z} | null}].
-export function listDecorItems() { return state.items.map(copyItem); }
-export function getDecorItem(uid) { return copyItem(state.items.find(it => it.uid === uid)); }
+// Every decor piece: the objects in the order they came into the garden, then
+// the trees and bushes, then the light poles. [{uid, id, at, pos: {x, z} | null}]
+// (+ seed, w, h for plants).
+export function listDecorItems() { return [...state.items, ...state.plants, ...state.poles].map(copyItem); }
+export function getDecorItem(uid) { return copyItem(findPiece(uid)); }
 // Pieces of `id` the garden owns (placed + stored), placed, in storage.
 export function decorCount(id) { return piecesOf(id).length; }
 export function placedCount(id) { return piecesOf(id).filter(it => it.pos).length; }
@@ -438,26 +580,29 @@ export function isDecorOn(id) { return isPlaceable(id) ? placedCount(id) > 0 : !
 export function activeDecor() {
   return Object.keys(state.decor).filter(id => decorById(id) && isDecorOn(id));
 }
-// Whether one more of `id` may be bought (ignores coins): placeable objects up
-// to their `max`, everything else once.
+// Whether one more of `id` may be bought (ignores coins): placeable objects
+// always (as many as the player likes), everything else once.
 export function canBuyDecor(id) {
   const d = decorById(id);
   if (!d) return false;
-  return isPlaceable(id) ? decorCount(id) < (d.max || 1) : !ownsDecor(id);
+  return isPlaceable(id) || !ownsDecor(id);
 }
 
 // Buy decor `id`.
-//   placeable → one more piece, in storage; emits 'decor' and then
-//               'place-request' {uid} so the scene lets the player put it
-//               down. Returns the new piece, or null (at max / unaffordable).
+//   placeable → one more piece, in storage (a tree or bush with a look of its
+//               own); emits 'decor' and then 'place-request' {uid} so the
+//               scene lets the player put it down. Returns the new piece, or
+//               null if unaffordable.
 //   otherwise → owned once and switched on right away. Returns true/false.
 export function buyDecor(id) {
   refresh();
   const d = decorById(id);
   if (isPlaceable(id)) {
     if (!canBuyDecor(id) || !spendCoins(d.cost)) return null;
-    const item = { uid: 'd' + state.nextUid++, id, at: Date.now(), pos: null };
-    state.items.push(item);
+    const [list, letter] = homeOf(id);
+    const item = { uid: letter + state.nextUid++, id, at: Date.now(), pos: null };
+    if (isPlant(id)) Object.assign(item, newPlantLook(id));
+    list.push(item);
     save();
     emit('decor');
     emit('place-request', { uid: item.uid });
@@ -481,22 +626,73 @@ export function setDecorOn(id, on) {
 // Put piece `uid` down at world (x, z) (rounded to 2 decimals) — also used to
 // move a placed one. The scene checks the ground and overlaps beforehand.
 // False if there is no such piece or x/z aren't finite numbers.
+// A light pole takes its strands along; one that ends up too long or too short
+// comes down. A pole put down from storage (or freshly bought) gets a strand to
+// the nearest pole at the end of a chain (lights.js autoPartner). The 'decor'
+// event then says {hung: strand uid | null, dropped: number of strands}.
 export function placeDecor(uid, x, z) {
   if (!Number.isFinite(x) || !Number.isFinite(z)) return false;
   refresh();
-  const it = state.items.find(i => i.uid === uid);
+  const it = findPiece(uid);
   if (!it) return false;
+  const fromStorage = !it.pos;
   it.pos = { x: round2(x), z: round2(z) };
+  let lights = {};
+  if (isPole(it.id)) {
+    lights = { hung: null, dropped: dropBrokenStrands(state) };
+    const partner = fromStorage ? autoPartner(state.poles, state.strands, uid) : null;
+    if (partner) lights.hung = addStrand(uid, partner).uid;
+  }
+  save();
+  emit('decor', lights);
+  return true;
+}
+// Take piece `uid` out of the garden into storage (a light pole's strands come
+// down). False if there is no such piece.
+export function storeDecor(uid) {
+  refresh();
+  const it = findPiece(uid);
+  if (!it) return false;
+  it.pos = null;
+  if (isPole(it.id)) dropBrokenStrands(state);
   save();
   emit('decor');
   return true;
 }
-// Take piece `uid` out of the garden into storage. False if there is no such piece.
-export function storeDecor(uid) {
+
+/* ---------- string lights ----------
+ * Strands between two placed light poles (see lights.js for the rules). They
+ * cost nothing and are not in storage: hung, or gone. */
+function addStrand(a, b) {
+  const s = { uid: 's' + state.nextUid++, a, b, at: Date.now() };
+  state.strands.push(s);
+  return s;
+}
+export function listStrands() { return state.strands.map(s => ({ ...s })); }
+// How many strands pole `uid` holds.
+export function strandCount(uid) { return strandsOf(state.strands, uid).length; }
+// The strand between poles a and b (either way round), or null.
+export function strandBetween(a, b) {
+  const s = state.strands.find(o => (o.a === a && o.b === b) || (o.a === b && o.b === a));
+  return s ? { ...s } : null;
+}
+// Hang a strand between poles a and b (uids). → {uid} of the new strand, or
+// {why} with lights.js linkProblem's reason ('far', 'full', 'linked', …).
+export function hangStrand(a, b) {
   refresh();
-  const it = state.items.find(i => i.uid === uid);
-  if (!it) return false;
-  it.pos = null;
+  const why = linkProblem(state.poles, state.strands, a, b);
+  if (why) return { why };
+  const s = addStrand(a, b);
+  save();
+  emit('decor', { hung: s.uid, dropped: 0 });
+  return { uid: s.uid };
+}
+// Take strand `uid` down. False if there is no such strand.
+export function takeDownStrand(uid) {
+  refresh();
+  const n = state.strands.length;
+  state.strands = state.strands.filter(s => s.uid !== uid);
+  if (state.strands.length === n) return false;
   save();
   emit('decor');
   return true;
@@ -504,7 +700,7 @@ export function storeDecor(uid) {
 // Ask the scene to let the player place (or move) piece `uid`; nothing is saved.
 export function requestPlacement(uid) {
   refresh();
-  if (!state.items.some(it => it.uid === uid)) return false;
+  if (!findPiece(uid)) return false;
   emit('place-request', { uid });
   return true;
 }
@@ -525,7 +721,8 @@ export function setNestPosition(x, z) {
 
 // Start the garden over: every bird, egg and decor piece/item, the nest's
 // position and the Vogelbuch (discovered species and variants) are wiped; the
-// player keeps one starter bird. Coins (core/wallet.js) and quiz progress are separate saves and stay. The
+// player keeps one starter bird and gets the starting trees and bushes back.
+// Coins (core/wallet.js) and quiz progress are separate saves and stay. The
 // garden as it was is kept under BACKUP_KEY. Uids keep counting up, so no new
 // bird can reuse the uid of one the scene still shows.
 export function resetGarden() {
@@ -534,8 +731,10 @@ export function resetGarden() {
   const nextUid = state.nextUid;
   state = fresh();
   state.nextUid = nextUid;
+  state.plants = startPlants(state);
   state.birds.push(newBird(STARTER, null, 'starter'));
   state.discovered[STARTER] = Date.now();
+  state.dirtRollAt = Date.now();
   save();
   emit('reset'); emit('decor'); emit('eggs', { eggs: [] }); emit('nest');
 }

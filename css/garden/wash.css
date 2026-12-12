@@ -1,0 +1,126 @@
+/* Washing show (js/garden/wash.js): a full-screen overlay over the whole app,
+   like the hatching show. Bird, bowl and bottle are drawn on two canvases
+   (.wx-cv behind the text, .wx-cv--front over it); this lays out the rest.
+   The room of the result card is kept from the start, so the bowl never jumps.
+   Loaded by garden/wash.js. */
+
+.wx{
+  position:fixed;inset:0;z-index:1000;overflow:hidden;
+  color:var(--c-ink);font-family:var(--font-body);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 60%,rgba(108,195,247,.2),transparent 72%),
+    linear-gradient(180deg,#0E2A40 0%,#123552 55%,#0C2234 100%);
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  animation:wxIn .28s ease-out both;
+}
+/* bathroom tiles, very faint */
+.wx::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px);
+  background-size:56px 56px;background-position:center top;
+  -webkit-mask:linear-gradient(180deg,#000 0,#000 50%,transparent 82%);mask:linear-gradient(180deg,#000 0,#000 50%,transparent 82%);
+}
+.wx.is-mouse{cursor:crosshair}
+.wx button{cursor:pointer}
+.wx.wx-out{animation:wxOut .2s ease-in forwards}
+@keyframes wxIn{from{opacity:0}}
+@keyframes wxOut{to{opacity:0}}
+
+.wx-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wx-cv--front{z-index:2}
+
+/* top: close */
+.wx-top{
+  position:absolute;z-index:3;left:0;right:0;top:0;pointer-events:none;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));
+}
+.wx-top > *{pointer-events:auto}
+.wx-x{
+  width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:16px;
+  background:var(--c-surface);box-shadow:0 4px 0 var(--c-shadow);color:var(--c-muted);touch-action:manipulation;
+}
+.wx-x svg{display:block}
+.wx-x:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c-shadow)}
+.wx-x:focus-visible{outline:3px solid var(--c-primary-ink);outline-offset:2px}
+@media (hover:hover){.wx-x:hover{color:var(--c-ink)}}
+
+/* the column: name, headline, how clean, the bowl, the result */
+.wx-scroll{
+  position:absolute;inset:0;z-index:1;display:flex;
+  padding:max(70px,calc(env(safe-area-inset-top) + 62px)) max(18px,env(safe-area-inset-right))
+          max(18px,calc(env(safe-area-inset-bottom) + 10px)) max(18px,env(safe-area-inset-left));
+}
+.wx-col{margin:0 auto;width:min(460px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.wx-head{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.wx-kicker{
+  display:inline-block;max-width:100%;padding:6px 16px;border-radius:15px;background:var(--c-primary);color:#fff;
+  font:600 14px/1.35 var(--font-head);letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere;
+}
+.wx-title{margin:0;max-width:100%;font:600 26px/1.2 var(--font-head);color:var(--c-ink);text-wrap:balance;overflow-wrap:anywhere}
+.wx.is-clean .wx-title{color:var(--c-coin-ink);font-size:30px;animation:wxPop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes wxPop{from{transform:scale(.6)}}
+.wx-meter{
+  width:min(280px,80%);height:14px;border-radius:7px;overflow:hidden;
+  background:var(--c-track);box-shadow:inset 0 2px 0 rgba(0,0,0,.25);
+}
+.wx-meter i{
+  display:block;height:100%;width:0;border-radius:inherit;background:var(--c-primary-shine);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.3);transition:width .2s ease;
+}
+.wx.is-clean .wx-meter i{background:var(--c-coin)}
+.wx-stage{position:relative;flex:1 1 auto;width:100%;min-height:170px;border-radius:24px;outline:none}
+.wx-stage:focus-visible{box-shadow:inset 0 0 0 3px var(--c-primary-ink)}
+/* before the first spray: a finger shows what to do */
+.wx-hint{
+  position:absolute;left:50%;top:40%;font-size:38px;line-height:1;opacity:0;pointer-events:none;
+  transform:translate(-50%,0);
+}
+.wx-hint.on{animation:wxHint 1.7s ease-in-out infinite}
+@keyframes wxHint{
+  0%{opacity:0;transform:translate(-95%,4px)}
+  18%{opacity:.95}
+  50%{transform:translate(-5%,-6px)}
+  82%{opacity:.95}
+  100%{opacity:0;transform:translate(-95%,4px)}
+}
+
+/* the way back, once the bird is clean */
+.wx-card{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;visibility:hidden}
+.wx.is-done .wx-card{visibility:visible;animation:wxUp .45s cubic-bezier(.2,.9,.3,1.08) both}
+@keyframes wxUp{from{opacity:0;transform:translateY(26px)}}
+.wx-go{
+  flex:none;width:100%;height:54px;border:0;border-radius:17px;
+  background:var(--c-primary);box-shadow:0 5px 0 var(--c-primary-edge);color:#fff;
+  font:600 18px/1 var(--font-head);letter-spacing:.06em;text-transform:uppercase;touch-action:manipulation;
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.wx-go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--c-primary-edge)}
+.wx-go:focus-visible{outline:3px solid var(--c-primary-ink);outline-offset:3px}
+
+/* short phones: tighter */
+@media (max-height:700px){
+  .wx-scroll{padding-top:max(64px,calc(env(safe-area-inset-top) + 58px))}
+  .wx-col{gap:8px}
+  .wx-title{font-size:22px}
+  .wx.is-clean .wx-title{font-size:26px}
+  .wx-go{height:50px}
+}
+/* phones held sideways: the bowl on the left, words and result on the right */
+@media (orientation:landscape) and (max-height:520px){
+  .wx-scroll{padding-top:max(10px,env(safe-area-inset-top))}
+  .wx-col{
+    width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,1fr);
+    grid-template-rows:auto minmax(0,1fr);grid-template-areas:"stage head" "stage card";column-gap:20px;row-gap:10px;
+  }
+  .wx-head{grid-area:head;padding-top:52px}
+  .wx-stage{grid-area:stage;min-height:0;height:calc(100% - 46px);margin-top:46px}   /* room for the hop and the close button */
+  .wx-card{grid-area:card;align-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .wx,.wx.wx-out,.wx.is-clean .wx-title,.wx.is-done .wx-card{animation:none}
+  .wx-hint.on{animation:none;opacity:.9}
+  .wx-meter i{transition:none}
+}

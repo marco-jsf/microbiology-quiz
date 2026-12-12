@@ -55,6 +55,22 @@ export function setQuadUV(g, u0, v0, u1, v1, flip = false) {
   a[0] = u0; a[1] = v0; a[2] = u1; a[3] = v0; a[4] = u1; a[5] = v1; a[6] = u0; a[7] = v1;
   g.attributes.uv.needsUpdate = true;
 }
+// Birds only: dirt for the sprite shader (spriteMaterials with `dirt`). Each
+// corner knows where it is on the quad; aDirt holds (level 0..1, seed 0..1,
+// clip box width in sprite pixels — negative while mirrored —, box height).
+export function addQuadDirt(g) {
+  g.setAttribute('aCorner', new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2));
+  g.setAttribute('aDirt', new THREE.BufferAttribute(new Float32Array(16), 4));
+  return g;
+}
+export function setQuadDirt(g, level, seed, w, h, flip = false) {
+  const at = g.attributes.aDirt;
+  if (!at) return;
+  const a = at.array, v = [Math.fround(level), Math.fround(seed), Math.fround(flip ? -w : w), Math.fround(h)];
+  if (a[0] === v[0] && a[1] === v[1] && a[2] === v[2] && a[3] === v[3]) return;
+  for (let i = 0; i < 16; i += 4) a.set(v, i);
+  at.needsUpdate = true;
+}
 export function setQuadColor(g, r, gg, b) {
   const a = g.attributes.color.array;
   if (a[0] === r && a[1] === gg && a[2] === b) return;
@@ -90,24 +106,54 @@ const ORIGIN_GLSL = `
       gOrg = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
     #endif`;
 
+// Mud spots on a bird (attributes from addQuadDirt). The same pattern as
+// js/garden/dirt.js (mudAt, bayer4, mudInto) — keep both in step. Mud colours
+// are dirt.js's MUD_DARK / MUD_LIGHT in linear light.
+const DIRT_GLSL = `
+varying vec2 vCorner; varying vec4 vDirt;
+float dHash(vec2 p) { return fract(sin(p.x * 12.9898 + p.y * 78.233) * 43758.5453); }
+float dNoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  float a = dHash(i), b = dHash(i + vec2(1.0, 0.0)), c = dHash(i + vec2(0.0, 1.0)), d = dHash(i + vec2(1.0, 1.0));
+  return a + (b - a) * f.x + (c - a) * f.y + (a - b - c + d) * f.x * f.y;
+}
+float dB2(vec2 p) { return 2.0 * abs(p.x - p.y) + p.y; }
+float dBayer(vec2 p) { return (4.0 * dB2(mod(p, 2.0)) + dB2(mod(floor(p * 0.5), 2.0)) + 0.5) / 16.0; }`;
+const DIRT_APPLY = `
+  if (vDirt.x > 0.001) {
+    float gdW = abs(vDirt.z);
+    vec2 gdP = floor(vec2((vDirt.z < 0.0 ? 1.0 - vCorner.x : vCorner.x) * gdW, vCorner.y * vDirt.w));
+    gdP = clamp(gdP, vec2(0.0), vec2(gdW - 1.0, vDirt.w - 1.0));
+    vec2 gdQ = gdP + vDirt.y * vec2(61.0, 37.0);
+    float gdN = dNoise(gdQ / 3.2) * 0.65 + dNoise(gdQ / 1.6 + 17.0) * 0.35 + (1.0 - (gdP.y + 0.5) / vDirt.w) * 0.22;
+    float gdT = 0.96 - 0.28 * vDirt.x;
+    float gdM = gdN > gdT ? 1.0 : (gdN > gdT - 0.07 ? 0.4 : 0.0);
+    if (gdM > dBayer(gdP)) diffuseColor.rgb = mix(diffuseColor.rgb,
+      dHash(gdQ + 3.1) < 0.5 ? vec3(0.076, 0.040, 0.017) : vec3(0.175, 0.095, 0.042), 0.85);
+  }`;
+
 // Lambert + drifting cloud shadows (+ optional wind sway for foliage).
 // `sprite`: clouds are sampled at the object's origin, so a sprite is shaded as a whole.
-export function patchLit(mat, { sway = 0, swayH = 1, sprite = false } = {}) {
+// `dirt`: mud spots from the quad's dirt attributes (birds, see addQuadDirt).
+export function patchLit(mat, { sway = 0, swayH = 1, sprite = false, dirt = false } = {}) {
   mat.onBeforeCompile = sh => {
     sh.uniforms.uTime = shared.uTime;
     sh.uniforms.uCloudAmt = shared.uCloudAmt;
     sh.uniforms.uCloudOff = shared.uCloudOff;
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform float uTime;\nvarying vec3 vGW;')
+      .replace('#include <common>', '#include <common>\nuniform float uTime;\nvarying vec3 vGW;'
+        + (dirt ? '\nattribute vec2 aCorner; attribute vec4 aDirt; varying vec2 vCorner; varying vec4 vDirt;' : ''))
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         ${ORIGIN_GLSL}
         ${swayGLSL(sway, swayH)}
+        ${dirt ? 'vCorner = aCorner; vDirt = aDirt;' : ''}
         vGW = ${sprite ? 'gOrg.xyz' : '(gOrg.xyz + (modelMatrix * vec4(transformed, 0.0)).xyz)'};`);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + NOISE_GLSL)
+      .replace('#include <common>', '#include <common>\n' + NOISE_GLSL + (dirt ? DIRT_GLSL : ''))
+      .replace('#include <map_fragment>', '#include <map_fragment>' + (dirt ? DIRT_APPLY : ''))
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.directDiffuse *= gCloud(vGW.xz);');
   };
-  mat.customProgramCacheKey = () => `g25lit|${sway}|${sway ? swayH.toFixed(3) : 0}|${sprite}`;
+  mat.customProgramCacheKey = () => `g25lit|${sway}|${sway ? swayH.toFixed(3) : 0}|${sprite}|${dirt}`;
   return mat;
 }
 
@@ -133,11 +179,11 @@ export function spriteDepthMaterial(tex, { sway = 0, swayH = 1 } = {}) {
   return m;
 }
 
-export function spriteMaterials(tex, { sway = 0, swayH = 1, emissiveMap = null } = {}) {
+export function spriteMaterials(tex, { sway = 0, swayH = 1, emissiveMap = null, dirt = false } = {}) {
   const mat = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5, vertexColors: true });
   if (emissiveMap) { mat.emissiveMap = emissiveMap; mat.emissive = new THREE.Color(0, 0, 0); }
   mat.shadowSide = THREE.DoubleSide;
-  patchLit(mat, { sway, swayH, sprite: true });
+  patchLit(mat, { sway, swayH, sprite: true, dirt });
   return { mat, depth: spriteDepthMaterial(tex, { sway, swayH }) };
 }
 

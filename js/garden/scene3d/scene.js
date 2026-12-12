@@ -3,13 +3,17 @@
 // the player chose, the pond and the shop effects — under a sky that follows
 // the real time of day.
 //
-//   • Tap a bird → its card (name, sell). Tap an egg → its card, or hatch it.
+//   • Tap a bird → its card (name, sell, wash when dirty). Tap an egg → its card, or hatch it.
 //   • 🌾 Füttern: in this mode a tap on the lawn scatters a handful of seeds
 //     (1 coin each); birds nearby come to peck. Outside it, taps only inspect.
 //   • Drag to pan, wheel / two fingers to zoom.
-//   • ✏️ Gestalten: drag decor and the nest to new spots, put decor into the
-//     storage ("Lager") and place stored decor. Buying an object in the shop
-//     ends here too: once the shop closes, the player places it.
+//   • ✏️ Gestalten: drag decor (trees and bushes too) and the nest to new
+//     spots, put decor into the storage ("Lager") and place stored decor.
+//     Buying an object in the shop ends here too: once the shop closes, the
+//     player places it. Light poles hang string lights between them: a pole
+//     that is put down links up by itself (see placeDecor in store.js); a
+//     selected pole's 💡 Verbinden hangs or takes down a strand to the next
+//     pole tapped, and a tapped strand can be taken down.
 //
 // The scene never changes the save except through store.js, and it
 // listens to the store's events instead of being called by the shop.
@@ -19,14 +23,16 @@
 
 import * as THREE from 'three';
 import { PITCH, FOV } from './config.js';
-import { buildWorld, updateWorld } from './world.js';
+import { buildWorld, updateWorld, pondSDF } from './world.js';
 import { createSky, formatHour } from './sky.js';
 import { createPost } from './post.js';
 import { Flock, portraitClip, loadKit, spriteSheet } from './birds.js';
 import { showHatch } from '../hatch.js';
+import { showWash } from '../wash.js';
 import { createFx } from './fx.js';
 import { createExtraFx } from './fx-extra.js';
-import { createDecor, radiusOf } from './decor.js';
+import { createDecor, radiusOf, baseOf } from './decor.js';
+import { createLights } from './lights.js';
 import { createNest } from './eggs.js';
 import { shared } from './sprites.js';
 import { decorById, speciesInfo } from '../data.js';
@@ -46,6 +52,15 @@ const FEED_GAP_MS = 350;         // a quick double tap scatters (and costs) only
 const BOUNDS = { x0: -14, x1: 14, z0: -11, z1: 7.5 };
 const shopOpen = () => !!document.querySelector('dialog.shop-dialog[open]');
 const $ = (root, sel) => root.querySelector(sel);
+// Uids of light poles and of the strands between them (store.js hands them out).
+const isPoleUid = uid => typeof uid === 'string' && /^l\d+$/.test(uid);
+const isStrandUid = uid => typeof uid === 'string' && /^s\d+$/.test(uid);
+// Why a strand can't be hung (store.hangStrand's `why`); reasons not listed need no word.
+const LINK_WHY = {
+  far: 'Die Masten stehen zu weit auseinander für eine Lichterkette.',
+  near: 'Die Masten stehen zu dicht beieinander.',
+  full: 'An einem der Masten hängen schon drei Lichterketten.',
+};
 
 /* ================================================================ one-time setup */
 
@@ -66,9 +81,10 @@ function build() {
   const xfx = createExtraFx(scene);
   const flock = new Flock(scene, world, fx);
   const decor = createDecor(scene, world, sky);
+  const lights = createLights(scene);
   const nest = createNest(scene, world, xfx);
   const post = createPost(renderer);
-  return { canvas, renderer, scene, camera, world, sky, fx, xfx, flock, decor, nest, post };
+  return { canvas, renderer, scene, camera, world, sky, fx, xfx, flock, decor, lights, nest, post };
 }
 
 /* ================================================================ state of a visit */
@@ -85,7 +101,8 @@ let editing = false;
 let feeding = false;             // 🌾 Füttern mode: taps on the lawn scatter seeds for FEED_COST
 let lastFeed = 0;
 let placing = null;              // { uid, id, x, z, valid } — a stored object being placed (not saved yet)
-let selObj = null;               // edit mode: selected object uid, or 'nest'
+let selObj = null;               // edit mode: selected object uid (a strand's too), or 'nest'
+let linking = null;              // edit mode: the light pole a strand is to start from (next tap: the other pole)
 let drag = null, pinch = null, hoverXY = null, objDrag = null;
 const ptrs = new Map();
 let hatchPending = new Set();    // bird uids the hatch animation spawns itself
@@ -178,16 +195,17 @@ function syncEffects() {
   G.xfx.setEnabled({ petals: on.has('petals'), sunbeams: on.has('sunbeams') });
 }
 
-// Nearest spot (spiral search) where something of radius r may stand.
-function freeSpot(x, z, r, ignore) {
-  if (G.world.canPlace(x, z, r, ignore)) return { x, z };
+// Nearest spot (spiral search) where something of radius r (flat ground for
+// `base` around it) may stand.
+function freeSpot(x, z, r, ignore, base = r) {
+  if (G.world.canPlace(x, z, r, ignore, base)) return { x, z };
   for (let ring = 1; ring < 40; ring++) {
     const d = ring * 0.35, n = 6 + ring * 3;
     for (let k = 0; k < n; k++) {
       const a = (k / n) * Math.PI * 2;
       const px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
       if (px < BOUNDS.x0 - 1 || px > BOUNDS.x1 + 1 || pz < -12.4 || pz > 9) continue;
-      if (G.world.canPlace(px, pz, r, ignore)) return { x: +px.toFixed(2), z: +pz.toFixed(2) };
+      if (G.world.canPlace(px, pz, r, ignore, base)) return { x: +px.toFixed(2), z: +pz.toFixed(2) };
     }
   }
   return null;
@@ -195,14 +213,17 @@ function freeSpot(x, z, r, ignore) {
 
 // The pond was dug (or filled in): decor and the nest that now stand in the
 // water move to the nearest dry spot; birds standing in the deep go ashore.
+// Only pieces at the pond are checked — elsewhere the ground didn't change,
+// and some trees stand where nothing new could be put (at the back edge).
 function relocateAfterTerrain() {
   relocating = true;
   try {
     for (const it of store.listDecorItems()) {
       if (!it.pos) continue;
-      const r = radiusOf(it.id);
-      if (G.world.canPlace(it.pos.x, it.pos.z, r, it.uid)) continue;
-      const s = freeSpot(it.pos.x, it.pos.z, r, it.uid);
+      const r = radiusOf(it.id), base = baseOf(it.id);
+      if (pondSDF(it.pos.x, it.pos.z) > Math.max(0.3, base) + 0.2) continue;
+      if (G.world.canPlace(it.pos.x, it.pos.z, r, it.uid, base)) continue;
+      const s = freeSpot(it.pos.x, it.pos.z, r, it.uid, base);
       if (s) store.placeDecor(it.uid, s.x, s.z); else store.storeDecor(it.uid);
     }
     const n = store.nestPosition();
@@ -227,18 +248,26 @@ function syncDecor() {
     syncNest();
     if (!relocating) relocateAfterTerrain();
   }
-  const list = store.listDecorItems().filter(i => i.pos && !(placing && i.uid === placing.uid));
-  if (placing) list.push({ uid: placing.uid, id: placing.id, pos: { x: placing.x, z: placing.z } });
+  const all = store.listDecorItems();
+  const list = all.filter(i => i.pos && !(placing && i.uid === placing.uid));
+  if (placing) {                                       // (with its look, if it is a tree or bush)
+    const it = all.find(i => i.uid === placing.uid);
+    list.push({ ...it, uid: placing.uid, id: placing.id, pos: { x: placing.x, z: placing.z } });
+  }
   if (objDrag && objDrag.kind === 'decor') {
     const it = list.find(i => i.uid === objDrag.uid);
     if (it) it.pos = { x: objDrag.x, z: objDrag.z };
   }
   G.decor.sync(list);
-  if (selObj && selObj !== 'nest' && !G.decor.has(selObj)) selectObj(null);
+  G.lights.sync(store.listStrands(), poleFoot);
+  if (linking && !G.decor.has(linking)) linking = null;
+  if (selObj && selObj !== 'nest' && !G.decor.has(selObj) && !G.lights.has(selObj)) selectObj(null);
   syncEffects();
   reportDecor();
   updateEditUI();
 }
+// Where a light pole stands right now (also while it is dragged), for its strands.
+function poleFoot(uid) { return G.decor.position(uid); }
 function syncNest() {
   const p = store.nestPosition();
   if (!(objDrag && objDrag.kind === 'nest')) G.nest.setPosition(p.x, p.z);
@@ -246,7 +275,7 @@ function syncNest() {
 function reportDecor() {
   const d = G.decor.contributions(), n = G.nest.contributions();
   G.world.setDecor({
-    perches: d.perches, flowers: d.flowers,
+    perches: [...d.perches, ...G.lights.perches()], flowers: d.flowers, trees: d.trees, blossoms: d.blossoms,
     obstacles: [...d.obstacles, ...n.obstacles], visits: [...d.visits, ...n.visits],
   });
   G.flock.perchesChanged();
@@ -262,6 +291,11 @@ function syncEggs(initial = false) {
   }
 }
 
+// Now and then a bird gets dirty (dirt.js): checked a moment after every visit
+// and every DIRT_CHECK ms while the garden is on screen (real time, not frames).
+const DIRT_CHECK = 120000;
+let dirtNext = 0;
+
 let hatchingNow = false;         // true while store.hatchEgg runs (see tapEgg)
 function reconcileBirds(arrive) {
   // hatchEgg emits 'eggs' with the new bird already saved; that bird must come
@@ -272,14 +306,22 @@ function reconcileBirds(arrive) {
   for (const b of [...G.flock.birds]) {
     if (b.leaving) continue;
     const r = byUid.get(b.rec.uid);
-    if (r) { b.rec = r; continue; }
+    if (r) {
+      const dirtChanged = r.dirtyAt !== b.rec.dirtyAt || r.washedAt !== b.rec.washedAt;
+      b.rec = r;
+      if (dirtChanged) b.refreshDirt();
+      continue;
+    }
     const c = currentCard();                                 // gone from the save (other tab, sync, reset)
     if (c && c.type === 'bird' && c.uid === b.rec.uid) hideCard();
     G.flock.remove(b);
   }
   for (const r of recs) {
     if (hatchPending.has(r.uid) || G.flock.get(r.uid)) continue;
-    G.flock.add(r, { arrive }).catch(e => console.warn('[garden] bird', r.species, e));
+    G.flock.add(r, { arrive }).then(b => {                 // (its record may have changed while it loaded)
+      const rec = b && store.getBird(b.rec.uid);
+      if (rec) { b.rec = rec; b.refreshDirt(); }
+    }).catch(e => console.warn('[garden] bird', r.species, e));
   }
 }
 
@@ -288,6 +330,14 @@ function onStore(type, data) {
   switch (type) {
     case 'bird-added': reconcileBirds(true); break;
     case 'bird-renamed': if (data?.bird) G.flock.updateRec(data.bird); break;
+    case 'bird-dirty':
+    case 'bird-washed': {                                        // (also from another tab)
+      if (!data?.bird) break;
+      G.flock.updateRec(data.bird);
+      const c = currentCard(), b = G.flock.get(data.bird.uid);
+      if (c && c.type === 'bird' && c.uid === data.bird.uid && b) selectBird(b);
+      break;
+    }
     case 'bird-sold': {
       const rec = data?.bird;
       if (!rec) break;
@@ -303,6 +353,11 @@ function onStore(type, data) {
     case 'decor':
       if (placing && !store.getDecorItem(placing.uid)) cancelPlacing();
       syncDecor(); reconcileBirds(true);
+      if (data?.hung) sparkleStrand(data.hung);
+      if (data?.dropped) {
+        hint(data.dropped === 1 ? 'Eine Lichterkette passte nicht mehr und ist abgenommen.'
+          : `${data.dropped} Lichterketten passten nicht mehr und sind abgenommen.`);
+      }
       break;
     case 'nest': syncNest(); reportDecor(); break;
     case 'place-request': placeAsked = data?.uid || null; break;
@@ -330,7 +385,39 @@ function selectBird(b, { focusName = false } = {}) {
     onSell: () => store.sellBird(uid),
     sellCoins: store.sellValue(rec),
     canSell: store.canSell(uid),
+    dirt: store.dirtOf(uid),
+    onWash: () => openWash(uid),
     onClose: () => { if (G.flock.selected && G.flock.selected.rec.uid === uid) G.flock.select(null); cam.follow = false; },
+  });
+}
+
+// Washing: the show covers the garden (its loop stops meanwhile); the store
+// saves the wash and pays once the bird is clean. Back in the garden the bird
+// hops and sparkles.
+let washShow = null;             // the washing show on screen (js/garden/wash.js)
+function openWash(uid) {
+  if (!mounted || washShow || hatchShow) return;
+  const rec = store.getBird(uid), b = G.flock.get(uid);
+  if (!rec || !b) return;
+  if (!store.canWash(uid)) { selectBird(b); return; }   // washed meanwhile (another tab): fresh card
+  deselect();
+  stop();
+  washShow = showWash({
+    bird: rec,
+    level: store.dirtOf(uid),
+    sprite: loadKit(rec.species, rec.variant).then(spriteSheet),
+    onClean: () => store.washBird(uid),
+    onClose: res => {
+      washShow = null;
+      if (!mounted) return;
+      start();
+      const b = G.flock.get(uid);
+      if (!res || !b || b.leaving) return;
+      for (let i = 0; i < 6; i++) G.xfx.sparkle(new THREE.Vector3(b.pos.x + rnd(-0.5, 0.5), b.pos.y + rnd(0.2, 1), b.pos.z + 0.1), 1, i * 0.12);
+      if (editing || feeding) return;
+      G.flock.select(b);
+      setTimeout(() => { if (mounted && G.flock.selected === b && !currentCard()) G.flock.select(null); }, 4000);
+    },
   });
 }
 function deselect() { G.flock.select(null); if (currentCard()) hideCard(); }
@@ -342,7 +429,7 @@ function tapEgg(v) {
     showEggCard(v.egg, { onClose: () => {} });
     return;
   }
-  if (hatchShow) return;
+  if (hatchShow || washShow) return;
   deselect();
   const at = G.nest.eggWorld(v);                    // where the bird will hop out later
   hatchingNow = true;
@@ -434,6 +521,7 @@ function setEditing(on) {
   if (on && feeding) setFeeding(false);
   if (!on) { abortDrag(); cancelPlacing(); ui?.lager.classList.remove('open'); }
   editing = on;
+  linking = null;
   selectObj(null);
   G.decor.setEditing(on);
   G.nest.setEditing(on);
@@ -443,7 +531,8 @@ function setEditing(on) {
 }
 function selectObj(id) {
   selObj = id;
-  G.decor.select(id && id !== 'nest' ? id : null);
+  G.decor.select(id && id !== 'nest' && !isStrandUid(id) ? id : null);
+  G.lights.select(isStrandUid(id) ? id : null);
   G.nest.select(id === 'nest');
   G.nest.preview(true);
   updateEditUI();
@@ -454,8 +543,8 @@ function startPlacing(uid) {
   if (!it || it.pos) return;
   if (!editing) setEditing(true);
   cancelPlacing();
-  const r = radiusOf(it.id);
-  const s = freeSpot(cam.x, cam.z + 1, r, uid) || freeSpot(0, 0, r, uid);
+  const r = radiusOf(it.id), base = baseOf(it.id);
+  const s = freeSpot(cam.x, cam.z + 1, r, uid, base) || freeSpot(0, 0, r, uid, base);
   if (!s) { hint('Hier ist kein Platz mehr frei – räum etwas ins Lager.'); return; }
   placing = { uid, id: it.id, x: s.x, z: s.z, valid: true };
   G.decor.setGhost(uid);
@@ -466,14 +555,18 @@ function startPlacing(uid) {
 function confirmPlacing() {
   if (!placing) return false;
   // re-check: the ground or the other decor may have changed since it was dragged
-  placing.valid = G.world.canPlace(placing.x, placing.z, radiusOf(placing.id), placing.uid);
+  placing.valid = G.world.canPlace(placing.x, placing.z, radiusOf(placing.id), placing.uid, baseOf(placing.id));
   if (!placing.valid) { G.decor.preview(placing.uid, placing.x, placing.z, false); updateEditUI(); hint('Dort ist kein Platz – such dir eine freie Stelle.'); return false; }
-  const { uid, x, z } = placing;
+  const { uid, id, x, z } = placing;
   placing = null;
   G.decor.setGhost(null);
-  store.placeDecor(uid, x, z);                        // → 'decor' → syncDecor
+  store.placeDecor(uid, x, z);                        // → 'decor' → syncDecor (a light pole may get a strand)
   sparkleAt(x, z);
   selectObj(null);
+  if (id === 'lightpole' && !store.strandCount(uid)) {
+    hint(store.placedCount('lightpole') < 2 ? 'Stell einen zweiten Lichtermast auf – dann hängt eine Lichterkette dazwischen.'
+      : 'Mit „💡 Verbinden“ spannst du eine Lichterkette zu einem anderen Mast.');
+  }
   return true;
 }
 // A drag in progress is abandoned (Escape, leaving edit mode, …): nothing is saved.
@@ -483,6 +576,7 @@ function abortDrag() {
   objDrag = null;
   drag = null;
   G.decor.setDragging(null);
+  G.lights.setDragging(null);
   if (o.kind === 'nest') { syncNest(); G.nest.preview(true); }
   else syncDecor();
 }
@@ -497,17 +591,43 @@ function sparkleAt(x, z) {
   const y = G.world.heightAt(x, z);
   for (let i = 0; i < 6; i++) G.xfx.sparkle(new THREE.Vector3(x + rnd(-0.5, 0.5), y + rnd(0.2, 1.2), z + 0.1), i % 2 ? 0.7 : 1, i * 0.06);
 }
+// A strand was just hung: sparkles run along it from one pole to the other.
+function sparkleStrand(uid) {
+  G.lights.sample(uid, 7).forEach((p, i) => G.xfx.sparkle(new THREE.Vector3(p.x, p.y + rnd(-0.1, 0.25), p.z + 0.1), i % 2 ? 0.7 : 1, i * 0.07));
+}
 
+// Decor, the nest or a strand of lights under the pointer. Decor and nest:
+// where both are, the one in front (a tree's crown reaches high up behind the
+// nest). A strand goes before everything but its own poles (it is thin, and
+// often hangs in front of a tree).
 function pickObject(x, y) {
   const d = G.decor.pick(x, y, G.camera, W, H);
-  if (d) return { kind: 'decor', uid: d };
-  if (G.nest.pickNest(x, y, G.camera, W, H)) return { kind: 'nest', uid: 'nest' };
+  const s = G.lights.pick(x, y, G.camera, W, H);
+  if (s && !(d && isPoleUid(d))) return { kind: 'strand', uid: s };
+  const nest = G.nest.pickNest(x, y, G.camera, W, H);
+  if (d && !(nest && G.nest.position().z > G.decor.position(d).z)) return { kind: 'decor', uid: d };
+  if (nest) return { kind: 'nest', uid: 'nest' };
   return null;
 }
 function tapEdit(x, y) {
   const o = pickObject(x, y);
   if (placing && (!o || o.uid !== placing.uid)) return;     // finish placing first
+  if (linking) return finishLink(o);
   selectObj(o ? o.uid : null);
+}
+// 💡 Verbinden was tapped on pole `linking`, now `o` is tapped: another pole
+// gets a strand to it (or loses the one it has); anything else just ends it.
+function finishLink(o) {
+  const from = linking;
+  linking = null;
+  if (!o || !isPoleUid(o.uid) || o.uid === from) { updateEditUI(); return; }
+  const had = store.strandBetween(from, o.uid);
+  if (had) store.takeDownStrand(had.uid);
+  else {
+    const r = store.hangStrand(from, o.uid);           // → 'decor' {hung} → sparkles
+    if (r.why) hint(LINK_WHY[r.why] || 'Hier geht keine Lichterkette.');
+  }
+  selectObj(o.uid);                                     // so the chain can go on from there
 }
 function objPos(o) {
   if (o.kind === 'nest') return G.nest.position();
@@ -519,18 +639,21 @@ function dragObject(o, sx, sy) {
   if (!p) return;
   const x = +p.x.toFixed(2), z = +p.z.toFixed(2);
   const r = o.kind === 'nest' ? 0.75 : G.decor.radius(o.uid);
-  const valid = G.world.canPlace(x, z, r, o.uid);
-  if (!o.moved && o.kind === 'decor') { G.decor.setDragging(o.uid); reportDecor(); }   // its birds fly off
+  const base = o.kind === 'nest' ? r : baseOf(G.decor.view(o.uid)?.id);
+  const valid = G.world.canPlace(x, z, r, o.uid, base);
+  if (!o.moved && o.kind === 'decor') { G.decor.setDragging(o.uid); G.lights.setDragging(o.uid); reportDecor(); }   // its birds fly off
   o.x = x; o.z = z; o.valid = valid; o.moved = true;
   if (o.kind === 'nest') { G.nest.setPosition(x, z); G.nest.preview(valid); }
   else {
     G.decor.preview(o.uid, x, z, valid);
+    if (isPoleUid(o.uid)) G.lights.refresh(o.uid, poleFoot);       // its strands follow (red: too long / short)
     if (placing && placing.uid === o.uid) { placing.x = x; placing.z = z; placing.valid = valid; }
   }
 }
 function dropObject(o) {
   if (!o.moved) return;
   G.decor.setDragging(null);
+  G.lights.setDragging(null);
   if (placing && o.uid === placing.uid) { updateEditUI(); return; }     // confirmed with the button
   if (o.valid) {
     if (o.kind === 'nest') store.setNestPosition(o.x, o.z);
@@ -580,7 +703,7 @@ function buildDom(container) {
   shopBtn.classList.add('garden-shop-btn');
   const bookBtn = ibtn('birdbook', 'Vogelbuch', 'Alle Vogelarten und Farbvarianten, die du entdeckt hast', 'book');
   const feedBtn = ibtn('feed', 'Füttern', 'Körner streuen – jede Handvoll kostet 1 Münze', 'feed');
-  const editBtn = ibtn('design', 'Gestalten', 'Deko und Nest umstellen, Deko ins Lager räumen', 'edit');
+  const editBtn = ibtn('design', 'Gestalten', 'Bäume, Büsche, Deko und Nest umstellen, Deko ins Lager räumen', 'edit');
   const fullBtn = ibtn(FULLSCREEN_SVG, 'Vollbild', 'Vollbild', 'full');
   feedBtn.setAttribute('aria-pressed', 'false');
   editBtn.setAttribute('aria-pressed', 'false');
@@ -588,7 +711,7 @@ function buildDom(container) {
   if (wrap.requestFullscreen || wrap.webkitRequestFullscreen) actions.append(fullBtn);
   // edit mode bar + object bar + storage
   const bar = el('div', 'g3d-editbar');
-  const barText = el('span', 'g3d-editbar-text', 'Ziehe Deko oder das Nest an einen neuen Platz.');
+  const barText = el('span', 'g3d-editbar-text', 'Ziehe Bäume, Büsche, Deko oder das Nest an einen neuen Platz.');
   const lagerBtn = btn('g3d-btn', '📦 Lager');
   const doneBtn = btn('g3d-btn is-gold', '✓ Fertig');
   bar.append(barText, lagerBtn, doneBtn);
@@ -596,8 +719,10 @@ function buildDom(container) {
   const objName = el('span', 'g3d-objname');
   const placeBtn = btn('g3d-btn is-gold', '✓ Hier aufstellen');
   const storeBtn = btn('g3d-btn', '📦 Ins Lager');
+  const linkBtn = btn('g3d-btn', '💡 Verbinden');
+  const unhangBtn = btn('g3d-btn', 'Abnehmen');
   const cancelBtn = btn('g3d-btn', 'Abbrechen');
-  objBar.append(objName, placeBtn, storeBtn, cancelBtn);
+  objBar.append(objName, placeBtn, linkBtn, unhangBtn, storeBtn, cancelBtn);
   const lager = el('div', 'g3d-lager');
   const hintEl = el('div', 'g3d-hint');
   wrap.append(labels, clockEl, actions, bar, objBar, lager, hintEl);
@@ -615,7 +740,18 @@ function buildDom(container) {
   };
   lagerBtn.onclick = () => { lager.classList.toggle('open'); updateEditUI(); };
   placeBtn.onclick = () => confirmPlacing();
-  cancelBtn.onclick = () => { if (placing) cancelPlacing(); selectObj(null); };
+  cancelBtn.onclick = () => {
+    if (linking) { linking = null; updateEditUI(); return; }
+    if (placing) cancelPlacing();
+    selectObj(null);
+  };
+  linkBtn.onclick = () => { if (isPoleUid(selObj) && !placing) { linking = selObj; updateEditUI(); } };
+  unhangBtn.onclick = () => {
+    const uid = selObj;
+    if (!isStrandUid(uid)) return;
+    selectObj(null);
+    store.takeDownStrand(uid);
+  };
   storeBtn.onclick = () => {
     const uid = selObj;
     if (!uid || uid === 'nest') return;
@@ -629,7 +765,7 @@ function buildDom(container) {
     if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     else (wrap.requestFullscreen || wrap.webkitRequestFullscreen).call(wrap);
   };
-  ui = { label, hover, clock: clockEl, editBtn, feedBtn, bar, lagerBtn, objBar, objName, placeBtn, storeBtn, cancelBtn, lager, hint: hintEl };
+  ui = { label, hover, clock: clockEl, editBtn, feedBtn, bar, lagerBtn, objBar, objName, placeBtn, storeBtn, linkBtn, unhangBtn, cancelBtn, lager, hint: hintEl };
 }
 
 function updateEditUI() {
@@ -639,16 +775,23 @@ function updateEditUI() {
   ui.bar.classList.toggle('show', editing);
   const stored = store.listDecorItems().filter(i => !i.pos && !(placing && i.uid === placing.uid));
   ui.lagerBtn.textContent = `📦 Lager (${stored.length})`;
-  // object bar: placing → confirm/cancel; selected decor → to storage; nest → just a hint
+  // object bar: placing → confirm/cancel; selected decor → to storage (a light
+  // pole also → Verbinden); a strand → take it down; nest → just a hint
   const show = editing && (placing || selObj);
   ui.objBar.classList.toggle('show', !!show);
   if (show) {
-    const id = placing ? placing.id : selObj === 'nest' ? null : store.getDecorItem(selObj)?.id;
-    ui.objName.textContent = placing ? `${decorById(placing.id)?.name || 'Deko'} aufstellen` : selObj === 'nest' ? 'Nest – zum Verschieben ziehen' : `${decorById(id)?.name || 'Deko'} – zum Verschieben ziehen`;
+    const strand = !placing && isStrandUid(selObj);
+    const id = placing ? placing.id : selObj === 'nest' || strand ? null : store.getDecorItem(selObj)?.id;
+    ui.objName.textContent = placing ? `${decorById(placing.id)?.name || 'Deko'} aufstellen`
+      : linking ? 'Tippe auf einen zweiten Mast'
+        : strand ? 'Lichterkette'
+          : selObj === 'nest' ? 'Nest – zum Verschieben ziehen' : `${decorById(id)?.name || 'Deko'} – zum Verschieben ziehen`;
     ui.placeBtn.hidden = !placing;
     ui.placeBtn.disabled = !!placing && !placing.valid;
-    ui.storeBtn.hidden = !!placing || selObj === 'nest';
-    ui.cancelBtn.textContent = placing ? 'Abbrechen' : 'Schließen';
+    ui.linkBtn.hidden = !!placing || !!linking || !isPoleUid(selObj);
+    ui.unhangBtn.hidden = !strand;
+    ui.storeBtn.hidden = !!placing || !!linking || strand || selObj === 'nest';
+    ui.cancelBtn.textContent = placing || linking ? 'Abbrechen' : 'Schließen';
   }
   // storage tray
   const open = editing && ui.lager.classList.contains('open');
@@ -692,9 +835,9 @@ function onDown(e) {
   ptrs.set(e.pointerId, p);
   if (ptrs.size === 1) {
     drag = { start: p, last: p, moved: false };
-    if (editing) {
+    if (editing && !linking) {                       // (while linking a tap picks the other pole)
       const o = pickObject(p[0], p[1]);
-      if (o && (!placing || o.uid === placing.uid)) {
+      if (o && o.kind !== 'strand' && (!placing || o.uid === placing.uid)) {
         const at = objPos(o);
         const s = at ? toScreen(new THREE.Vector3(at.x, at.y ?? G.world.heightAt(at.x, at.z), at.z)) : { y: p[1] };
         objDrag = { ...o, grabDy: p[1] - s.y, moved: false, valid: true, x: at?.x, z: at?.z };
@@ -765,12 +908,13 @@ function onKey(e) {
   if (!mounted || e.key !== 'Escape' || e.defaultPrevented) return;
   if (document.querySelector('dialog[open]')) return;
   if (objDrag) { abortDrag(); return; }
+  if (linking) { linking = null; updateEditUI(); return; }
   if (placing) { cancelPlacing(); selectObj(null); return; }
   if (editing) { setEditing(false); return; }
   if (feeding) { setFeeding(false); return; }
   deselect();
 }
-function onVisibility() { if (document.hidden) stop(); else if (mounted && !hatchShow) start(); }
+function onVisibility() { if (document.hidden) stop(); else if (mounted && !hatchShow && !washShow) start(); }
 
 /* ================================================================ loop */
 
@@ -797,6 +941,7 @@ function tick(now) {
   const st = G.sky.update(hour, clock, focus);
   G.scene.fog.near = cam.dist * 1.02; G.scene.fog.far = cam.dist * 2.5;
   const open = shopOpen();
+  if (now >= dirtNext) { dirtNext = now + DIRT_CHECK; store.rollDirt(); }
   // a purchase in the shop arrives once the shop has closed
   if (placeAsked && !open) { const uid = placeAsked; placeAsked = null; startPlacing(uid); }
   if (effectReveal && !open) {
@@ -807,6 +952,7 @@ function tick(now) {
   G.fx.update(dt, clock, st, G.camera);
   G.xfx.update(dt, clock, st, G.camera, { heightAt: G.world.heightAt, blossoms: G.world.blossoms, bounds: G.world.bounds });
   G.decor.update(dt, clock, st, G.camera);
+  G.lights.update(dt, clock, st, G.world);
   G.nest.update(dt, clock, G.camera, open);
   updateWorld(G.world, clock);
   if (G.world.water) {
@@ -840,6 +986,7 @@ function tick(now) {
     G.canvas.style.cursor = feeding ? 'crosshair' : hov || hovObj || overEgg ? (editing ? 'grab' : 'pointer') : 'grab';
   }
   G.decor.hover(hovObj && hovObj.kind === 'decor' ? hovObj.uid : null);
+  G.lights.hover(hovObj && hovObj.kind === 'strand' ? hovObj.uid : null);
   placeLabel(ui.hover, hov && hov !== sel && !hov.leaving ? hov : null, hov ? hov.name : '');
 }
 const WATER = {
@@ -887,7 +1034,7 @@ function mountInto(container, first) {
   ro = new ResizeObserver(resize);
   ro.observe(wrap);
   resize();
-  editing = false; feeding = false; placing = null; selObj = null; placeAsked = null;
+  editing = false; feeding = false; placing = null; selObj = null; placeAsked = null; linking = null;
   // mirror the store
   syncNest();
   syncEggs(first);
@@ -895,6 +1042,7 @@ function mountInto(container, first) {
   effectReveal = false;
   reconcileBirds(false);
   unsub = store.onGardenChange(onStore);
+  dirtNext = performance.now() + 1500;                // a moment after the garden shows
   placeCamera();
   start();
 }
@@ -916,6 +1064,7 @@ export function unmountGarden() {
   if (placing) cancelPlacing();
   abortDrag();
   if (hatchShow) { hatchShow.destroy(); hatchShow = null; hatchPending.clear(); }
+  if (washShow) { washShow.destroy(); washShow = null; }
   editing = false; feeding = false;
   selectObj(null);
   G.decor.setEditing(false); G.nest.setEditing(false);
@@ -943,7 +1092,16 @@ export function unmountGarden() {
 window.__garden = {
   get G() { return G; },
   get hatch() { return hatchShow; },                // the hatching show, if open (has .step/.tap for tests)
+  get wash() { return washShow; },                  // the washing show, if open (has .step/.spray for tests)
+  washBird: uid => openWash(uid),
   setHour(h) { timeOverride.hour = h; },
+  // the camera follows bird `uid` (selected, no card) at distance `dist`
+  focus(uid, dist = 12) {
+    const b = G?.flock.get(uid);
+    if (!b) return false;
+    G.flock.select(b); cam.follow = true; cam.gdist = dist; cam.zoomed = true; clampCam();
+    return true;
+  },
   realTime() { timeOverride.hour = null; },
   step(sec = 0.1, n = 1) { for (let i = 0; i < n; i++) { last = performance.now() - sec * 1000; tick(performance.now()); } },
   // Dev: render one frame and POST it to the local dev server (.claude/launch.json 'garden-3d').
