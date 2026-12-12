@@ -1,9 +1,7 @@
 // Bird sprite sheets: loading the Aseprite clips (cached, deduped by URL /
-// clip), palette-swapped variants, and still pictures of a bird's idle frame.
-// Shared by the 2D scene (scene2d.js), the shop / bird book (shop.js) and
-// anyone who needs a bird picture (birdCanvas).
+// clip), palette-swapped variants, and still pictures of a bird's idle frame
+// for the shop and the bird book (shop.js).
 
-import { birdById } from './data.js';
 import { variantFor } from './variants.js';
 import { recolor } from './art.js';
 
@@ -138,9 +136,9 @@ function clipContentBox(img, frames) {
   return { lx: uL, ty: uT, w: uR - uL, h: uB - uT };
 }
 
-// Load (cached) the idle clip of a bird so the shop / bird card can draw a still
+// Load (cached) the idle clip of a bird so the shop / bird book can draw a still
 // preview — recoloured when a rare `variant` id is given. Resolves to
-// { img, frames, u } (don't mutate it; it's shared with the scene).
+// { img, frames, u } (shared and cached: don't mutate it).
 export function getIdleClip(def, variant = null) {
   if (!def) return Promise.reject(new Error('unknown bird'));
   const specs = clipSpecs(def, variant);
@@ -173,17 +171,4 @@ export function drawClip(c, clip, dpr, { pad = 4, fill = null } = {}) {
     c.fillRect(0, 0, cw, ch);
     c.globalCompositeOperation = 'source-over';
   }
-}
-// A <canvas> showing the idle frame of a stored bird ({species, variant}),
-// `size` CSS px square (or {w, h}), drawn at the device pixel ratio.
-export async function birdCanvas(bird, { size = 64, pad = 4, fill = null } = {}) {
-  const def = bird && birdById(bird.species);
-  const clip = await getIdleClip(def, bird?.variant || null);
-  const w = typeof size === 'number' ? size : size.w, h = typeof size === 'number' ? size : size.h;
-  const dpr = globalThis.devicePixelRatio || 1;
-  const c = document.createElement('canvas');
-  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-  c.style.width = w + 'px'; c.style.height = h + 'px';
-  drawClip(c.getContext('2d'), clip, dpr, { pad, fill });
-  return c;
 }

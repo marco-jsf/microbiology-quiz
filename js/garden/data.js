@@ -131,8 +131,8 @@ export function speciesForTier(tier) { return BIRDS.filter(b => b.rarity === tie
  *                 birds visit it: 'drink' / 'feed' → walk there and eat/peck
  *                 for a while, 'wade' → like drink, strongly preferred by
  *                 species whose SPECIES_INFO.likes includes this decor id.
- *                 `x` is its spot as a fraction of the width of the old 2D
- *                 garden strip (garden.js, still the fallback without WebGL).
+ *                 `x` was its spot as a fraction of the width of the old 2D
+ *                 garden strip (no longer drawn).
  *   Placeable objects (every object without `terrain`) are bought one piece at
  *   a time and the player puts each piece where she likes in the 3D garden, or
  *   keeps it in storage ("Lager"); see the `items` in store.js.

@@ -2,35 +2,24 @@
 // it, never inside the scene container (mountGarden wipes it).
 //
 // The 2.5D garden (garden/scene3d, Three.js) is imported only when the tab is
-// opened, so a missing WebGL2 or a failed download never affects the quiz; the
-// 2D garden (garden/scene2d) takes over then. Leaving the tab cancels a pending
-// load, and a scene is always unmounted before another one is mounted. Layout,
+// opened, so a failed download never affects the quiz. If it cannot be loaded
+// (first visit offline, CDN down) or throws while mounting, the stage shows a
+// calm message with "Nochmal versuchen". Leaving the tab cancels a pending
+// load, and the scene is always unmounted before it is mounted again. Layout,
 // progress and cloud events only update the nest: the scene is never remounted
 // (that would end a hatch show or a placement in progress).
-import * as scene2d from '../garden/scene2d.js';
 import { listEggs, nestCapacity, isEggReady, onGardenChange } from '../garden/store.js';
 import { eggTierById } from '../garden/data.js';
 import { esc } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { coinPill, eggSvg } from '../ui/components.js';
 
-const LOAD_TIMEOUT = 20000;     // ms: a stalled download falls back to the 2D garden (for this visit)
+// A browser keeps a failed module download failed for the life of the page, so
+// retrying one means reloading; the app then opens this tab again (takeReload).
+const RELOAD_KEY = 'nq:gardenReload';   // sessionStorage
 
 let scene3d = null;             // Promise of the 3D module (resolves to null if it cannot load)
-let broken3d = false;           // the 3D scene threw while mounting: 2D for the rest of the page
-let hasWebgl2 = null;           // probed once: every probe costs one of the few WebGL contexts
 let current = null;             // the mounted scene: { mod, stage }
-
-function webgl2() {
-  if (hasWebgl2 === null) {
-    try {
-      const gl = document.createElement('canvas').getContext('webgl2');
-      hasWebgl2 = !!gl;
-      gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    } catch (e) { hasWebgl2 = false; }
-  }
-  return hasWebgl2;
-}
 
 function load3d() {
   scene3d = scene3d || import('../garden/scene3d/scene.js').catch(e => {
@@ -56,6 +45,21 @@ function mountScene(mod, stage) {
   if (r && typeof r.catch === 'function') r.catch(e => console.error('[garden] scene failed', e));
 }
 
+function reloadIntoGarden() {
+  try { sessionStorage.setItem(RELOAD_KEY, '1'); } catch (e) { /* the app then starts on the path */ }
+  location.reload();
+}
+
+// True once after the garden reloaded the page to retry its download: the app
+// then opens the garden tab instead of the path.
+export function takeReload() {
+  try {
+    if (sessionStorage.getItem(RELOAD_KEY) == null) return false;
+    sessionStorage.removeItem(RELOAD_KEY);
+    return true;
+  } catch (e) { return false; }
+}
+
 /* ---------- nest ---------- */
 function slotHtml(egg) {
   if (!egg) {
@@ -75,7 +79,9 @@ function slotHtml(egg) {
     `<span class="nest-count" aria-hidden="true">${n} von ${egg.need}</span></button>`;
 }
 
-function renderNest(slots, ready) {
+// ready: a scene is mounted (eggs open in it); failed: the garden could not
+// start, so the shop could not open either (it waits for the scene)
+function renderNest(slots, ready, failed) {
   const eggs = listEggs();
   const cap = Math.max(nestCapacity(), eggs.length);
   // keep keyboard focus on the same slot when the nest changes under it
@@ -83,6 +89,7 @@ function renderNest(slots, ready) {
     ? [...slots.children].indexOf(document.activeElement) : -1;
   slots.innerHTML = Array.from({ length: cap }, (_, i) => slotHtml(eggs[i])).join('');
   for (const b of slots.querySelectorAll('[data-egg]')) b.disabled = !ready;
+  for (const b of slots.querySelectorAll('[data-buy]')) b.disabled = failed;
   if (focused >= 0) slots.children[Math.min(focused, slots.children.length - 1)]?.focus({ preventScroll: true });
 }
 
@@ -101,8 +108,9 @@ export function mount(root, app) {
   const slots = root.querySelector('.nest-slots');
   let alive = true;
   let ready = false;
+  let failed = false;
 
-  const nest = () => { if (alive) renderNest(slots, ready); };
+  const nest = () => { if (alive) renderNest(slots, ready, failed); };
   const setReady = on => {
     ready = on;
     if (on) screen.setAttribute('data-scene-ready', '');
@@ -121,34 +129,34 @@ export function mount(root, app) {
   const offCloud = app.on('cloud', nest);
   const offProgress = app.on('progress', nest);
 
-  const use2d = () => {
-    if (!alive) return;
-    mountScene(scene2d, stage);
-    setReady(true);
+  // The garden could not start: a calm message instead of it. With the module
+  // loaded (it threw while mounting) a retry mounts it again, else it reloads.
+  const showFailure = (mod, refocus) => {
+    failed = true;
+    stage.innerHTML = `<div class="garden-loading is-failed">
+      <p role="status">${mod ? 'Der Garten konnte nicht gestartet werden.' : 'Der Garten konnte nicht geladen werden.<br>Bist du online?'}</p>
+      <button class="btn primary" type="button">Nochmal versuchen</button>
+    </div>`;
+    const retry = stage.querySelector('button');
+    retry.addEventListener('click', () => { if (mod) start(true); else reloadIntoGarden(); });
+    if (refocus) retry.focus({ preventScroll: true });
+    nest();
   };
 
-  (async () => {
-    let mod = null;
-    if (!broken3d && webgl2()) {
-      stage.innerHTML = '<div class="garden-loading" role="status">Garten wird gepflanzt …</div>';
-      let timer = 0;
-      mod = await Promise.race([load3d(), new Promise(r => { timer = setTimeout(() => r(null), LOAD_TIMEOUT); })]);
-      clearTimeout(timer);
-    }
+  const start = async refocus => {
+    failed = false;
+    stage.innerHTML = '<div class="garden-loading" role="status">Garten wird gepflanzt …</div>';
+    nest();
+    const mod = await load3d();
     if (!alive) return;                               // left the tab meanwhile
     if (mod) {
       try { mountScene(mod, stage); setReady(true); return; }
-      catch (e) {
-        console.error('[garden] 3D garden could not start', e);
-        broken3d = true;
-        current = null;
-        stage.replaceChildren();
-      }
+      catch (e) { console.error('[garden] 3D garden could not start', e); }
     }
-    use2d();
-  })();
+    showFailure(mod, refocus);
+  };
 
-  nest();
+  start(false);
   return () => {
     alive = false;
     offStore(); offCloud(); offProgress();

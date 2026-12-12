@@ -1,6 +1,5 @@
-/* The 2.5D garden (js/garden/scene3d/scene.js): it gets most of the screen. The
-   cards and banners (scene.css) and the shop (garden.css) are shared
-   with the 2D fallback garden. */
+/* The 2.5D garden (js/garden/scene3d/scene.js): it gets most of the screen. Its
+   cards and banners are in scene.css, the shop in garden.css. */
 
 /* loading: a wobbling egg under an evening sky */
 .garden-loading{
@@ -17,6 +16,9 @@
   border:3px solid #A98042;transform-origin:50% 90%;animation:gLoading 1.4s ease-in-out infinite;
 }
 @keyframes gLoading{0%,60%,100%{transform:none}10%{transform:rotate(-10deg)}25%{transform:rotate(9deg)}40%{transform:rotate(-5deg)}}
+/* could not load or start (js/screens/garden.js): the same sky, a still egg, the message and a retry */
+.garden-loading.is-failed::before{animation:none}
+.garden-loading.is-failed p{max-width:20em;text-wrap:balance}
 
 .garden.g3d{
   height:100%;
@@ -26,7 +28,7 @@
 .garden.g3d:-webkit-full-screen{height:100vh;border-radius:0;border:0}
 .g3d-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 
-/* Scene buttons (both gardens): Shop, Vogelbuch, Füttern, Gestalten, Vollbild.
+/* Scene buttons: Shop, Vogelbuch, Füttern, Gestalten, Vollbild.
    Phones: a column of icon buttons top-right. Wide: Füttern / Gestalten bottom-left
    beside the rail (Shop and Vogelbuch are in the screen's nest aside). */
 .g3d-actions{

@@ -28,7 +28,7 @@ js/app/                 app.js (the `app` object) router.js shell.js layout.js
 js/ui/                  dom.js icons.js components.js mascot.js
 js/quiz/                session.js types/{index,choice,open,label,order}.js
 js/screens/             path courses-sheet practice lesson done progress garden
-js/garden/              store data variants art ui scene2d shop hatch sprites  scene3d/*
+js/garden/              store data variants art ui shop hatch sprites  scene3d/*
 js/cloud/               config saves sync account-ui onboarding
 js/pwa.js               import-free, own script tag (it is how a broken deploy gets replaced)
 css/tokens.css base.css shell.css mascot.css screens/*.css garden/*.css account.css onboarding.css
@@ -253,7 +253,8 @@ app.openShop(section);                   // 'eggs'|'decor' → go('garden'), wai
 
 Boot order (main.js): layout classes → shell → app listeners ('cloudsave:applied', storage, wallet, garden) →
 adoptPackedProgress → loadRegistry → loadCourse(saved), falling back to DEFAULT_COURSE without overwriting
-`nq:course`, else an error screen with retry → openProgress → backfillActivity → mount path →
+`nq:course`, else an error screen with retry → openProgress → backfillActivity → mount path (the garden
+after its retry reload, see garden) →
 initAccount (also after a load failure). `initOnboarding` runs before loadRegistry, so signing in works
 even when the content does not load; `greetOnce` is skipped while the onboarding is open.
 On 'cloudsave:applied': adoptPackedProgress, reloadProgress, reloadGarden, backfillActivity,
@@ -314,11 +315,14 @@ After grading, `reveal` sets `state.revealed = true`; clicks are still forwarded
 shown. Never a retry of a graded question.
 
 ### garden
-`js/garden/*` keep their old export names; both scenes export `mountGarden(el)`, `unmountGarden()` and a new
+`js/garden/*` keep their old export names; the scene exports `mountGarden(el)`, `unmountGarden()` and a new
 `openEgg(uid)`. Only a scene hatches (never call `hatchEgg` from a screen). Whoever creates a `[data-coins]`
 element fills it; garden code never writes coin numbers elsewhere (the shop may animate its own counter).
 The garden screen never remounts the scene on layout/progress/cloud events, cancels a pending lazy load on
-leave, and unmounts any scene before mounting another. 3D stays a lazy import with the 2D fallback.
+leave, and unmounts the scene before mounting it again. 3D stays a lazy import. If it cannot load or throws while
+mounting, the stage shows a calm message with "Nochmal versuchen" (nest: eggs and shop slot disabled): a mount is
+retried in place; a failed download stays failed for the page, so it reloads, and boot opens the garden tab again
+(`takeReload`, sessionStorage `nq:gardenReload`).
 
 ### cloud
 ```js

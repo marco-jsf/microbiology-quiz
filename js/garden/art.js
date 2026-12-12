@@ -1,6 +1,7 @@
-// Garden art: hand-authored pixel sprites and small procedural effects for the
-// garden scene and the shop. Pure drawing helpers — no DOM access at module
-// level (canvases are created lazily), so Node tooling can import SPRITE_DATA.
+// Garden art: the hand-authored pixel sprites (the 3D garden paints them),
+// the icons of the shop and the garden cards, and the palette swap of rare
+// colour variants. Pure drawing helpers — no DOM access at module level
+// (canvases are created lazily), so Node tooling can import SPRITE_DATA.
 //
 // Sprites are authored at 1× as a palette (one char → '#rrggbb' or
 // '#rrggbbaa') plus rows of chars ('.' = transparent), rendered once into a
@@ -10,10 +11,6 @@
 // shadow side (never pure black). `ground` = how many of the bottom rows sit
 // BELOW the ground line (contact shadows, the front half of the pond).
 
-
-export const DECOR_PX = 3;   // scene scale of garden objects
-export const EGG_PX = 3;     // scene scale of nest + eggs
-const FX_PX = 2;             // butterflies, petals, marker — small and delicate
 
 // ---- Sprite data ----------------------------------------------------------
 // name → { pal: {char: colour}, ground: rows below the ground line, frames: [rows[]] }.
@@ -588,26 +585,12 @@ export const SPRITE_DATA = {
 };
 // </sprites>
 
-// Sprite-local anchor points (1×, from the sprite's top-left).
-const FLOWER_HEADS = [[2, 3], [8, 0], [13, 4], [18, 2], [23, 5]];  // top-centre of each bloom
+// Sprite-local anchor point (1×, from the sprite's top-left).
 const LANTERN_LAMP = [4.5, 7];                                      // centre of the glass
 
 const OBJECTS = new Set(['flowers', 'mushrooms', 'birdbath', 'pond', 'lantern', 'feeder', 'stones']);
-// Animated objects: seconds per frame + frame sequence (slow, subtle).
-const ANIM = {
-  birdbath: { dur: 0.7, seq: [0, 1, 2] },
-  pond: { dur: 0.55, seq: [0, 1, 2, 3] },
-};
 const TIERS = ['normal', 'rare', 'epic'];
-const EGG_GLOW = { normal: '#fff0c4', rare: '#d2efff', epic: '#ead6ff' };
-const SHELL = {
-  normal: ['#f6efdc', '#ece1c5', '#cdbd98'],
-  rare: ['#e6f2f6', '#cde2ea', '#a5c3d2'],
-  epic: ['#e6d8f4', '#cfb9e6', '#a88dcc'],
-};
 
-const TAU = Math.PI * 2;
-const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
 /* ------------------------------------------------------------------ canvas + colour helpers */
@@ -722,14 +705,7 @@ function drawGlow(ctx, color, x, y, rx, ry, alpha) {
   ctx.restore();
 }
 
-/* ------------------------------------------------------------------ decor objects */
-
-function decorFrame(id, t) {
-  const a = ANIM[id];
-  if (!a) return 0;
-  const i = Math.floor((t || 0) / a.dur) % a.seq.length;
-  return a.seq[(i + a.seq.length) % a.seq.length];
-}
+/* ------------------------------------------------------------------ lantern light (its icon) */
 
 function lanternFlicker(t) {
   // Several slow sines → a gentle, never-jumpy breathing of the flame.
@@ -741,36 +717,6 @@ function drawLanternLight(ctx, lampX, lampY, baseY, px, t, strength = 1) {
   drawGlow(ctx, '#ffd88f', lampX, lampY, 12 * px, 12 * px, 0.34 * f);
   drawGlow(ctx, '#fff1c8', lampX, lampY, 4 * px, 4 * px, 0.32 * f);
   if (baseY != null) drawGlow(ctx, '#ffd88f', lampX, baseY, 10 * px, 2.5 * px, 0.16 * f);
-}
-
-/** Visible size (CSS px, at DECOR_PX) of a garden object above the ground line. */
-export function decorSize(id) {
-  const d = OBJECTS.has(id) && spriteDims(id);
-  if (!d) return { w: 0, h: 0 };
-  return { w: d.w * DECOR_PX, h: (d.h - d.ground) * DECOR_PX };
-}
-
-/** Draw garden object `id` bottom-centred on (cx, groundY); t = seconds. */
-export function drawDecor(ctx, id, cx, groundY, t = 0) {
-  const d = OBJECTS.has(id) && spriteDims(id);
-  if (!d) return;
-  const px = DECOR_PX;
-  const x = Math.round(cx - (d.w * px) / 2);
-  const y = Math.round(groundY - (d.h - d.ground) * px);
-  blit(ctx, id, decorFrame(id, t), x, y, px);
-  if (id === 'lantern') {
-    drawLanternLight(ctx, x + LANTERN_LAMP[0] * px, y + LANTERN_LAMP[1] * px, groundY, px, t);
-  }
-}
-
-/** Head-top points of the flower bed (CSS px) — butterflies settle here. */
-export function flowerSpots(cx, groundY) {
-  const d = spriteDims('flowers');
-  if (!d) return [];
-  const px = DECOR_PX;
-  const x0 = Math.round(cx - (d.w * px) / 2);
-  const y0 = Math.round(groundY - (d.h - d.ground) * px);
-  return FLOWER_HEADS.map(([hx, hy]) => ({ x: x0 + (hx + 0.5) * px, y: y0 + hy * px }));
 }
 
 /* ------------------------------------------------------------------ shop icons */
@@ -876,78 +822,7 @@ function iconGrass(ctx, w, h) {
   ctx.restore();
 }
 
-/* ------------------------------------------------------------------ nest + eggs */
-
-/** Nest size in CSS px (above ground). */
-export function nestSize() {
-  const d = spriteDims('nest');
-  return d ? { w: d.w * EGG_PX, h: (d.h - d.ground) * EGG_PX } : { w: 0, h: 0 };
-}
-
-function nestOrigin(cx, groundY) {
-  const d = spriteDims('nest');
-  return { d, x: Math.round(cx - (d.w * EGG_PX) / 2), y: Math.round(groundY - (d.h - d.ground) * EGG_PX) };
-}
-
-/** Back of the nest (rim + hollow); draw before the eggs. */
-export function drawNest(ctx, cx, groundY) {
-  if (!SPRITE_DATA.nest) return;
-  const o = nestOrigin(cx, groundY);
-  blit(ctx, 'nest', 0, o.x, o.y, EGG_PX);
-}
-
-/** Front lip of the nest; draw after the eggs so it hides their bottoms. */
-export function drawNestFront(ctx, cx, groundY) {
-  if (!SPRITE_DATA.nestFront) return;
-  const o = nestOrigin(cx, groundY);
-  blit(ctx, 'nestFront', 0, o.x, o.y, EGG_PX);
-}
-
-/** Bottom-centre positions for n (1..3) eggs sitting in the nest. */
-export function nestEggSlots(cx, groundY, n) {
-  n = clamp(Math.round(n) || 0, 0, 3);
-  if (!n || !SPRITE_DATA.nest) return [];
-  const o = nestOrigin(cx, groundY);
-  const ew = spriteDims('egg_normal')?.w || 7;
-  // Columns (in nest pixels) of each egg's left edge, and how deep it sits
-  // (rows above ground of its bottom) — the middle egg sits a little further back.
-  const layouts = {
-    1: [[12, 4]],
-    2: [[7, 3], [17, 3]],
-    3: [[2, 3], [12, 4], [22, 3]],
-  };
-  return layouts[n].map(([col, depth]) => ({
-    x: o.x + (col + ew / 2) * EGG_PX,
-    y: groundY - depth * EGG_PX,
-  }));
-}
-
-/** Egg size in CSS px. */
-export function eggSize() {
-  const d = spriteDims('egg_normal');
-  return d ? { w: d.w * EGG_PX, h: d.h * EGG_PX } : { w: 0, h: 0 };
-}
-
-/** Egg bottom-centred at (x, y). wobble = radians around the bottom; crack 0..3; glow 0..1. */
-export function drawEgg(ctx, tier, x, y, { wobble = 0, crack = 0, glow = 0 } = {}) {
-  if (!TIERS.includes(tier)) tier = 'normal';
-  const name = 'egg_' + tier;
-  const d = spriteDims(name);
-  if (!d) return;
-  const w = d.w * EGG_PX, h = d.h * EGG_PX;
-  if (glow > 0) drawGlow(ctx, EGG_GLOW[tier], x, y - h * 0.5, h * 0.95, h * 0.95, 0.55 * clamp(glow, 0, 1));
-  const fi = clamp(Math.round(crack) || 0, 0, d.frames - 1);
-  const left = Math.round(x - w / 2), top = Math.round(y - h);
-  if (!wobble) { blit(ctx, name, fi, left, top, EGG_PX); return; }
-  // Rotate about the bottom-centre, keeping the unrotated pixel grid identical
-  // to the still egg (no 1-px jump when a wobble starts or ends).
-  ctx.save();
-  ctx.translate(x, top + h);
-  ctx.rotate(wobble);
-  ctx.translate(-x, -(top + h));
-  blit(ctx, name, fi, left, top, EGG_PX);
-  ctx.restore();
-}
+/* ------------------------------------------------------------------ egg icon */
 
 /** Shop preview of an egg, centred in w×h. */
 export function drawEggIcon(ctx, tier, w, h) {
@@ -1013,45 +888,7 @@ export function recolor(img, variant) {
   return out;
 }
 
-/* ------------------------------------------------------------------ small sprites: sparkle, marker */
-
-/** 4-point pixel twinkle centred at (x, y); phase 0..1 grows, peaks, then fades. */
-export function drawSparkle(ctx, x, y, size, phase) {
-  const p = clamp(phase, 0, 1);
-  const u = Math.max(1, Math.floor(size / 7));            // pixel unit
-  const grow = Math.sin(p * Math.PI);                     // 0 → 1 → 0
-  const arm = Math.round(grow * 3);                       // arm length in units (0..3)
-  const alpha = p < 0.55 ? 1 : 1 - (p - 0.55) / 0.45;
-  if (alpha <= 0) return;
-  const cx = Math.round(x - u / 2), cy = Math.round(y - u / 2);
-  ctx.save();
-  const base = ctx.globalAlpha * alpha;                  // respect the caller's alpha
-  ctx.fillStyle = '#fff3b8';
-  for (let i = 1; i <= arm; i++) {
-    ctx.globalAlpha = base * (i === arm && arm > 1 ? 0.55 : 1);
-    ctx.fillRect(cx + i * u, cy, u, u); ctx.fillRect(cx - i * u, cy, u, u);
-    ctx.fillRect(cx, cy + i * u, u, u); ctx.fillRect(cx, cy - i * u, u, u);
-  }
-  if (grow > 0.75) {                                     // faint diagonal glints at the peak
-    ctx.globalAlpha = base * 0.45;
-    ctx.fillRect(cx + u, cy + u, u, u); ctx.fillRect(cx - u, cy - u, u, u);
-    ctx.fillRect(cx + u, cy - u, u, u); ctx.fillRect(cx - u, cy + u, u, u);
-  }
-  ctx.globalAlpha = base;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(cx, cy, u, u);
-  ctx.restore();
-}
-
-/** Small bobbing pixel down-arrow; its tip touches (x, y). */
-export function drawSelectMarker(ctx, x, y, t = 0) {
-  const d = spriteDims('marker');
-  if (!d) return;
-  const bob = Math.round((0.5 - 0.5 * Math.cos(t * 3.2)) * 3);   // 0..3 px, gentle
-  blit(ctx, 'marker', 0, x - (d.w * FX_PX) / 2, y - d.h * FX_PX - bob, FX_PX);
-}
-
-/* ------------------------------------------------------------------ ambient effects */
+/* ------------------------------------------------------------------ effect icons: firefly, light beam */
 
 function drawFirefly(ctx, x, y, a, u = 1) {
   drawGlow(ctx, '#e4f49a', x, y, 9 * u, 9 * u, 0.55 * a);
@@ -1084,327 +921,4 @@ function drawBeam(ctx, x0, w, y0, y1, slope, alpha, color) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
-}
-
-function envGround(env) { return env.groundY != null ? env.groundY : env.H - 30; }
-
-/* --- butterflies: 3, meandering slowly through the lower 2/3, sometimes resting on a flower */
-function makeButterflies() {
-  const kinds = ['yellow', 'white', 'blue'];
-  const bs = kinds.map((k, i) => ({
-    sprite: 'butterfly_' + k,
-    u: 0.12 + i * 0.33 + rnd(0, 0.15),      // x as a fraction of W (survives resizes)
-    alt: rnd(50, 150), altT: rnd(50, 150),  // px above the ground line (+ where it's drifting to)
-    dir: Math.random() < 0.5 ? -1 : 1, vx: 0,
-    speed: rnd(14, 19),
-    seed: rnd(0, 100),
-    state: 'fly', timer: rnd(6, 18), turnT: rnd(6, 16), altTimer: rnd(1, 4),
-    spot: -1, seekT: 0, bobK: 1,
-    flapT: 0, frame: 0,
-  }));
-  let time = 0;
-  const band = env => ({ lo: 14, hi: Math.max(34, envGround(env) - env.H / 3 - 8) });
-  return {
-    update(dt, env) {
-      if (!env || !env.W) return;
-      dt = Math.min(dt, 0.1);
-      time += dt;
-      const spots = env.flowerSpots || [];
-      const gy = envGround(env);
-      const { lo, hi } = band(env);
-      for (const b of bs) {
-        let x = b.u * env.W;
-        if (b.state === 'rest') {
-          const s = spots[b.spot];
-          if (s) {
-            b.u = s.x / env.W; b.alt = gy - s.y;
-            b.timer -= dt;
-            b.flapT += dt;
-            if (b.flapT > 0.9) { b.flapT = 0; b.frame ^= 1; }   // wings slowly open / close
-            if (b.timer > 0) continue;
-          }
-          // take off, up and away from the flower bed
-          b.state = 'fly'; b.spot = -1; b.timer = rnd(35, 60);
-          b.dir = x < env.W / 2 ? 1 : -1; b.vx = 0; b.turnT = rnd(22, 40);
-          b.altT = rnd((lo + hi) / 2, hi); b.altTimer = rnd(3, 6);
-          continue;
-        }
-        const s = b.state === 'seek' ? spots[b.spot] : null;
-        if (b.state === 'seek' && (!s || (b.seekT += dt) > 15)) { b.state = 'fly'; b.spot = -1; b.timer = rnd(8, 16); }
-        if (b.state === 'seek') {
-          // straight, easing approach to the flower head
-          const dx = s.x - x, dy = (gy - s.y) - b.alt, dist = Math.hypot(dx, dy);
-          if (dist < 2.5) { b.state = 'rest'; b.timer = rnd(3.5, 7); b.flapT = 0; b.frame = 0; b.bobK = 0; continue; }
-          const sp = Math.max(5, Math.min(b.speed, dist * 1.1));
-          x += (dx / dist) * sp * dt;
-          b.alt += (dy / dist) * sp * dt;
-          b.vx = (dx / dist) * sp;
-          b.bobK = Math.min(1, dist / 30);
-        } else {
-          // cruise: drift sideways (easing into the occasional turn), wander in height
-          b.turnT -= dt;
-          if (b.turnT <= 0) { b.dir = -b.dir; b.turnT = rnd(9, 22); }
-          if (x < 30) b.dir = 1; else if (x > env.W - 30) b.dir = -1;
-          b.altTimer -= dt;
-          if (b.altTimer <= 0) { b.altT = rnd(lo + 8, hi - 4); b.altTimer = rnd(2.5, 6); }
-          const want = b.dir * b.speed * (0.6 + 0.4 * Math.sin(time * 0.9 + b.seed));
-          b.vx += (want - b.vx) * Math.min(1, dt * 1.2);
-          x += b.vx * dt;
-          b.alt += (b.altT - b.alt) * Math.min(1, dt * 0.6);
-          b.bobK = Math.min(1, b.bobK + dt);
-        }
-        x = clamp(x, 6, env.W - 6);
-        b.alt = clamp(b.alt, b.state === 'seek' ? 0 : lo, hi);
-        b.u = x / env.W;
-        // wings: steady flutter with an occasional glide
-        b.flapT += dt;
-        if (Math.sin(time * 0.6 + b.seed) > 0.75) b.frame = 0;
-        else if (b.flapT > 0.15) { b.flapT = 0; b.frame ^= 1; }
-        if (b.state === 'fly') {
-          b.timer -= dt;
-          if (b.timer <= 0) {
-            // only flowers nearby — butterflies drift past and visit, they don't commute
-            const taken = new Set(bs.map(o => o.spot));
-            const free = spots.map((_, i) => i).filter(i => !taken.has(i) && Math.abs(spots[i].x - x) < 260);
-            if (free.length && Math.random() < 0.6) { b.state = 'seek'; b.seekT = 0; b.spot = free[(Math.random() * free.length) | 0]; }
-            else b.timer = rnd(8, 16);
-          }
-        }
-      }
-    },
-    draw(ctx, env) {
-      if (!env || !env.W) return;
-      const gy = envGround(env);
-      for (const b of bs) {
-        const d = spriteDims(b.sprite);
-        if (!d) continue;
-        // irregular flutter bob (not while resting), body lifts a px on the down-stroke
-        const bob = b.bobK * (4 * Math.sin(time * 2.3 + b.seed) + 2.5 * Math.sin(time * 3.7 + b.seed * 1.7));
-        const lift = b.state !== 'rest' && b.frame === 1 ? FX_PX : 0;
-        const x = b.u * env.W, y = gy - b.alt - bob;
-        blit(ctx, b.sprite, b.frame, x - (d.w * FX_PX) / 2, y - d.h * FX_PX - lift, FX_PX);
-      }
-    },
-  };
-}
-
-/* --- petals: ~12 pink petals drifting down and to the right, swaying, respawning at the top */
-function makePetals() {
-  const N = 12;
-  const ps = [];
-  const spawn = (p, env, initial) => {
-    p.u = initial ? rnd(-0.05, 1) : rnd(-0.15, 0.85);
-    p.y = initial ? rnd(-40, (env ? envGround(env) : 260)) : rnd(-50, -8);
-    p.vy = rnd(9, 15);
-    p.vx = rnd(7, 13);
-    p.sway = rnd(5, 11);
-    p.freq = rnd(0.5, 0.9);
-    p.ph = rnd(0, TAU);
-    p.spin = rnd(0.45, 0.8);
-    p.ft = rnd(0, 1);
-    p.frame = (Math.random() * 3) | 0;
-    p.land = null;
-    p.fade = 1;
-  };
-  for (let i = 0; i < N; i++) { const p = {}; spawn(p, null, true); ps.push(p); }
-  let time = 0;
-  return {
-    update(dt, env) {
-      if (!env || !env.W) return;
-      dt = Math.min(dt, 0.1);
-      time += dt;
-      const gy = envGround(env);
-      for (const p of ps) {
-        if (p.land == null) p.land = rnd(gy - 2, Math.max(gy, env.H - 6));
-        if (p.y >= p.land) {                                    // resting in the grass: fade, then respawn
-          p.fade -= dt / 1.6;
-          if (p.fade <= 0) spawn(p, env, false);
-          continue;
-        }
-        const x = p.u * env.W + (p.vx + Math.cos(time * p.freq * TAU / 2 + p.ph) * p.sway) * dt;
-        p.y += (p.vy + Math.sin(time * p.freq * TAU / 2 + p.ph) * 3) * dt;
-        p.u = x / env.W;
-        if (p.u > 1.05) spawn(p, env, false);
-        p.ft += dt;
-        if (p.ft > p.spin) { p.ft = 0; p.frame = (p.frame + 1) % 3; }
-      }
-    },
-    draw(ctx, env) {
-      if (!env || !env.W) return;
-      ctx.save();
-      for (const p of ps) {
-        if (p.y < -10) continue;
-        ctx.globalAlpha = clamp(p.fade, 0, 1) * 0.92;
-        blit(ctx, 'petal', p.frame, p.u * env.W - 3, p.y - 3, FX_PX);
-      }
-      ctx.restore();
-    },
-  };
-}
-
-/* --- fireflies: ~10 slow glowing dots in the lower half, each pulsing on its own rhythm */
-function makeFireflies() {
-  const N = 10;
-  const fs = Array.from({ length: N }, () => ({
-    u: rnd(0.03, 0.97),
-    v: rnd(0, 1),                 // 0 = top of the band (mid-height), 1 = a little below the ground line
-    head: rnd(0, TAU),
-    speed: rnd(4, 8),
-    per: rnd(3, 6),
-    ph: rnd(0, 1),
-    seed: rnd(0, 100),
-  }));
-  let time = 0;
-  const band = env => { const top = env.H * 0.5, bot = Math.min(env.H - 4, envGround(env) + 14); return { top, span: Math.max(10, bot - top) }; };
-  return {
-    update(dt, env) {
-      if (!env || !env.W) return;
-      dt = Math.min(dt, 0.1);
-      time += dt;
-      const { span } = band(env);
-      for (const f of fs) {
-        f.head += Math.sin(time * 0.5 + f.seed) * 0.9 * dt;
-        let x = f.u * env.W + Math.cos(f.head) * f.speed * dt;
-        f.v += (Math.sin(f.head) * f.speed * 0.5 * dt) / span;
-        if (x < 4 || x > env.W - 4) { f.head = Math.PI - f.head; x = clamp(x, 4, env.W - 4); }
-        if (f.v < 0 || f.v > 1) { f.head = -f.head; f.v = clamp(f.v, 0, 1); }
-        f.u = x / env.W;
-      }
-    },
-    draw(ctx, env) {
-      if (!env || !env.W) return;
-      const { top, span } = band(env);
-      for (const f of fs) {
-        const k = 0.5 - 0.5 * Math.cos(TAU * (time / f.per + f.ph));
-        drawFirefly(ctx, f.u * env.W, top + f.v * span, k * k, 1);
-      }
-    },
-  };
-}
-
-/* --- sunbeams: 3–4 wide, faint, warm diagonal beams from the top-left, slowly breathing */
-function makeSunbeams() {
-  const beams = [
-    { f: -0.06, w: 70, a: 0.10, per: 11, ph: 0.0 },
-    { f: 0.13, w: 38, a: 0.08, per: 14, ph: 1.7 },
-    { f: 0.27, w: 92, a: 0.07, per: 17, ph: 3.1 },
-    { f: 0.47, w: 46, a: 0.06, per: 13, ph: 4.4 },
-  ];
-  let time = rnd(0, 30);
-  return {
-    update(dt) { time += Math.min(dt, 0.1); },
-    draw(ctx, env) {
-      if (!env || !env.W) return;
-      const bottom = envGround(env) + 26;
-      const scale = clamp(env.W / 900, 0.6, 1.6);           // wider canvases get wider beams
-      for (const b of beams) {
-        const breath = 0.6 + 0.4 * Math.sin(TAU * time / b.per + b.ph);
-        const x0 = b.f * env.W, w = b.w * scale;
-        drawBeam(ctx, x0 - 12 * scale, w + 24 * scale, -6, bottom, 0.62, b.a * breath * 0.45, '#fff2cf');  // soft halo
-        drawBeam(ctx, x0, w, -6, bottom, 0.62, b.a * breath, '#fff2cf');
-      }
-    },
-  };
-}
-
-/** Ambient effect layer: { update(dt, env), draw(ctx, env) } (null for an unknown id). */
-export function createEffect(id) {
-  switch (id) {
-    case 'butterflies': return makeButterflies();
-    case 'petals': return makePetals();
-    case 'fireflies': return makeFireflies();
-    case 'sunbeams': return makeSunbeams();
-    default: return null;
-  }
-}
-
-/* ------------------------------------------------------------------ hatch burst */
-
-/**
- * Hatch puff at (x, y) (≈ the egg's centre): shell flecks + a few feathers
- * flying out and settling ~a dozen px lower, soft dust puffs, and gold/white
- * twinkles when `rare`. `tier` tints the shell flecks. Lasts ~1.2 s.
- */
-export function createBurst(x, y, { rare = false, tier = 'normal' } = {}) {
-  const shell = SHELL[tier] || SHELL.normal;
-  const parts = [];
-  for (let i = 0; i < 10; i++) {
-    const big = Math.random() < 0.35;
-    parts.push({
-      kind: 'shell', x: x + rnd(-4, 4), y: y + rnd(-6, 2),
-      vx: rnd(-75, 75), vy: rnd(-150, -60), g: 420,
-      w: big ? 2 * EGG_PX : EGG_PX, h: EGG_PX,
-      color: shell[(Math.random() * shell.length) | 0],
-      floor: y + rnd(8, 16), rest: false,
-    });
-  }
-  for (let i = 0; i < 4; i++) {
-    parts.push({
-      kind: 'feather', x: x + rnd(-6, 6), y: y + rnd(-8, 0),
-      vx: rnd(-40, 40), vy: rnd(-70, -35), g: 90, maxFall: 22,
-      ph: rnd(0, TAU), frame: i & 1, ft: 0, floor: y + rnd(6, 14), rest: false,
-    });
-  }
-  const puffs = Array.from({ length: 6 }, (_, i) => ({ a: (i / 6) * TAU + rnd(-0.3, 0.3), d: rnd(8, 13), r: rnd(3.5, 6) }));
-  const twinkles = rare
-    ? Array.from({ length: 7 }, () => ({ x: x + rnd(-26, 26), y: y + rnd(-34, 6), t0: rnd(0, 0.55), size: rnd(9, 15) }))
-    : [];
-  const DUR = 1.25;
-  let age = 0;
-  return {
-    update(dt) {
-      dt = Math.min(dt, 0.1);
-      age += dt;
-      for (const p of parts) {
-        if (p.rest) continue;
-        p.vy += p.g * dt;
-        if (p.maxFall) {                                  // feathers: drag + sway
-          p.vy = Math.min(p.vy, p.maxFall);
-          p.vx *= 1 - Math.min(1, dt * 1.8);
-          p.x += Math.cos(age * 5 + p.ph) * 14 * dt;
-          p.ft += dt;
-          if (p.ft > 0.28) { p.ft = 0; p.frame ^= 1; }
-        }
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        if (p.vy > 0 && p.y >= p.floor) { p.y = p.floor; p.rest = true; }
-      }
-      return age < DUR;
-    },
-    draw(ctx) {
-      const fade = age < DUR - 0.4 ? 1 : clamp((DUR - age) / 0.4, 0, 1);
-      if (fade <= 0) return;
-      ctx.save();
-      // pixel "poof": bright little clouds drifting outwards and shrinking away (first ~0.5 s)
-      const pk = clamp(age / 0.5, 0, 1);
-      if (pk < 1) {
-        const out = 1 - (1 - pk) * (1 - pk);               // ease-out travel
-        for (const p of puffs) {
-          const r = Math.round(p.r * (1 - pk) + 0.4);
-          if (r < 1) continue;
-          const px = Math.round(x + Math.cos(p.a) * p.d * (0.35 + out));
-          const py = Math.round(y - 2 + Math.sin(p.a) * p.d * 0.55 * (0.35 + out) - out * 4);
-          ctx.globalAlpha = 0.9;
-          ctx.fillStyle = '#fbf8ee';
-          ctx.fillRect(px - r, py - r + 1, r * 2, r * 2 - 2);
-          ctx.fillRect(px - r + 1, py - r, r * 2 - 2, r * 2);
-          if (r > 2) { ctx.fillStyle = '#ddd8c6'; ctx.fillRect(px - r + 1, py + r - 1, r * 2 - 2, 1); }   // soft underside
-        }
-      }
-      for (const p of parts) {
-        ctx.globalAlpha = fade;
-        if (p.kind === 'shell') {
-          ctx.fillStyle = p.color;
-          ctx.fillRect(Math.round(p.x - p.w / 2), Math.round(p.y - p.h / 2), p.w, p.h);
-        } else {
-          blit(ctx, 'feather', p.frame, p.x - FX_PX * 1.5, p.y - FX_PX, FX_PX);
-        }
-      }
-      ctx.restore();
-      for (const s of twinkles) {
-        const ph = (age - s.t0) / 0.7;
-        if (ph > 0 && ph < 1) drawSparkle(ctx, s.x, s.y, s.size, ph);
-      }
-    },
-  };
 }

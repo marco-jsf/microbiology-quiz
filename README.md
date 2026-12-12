@@ -43,7 +43,7 @@ js/
   quiz/                eine Runde (session.js) und die Fragetypen in types/ (Darstellung, Interaktion, Auflösung)
   screens/             Pfad, Themenwahl, Üben, Runde, Ergebnis, Lernstand, Garten
   garden/              Garten-Katalog (data.js), Farbvarianten (variants.js), Spielstand (store.js),
-                       Pixel-Grafik, Shop + Vogelbuch, Schlüpfen, 2D-Szene (Rückfall ohne WebGL2) und
+                       Pixel-Grafik, Shop + Vogelbuch, Schlüpfen und
                        scene3d/ – der 2.5D-Garten (Three.js, wird erst beim Öffnen des Garten-Tabs geladen)
   cloud/               Konto (Pflicht, Willkommen → Registrieren/Anmelden) und Abgleich des Spielstands (Firebase)
   pwa.js               registriert den Service Worker, bietet bei neuer Version im Vollbild das Update an

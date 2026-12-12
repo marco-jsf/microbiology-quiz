@@ -80,7 +80,7 @@ function paintPuff() {
   ], { W: '#fbf8ee', w: '#ddd8c6' });
 }
 
-// One frame of the 4-point twinkle (port of drawSparkle in art.js):
+// One frame of the 4-point twinkle (port of the 2D garden's sparkle):
 // arms of `arm` pixels, the outermost one half transparent, faint diagonal
 // glints around the peak, a white core.
 function paintSparkle(arm, diag) {
@@ -95,7 +95,7 @@ function paintSparkle(arm, diag) {
   put(3, 3, '#ffffff', 1);
   return c;
 }
-// Frame for a twinkle phase 0..1 (same growth curve as drawSparkle).
+// Frame for a twinkle phase 0..1 (same growth curve as the 2D garden's sparkle).
 function sparkleFrame(p) {
   const grow = Math.sin(clamp(p, 0, 1) * Math.PI);
   const arm = Math.round(grow * 3);

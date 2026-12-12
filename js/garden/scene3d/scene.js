@@ -860,7 +860,7 @@ function stop() { running = false; cancelAnimationFrame(raf); }
 
 /* ================================================================ public API */
 
-// Throws if WebGL is not available (app.js then falls back to the 2D garden).
+// Throws if WebGL is not available (the garden screen then offers a retry).
 export function mountGarden(container) {
   if (mounted && wrap && container.contains(wrap)) { start(); return; }
   if (mounted) unmountGarden();

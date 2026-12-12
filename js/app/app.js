@@ -292,7 +292,7 @@ function loadShop() {
   });
   return shopModule;
 }
-// a scene (3D or 2D) is mounted in the garden screen
+// the garden screen has its scene mounted
 function sceneMounted() {
   return !!screenEl.querySelector('.garden, [data-scene-ready]');
 }
@@ -403,7 +403,8 @@ async function loadStartOnce() {
   app.course = course;
   shell.showCourse(course);
   runBackfill();
-  mountTab('path', {});
+  // the garden reloads the page to retry a failed download: then it opens again
+  mountTab(gardenScreen.takeReload() ? 'garden' : 'path', {});
   return true;
 }
 

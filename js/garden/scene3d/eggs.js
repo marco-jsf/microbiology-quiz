@@ -15,7 +15,7 @@ import { rnd, clamp, ease } from './util.js';
 
 const T = DECOR_TEXEL;
 const NEST_W = 31;
-// Eggs in the nest: [left column, rows above the ground] (as in art.js nestEggSlots).
+// Eggs in the nest: [left column, rows above the ground] (as in the 2D garden's nest).
 const LAYOUT = { 1: [[12, 4]], 2: [[7, 3], [17, 3]], 3: [[2, 3], [12, 4], [22, 3]] };
 const EGG_W = 7, EGG_H = 9;
 const GLOW = { normal: [1.25, 1.1, 0.75], rare: [0.8, 1.05, 1.35], epic: [1.1, 0.9, 1.4] };

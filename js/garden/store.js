@@ -434,7 +434,7 @@ export function ownsDecor(id) { return isPlaceable(id) ? decorCount(id) > 0 : !!
 // Placeable: at least one piece stands in the garden. Else: switched on.
 export function isDecorOn(id) { return isPlaceable(id) ? placedCount(id) > 0 : !!state.decor[id]?.on; }
 // Ids of decor that shows in the garden: pond/effects switched on and placeable
-// objects with a placed piece (what the 2D fallback garden draws).
+// objects with a placed piece.
 export function activeDecor() {
   return Object.keys(state.decor).filter(id => decorById(id) && isDecorOn(id));
 }

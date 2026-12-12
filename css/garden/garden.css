@@ -1,11 +1,4 @@
-/* the 2D scene still writes bird names on its canvas with this one */
-@font-face{
-  font-family:'PressStart2P';
-  src:url('../../assets/fonts/PressStart2P.ttf') format('truetype');
-  font-display:swap;
-}
-
-/* Garden scene: it fills the box the screen gives it (2D: a calm ground strip). */
+/* Garden scene: it fills the box the screen gives it. */
 .garden{
   position:relative;width:100%;height:100%;min-height:240px;
   background:#BFE0F2;overflow:hidden;color:var(--c-ink);
