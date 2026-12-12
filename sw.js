@@ -13,7 +13,7 @@
      use. Requests to Firebase's servers are never touched. */
 
 // <precache> written by tools/build-sw.mjs from the committed files – do not edit by hand
-const VERSION = '1e15de239d05';
+const VERSION = '2b177acd5f9e';
 const ASSETS = [
 ["assets/birds/blue_macaw/Blue Macaw-Chew.json","3b3b3cdb93f17e92db183fb50a79f1712b9a3f7d"],
 ["assets/birds/blue_macaw/Blue Macaw-Chew.png","db73bc89120f0108c7c08ad0df9a951c4cf0de74"],
@@ -144,16 +144,16 @@ const ASSETS = [
 ["data/neurobiologie/vl01-neuroglia.json","3aff8d48c8f11bfc69aec65112f0eef761501807"],
 ["data/neurobiologie/vl02-neurone.json","54f4a209f67e7ffc1a2ab6f787b900781e154f22"],
 ["data/neurobiologie/vl03-energetik.json","b45ddcdd0600262c5d3f21afb51894fa875b597a"],
-["data/neurobiologie/vl04-stammzellen.json","9ae74b4cc636e9100903abb3fb0076c0e8c71125"],
-["data/neurobiologie/vl05-entwicklung.json","e91465bfe2c231c8ded17f00943222ece7cc21f3"],
-["data/neurobiologie/vl07-neurotransmitter.json","ed83d565d3c701b0095c1c76976daa29f831749d"],
+["data/neurobiologie/vl04-stammzellen.json","d4e0a8bf24ba75e9cbb5ba9cae614345ea8be24d"],
+["data/neurobiologie/vl05-entwicklung.json","3097673ad11ca0b76f180c53d1df90b40630ac80"],
+["data/neurobiologie/vl07-neurotransmitter.json","ed4904d4c30be6fbaec64097d8cd2266cdf95afe"],
 ["data/neurobiologie/vl08-gaba.json","88b8425c5ffb6ebd3e93e97964534072d15418cc"],
 ["data/neurobiologie/vl09-glutamat.json","52ce0edf1433b3803860ba6f8ff0ff5c32643729"],
 ["data/neurobiologie/vl10-dopamin.json","4d46ca76997d46b1729801408431882c98be4845"],
 ["data/neurobiologie/vl11-neuromodulatoren.json","bf59f3d5f0f4d1c1e31c315b9051c3d3e69e81e2"],
 ["data/neurobiologie/vl12-kanalopathien.json","27d5ca287bd137a9c78ec8512570c84a8b0e73e7"],
 ["data/neurobiologie/vl13-sehsystem.json","1331a45d9d83f17dbc5022cbc88390830e35c4df"],
-["data/neurobiologie/vl14-wahrnehmung.json","9a63f580fcf9cbf818f491fe580490c264198580"],
+["data/neurobiologie/vl14-wahrnehmung.json","1a95a50184dd14745aaf7eb828f0d1b78e2e833b"],
 ["data/neurobiologie/vl15-schlaganfall-tms.json","d1c13eec4cf219c83f42fa0c87f0b767766203d4"],
 ["data/neurobiologie/vl16-modellorganismen.json","5cd2de525101b58c159c40b08dc374bd895ca5fa"],
 ["icons/apple-touch-icon.png","a61d4f09e7cd1c7312afcf12423c0ab95937db80"],
@@ -206,8 +206,8 @@ const ASSETS = [
 ["js/main.js","2139ae78d954c4093d72837ce608af412426fe76"],
 ["js/pwa.js","c4f3d944c197a064f7ed004bf7aefb9f263d344b"],
 ["js/quiz/session.js","d6e450aee89995be73f11d7c93128334a215cc36"],
-["js/quiz/types/choice.js","829ac5b2056ef06575515b98b83c4810f32f1bee"],
-["js/quiz/types/index.js","f6c5b4cbe53fad03aa34ea19a3c0f41b0c405def"],
+["js/quiz/types/choice.js","13afc735476bd7691685080852aeea2b38dfc879"],
+["js/quiz/types/index.js","988a70a8add117c19a0dbbb2513f135a2e785d66"],
 ["js/quiz/types/label.js","a5650fe897fca88602b3d301c254f4a3bba5164d"],
 ["js/quiz/types/open.js","f03fc2f49367fa5534e1b796dfa5de8b21ea2a2f"],
 ["js/quiz/types/order.js","2f5b1b05bc40a7def74e8c94601590562bff8b33"],

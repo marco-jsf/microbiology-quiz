@@ -71,11 +71,17 @@ Gleiche `options`-Struktur, mehrere `correct:true`. Wertung: Anteil korrekt
 klassifizierter Optionen (Teilpunkte). Wenn das Protokoll die Anzahl nennt,
 in den Stem schreiben: „(4 richtig)“.
 
+Bei `single` und `multi` mischt die App die Optionen in jeder Runde (Optionen wie
+„Alle diese“ bleiben unten, reine Zahlen mit gleicher Einheit stehen aufsteigend).
+Erklärungen und Hinweise nennen Optionen daher nach Inhalt, nie nach Position
+(„Option 2“).
+
 ### `combo` — Aussagen A, B, C … (Klausur-Klassiker „A und C sind richtig“)
 Im Protokoll werden Aussagen A, B, C, D … aufgelistet und eine Kombination gewählt.
 Die App stellt sie als **Mehrfachauswahl**: jede Aussage wird einzeln angekreuzt,
-die Buchstaben bleiben stehen (Erklärungen dürfen sich auf „Aussage C“ beziehen).
-Reihenfolge der Aussagen wird nicht gemischt („Dabei …“ darf sich auf A beziehen).
+die Aussagen erscheinen gemischt und nummeriert. Erst nach „Prüfen“ zeigt jede
+Aussage ihren Buchstaben, Erklärungen dürfen sich also auf „Aussage C“ beziehen.
+Jede Aussage muss für sich verständlich sein (kein „Dabei …“, das sich auf A bezieht).
 ```json
 {
   "type": "combo",

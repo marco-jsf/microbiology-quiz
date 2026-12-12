@@ -3,9 +3,11 @@
 import { scoreChoice } from '../../core/scoring.js';
 import { icon } from '../../ui/icons.js';
 
-const LETTERS = 'ABCDEFGH';
+export const LETTERS = 'ABCDEFGH';
 const isMulti = item => item.type === 'multi';
-const badge = (item, i) => item.lettered ? LETTERS[i] : String(i + 1);
+// Lettered statements come shuffled and numbered like any multi; reveal() then
+// shows each one's own letter, so no letter hints at the answer beforehand.
+const letterOf = (item, i) => item.options[i].letter || LETTERS[i];
 
 export function createState(item) { return { selected: new Set() }; }
 
@@ -23,8 +25,8 @@ export function html(item, state) {
   const short = !item.lettered && item.options.every(o => o.t.replace(/<[^>]*>/g, '').length <= 30);
   return `<div class="opts${item.lettered ? ' is-lettered' : ''}${short ? ' is-short' : ''}" role="${multi ? 'group' : 'radiogroup'}" aria-label="Antworten">${item.options.map((o, i) => `
     <button class="opt" type="button" data-i="${i}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="false">
-      <span class="opt-badge" aria-hidden="true">${badge(item, i)}</span>
-      <span class="opt-text">${item.lettered ? `<span class="sr-only">${LETTERS[i]}: </span>` : ''}${o.t}</span>
+      <span class="opt-badge" aria-hidden="true">${i + 1}</span>
+      <span class="opt-text">${o.t}</span>
       <span class="opt-mark"></span>
     </button>`).join('')}</div>`;
 }
@@ -78,7 +80,11 @@ function markOf(item, state, i) {
 export function reveal(item, state, root) {
   state.revealed = true;
   root.querySelectorAll('.opt').forEach(el => {
-    const m = markOf(item, state, +el.dataset.i);
+    const i = +el.dataset.i, m = markOf(item, state, i);
+    if (item.lettered) {
+      el.querySelector('.opt-badge').textContent = letterOf(item, i);
+      el.querySelector('.opt-text').insertAdjacentHTML('afterbegin', `<span class="sr-only">${letterOf(item, i)}: </span>`);
+    }
     el.classList.add('is-done', m.cls);
     el.setAttribute('aria-disabled', 'true');
     el.querySelector('.opt-mark').innerHTML = (m.ico ? icon(m.ico, 22) : '')
@@ -94,7 +100,7 @@ export function verdict(item, state, score) {
     return right ? { detail: `Richtig ist: ${right.t}` } : null;
   }
   if (item.lettered) {
-    const yes = item.options.map((o, i) => o.correct ? LETTERS[i] : '').filter(Boolean);
+    const yes = item.options.map((o, i) => o.correct ? letterOf(item, i) : '').filter(Boolean).sort();
     return { detail: yes.length ? `${yes.length === 1 ? 'Zutreffend ist' : 'Zutreffend sind'}: ${yes.join(', ')}` : 'Keine Aussage trifft zu.' };
   }
   return null;

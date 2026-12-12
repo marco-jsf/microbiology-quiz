@@ -321,7 +321,7 @@
     }
    ],
    "explanation": "Folien 13 und 15: Laterale Inhibition (Umfeldhemmung) durch Horizontal- und Amakrinzellen ist der Mechanismus der Kontrastverstärkung und Kantenbetonung (Mach-Bänder, Hermann-Gitter). Folie 16: Ein Muster mit hoher Ortsfrequenz führt zu starker lateraler Hemmung und löscht die Bereiche geringer Ortsfrequenz aus – Kantenverstärkung ist ein Hochpassfilter. Farbe entsteht durch den Vergleich der Zapfentypen (VL13).",
-   "note": "Protokoll: A Farbensehen, B Kontrastsehen, C „besonders ausgeprägt bei hoher Ortsfrequenz“, D „…“; Lösung nicht erinnert, Fragetyp unklar – als Mehrfachauswahl gestellt. Option C ist laut VL14 Folie 16 richtig (in VL13 noch weggelassen); D und E sinnvoll ergänzt."
+   "note": "Protokoll: Farbensehen, Kontrastsehen, „besonders ausgeprägt bei hoher Ortsfrequenz“, „…“; Lösung nicht erinnert, Fragetyp unklar – als Mehrfachauswahl gestellt. Die hohe Ortsfrequenz ist laut VL14 Folie 16 richtig (in VL13 noch weggelassen); Horizontal-/Amakrinzellen und Tiefpassfilter sinnvoll ergänzt."
   },
   {
    "id": "vl14-lateral-rechnung",
@@ -706,7 +706,7 @@
     }
    ],
    "explanation": "Folie 25: complex cells fassen die Erregung zahlreicher simple cells zusammen, sind die häufigsten Zellen im primären visuellen Kortex und detektieren ortsinvariant (innerhalb eines großen Bereichs) einen orientierten Lichtgradienten (Linie, Kante) mit Bewegung – optimal ist ein Balken, der sich senkrecht zu seiner Orientierung bewegt. Der Reiz muss orientiert und bewegt sein, ohne Bewegung adaptieren sie. Feste Position und klar definierte ON-/OFF-Regionen kennzeichnen die simple cells (Folie 24). Dass complex cells keine getrennten ON-/OFF-Subregionen haben, steht nicht ausdrücklich auf den Folien (folgt aus der Ortsinvarianz, Folie 25; Lehrbuch: Hubel & Wiesel).",
-   "note": "Protokoll WS25/26 (zwei Varianten): „integrieren Informationen aus den simple cells“, „reagieren hauptsächlich auf statische Reize“, „reagieren hauptsächlich auf Bewegung“ bzw. „ortsinvariante bewegte orientierte Reize“. Option D und E (häufigste Zellen in V1, Folie 25) ergänzt; Lösung jetzt durch VL14 Folie 25 belegt (in VL13 Lehrbuch)."
+   "note": "Protokoll WS25/26 (zwei Varianten): „integrieren Informationen aus den simple cells“, „reagieren hauptsächlich auf statische Reize“, „reagieren hauptsächlich auf Bewegung“ bzw. „ortsinvariante bewegte orientierte Reize“. Die Optionen zu ON-/OFF-Subregionen und „häufigste Zellen in V1“ (Folie 25) ergänzt; Lösung jetzt durch VL14 Folie 25 belegt (in VL13 Lehrbuch)."
   },
   {
    "id": "vl14-hypercomplex",
