@@ -9,6 +9,7 @@ import { SPRITE_DATA } from '../art.js';
 import { isEggReady } from '../store.js';
 import { spriteFromData, paintGlow } from './pixelart.js';
 import { makeProp, makeQuad, spriteMaterials, pixelTexture } from './sprites.js';
+import { makeContactShadow } from './contact.js';
 import { DECOR_TEXEL, VSTRETCH } from './config.js';
 import { rnd, clamp, ease } from './util.js';
 
@@ -37,7 +38,8 @@ export function createNest(scene, world, xfx) {
   const backC = spriteFromData(SPRITE_DATA.nest), frontC = spriteFromData(SPRITE_DATA.nestFront);
   const back = makeProp(backC, { texel: T });
   const front = makeProp(frontC, { texel: T, shadow: false });
-  scene.add(back.mesh, front.mesh);
+  const shadow = makeContactShadow(backC, T);         // static patch on the ground around it (strength: decor.js)
+  scene.add(back.mesh, front.mesh, shadow.mesh);
   const glowTex = new THREE.CanvasTexture(paintGlow());
   const ringMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false, opacity: 0.6 });
   {
@@ -102,6 +104,7 @@ export function createNest(scene, world, xfx) {
       pos.set(x, world.heightAt(x, z), z);
       back.mesh.position.set(x, pos.y, z);
       front.mesh.position.set(x, pos.y, z + 0.05);
+      shadow.place(x, pos.y, z);
       ring.position.set(x, pos.y + 0.02, z);
     },
     // What the birds get: a footprint and a pecking spot next to it.

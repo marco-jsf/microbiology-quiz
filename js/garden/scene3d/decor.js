@@ -1,7 +1,8 @@
 // Player decor in the 2.5D garden: every placed shop object (bird bath,
 // feeder, lantern, flowers, mushrooms, stones) as an upright sprite at its
 // saved position, with the perches, footprints and pecking spots it gives the
-// birds, real light for lanterns at night, and the edit-mode helpers (rings
+// birds, a static contact shadow around its foot, real light for lanterns at
+// night, and the edit-mode helpers (rings
 // on the ground, picking, a ghost object while placing).
 //
 // The store owns the positions; this module only shows them. The scene calls
@@ -13,6 +14,7 @@ import { decorById } from '../data.js';
 import { SPRITE_DATA } from '../art.js';
 import { spriteFromData, paintGlow } from './pixelart.js';
 import { makeProp, pixelTexture, setQuadColor } from './sprites.js';
+import { makeContactShadow, setContactStrength } from './contact.js';
 import { texFor } from './world.js';
 import { DECOR_TEXEL } from './config.js';
 import { clamp } from './util.js';
@@ -95,6 +97,8 @@ export function createDecor(scene, world, sky) {
       sway: id === 'flowers' ? 0.03 : 0 });
     pr.mesh.userData.decor = uid;
     scene.add(pr.mesh);
+    const shadow = makeContactShadow(a.frames[0], DECOR_TEXEL);       // static patch around its foot
+    scene.add(shadow.mesh);
     const ringMat = new THREE.MeshBasicMaterial({ map: ringTexture(), transparent: true, depthWrite: false, fog: false });
     const r = radiusOf(id);
     const ring = new THREE.Mesh(new THREE.PlaneGeometry(r * 2.4, r * 2.4).rotateX(-Math.PI / 2), ringMat);
@@ -102,7 +106,7 @@ export function createDecor(scene, world, sky) {
     ring.visible = false;
     scene.add(ring);
     // NaN: the first sync() always positions it (perches, lamp), even at exactly (0, 0)
-    const v = { uid, id, r, prop: pr, ring, ringMat, x: NaN, z: NaN, y: NaN, valid: true, glow: null, perches: [] };
+    const v = { uid, id, r, prop: pr, shadow, ring, ringMat, x: NaN, z: NaN, y: NaN, valid: true, glow: null, perches: [] };
     if (a.lamp) {
       const gm = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
       gm.color.setRGB(1.2, 0.95, 0.42);
@@ -113,6 +117,7 @@ export function createDecor(scene, world, sky) {
     return v;
   }
   function dropView(v) {
+    scene.remove(v.shadow.mesh);                    // (its geometry and material are shared)
     for (const o of [v.prop.mesh, v.ring, v.glow]) if (o) { scene.remove(o); o.geometry.dispose(); }
     v.prop.mat.dispose();
     v.prop.mesh.customDepthMaterial?.dispose();
@@ -129,6 +134,7 @@ export function createDecor(scene, world, sky) {
   function moveView(v, x, z) {
     v.x = x; v.z = z; v.y = world.heightAt(x, z);
     v.prop.mesh.position.set(x, v.y, z);
+    v.shadow.place(x, v.y, z);
     v.ring.position.set(x, v.y + 0.02, z);
     if (v.glow) { const l = at(v, ...artFor(v.id).lamp, 0.12); v.lamp = l; v.glow.position.copy(l); }
     v.perches = (PERCHES[v.id] || []).map(([px, py, extra]) => {
@@ -229,6 +235,7 @@ export function createDecor(scene, world, sky) {
     },
     update(dt, time, st, camera) {
       animT += dt;
+      setContactStrength(st.day);                            // (the nest's too)
       for (const a of Object.values(art)) {
         if (!a.dur) continue;
         const f = Math.floor(animT / a.dur) % a.frames.length;

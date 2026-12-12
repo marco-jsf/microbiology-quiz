@@ -13,7 +13,7 @@
      use. Requests to Firebase's servers are never touched. */
 
 // <precache> written by tools/build-sw.mjs from the committed files – do not edit by hand
-const VERSION = '2b177acd5f9e';
+const VERSION = 'd4083aba26d4';
 const ASSETS = [
 ["assets/birds/blue_macaw/Blue Macaw-Chew.json","3b3b3cdb93f17e92db183fb50a79f1712b9a3f7d"],
 ["assets/birds/blue_macaw/Blue Macaw-Chew.png","db73bc89120f0108c7c08ad0df9a951c4cf0de74"],
@@ -187,8 +187,9 @@ const ASSETS = [
 ["js/garden/scene2d.js","6596e797422d1c02713af173ff73a324ccc74d19"],
 ["js/garden/scene3d/birds.js","4072d2ad9430b2c9c3e80585e55febba8a4a3fed"],
 ["js/garden/scene3d/config.js","f0c3059dd81890dd4401528f8a9a1cffd875c93f"],
-["js/garden/scene3d/decor.js","074f20c85a982e6eed366a11d9d2dd7386baec4a"],
-["js/garden/scene3d/eggs.js","d06146946754f02227d994313a5e929cdb966e84"],
+["js/garden/scene3d/contact.js","1c60f0123b71ea764e3eaa1c5de12f3ec9c79f41"],
+["js/garden/scene3d/decor.js","7b148985898d876a65fb2e4007e66239ca4b2cc8"],
+["js/garden/scene3d/eggs.js","206845933d8c851ce1e4594623f5b0e50e0523c0"],
 ["js/garden/scene3d/fx-extra.js","ac0eebf57d6095c0db3eeceb170ff5e25402fd7a"],
 ["js/garden/scene3d/fx.js","1387a595b5826f5288c0f0a0cc5cccd31841ad5c"],
 ["js/garden/scene3d/pixelart.js","93cd93241f38532bf00bb54f61eb2b66859ceab4"],
